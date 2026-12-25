@@ -1,10 +1,14 @@
 # Design de Interfaces e Experiências Digitais
 
+## [📖 Abrir a apostila em PDF · Volume I](publicacao/Formacao_UI_UX_Volume_I.pdf)
+
+[**Baixar PDF**](https://github.com/JoaoVitorSesma/Formacao-ui-ux/raw/refs/heads/main/publicacao/Formacao_UI_UX_Volume_I.pdf) · [Sumário dos 60 capítulos](planejamento/SUMARIO.md) · [Como atualizar no computador](volume-1/README.md)
+
+<a href="publicacao/Formacao_UI_UX_Volume_I.pdf"><img src="volume-1/editorial/do-esboco-ao-icone.png" width="300" alt="Abrir o Volume I em PDF — Do esboço ao ícone"></a>
+
+**Prévia de leitura.** Veja como os cantos dos controles mudam a aparência do editor de eventos do Dérive e explore o plano de estudos. Os capítulos completos estão em preparação.
+
 Formação independente em UI/UX, em português, com as *Human Interface Guidelines* da Apple como referência principal. O projeto acompanha a criação do **Dérive**, um aplicativo de viagens, para estudar como decisões de interface afetam tarefas como editar um evento, consultar um roteiro ou navegar por um mapa.
-
-**[Acompanhe a prévia em PDF](volume-1/README.md)**. Em [GitHub Actions](https://github.com/JoaoVitorSesma/Formacao-ui-ux/actions/workflows/validar.yml), abra a execução concluída da branch que deseja consultar e baixe **Apostila-Volume-I**. As prévias ficam disponíveis por 30 dias.
-
-O [sumário analítico](planejamento/SUMARIO.md) já detalha os 60 capítulos. A prova editorial usa o capítulo 14 como amostra visual. A redação integral dos capítulos ainda está em preparação.
 
 ## Percurso de estudo
 

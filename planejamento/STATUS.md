@@ -1,10 +1,10 @@
 # Estado da formação
 
-A estrutura inicial foi integrada pelo [PR #1](https://github.com/JoaoVitorSesma/Formacao-ui-ux/pull/1). A etapa atual propõe a identidade editorial do Volume I. Acompanhe as versões em [tags](https://github.com/JoaoVitorSesma/Formacao-ui-ux/tags).
+A estrutura inicial foi integrada pelo [PR #1](https://github.com/JoaoVitorSesma/Formacao-ui-ux/pull/1). A identidade editorial foi integrada pelo [PR #2](https://github.com/JoaoVitorSesma/Formacao-ui-ux/pull/2). A etapa atual facilita o acesso ao PDF. Acompanhe as versões em [tags](https://github.com/JoaoVitorSesma/Formacao-ui-ux/tags).
 
 ## Acompanhar a apostila
 
-- [Baixar ou compilar a prévia](../volume-1/README.md) para avaliar a capa, a aplicação no Dérive e o plano de estudos navegável.
+- [Ler a apostila em PDF](../publicacao/Formacao_UI_UX_Volume_I.pdf) ou [atualizar a cópia local](../volume-1/README.md) para avaliar a capa, a aplicação no Dérive e o plano de estudos navegável.
 - [Conferir as escolhas editoriais](IDENTIDADE-EDITORIAL.md), incluindo tipografia, margens e critérios para as comparações visuais.
 - [Consultar o plano](SUMARIO.md) e o [andamento por capítulo](capitulos.csv). Os 60 capítulos permanecem planejados. A amostra do capítulo 14 serve à avaliação visual.
 - [Ver a matriz de referências](MATRIZ-DE-COBERTURA.md). A pesquisa será conduzida por tema.

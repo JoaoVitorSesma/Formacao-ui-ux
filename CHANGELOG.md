@@ -1,6 +1,10 @@
 # Histórico de alterações
 
-## Em preparação · Identidade editorial
+## Em preparação · Publicação
+
+- Acesso direto à apostila pelo README e pela pasta `publicacao` após a sincronização com a main.
+
+## Identidade editorial · Integrada em 25 de dezembro de 2026
 
 - Capa com a ilustração “Do esboço ao ícone”, hierarquia tipográfica e navegação entre os três níveis.
 - Comparação visual de cantos circulares no editor de eventos do Dérive.

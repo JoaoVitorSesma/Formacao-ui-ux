@@ -1,6 +1,20 @@
 # Volume I · Apostila
 
-## Baixar a prévia
+## Ler e atualizar
+
+[**Abrir o PDF atual**](../publicacao/Formacao_UI_UX_Volume_I.pdf). A pasta `publicacao` acompanha o repositório. Para ler, basta um visualizador de PDF.
+
+No PowerShell, dentro da pasta clonada, execute depois que a publicação na `main` terminar
+
+```powershell
+git switch main
+if ($LASTEXITCODE -eq 0) { git pull --ff-only origin main }
+if ($LASTEXITCODE -eq 0) { Start-Process .\publicacao\Formacao_UI_UX_Volume_I.pdf }
+```
+
+Se o Git avisar sobre alterações locais, preserve seu trabalho antes de tentar novamente. Edite os fontes LaTeX. O arquivo em `publicacao` é gerado automaticamente.
+
+## Conferir uma proposta antes do merge
 
 1. Entre no GitHub e abra [Validar formação](https://github.com/JoaoVitorSesma/Formacao-ui-ux/actions/workflows/validar.yml).
 2. Selecione a execução concluída com sucesso da branch desejada. A `main` contém o material integrado. A execução do PR mostra as edições propostas.
