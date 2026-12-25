@@ -32,7 +32,7 @@ jobs:
       - name: Instalar ferramentas de compilação
         run: |
           sudo apt-get update
-          sudo apt-get install -y --no-install-recommends latexmk texlive-latex-recommended texlive-lang-portuguese lmodern
+          sudo apt-get install -y --no-install-recommends latexmk texlive-latex-recommended texlive-lang-portuguese texlive-pictures texlive-fonts-recommended lmodern
       - name: Gerar PDF de teste
         working-directory: volume-1
         run: |
