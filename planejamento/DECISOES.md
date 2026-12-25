@@ -1,0 +1,16 @@
+# Registro de decisões
+
+Registre aqui mudanças duradouras de direção com a data, a motivação e o impacto. O [estado do trabalho](STATUS.md) guarda as tarefas em curso.
+
+## 2026-12-25 · Fundação do projeto
+
+| Decisão | Motivo e consequência |
+|---|---|
+| Publicar o aprendizado progressivamente | A comunidade pode acompanhar o plano, identificar lacunas e propor melhorias. O estado de cada capítulo fica visível no CSV. |
+| Usar a Apple como referência central | A mesma tarefa será comparada em outros sistemas para entender o efeito de cada escolha. As fontes oficiais e as decisões próprias serão identificadas separadamente. |
+| Trabalhar com quatro volumes | A teoria, a revisão rápida, os exercícios com respostas separadas e o Design System do Dérive atendem a momentos distintos do estudo. |
+| Validar o método no capítulo 14 | Curvas e concentricidade permitem testar teoria, diagramas, comparação e aplicação no editor de eventos do Dérive. |
+| Adotar CC BY-SA 4.0 e MIT | As licenças distinguem material educacional e exemplos de software. O [escopo](../LICENSE) delimita o que pode ser reutilizado. |
+| Preservar commits progressivos em um PR por etapa | A revisão ocorre sobre a entrega inteira. O mantenedor controla a integração em `main`. |
+| Separar instruções por diretório | Agentes consultam primeiro as regras comuns e depois o contexto da tarefa. O registro de progresso permite retomar o trabalho em outra sessão. |
+| Manter fontes editáveis no Git | PDFs consolidados acompanham as releases. Os arquivos gerados durante a revisão ficam fora do histórico. |
