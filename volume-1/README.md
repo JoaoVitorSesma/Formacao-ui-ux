@@ -1,16 +1,37 @@
 # Volume I · Apostila
 
-O [sumário analítico](../planejamento/SUMARIO.md) apresenta os conteúdos previstos. Nesta fase, a compilação serve para conferir títulos, ordem, referências internas e paginação. Cada arquivo em `capitulos/` começa com um aviso de planejamento, que deve ser removido quando o texto for escrito.
+## Baixar a prévia
 
-## Compilação local
+1. Entre no GitHub e abra [Validar formação](https://github.com/JoaoVitorSesma/Formacao-ui-ux/actions/workflows/validar.yml).
+2. Selecione a execução concluída com sucesso da branch desejada. A `main` contém o material integrado. A execução do PR mostra as edições propostas.
+3. No resumo, clique em **Baixar prévia em PDF (ZIP)** ou procure **Apostila-Volume-I** na seção **Artifacts**. Extraia o arquivo `Formacao_UI_UX_Volume_I.pdf`.
 
-Use uma instalação recente do TeX Live com pdfLaTeX, latexmk, Latin Modern e Babel com suporte a português. No Windows com TeX Live, os mesmos comandos funcionam em um terminal na raiz do projeto.
+A prévia fica disponível por 30 dias a cada nova execução com envio bem-sucedido. Execuções anteriores à inclusão dessa etapa não trazem o anexo. Baixe uma cópia se quiser guardar a prova por mais tempo. As edições consolidadas poderão ser disponibilizadas nas [releases](https://github.com/JoaoVitorSesma/Formacao-ui-ux/releases).
+
+## Gerar no computador
+
+Use Python 3.10 ou mais recente e uma instalação atual do TeX Live que inclua pdfLaTeX, latexmk, Latin Modern, Babel com português, PSNFSS, fancyhdr e PGF/TikZ. Consulte as dependências para Ubuntu no [workflow](../.github/workflows/validar.yml).
+
+Na raiz do projeto, no PowerShell do Windows, execute
+
+```powershell
+py -3 scripts/previa.py
+Start-Process .\volume-1\build\previa.pdf
+```
+
+Em Linux ou macOS, execute `python3 scripts/previa.py`. A saída é `volume-1/build/previa.pdf` em todos os sistemas.
+
+O índice usa o [controle de produção](../planejamento/capitulos.csv) e o [sumário](../planejamento/SUMARIO.md). Todos os títulos aparecem no plano. Os textos em rascunho, revisão ou aprovados entram na íntegra com a numeração original e a indicação do estado. A amostra gráfica sai automaticamente quando o capítulo 14 recebe um texto próprio.
+
+## Compilação de controle
+
+Na raiz do projeto, use os comandos abaixo para verificar também as páginas reservadas aos capítulos em planejamento.
 
 ```sh
 cd volume-1
 latexmk -pdf -no-shell-escape -interaction=nonstopmode -halt-on-error -outdir=build main.tex
 ```
 
-O PDF de trabalho fica em `volume-1/build/main.pdf`. Confira o sumário, as páginas alteradas e os avisos de `main.log`. O PDF consolidado será disponibilizado nas releases depois da revisão.
+O arquivo de controle fica em `volume-1/build/main.pdf`. Verifique o sumário, os avisos de compilação e as páginas afetadas. Os arquivos de `build/` são gerados localmente e ficam fora do Git.
 
-Consulte o [modelo de capítulo](../templates/capitulo.tex) e o [roteiro de revisão](../templates/REVISAO.md).
+[Identidade editorial](../planejamento/IDENTIDADE-EDITORIAL.md) · [Modelo de capítulo](../templates/capitulo.tex) · [Roteiro de revisão](../templates/REVISAO.md)

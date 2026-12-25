@@ -1,0 +1,95 @@
+% Prova de composição. As medidas são do exercício e usam uma unidade abstrata.
+% O exemplo deixa a prévia assim que o capítulo 14 tiver texto próprio.
+\renewcommand{\secaoAtual}{Amostra editorial\quad/\quad Capítulo 14}
+\pdfbookmark[0]{Amostra do capítulo 14}{amostra}
+\hypertarget{exemplo}{}
+\rotulo{GEOMETRIA E ORGANIZAÇÃO VISUAL}\par\vspace{2mm}
+\tituloPagina{O que muda quando um canto\\fica dentro de outro?}
+\vspace{3mm}
+\abertura{Observe as duas versões do mesmo evento no Dérive. Siga a faixa azul da lateral até o canto superior esquerdo. Em qual versão a espessura parece mais uniforme?}
+\vspace{6mm}
+
+% Uma unidade do desenho ocupa 0,43 mm. As duas variações diferem só no raio interno.
+\newcommand{\evento}[1]{%
+  \begin{tikzpicture}[x=.43mm,y=.43mm]
+    \fill[Oceano,rounded corners=12.04mm] (0,0) rectangle (184,132);
+    \fill[white,rounded corners=#1] (12,12) rectangle (172,120);
+    \node[anchor=west,inner sep=0pt,font=\bfseries\tipo{11}{13}] at (28,101) {Visita ao museu};
+    \draw[Linha,line width=.45pt] (28,86) -- (156,86);
+    \node[anchor=west,inner sep=0pt,font=\tipo{10.5}{12},text=Secundaria] at (28,67) {Início};
+    \node[anchor=east,inner sep=0pt,font=\bfseries\tipo{11.5}{13}] at (156,67) {10:00};
+    \node[anchor=west,inner sep=0pt,font=\tipo{10.5}{12},text=Secundaria] at (28,39) {Fim};
+    \node[anchor=east,inner sep=0pt,font=\bfseries\tipo{11.5}{13}] at (156,39) {11:30};
+  \end{tikzpicture}}
+\noindent\begin{minipage}[t]{79.2mm}
+  \evento{12.04mm}\par\vspace{2mm}
+  {\bfseries\tipo{13}{16}A\quad Raios iguais\par}
+  \nota{Raio externo de 28 unidades.\\Raio interno de 28 unidades.}
+\end{minipage}\hfill
+\begin{minipage}[t]{79.2mm}
+  \evento{6.88mm}\par\vspace{2mm}
+  {\bfseries\tipo{13}{16}B\quad Raios ajustados\par}
+  \nota{Raio externo de 28 unidades.\\Raio interno de 16 unidades.}
+\end{minipage}\par
+\vspace{4mm}
+\nota{\textbf{Figura 1}\quad Mesmo evento, mesma escala e recuo de 12 unidades nos dois exemplos.}
+\vspace{2mm}
+\intertitulo{Observe primeiro as laterais}
+Nas bordas retas, a largura da faixa azul é igual nas duas versões. No canto superior esquerdo de A, a faixa se alarga na diagonal. Em B, a curva interna acompanha a curva externa e mantém a espessura da faixa.
+\intertitulo{Qual resultado faz sentido aqui?}
+Se a intenção é criar uma moldura regular, B atende melhor ao objetivo. Se a faixa mais larga chamar sua atenção, pergunte se o destaque deveria estar no canto ou no horário que a pessoa quer editar.
+\vfill
+\nota{Exemplo autoral do Dérive. Os valores foram escolhidos para o exercício e não representam medidas oficiais da Apple.}
+\clearpage
+
+\pdfbookmark[1]{Construção geométrica}{construcao}
+\rotulo{GEOMETRIA E ORGANIZAÇÃO VISUAL}\par\vspace{2mm}
+\tituloPagina{Onde fica o centro da curva?}
+\vspace{3mm}
+\abertura{Duas curvas circulares são concêntricas quando compartilham o mesmo centro. No detalhe ampliado, as linhas tracejadas mostram como localizar esse ponto.}
+\vspace{4mm}
+
+% Detalhe ampliado do canto superior esquerdo. Unidades comuns aos dois casos.
+\newcommand{\detalhe}[3]{%
+  \begin{tikzpicture}[x=1mm,y=1mm]
+    \fill[Nevoa,rounded corners=3mm] (0,0) rectangle (79,65);
+    \fill[Oceano] (12,7) -- (12,25) arc (180:90:28) -- (70,53) --
+         (70,41) -- (#1,41) arc (90:180:#3) -- (24,7) -- cycle;
+    \draw[Secundaria,dash pattern=on 1.8pt off 1.8pt,line width=.55pt]
+         (40,53)--(40,25)--(12,25);
+    \draw[Azul,dash pattern=on 1.8pt off 1.8pt,line width=.65pt]
+         (#1,41)--(#1,#2)--(24,#2);
+    \draw[white,dash pattern=on 1.8pt off 1.8pt,line width=.6pt]
+         (40,53)--(40,41) (12,25)--(24,25);
+    \fill[Tinta] (40,25) circle (1.15mm);
+    \ifnum#3=28
+      \fill[Tinta] (#1,#2) circle (1.15mm);
+      \node[anchor=west,font=\bfseries\tipo{10}{11}] at (41,26) {C1};
+      \node[anchor=west,font=\bfseries\tipo{10}{11}] at (53,14) {C2};
+    \else
+      \node[anchor=west,font=\bfseries\tipo{10}{11}] at (41,26) {C};
+    \fi
+  \end{tikzpicture}}
+\noindent\begin{minipage}[t]{79.2mm}
+  \detalhe{52}{13}{28}\par\vspace{1mm}
+  {\bfseries\tipo{12.5}{15}A\quad Dois centros\par}
+  \nota{O recuo desloca o centro da curva interna. A faixa mede quase 17 unidades na diagonal.}
+\end{minipage}\hfill
+\begin{minipage}[t]{79.2mm}
+  \detalhe{40}{25}{16}\par\vspace{1mm}
+  {\bfseries\tipo{12.5}{15}B\quad Um centro comum\par}
+  \nota{O raio interno diminui na medida do recuo. A faixa mantém as 12 unidades em todo o arco.}
+\end{minipage}\par
+\vspace{3mm}
+\nota{\textbf{Figura 2}\quad Ampliação do canto superior esquerdo de cada moldura da página anterior.}
+\intertitulo{Calcule o raio interno}
+Para um canto circular com recuo uniforme menor que o raio externo, subtraia o recuo do raio externo. Na moldura B, o resultado é 16.
+\par\vspace{2mm}
+{\color{Azul}\bfseries\tipo{22}{25}28\hspace{2mm}\textminus\hspace{2mm}12\hspace{2mm}=\hspace{2mm}16 unidades\par}
+\vspace{3mm}
+\nota{Em A, o centro se desloca 12 unidades em cada eixo. Pelo teorema de Pitágoras, a distância na diagonal é \mbox{$12\sqrt{2}\approx 16{,}97$} unidades. Para cantos de curvatura variável, essa regra pode não se aplicar.}
+\intertitulo{Experimente}
+Troque o raio externo por 32 e mantenha o recuo de 12. Que raio interno preserva a espessura? Desenhe as duas curvas a partir de um centro comum e confira se encontrou 20 unidades.
+\vfill
+\nota{\hyperlink{nivel2}{\textcolor{Azul}{Localizar o capítulo 14 no plano de estudos}}}
+\clearpage

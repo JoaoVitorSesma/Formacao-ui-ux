@@ -1,21 +1,10 @@
-% Estrutura preliminar. A identidade editorial final será definida no piloto.
+% Compilação de controle. Para a edição de leitura, veja o README deste volume.
 \documentclass[11pt,a4paper,oneside]{book}
-\usepackage[utf8]{inputenc}
-\usepackage[T1]{fontenc}
-\usepackage{lmodern}
-\usepackage{babel}
-\babelprovide[main,import=pt-BR]{brazilian}
-\usepackage[a4paper,margin=25mm]{geometry}
-\usepackage{graphicx}
-\usepackage[hidelinks]{hyperref}
-\hypersetup{pdftitle={Design de Interfaces e Experiências Digitais},pdflang={pt-BR}}
-\pagestyle{plain}
-\title{Design de Interfaces e Experiências Digitais}
-\author{}
-\date{Plano de estudos em preparação}
+\input{editorial/estilo.tex}
 \begin{document}
 \frontmatter
-\maketitle
+\capa
+\renewcommand{\secaoAtual}{Sumário}
 \tableofcontents
 \mainmatter
 \input{capitulos/01-introducao-ao-ui-ux.tex}

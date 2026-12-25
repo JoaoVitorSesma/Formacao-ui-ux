@@ -14,3 +14,9 @@ Registre aqui mudanças duradouras de direção com a data, a motivação e o im
 | Preservar commits progressivos em um PR por etapa | A revisão ocorre sobre a entrega inteira. O mantenedor controla a integração em `main`. |
 | Separar instruções por diretório | Agentes consultam primeiro as regras comuns e depois o contexto da tarefa. O registro de progresso permite retomar o trabalho em outra sessão. |
 | Manter fontes editáveis no Git | PDFs consolidados acompanham as releases. Os arquivos gerados durante a revisão ficam fora do histórico. |
+
+## 2026-12-25 · Acompanhamento da leitura
+
+A compilação de controle inclui todos os arquivos para detectar regressões. A edição de leitura mostra o plano completo e inclui somente capítulos com texto, além da amostra editorial temporária. O GitHub Actions disponibiliza a prévia por execução por 30 dias. Assim, o revisor pode comparar duas edições e o Git preserva apenas os fontes editáveis.
+
+A [identidade editorial](IDENTIDADE-EDITORIAL.md) registra as escolhas visuais propostas e o que conferir antes de adotar o modelo no piloto.

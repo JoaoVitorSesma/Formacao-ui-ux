@@ -9,6 +9,7 @@ Leia este arquivo curto e consulte [STATUS](planejamento/STATUS.md). Confira a b
 | Tarefa | Consultar |
 |---|---|
 | Capítulo | [Instruções do Volume I](volume-1/AGENTS.md), linha em [capitulos.csv](planejamento/capitulos.csv) e trecho do [sumário](planejamento/SUMARIO.md) |
+| Edição do PDF | [Identidade editorial](planejamento/IDENTIDADE-EDITORIAL.md) e [compilação](volume-1/README.md) |
 | Laboratório | [Instruções do laboratório](laboratorio/AGENTS.md) e exemplo correspondente |
 | Revisão, exercícios ou Dérive | README do volume e capítulo de origem |
 | Escopo ou decisão de projeto | Seções relevantes do [documento mestre](planejamento/DOCUMENTO-MESTRE.md) e [decisões](planejamento/DECISOES.md) |

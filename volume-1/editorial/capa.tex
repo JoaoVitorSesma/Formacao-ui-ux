@@ -1,0 +1,26 @@
+\thispagestyle{empty}
+\pdfbookmark[0]{Capa}{capa}
+\noindent\begin{tikzpicture}[remember picture,overlay]
+\begin{scope}[shift={(current page.north west)},x=1mm,y=-1mm]
+  \clip (0,0) rectangle (210,297);
+  \definecolor{FundoCapa}{HTML}{F4F7FE}
+  \fill[FundoCapa] (0,0) rectangle (210,297);
+  \node[anchor=north west,inner sep=0pt,text=Azul,font=\bfseries\tipo{11}{14}]
+       at (22,19) {Formação em UI/UX};
+  \node[anchor=north east,inner sep=0pt,text=Secundaria,font=\tipo{11}{14}]
+       at (188,19) {Volume I};
+  \draw[Linha,line width=0.45pt] (22,29) -- (188,29);
+  \node[inner sep=0pt,anchor=north west,align=left,font=\bfseries\tipo{40}{44}]
+       at (21.3,43) {Design de Interfaces\\e Experiências Digitais};
+  \node[inner sep=0pt,anchor=north west,text=Secundaria,align=left,font=\tipo{14}{19}]
+       at (22,84) {Da filosofia de design da Apple ao desenvolvimento\\de experiências digitais avançadas};
+  \node[anchor=center,inner sep=0pt] at (105,184)
+       {\includegraphics[width=210mm]{editorial/do-esboco-ao-icone.png}};
+  \draw[Linha,line width=0.45pt] (22,268) -- (188,268);
+  \node[anchor=north west,inner sep=0pt,text=Tinta,font=\bfseries\tipo{10}{12}]
+       at (22,274) {\estadoCapa};
+  \node[anchor=north east,inner sep=0pt,text=Secundaria,font=\tipo{10}{12}]
+       at (188,274) {Projeto independente};
+\end{scope}
+\end{tikzpicture}\par
+\clearpage

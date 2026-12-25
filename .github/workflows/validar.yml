@@ -32,9 +32,27 @@ jobs:
       - name: Instalar ferramentas de compilação
         run: |
           sudo apt-get update
-          sudo apt-get install -y --no-install-recommends latexmk texlive-latex-recommended texlive-lang-portuguese lmodern
+          sudo apt-get install -y --no-install-recommends latexmk texlive-latex-recommended texlive-lang-portuguese texlive-pictures texlive-fonts-recommended lmodern
       - name: Gerar PDF de teste
         working-directory: volume-1
         run: |
           latexmk -pdf -no-shell-escape -interaction=nonstopmode -halt-on-error -outdir=build main.tex
           test -s build/main.pdf
+      - name: Preparar a edição de leitura
+        run: |
+          python3 scripts/previa.py
+          test -s volume-1/build/previa.pdf
+          cp volume-1/build/previa.pdf volume-1/build/Formacao_UI_UX_Volume_I.pdf
+      - name: Disponibilizar PDF para revisão
+        id: pdf
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        with:
+          name: Apostila-Volume-I
+          path: volume-1/build/Formacao_UI_UX_Volume_I.pdf
+          if-no-files-found: error
+          retention-days: 30
+      - name: Mostrar link no resumo da execução
+        env:
+          URL_PDF: ${{ steps.pdf.outputs.artifact-url }}
+        run: |
+          printf '### Volume I\n\n[Baixar prévia em PDF (ZIP)](%s) · Disponível por 30 dias.\n' "$URL_PDF" >> "$GITHUB_STEP_SUMMARY"
