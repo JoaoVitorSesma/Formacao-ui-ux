@@ -1,18 +1,17 @@
 # Estado da formação
 
-A estrutura inicial foi integrada pelo [PR #1](https://github.com/JoaoVitorSesma/Formacao-ui-ux/pull/1). A identidade editorial foi integrada pelo [PR #2](https://github.com/JoaoVitorSesma/Formacao-ui-ux/pull/2). A etapa atual facilita o acesso ao PDF. Acompanhe as versões em [tags](https://github.com/JoaoVitorSesma/Formacao-ui-ux/tags).
+O marco em preparação é o modelo de capítulo. A estrutura, a identidade editorial e a publicação do PDF foram integradas pelos PRs [#1](https://github.com/JoaoVitorSesma/Formacao-ui-ux/pull/1), [#2](https://github.com/JoaoVitorSesma/Formacao-ui-ux/pull/2) e [#3](https://github.com/JoaoVitorSesma/Formacao-ui-ux/pull/3). A [primeira publicação automática](https://github.com/JoaoVitorSesma/Formacao-ui-ux/actions/runs/51843729990) foi concluída.
 
-## Acompanhar a apostila
+## Para estudar
 
-- [Ler a apostila em PDF](../publicacao/Formacao_UI_UX_Volume_I.pdf) ou [atualizar a cópia local](../volume-1/README.md) para avaliar a capa, a aplicação no Dérive e o plano de estudos navegável.
-- [Conferir as escolhas editoriais](IDENTIDADE-EDITORIAL.md), incluindo tipografia, margens e critérios para as comparações visuais.
-- [Consultar o plano](SUMARIO.md) e o [andamento por capítulo](capitulos.csv). Os 60 capítulos permanecem planejados. A amostra do capítulo 14 serve à avaliação visual.
-- [Ver a matriz de referências](MATRIZ-DE-COBERTURA.md). A pesquisa será conduzida por tema.
+- [Abrir a apostila](../publicacao/Formacao_UI_UX_Volume_I.pdf) ou [atualizar a cópia local](../volume-1/README.md).
+- Comparar os cantos das molduras e os botões na amostra do capítulo 14. Resolver [O botão que cresce](../volume-3/exercicios/cap14-q01.md) antes de consultar o [gabarito](../volume-3/gabaritos/cap14-q01.md).
+- Consultar o [sumário](SUMARIO.md) e o [andamento por capítulo](capitulos.csv). O capítulo 14 está em pesquisa. Os outros 59 estão planejados.
 
-## Validação desta etapa
+## Para revisar
 
-A capa escolhida mostra a passagem do esboço geométrico ao ícone de navegação. A prova digital tem seis páginas A4 e a compilação de controle inclui os 60 arquivos. A navegação da amostra para o segundo nível e o caminho de volta foram conferidos. A inclusão de textos fora da sequência foi testada em uma cópia temporária. Faltam a avaliação em papel e a leitura em um telefone real.
+A prévia tem sete páginas. A amostra das páginas 2 a 4 aplica o [modelo de capítulo](../templates/README.md) à [identidade editorial](IDENTIDADE-EDITORIAL.md). O plano ocupa as páginas 5 a 7. A edição de controle compila os 60 arquivos. Ainda faltam leitura em telefone real, impressão em A4 e teste do controle em protótipo.
 
 ## Próxima etapa
 
-Após a aprovação da identidade editorial, consolidar o modelo de capítulo em `docs/padrao-capitulos`. Preparar depois o piloto **14 · Curvas, arredondamentos e concentricidade**, com referências verificadas, explicações, figuras e exercícios. Validar o método antes de expandir a produção para o módulo 1. A tecnologia do laboratório será escolhida na etapa de prototipação.
+Depois de revisar o modelo, desenvolver o piloto **14 · Curvas, arredondamentos e concentricidade** na branch `capitulo/14-concentricidade`. Partir da [pesquisa registrada](MATRIZ-DE-COBERTURA.md), comparar curvaturas, delimitar o uso das superelipses e aplicar os critérios ao Dérive. A amostra sai da prévia quando o piloto entra em rascunho. Avaliar o piloto antes de expandir o método para o módulo 1.

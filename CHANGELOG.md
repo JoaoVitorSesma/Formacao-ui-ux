@@ -1,6 +1,12 @@
 # Histórico de alterações
 
-## Em preparação · Publicação
+## Em preparação · Modelo de capítulo
+
+- Modelo LaTeX com comparação A/B, numeração de figuras e retorno ao índice correspondente.
+- Amostra do capítulo 14 com três figuras e referências à documentação da Apple.
+- Atividade cap14-q01 com gabarito comentado em arquivo separado.
+
+## Publicação · Integrada em 25 de dezembro de 2026
 
 - Acesso direto à apostila pelo README e pela pasta `publicacao` após a sincronização com a main.
 
