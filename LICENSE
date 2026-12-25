@@ -1,0 +1,40 @@
+Formação em UI/UX
+Copyright (c) 2026 JoaoVitorSesma e colaboradores
+
+A licença aplicável depende do tipo de material. Avisos específicos nos
+arquivos e créditos de terceiros têm precedência para os respectivos itens.
+
+Conteúdo educacional original · CC BY-SA 4.0
+
+A licença Creative Commons Atribuição-CompartilhaIgual 4.0 Internacional
+abrange o texto da formação, a documentação em Markdown, as fontes editoriais
+LaTeX, os exercícios, os gabaritos, as figuras didáticas originais e os PDFs
+correspondentes, ressalvadas as exceções abaixo.
+
+Ao compartilhar, indique a autoria, a origem, a licença e as alterações
+realizadas. Ao distribuir adaptações, siga a cláusula CompartilhaIgual.
+Uma forma de crédito é “Formação em UI/UX, de JoaoVitorSesma e colaboradores,
+https://github.com/JoaoVitorSesma/Formacao-ui-ux, CC BY-SA 4.0,
+https://creativecommons.org/licenses/by-sa/4.0/”. Identifique as modificações
+e preserve os créditos específicos, quando aplicáveis.
+
+Texto integral em LICENSES/CC-BY-SA-4.0.txt
+https://creativecommons.org/licenses/by-sa/4.0/legalcode.pt
+
+Código original · MIT
+
+Os scripts de validação, automações, código do laboratório e exemplos de
+programação originais, inclusive trechos de código nos volumes, seguem a
+licença MIT. Ao reutilizá-los, preserve o aviso de copyright e a licença.
+
+Texto integral em LICENSES/MIT.txt
+https://opensource.org/license/mit
+
+Exceções
+
+Estas licenças não concedem direitos sobre nomes comerciais, marcas,
+logotipos, identidade visual própria do Dérive ou materiais de terceiros
+como fontes, símbolos, imagens e interfaces. Consulte os créditos de cada
+recurso e referencias/recursos.csv. A documentação didática original sobre
+o Dérive segue a licença de conteúdo. O aplicativo e seus ativos privados
+ficam fora deste repositório.
