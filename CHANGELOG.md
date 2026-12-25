@@ -1,12 +1,16 @@
 # Histórico de alterações
 
-## Em preparação
+## Em preparação · Identidade editorial
+
+- Capa vetorial, hierarquia tipográfica e navegação entre os três níveis.
+- Comparação visual de cantos circulares no editor de eventos do Dérive.
+- Prévia de leitura gerada com base no estado dos capítulos e disponível por 30 dias no GitHub Actions.
+
+## Estrutura inicial · Integrada em 25 de dezembro de 2026
 
 - Plano da formação com 60 capítulos, 12 módulos e três níveis de aprendizado.
 - Estrutura em LaTeX do Volume I e organização dos volumes complementares e do laboratório.
 - Licenças separadas para conteúdo educacional e código.
-
-A primeira versão será identificada após a revisão e a integração da estrutura.
 
 ### Produção e revisão
 

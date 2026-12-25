@@ -11,4 +11,4 @@ Aplique também as [regras gerais](../AGENTS.md). Leia a linha do capítulo no [
 
 ## [PDF] Revisão
 
-Siga a [receita de compilação](README.md). Inspecione sumário, texto, equações, margens, legendas, imagens e referências cruzadas. Use a [lista de revisão](../templates/REVISAO.md) e registre no PR as páginas verificadas e as limitações. Mantenha PDFs intermediários em `build/`.
+Gere a prévia de leitura e a compilação de controle conforme a [receita de compilação](README.md). Confira o estado do capítulo no CSV e o destino dos links da prévia. Inspecione sumário, texto, equações, margens, legendas, imagens e referências cruzadas. Use a [lista de revisão](../templates/REVISAO.md) e registre no PR as páginas verificadas e as limitações. Mantenha PDFs intermediários em `build/`.

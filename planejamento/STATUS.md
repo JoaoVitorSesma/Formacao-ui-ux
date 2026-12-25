@@ -1,24 +1,18 @@
 # Estado da formação
 
-A primeira entrega organiza o plano de estudos e os arquivos de produção. O marco **v0.1.0** corresponde à estrutura inicial. Para confirmar quais versões já foram publicadas, consulte as [tags do projeto](https://github.com/JoaoVitorSesma/Formacao-ui-ux/tags).
+A estrutura inicial foi integrada pelo [PR #1](https://github.com/JoaoVitorSesma/Formacao-ui-ux/pull/1). A etapa atual propõe a identidade editorial do Volume I. Acompanhe as versões em [tags](https://github.com/JoaoVitorSesma/Formacao-ui-ux/tags).
 
-## O que já está disponível
+## Acompanhar a apostila
 
-- [Sumário analítico](SUMARIO.md) com os temas dos 60 capítulos em 12 módulos.
-- [Controle de produção](capitulos.csv) com o arquivo e a situação de cada capítulo. Os 60 capítulos estão planejados, nenhum foi aprovado.
-- Estrutura compilável do primeiro volume, modelo provisório de capítulo e [roteiro de revisão](../templates/REVISAO.md).
-- [Mapa inicial das referências](MATRIZ-DE-COBERTURA.md). A verificação das fontes será feita por tema.
+- [Baixar ou compilar a prévia](../volume-1/README.md) para avaliar a capa, a aplicação no Dérive e o plano de estudos navegável.
+- [Conferir as escolhas editoriais](IDENTIDADE-EDITORIAL.md), incluindo tipografia, margens e critérios para as comparações visuais.
+- [Consultar o plano](SUMARIO.md) e o [andamento por capítulo](capitulos.csv). Os 60 capítulos permanecem planejados. A amostra do capítulo 14 serve à avaliação visual.
+- [Ver a matriz de referências](MATRIZ-DE-COBERTURA.md). A pesquisa será conduzida por tema.
+
+## Validação desta etapa
+
+A prova digital tem seis páginas A4 e a compilação de controle inclui os 60 arquivos. A navegação da amostra para o segundo nível e o caminho de volta foram conferidos. A inclusão de textos fora da sequência foi testada em uma cópia temporária. Faltam a avaliação em papel e a leitura em um telefone real.
 
 ## Próxima etapa
 
-Após a revisão da estrutura, preparar a identidade editorial na branch `design/identidade-editorial`. Comparar opções de tipografia, margens, ritmo de leitura e legendas em páginas A4, incluindo uma comparação visual lado a lado. Verificar a legibilidade em tela e na impressão.
-
-Em seguida, consolidar o modelo de capítulo e usá-lo no piloto **14 · Curvas, arredondamentos e concentricidade**. Levantar as referências sobre cantos e espaçamento antes de desenhar as alternativas para o editor de eventos do Dérive.
-
-## Pendências
-
-- Escolher o título de capa, os créditos editoriais e as fontes com permissão de uso.
-- Validar o modelo no capítulo piloto antes de expandir para o módulo 1.
-- Definir a tecnologia e a hospedagem do laboratório quando houver uma demonstração aprovada.
-
-Ao encerrar uma etapa, atualizar esta página com a entrega, as evidências de validação e a próxima ação. O histórico fica no [changelog](../CHANGELOG.md).
+Após a aprovação da identidade editorial, consolidar o modelo de capítulo em `docs/padrao-capitulos`. Preparar depois o piloto **14 · Curvas, arredondamentos e concentricidade**, com referências verificadas, explicações, figuras e exercícios. Validar o método antes de expandir a produção para o módulo 1. A tecnologia do laboratório será escolhida na etapa de prototipação.
