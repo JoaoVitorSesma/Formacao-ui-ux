@@ -4,7 +4,7 @@ Proposta para avaliar a capa, a leitura em A4 e as comparações do capítulo 14
 
 ## O que vale conferir na prova
 
-1. **Capa.** Em tamanho de miniatura, ainda dá para identificar a obra? As molduras em rotação antecipam o estudo das curvas e da profundidade.
+1. **Capa.** Em tamanho de miniatura, ainda dá para identificar a obra? A grade de construção se transforma em um ícone de navegação azul. A imagem introduz o estudo das proporções e dos materiais.
 2. **Comparação.** Antes de ler a resposta, acompanhe a borda do evento nos dois desenhos. As laterais retas devem coincidir e o canto deve mudar. Na ampliação, identifique os centros sem depender da cor.
 3. **Leitura.** Compare as páginas em largura de tela, a 100% e em impressão A4. Verifique se o corpo, as legendas e a equação se distinguem e se o azul conserva contraste em tons de cinza.
 4. **Navegação.** Siga o link da ampliação para o segundo nível e volte à amostra pelo título do capítulo 14.
@@ -22,7 +22,7 @@ Proposta para avaliar a capa, a leitura em A4 e as comparações do capítulo 14
 
 ## Alternativas avaliadas
 
-A estrutura inicial usava Latin Modern com serifas e margens laterais de 25 mm. A proposta usa uma fonte sem serifa e amplia em 6 mm a largura de composição. A mudança permite manter as duas ilustrações e suas descrições lado a lado. A capa e a ampliação do canto usam desenhos vetoriais em TikZ para preservar a nitidez ao ampliar.
+A estrutura inicial usava Latin Modern com serifas e margens laterais de 25 mm. A proposta usa uma fonte sem serifa e amplia em 6 mm a largura de composição. A mudança permite manter as duas ilustrações e suas descrições lado a lado. A capa usa um PNG de 1536 × 1024 pixels a 210 mm de largura. O detalhe do canto continua vetorial em TikZ.
 
 [Estilo compartilhado](../volume-1/editorial/estilo.tex) · [Capa](../volume-1/editorial/capa.tex) · [Comparações](../volume-1/editorial/amostra.tex) · [Registro de recursos](../referencias/recursos.csv)
 

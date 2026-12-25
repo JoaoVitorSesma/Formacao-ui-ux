@@ -2,7 +2,7 @@
 
 ## Em preparação · Identidade editorial
 
-- Capa vetorial, hierarquia tipográfica e navegação entre os três níveis.
+- Capa com a ilustração “Do esboço ao ícone”, hierarquia tipográfica e navegação entre os três níveis.
 - Comparação visual de cantos circulares no editor de eventos do Dérive.
 - Prévia de leitura gerada com base no estado dos capítulos e disponível por 30 dias no GitHub Actions.
 

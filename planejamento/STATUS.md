@@ -11,7 +11,7 @@ A estrutura inicial foi integrada pelo [PR #1](https://github.com/JoaoVitorSesma
 
 ## Validação desta etapa
 
-A prova digital tem seis páginas A4 e a compilação de controle inclui os 60 arquivos. A navegação da amostra para o segundo nível e o caminho de volta foram conferidos. A inclusão de textos fora da sequência foi testada em uma cópia temporária. Faltam a avaliação em papel e a leitura em um telefone real.
+A capa escolhida mostra a passagem do esboço geométrico ao ícone de navegação. A prova digital tem seis páginas A4 e a compilação de controle inclui os 60 arquivos. A navegação da amostra para o segundo nível e o caminho de volta foram conferidos. A inclusão de textos fora da sequência foi testada em uma cópia temporária. Faltam a avaliação em papel e a leitura em um telefone real.
 
 ## Próxima etapa
 
