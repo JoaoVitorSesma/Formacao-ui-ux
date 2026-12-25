@@ -20,3 +20,7 @@ Registre aqui mudanças duradouras de direção com a data, a motivação e o im
 A compilação de controle inclui todos os arquivos para detectar regressões. A edição de leitura mostra o plano completo e inclui somente capítulos com texto, além da amostra editorial temporária. O GitHub Actions disponibiliza a prévia por execução por 30 dias. Assim, o revisor pode comparar duas edições e o Git preserva apenas os fontes editáveis.
 
 A [identidade editorial](IDENTIDADE-EDITORIAL.md) registra as escolhas visuais propostas e o que conferir antes de adotar o modelo no piloto.
+
+## 2026-12-25 · Acesso direto ao Volume I
+
+A edição de leitura em `publicacao/Formacao_UI_UX_Volume_I.pdf` passa a ser a exceção à regra de manter apenas fontes. Assim, o leitor pode abrir a apostila pelo README ou recebê-la com o Git. Compilações de controle e arquivos intermediários continuam fora do histórico.
