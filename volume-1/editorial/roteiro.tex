@@ -1,0 +1,20 @@
+% Um nível por página. Navegação interna e títulos vêm do controle de produção.
+\newcommand{\nivel}[3]{%
+  \clearpage\renewcommand{\secaoAtual}{Plano de estudos\quad/\quad Nível #1}%
+  \hypertarget{nivel#1}{}\pdfbookmark[0]{#1. #2}{plano#1}%
+  \setlength{\parskip}{0pt}%
+  \rotulo{NÍVEL #1\quad / \quad CAPÍTULOS #3}\par\vspace{3mm}%
+  \tituloPagina{#2}\vspace{3mm}}
+\newcommand{\modulo}[2]{%
+  \par\addvspace{4mm}\noindent
+  {\bfseries\color{Azul}\tipo{11.8}{15}Módulo #1\enspace·\enspace #2\par}%
+  \vspace{1.0mm}{\color{Linha}\hrule height .45pt}\vspace{1.6mm}}
+\newcommand{\itemPlano}[3]{%
+  \noindent\makebox[10mm][l]{\color{Secundaria}\tipo{9}{11}#1}%
+  {\tipo{10.5}{15}#2}\hfill{\color{Azul}\tipo{9}{11}#3}\par}
+\newcommand{\fimNivel}{%
+  \vfill
+  \noindent\hyperlink{nivel1}{\rotulo{Fundamentos}}\hfill
+  \hyperlink{nivel2}{\rotulo{Construção de interfaces}}\hfill
+  \hyperlink{nivel3}{\rotulo{Prática profissional}}\par
+  \clearpage}

@@ -23,7 +23,7 @@
 \definecolor{Violeta}{HTML}{6841D9}
 \newcommand{\tipo}[2]{\fontsize{#1}{#2}\selectfont}
 \newcommand{\rotulo}[1]{{\color{Azul}\bfseries\tipo{9}{12}#1}}
-\newcommand{\nota}[1]{{\color{Secundaria}\tipo{10}{14}#1\par}}
+\newcommand{\nota}[1]{{\raggedright\color{Secundaria}\tipo{10}{14}#1\par}}
 \newcommand{\tituloPagina}[1]{{\bfseries\tipo{29}{32}\raggedright #1\par}}
 \newcommand{\intertitulo}[1]{\par\addvspace{6mm}{\bfseries\tipo{16}{19}#1\par}\nobreak\vspace{1.5mm}}
 \newcommand{\abertura}[1]{{\color{Secundaria}\tipo{13}{18}\raggedright #1\par}}
@@ -46,7 +46,7 @@
 \makeatletter
 \renewcommand{\@makechapterhead}[1]{%
   \gdef\secaoAtual{Capítulo \thechapter}%
-  \rotulo{CAPÍTULO \thechapter}\par\vspace{3mm}%
+  \label{leitura\thechapter}\rotulo{CAPÍTULO \thechapter}\par\vspace{3mm}%
   \tituloPagina{#1}\vspace{7mm}}
 \renewcommand{\@makeschapterhead}[1]{\tituloPagina{#1}\vspace{5mm}}
 \makeatother
