@@ -24,3 +24,7 @@ A [identidade editorial](IDENTIDADE-EDITORIAL.md) registra as escolhas visuais p
 ## 2026-12-25 · Acesso direto ao Volume I
 
 A edição de leitura em `publicacao/Formacao_UI_UX_Volume_I.pdf` passa a ser a exceção à regra de manter apenas fontes. Assim, o leitor pode abrir a apostila pelo README ou recebê-la com o Git. Compilações de controle e arquivos intermediários continuam fora do histórico.
+
+## 2026-12-25 · Modelo de capítulo
+
+Usar o [roteiro de escrita](../templates/README.md) para partir de uma tarefa observável e encerrar com uma decisão que o leitor consiga testar em outro contexto. Os títulos e a extensão se adaptam ao assunto. O Volume I apresenta o exemplo resolvido e a pergunta de revisão. O Volume III oferece a atividade e o gabarito em arquivos distintos com o mesmo identificador.

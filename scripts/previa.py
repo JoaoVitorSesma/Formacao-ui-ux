@@ -37,11 +37,12 @@ def indices(linhas, modulos):
                 titulo = rf"\hyperref[leitura{numero}]{{{titulo}}}"
                 detalhe = rf"\hyperref[leitura{numero}]{{{estado} · p. \pageref*{{leitura{numero}}}}}"
                 arquivo = cap["arquivo"].removeprefix("volume-1/")
-                leitura.extend([rf"\setcounter{{chapter}}{{{numero - 1}}}",
+                leitura.extend([rf"\def\nivelDeLeitura{{{nivel}}}",
+                                rf"\setcounter{{chapter}}{{{numero - 1}}}",
                                 rf"\input{{{arquivo}}}", rf"\clearpage"])
             elif numero == 14:
                 titulo = rf"\hyperlink{{exemplo}}{{{titulo}}}"
-                detalhe = r"\hyperlink{exemplo}{amostra · p. 2}"
+                detalhe = r"\hyperlink{exemplo}{amostra · p. \pageref*{inicioAmostra}}"
             roteiro.append(rf"\itemPlano{{{numero:02d}}}{{{titulo}}}{{{detalhe}}}")
         if nivel == "1":
             roteiro.append(r"\input{editorial/sobre.tex}")

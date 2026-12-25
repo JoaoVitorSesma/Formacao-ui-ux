@@ -1,0 +1,24 @@
+% A comparação e sua legenda ficam juntas na mesma página.
+% \comparacao{identificador}{legenda}{variante esquerda}{variante direita}
+\newcommand{\comparacao}[4]{%
+  \par\addvspace{4mm}%
+  \noindent\begin{minipage}{\linewidth}
+    \refstepcounter{figure}\label{#1}%
+    \begin{minipage}[t]{79.2mm}\vspace{0pt}\def\letraVariante{A}#3\end{minipage}\hfill
+    \begin{minipage}[t]{79.2mm}\vspace{0pt}\def\letraVariante{B}#4\end{minipage}%
+    \par\vspace{3mm}%
+    \nota{\textbf{Figura \thefigure}\quad #2}%
+  \end{minipage}\par}
+\newcommand{\variante}[3]{%
+  #1\par\vspace{1.5mm}%
+  {\bfseries\tipo{12.5}{15}\raggedright\letraVariante\quad #2\par}%
+  \nota{#3}}
+\newcommand{\fonteEstudo}[2]{\href{#1}{\textcolor{Azul}{#2}}}
+% Na edição compacta o nível vem do CSV. Na integral, voltar ao sumário.
+\newcommand{\voltarAoPlano}{%
+  \par\addvspace{4mm}%
+  \ifdefined\nivelDeLeitura
+    \nota{\hyperlink{nivel\nivelDeLeitura}{\textcolor{Azul}{Voltar ao plano de estudos do nível \nivelDeLeitura}}}%
+  \else
+    \nota{\hyperlink{sumarioVolume}{\textcolor{Azul}{Voltar ao sumário}}}%
+  \fi}

@@ -48,4 +48,4 @@ latexmk -pdf -no-shell-escape -interaction=nonstopmode -halt-on-error -outdir=bu
 
 O arquivo de controle fica em `volume-1/build/main.pdf`. Verifique o sumário, os avisos de compilação e as páginas afetadas. Os arquivos de `build/` são gerados localmente e ficam fora do Git.
 
-[Identidade editorial](../planejamento/IDENTIDADE-EDITORIAL.md) · [Modelo de capítulo](../templates/capitulo.tex) · [Roteiro de revisão](../templates/REVISAO.md)
+[Identidade editorial](../planejamento/IDENTIDADE-EDITORIAL.md) · [Como escrever um capítulo](../templates/README.md) · [Modelo LaTeX](../templates/capitulo.tex) · [Roteiro de revisão](../templates/REVISAO.md)

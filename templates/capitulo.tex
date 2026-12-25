@@ -1,15 +1,37 @@
-% Modelo provisório; adaptar ao projeto editorial aprovado.
-\chapter{Título}
-\section{Objetivos e pré-requisitos}
-\section{Fundamentos}
-\section{Fundamentação técnica}
-\section{Diretrizes oficiais da Apple}
-\section{Anatomia visual e comparações}
-\section{Erros comuns e boas práticas}
-\section{Exercício orientado e implementação}
-\section{Acessibilidade e desempenho}
-\section{Aplicação no Dérive}
-\section{Questões de fixação}
-\section{Resumo para revisão}
-\section{Referências}
-% Remover seções sem pertinência e registrar fontes. Gabaritos no Volume III.
+% Volume I. Preserve \chapter e \label do arquivo em capitulos/.
+% Substitua apenas o aviso de planejamento pelo corpo abaixo.
+% Os colchetes são instruções de redação. Antes de publicar, procure por
+% [ e ] no texto e confira se todos os exemplos foram substituídos.
+
+% [ENTRADA] Uma tarefa e um resultado que o leitor possa verificar.
+\abertura{[Quem está tentando fazer o quê? Qual decisão você saberá justificar?]}
+\nota{[O que já é preciso saber? Relembre em uma frase ou indique a seção correspondente.]}
+
+% [CONCEITO] Use o termo original em inglês na primeira ocorrência relevante.
+\intertitulo{[Pergunta que a comparação vai responder]}
+[Explique o conceito. Diga o que observar antes de revelar a resposta.]
+
+% [COMPARAÇÃO] Fotos, diagramas ou sequências com a mesma escala.
+% Substitua os dois desenhos de teste e altere o identificador da figura.
+\comparacao{fig:substituir-identificador}
+  {[Tarefa, constante, variável e unidades.]}
+  {\variante{\fbox{\strut Desenho de teste A}}{[Condição A]}{[Medida ou estado em A.]}}
+  {\variante{\fbox{\strut Desenho de teste B}}{[Condição B]}{[Medida ou estado em B.]}}
+[Descreva a diferença em palavras e explique o efeito na tarefa. Em que situação a escolha mudaria?]
+
+% [EVIDÊNCIA] Diferencie a fonte da sua interpretação. Use títulos específicos.
+\intertitulo{[Como funciona e qual é o limite?]}
+[Mostre um caso resolvido. Separe as hipóteses do modelo, a orientação da plataforma e a decisão local.]
+% Se pertinente, acrescente aprofundamento, código testado, versão e alternativa acessível.
+
+% [APLICAÇÃO] Relacione o risco a uma condição real, como texto ampliado.
+\intertitulo{[Tarefa no Dérive]}
+[Defina o estado inicial, a mudança e o critério observável de sucesso.]
+% Indique o ID de uma atividade existente do Volume III. A solução fica no gabarito.
+
+% [REVISÃO] Uma pergunta de transferência e uma síntese que funcione offline.
+\intertitulo{Para revisar}
+[O que manter, o que adaptar e quando testar outra solução?]
+% Use uma linha por fonte verificada e registre a seção em referencias/fontes.csv.
+% \nota{\fonteEstudo{URL}{Autor, título e seção} · [plataforma ou ano]}
+\voltarAoPlano

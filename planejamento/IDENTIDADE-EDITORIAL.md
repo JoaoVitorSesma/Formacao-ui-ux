@@ -7,7 +7,7 @@ Proposta para avaliar a capa, a leitura em A4 e as comparações do capítulo 14
 1. **Capa.** Em tamanho de miniatura, ainda dá para identificar a obra? A grade de construção se transforma em um ícone de navegação azul. A imagem introduz o estudo das proporções e dos materiais.
 2. **Comparação.** Antes de ler a resposta, acompanhe a borda do evento nos dois desenhos. As laterais retas devem coincidir e o canto deve mudar. Na ampliação, identifique os centros sem depender da cor.
 3. **Leitura.** Compare as páginas em largura de tela, a 100% e em impressão A4. Verifique se o corpo, as legendas e a equação se distinguem e se o azul conserva contraste em tons de cinza.
-4. **Navegação.** Siga o link da ampliação para o segundo nível e volte à amostra pelo título do capítulo 14.
+4. **Navegação.** Siga o link da página dos botões para o segundo nível e volte à amostra pelo título do capítulo 14.
 
 ## Especificação da proposta
 
@@ -28,4 +28,4 @@ A estrutura inicial usava Latin Modern com serifas e margens laterais de 25 mm. 
 
 ## Próxima revisão
 
-A amostra apresenta medidas didáticas de arcos circulares. O desenvolvimento do piloto incluirá pesquisa sobre as orientações da Apple e distinções entre cantos circulares e curvas contínuas. A impressão física e a leitura em um telefone real ainda precisam ser avaliadas.
+A [amostra](../volume-1/editorial/amostra.tex) aplica o [modelo de capítulo](../templates/README.md) e introduz a distinção entre cantos circulares e contínuos. O piloto vai comparar os perfis em detalhe. A impressão física e a leitura em um telefone real ainda precisam ser avaliadas.

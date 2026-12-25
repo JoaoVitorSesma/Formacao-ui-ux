@@ -1,14 +1,31 @@
-# Checklist de revisão de capítulo
+# Revisão de capítulo
 
-- [ ] Objetivos, pré-requisitos e progressão claros.
-- [ ] Subtópicos do sumário contemplados ou remanejados com justificativa.
-- [ ] Fontes primárias consultadas; diretrizes oficiais, modelos didáticos e decisões próprias diferenciados.
-- [ ] Comparação visual controlada, figura original/atribuída, legibilidade e unidades.
-- [ ] Exemplos e exercícios verificáveis; gabarito comentado separado.
-- [ ] Identidade Apple como referência conceitual, com design autoral.
-- [ ] Acessibilidade, privacidade, segurança e desempenho considerados conforme escopo.
-- [ ] Implementações testadas, versão e limites registrados.
-- [ ] AI Slop e elementos redundantes revisados; comportamento real conferido.
-- [ ] PDF renderizado e inspecionado, sem clipping ou erros.
-- [ ] Links e referências válidos, metadados e direitos de imagens registrados.
-- [ ] Controle de produção, matriz, changelog e pendências atualizados.
+No PR, identifique o capítulo e as páginas da edição avaliada. Para cada problema, indique o local, o efeito sobre a leitura ou tarefa e a correção esperada. Registre os testes que ainda faltam.
+
+## [TEXTO] Ler sem consultar o autor
+
+- [ ] A abertura permite dizer qual decisão será praticada e quais conhecimentos são necessários.
+- [ ] Cada subtópico do sumário aparece no texto ou tem remanejamento justificado.
+- [ ] O exemplo resolvido mostra o raciocínio, as unidades, as condições e os limites. A leitura principal independe dos aprofundamentos.
+- [ ] O leitor consegue distinguir orientação da Apple, fundamento, comparação e decisão do Dérive. As fontes permitem conferir a afirmação e a versão.
+- [ ] A síntese recupera o conceito e propõe aplicá-lo em outra situação.
+
+## [VISUAL] Ver antes de ler a conclusão
+
+- [ ] A pergunta orienta o olhar. É possível identificar a diferença sem recorrer apenas à cor.
+- [ ] Escala, conteúdo, tarefa e estado são comparáveis. A legenda explica o que muda e o que permanece.
+- [ ] O texto descreve a evidência visual. Cada figura tem número, origem e direito de uso registrados.
+
+## [PRÁTICA] Tentar resolver
+
+- [ ] A aplicação usa dados fictícios e explicita como testar a escolha. Considere acessibilidade, privacidade, segurança e desempenho conforme o risco.
+- [ ] Se houver código ou interação, registre ambiente, versão, resultado real e limites. Uma imagem estática não comprova o comportamento.
+- [ ] Em materiais produzidos com IA, confira fatos, estados, rótulos, hierarquia e elementos redundantes.
+- [ ] Quando houver atividade, o enunciado funciona sem a solução. O mesmo ID leva a um gabarito que explica o erro provável e as alternativas válidas.
+
+## [PDF] Conferir a entrega
+
+- [ ] Execute o validador e compile as duas edições. Confira o título, a etiqueta, o número curricular, as referências e os avisos do LaTeX.
+- [ ] Confira as páginas afetadas e as adjacentes. Procure cortes, campos do modelo, imagens pequenas, legendas órfãs e páginas vazias.
+- [ ] Abra o capítulo pelo plano e volte ao nível de origem. Na edição de controle, volte ao sumário. Confira as fontes externas e a leitura offline.
+- [ ] Atualize o controle de produção, a matriz, os registros de fontes e recursos, STATUS e CHANGELOG. Mantenha a aprovação pendente até a revisão do mantenedor.
