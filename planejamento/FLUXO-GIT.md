@@ -61,3 +61,9 @@ Criar tags anotadas sobre commits validados de `main` depois do merge. As versõ
 | `v1.0.0` | Primeira edição completa |
 
 Os marcos são previsões. Consulte as [releases publicadas](https://github.com/JoaoVitorSesma/Formacao-ui-ux/releases) para obter as versões disponíveis.
+
+## Publicação da apostila
+
+Depois do merge na `main`, o trabalho de publicação recupera o PDF da mesma execução validada e atualiza apenas `publicacao/Formacao_UI_UX_Volume_I.pdf`. A data de compilação da prévia é fixa para reduzir diferenças de metadados entre builds. Consulte o histórico do Git para saber quando o material mudou.
+
+O trabalho de publicação exige permissão de escrita na `main` e não roda em pull requests. Se a branch avançar, a execução anterior não sobrescreve as mudanças novas. Se a proteção da branch bloquear o envio, inclua o PDF gerado em um PR de atualização da pasta `publicacao`. As alterações exclusivamente nessa pasta não iniciam nova publicação.

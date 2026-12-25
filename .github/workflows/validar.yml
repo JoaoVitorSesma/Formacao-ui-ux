@@ -4,6 +4,7 @@ on:
   pull_request:
     branches: [main]
   push:
+    paths-ignore: ["publicacao/**"]
     branches: [main]
 
 permissions:
@@ -39,6 +40,8 @@ jobs:
           latexmk -pdf -no-shell-escape -interaction=nonstopmode -halt-on-error -outdir=build main.tex
           test -s build/main.pdf
       - name: Preparar a edição de leitura
+        env:
+          SOURCE_DATE_EPOCH: "1798156800"
         run: |
           python3 scripts/previa.py
           test -s volume-1/build/previa.pdf
@@ -56,3 +59,39 @@ jobs:
           URL_PDF: ${{ steps.pdf.outputs.artifact-url }}
         run: |
           printf '### Volume I\n\n[Baixar prévia em PDF (ZIP)](%s) · Disponível por 30 dias.\n' "$URL_PDF" >> "$GITHUB_STEP_SUMMARY"
+
+  publicar:
+    name: Atualizar PDF de leitura
+    needs: apostila
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      actions: read
+      contents: write
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+      - name: Recuperar o PDF validado nesta execução
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh run download "$GITHUB_RUN_ID" -n Apostila-Volume-I -D "$RUNNER_TEMP/leitura"
+      - name: Publicar somente o PDF se a revisão ainda for atual
+        run: |
+          set -eu
+          arquivo=Formacao_UI_UX_Volume_I.pdf
+          test -s "$RUNNER_TEMP/leitura/$arquivo"
+          if [ "$(git ls-remote origin refs/heads/main | cut -f1)" != "$GITHUB_SHA" ]; then
+            echo "A main avançou. A execução mais recente fará a publicação."
+            exit 0
+          fi
+          mkdir -p publicacao
+          cp "$RUNNER_TEMP/leitura/$arquivo" "publicacao/$arquivo"
+          git add -- "publicacao/$arquivo"
+          if git diff --cached --quiet; then
+            echo "O PDF já está atualizado."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "build(apostila): atualiza o PDF do Volume I"
+          git push origin HEAD:refs/heads/main

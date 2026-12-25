@@ -16,7 +16,7 @@
 
 ## Revisão
 
-- [ ] Revisei o diff e conferi a ausência de arquivos gerados, dados pessoais e segredos.
+- [ ] Revisei o diff e conferi a ausência de arquivos gerados fora de `publicacao`, dados pessoais e segredos.
 - [ ] Verifiquei a estrutura e as referências internas.
 - [ ] Registrei as fontes, os direitos e o progresso aplicáveis.
 - [ ] Descrevi as verificações realizadas e as que ficaram pendentes.
