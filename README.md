@@ -6,7 +6,9 @@
 
 <a href="publicacao/Formacao_UI_UX_Volume_I.pdf"><img src="volume-1/editorial/do-esboco-ao-icone.png" width="300" alt="Abrir o Volume I em PDF — Do esboço ao ícone"></a>
 
-**Prévia de leitura.** Compare as duas molduras do editor de eventos do Dérive. Na página 4, observe como o botão Salvar reage ao aumento do texto e tente resolver [O botão que cresce](volume-3/exercicios/cap14-q01.md) antes de conferir o [gabarito](volume-3/gabaritos/cap14-q01.md). Os capítulos completos estão em preparação.
+**Comece pelo capítulo 14, nas páginas 5 a 13.** Compare os cantos de um cartão, descubra por que o botão Salvar muda de forma e confira os horários do Dérive com texto ampliado. O piloto está em revisão. O plano das páginas 2 a 4 apresenta os 60 capítulos previstos.
+
+[Experimentar a geometria no laboratório](laboratorio/) · [Resolver as quatro atividades](volume-3/)
 
 Formação independente em UI/UX, em português, com as *Human Interface Guidelines* da Apple como referência principal. O projeto acompanha a criação do **Dérive**, um aplicativo de viagens, para estudar como decisões de interface afetam tarefas como editar um evento, consultar um roteiro ou navegar por um mapa.
 

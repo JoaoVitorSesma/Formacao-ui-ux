@@ -1,6 +1,13 @@
 # Histórico de alterações
 
-## Em preparação · Modelo de capítulo
+## Em preparação · Piloto do capítulo 14
+
+- A edição de leitura passa a incluir o capítulo 14 no lugar da amostra temporária. O plano ocupa as páginas 2 a 4 e o capítulo, as páginas 5 a 13.
+- Oito comparações vetoriais abordam geometria, implementação em CSS e leitura dos horários no Dérive. As fontes distinguem as orientações da Apple dos modelos matemáticos.
+- Três novos pares de exercícios e gabaritos completam as quatro atividades do piloto.
+- Demonstração local de concentricidade com alternativa no papel e teste de interação nos pull requests.
+
+## Modelo de capítulo · Integrado em 25 de dezembro de 2026
 
 - Modelo LaTeX com comparação A/B, numeração de figuras e retorno ao índice correspondente.
 - Amostra do capítulo 14 com três figuras e referências à documentação da Apple.

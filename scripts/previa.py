@@ -14,10 +14,7 @@ DESTINO = VOLUME / "build"
 
 def indices(linhas, modulos):
     """Preserva o número curricular mesmo quando o primeiro texto for o capítulo 14."""
-    amostra = not any(c["capitulo"] == "14" and c["estado"] in COM_TEXTO for c in linhas)
     roteiro = [r"\input{editorial/roteiro.tex}"]
-    if amostra:
-        roteiro.append(r"\input{editorial/amostra.tex}")
     leitura = []
     for nivel, grupo in groupby(linhas, key=lambda c: c["nivel"]):
         capitulos = list(grupo)
@@ -40,9 +37,6 @@ def indices(linhas, modulos):
                 leitura.extend([rf"\def\nivelDeLeitura{{{nivel}}}",
                                 rf"\setcounter{{chapter}}{{{numero - 1}}}",
                                 rf"\input{{{arquivo}}}", rf"\clearpage"])
-            elif numero == 14:
-                titulo = rf"\hyperlink{{exemplo}}{{{titulo}}}"
-                detalhe = r"\hyperlink{exemplo}{amostra · p. \pageref*{inicioAmostra}}"
             roteiro.append(rf"\itemPlano{{{numero:02d}}}{{{titulo}}}{{{detalhe}}}")
         if nivel == "1":
             roteiro.append(r"\input{editorial/sobre.tex}")

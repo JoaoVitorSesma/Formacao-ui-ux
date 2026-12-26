@@ -28,3 +28,7 @@ A edição de leitura em `publicacao/Formacao_UI_UX_Volume_I.pdf` passa a ser a 
 ## 2026-12-25 · Modelo de capítulo
 
 Usar o [roteiro de escrita](../templates/README.md) para partir de uma tarefa observável e encerrar com uma decisão que o leitor consiga testar em outro contexto. Os títulos e a extensão se adaptam ao assunto. O Volume I apresenta o exemplo resolvido e a pergunta de revisão. O Volume III oferece a atividade e o gabarito em arquivos distintos com o mesmo identificador.
+
+## 2026-12-26 · Piloto do capítulo 14
+
+Com a entrada do capítulo no plano de leitura, a amostra temporária deixa de ser necessária. O piloto usa oito comparações e uma demonstração local em arquivo único. O leitor pode examinar as medidas sem instalar um aplicativo, usar uma conta ou enviar dados. A escolha da tecnologia e a publicação do futuro site continuam em aberto.

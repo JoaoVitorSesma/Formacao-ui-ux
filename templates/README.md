@@ -1,6 +1,6 @@
 # Como escrever um capítulo do Volume I
 
-Comece pela decisão que o leitor precisa tomar. Na [amostra do capítulo 14](../volume-1/editorial/amostra.tex), a tarefa é manter uma moldura regular. Na atividade, a pessoa precisa escolher uma forma que continue funcionando quando o texto cresce.
+Comece pela decisão que o leitor precisa tomar. No [capítulo 14](../volume-1/capitulos/14-curvas-arredondamentos-e-concentricidade.tex), a tarefa é manter uma moldura regular. Na atividade, a pessoa precisa escolher uma forma que continue funcionando quando o texto cresce.
 
 ## [INÍCIO] Localize o trabalho
 

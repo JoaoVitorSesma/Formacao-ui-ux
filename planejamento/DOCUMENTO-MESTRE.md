@@ -1,6 +1,6 @@
 # Documento Mestre — Formação em UI/UX Design
 
-- **Marco em preparação** — v0.2.0, identidade e modelo editorial
+- **Marco em preparação** — v0.3.0, piloto do capítulo 14
 - **Produção** — acompanhe o [estado atual](STATUS.md).
 - **Título provisório** — Design de Interfaces e Experiências Digitais.
 - **Subtítulo** — Da filosofia de design da Apple ao desenvolvimento de experiências digitais avançadas.

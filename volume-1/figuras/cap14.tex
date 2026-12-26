@@ -1,0 +1,148 @@
+% Figuras vetoriais do capítulo 14. As unidades pertencem a cada desenho.
+% Uma unidade do desenho ocupa 0,43 mm. As duas variações diferem só no raio interno.
+\newcommand{\evento}[1]{%
+  \begin{tikzpicture}[x=.43mm,y=.43mm]
+    \fill[Oceano,rounded corners=12.04mm] (0,0) rectangle (184,132);
+    \fill[white,rounded corners=#1] (12,12) rectangle (172,120);
+    \node[anchor=west,inner sep=0pt,font=\bfseries\tipo{11}{13}] at (28,101) {Visita ao museu};
+    \draw[Linha,line width=.45pt] (28,86) -- (156,86);
+    \node[anchor=west,inner sep=0pt,font=\tipo{10.5}{12},text=Secundaria] at (28,67) {Início};
+    \node[anchor=east,inner sep=0pt,font=\bfseries\tipo{11.5}{13}] at (156,67) {10:00};
+    \node[anchor=west,inner sep=0pt,font=\tipo{10.5}{12},text=Secundaria] at (28,39) {Fim};
+    \node[anchor=east,inner sep=0pt,font=\bfseries\tipo{11.5}{13}] at (156,39) {11:30};
+  \end{tikzpicture}}
+
+% Detalhe ampliado do canto superior esquerdo. Unidades comuns aos dois casos.
+\newcommand{\detalhe}[3]{%
+  \begin{tikzpicture}[x=1mm,y=1mm]
+    \fill[Nevoa,rounded corners=3mm] (0,0) rectangle (79,65);
+    \fill[Oceano] (12,7) -- (12,25) arc (180:90:28) -- (70,53) --
+         (70,41) -- (#1,41) arc (90:180:#3) -- (24,7) -- cycle;
+    \draw[Secundaria,dash pattern=on 1.8pt off 1.8pt,line width=.55pt]
+         (40,53)--(40,25)--(12,25);
+    \draw[Azul,dash pattern=on 1.8pt off 1.8pt,line width=.65pt]
+         (#1,41)--(#1,#2)--(24,#2);
+    \draw[white,dash pattern=on 1.8pt off 1.8pt,line width=.6pt]
+         (40,53)--(40,41) (12,25)--(24,25);
+    \fill[Tinta] (40,25) circle (1.15mm);
+    \ifnum#3=28
+      \fill[Tinta] (#1,#2) circle (1.15mm);
+      \node[anchor=west,font=\bfseries\tipo{10}{11}] at (41,26) {C1};
+      \node[anchor=west,font=\bfseries\tipo{10}{11}] at (53,14) {C2};
+    \else
+      \node[anchor=west,font=\bfseries\tipo{10}{11}] at (41,26) {C};
+    \fi
+  \end{tikzpicture}}
+
+% Escala 0,4 mm por unidade. A primeira linha é idêntica nas duas colunas.
+\newcommand{\botoesSalvar}[1]{%
+  \begin{tikzpicture}[x=.4mm,y=.4mm]
+    \fill[Luz,rounded corners=3mm] (0,0) rectangle (198,126);
+    \fill[Azul,rounded corners=6.4mm] (12,81) rectangle (147,113);
+    \fill[Azul,rounded corners=#1] (12,13) rectangle (147,65);
+    \node[white,font=\bfseries\tipo{11}{13}] at (79.5,97) {Salvar};
+    \node[white,font=\bfseries\tipo{16}{18}] at (79.5,39) {Salvar};
+    \foreach \baixo/\alto/\h in {81/113/32,13/65/52}{
+      \draw[Secundaria,line width=.5pt] (154,\baixo)--(160,\baixo)
+          (157,\baixo)--(157,\alto) (154,\alto)--(160,\alto);
+      \node[anchor=west,inner sep=0pt,font=\bfseries\tipo{10}{12},text=Secundaria]
+         at (164,{(\baixo+\alto)/2}) {\h};
+    }
+  \end{tikzpicture}}
+
+% Recuos horizontal e vertical independentes. Origem no canto externo (8,52).
+\newcommand{\recuos}[2]{%
+  \begin{tikzpicture}[x=1mm,y=1mm]
+    \fill[Luz,rounded corners=3mm] (0,0) rectangle (79,60);
+    \fill[Oceano] (8,7)--(8,24) arc (180:90:28)--(72,52)--(72,40)
+      --({8+#1+16},40) arc (90:180:16)--({8+#1},7)--cycle;
+    \draw[white,line width=.5pt,|<->|] (8,16)--({8+#1},16);
+    \draw[white,line width=.5pt,|<->|] (57,40)--(57,52);
+    \node[anchor=west,font=\bfseries\tipo{11}{12}] at ({9+#1},16) {#1};
+    \node[white,font=\bfseries\tipo{11}{12}] at (64,46) {12};
+    \draw[Secundaria,dashed] (36,40)--(36,24)--({8+#1},24);
+    \fill[Tinta] (36,24) circle (.95mm);
+    \fill[Tinta] ({24+#1},24) circle (.95mm);
+    \node[anchor=west,font=\tipo{10}{13},text=Secundaria] at (38,24) {#2};
+  \end{tikzpicture}}
+
+% Primeiro quadrante da superelipse normalizada em coordenadas polares.
+\newcommand{\quadranteModelo}[1]{%
+  \draw[Oceano,line width=1.4pt,line cap=round]
+  plot[domain=0:90,variable=\ang,samples=91]
+    ({cos(\ang)/((cos(\ang)^#1+sin(\ang)^#1)^(1/#1))},
+     {sin(\ang)/((cos(\ang)^#1+sin(\ang)^#1)^(1/#1))});}
+\newcommand{\juncao}[1]{%
+  \begin{tikzpicture}[x=1mm,y=1mm]
+    \fill[Luz,rounded corners=3mm] (0,0) rectangle (79,64);
+    \draw[Linha,dashed] (5,52)--(70,52) (60,6)--(60,59);
+    \draw[Oceano,line width=1.4pt] (5,52)--(20,52) (60,12)--(60,5);
+    \begin{scope}[shift={(20,12)},x=40mm,y=40mm]
+      \quadranteModelo{#1}
+    \end{scope}
+    \draw[Secundaria,thin,densely dashed] (20,52)--(20,12)--(60,12);
+    \fill[Tinta] (20,52) circle (1.05mm) (60,12) circle (1.05mm);
+    \node[font=\bfseries\tipo{10}{12}] at (20,57) {P};
+    \node[font=\bfseries\tipo{10}{12}] at (66,12) {Q};
+    \node[text=Secundaria,font=\tipo{10}{12}] at (40,7) {40};
+  \end{tikzpicture}}
+\newcommand{\superModelo}[2]{%
+  \begin{tikzpicture}[x=1mm,y=1mm]
+    \fill[Luz,rounded corners=3mm] (0,0) rectangle (79,63);
+    \draw[step=11mm,Linha,shift={(8,9)}] (0,0) grid (44,44);
+    \draw[Secundaria,dashed] (8,9)--(52,53);
+    \begin{scope}[shift={(8,9)},x=44mm,y=44mm]
+      \quadranteModelo{#1}
+    \end{scope}
+    \pgfmathsetmacro{\cx}{8+44*pow(2,-1/#1)}
+    \pgfmathsetmacro{\cy}{\cx+1}
+    \draw[Tinta,densely dotted] (\cx,9)--(\cx,\cy)--(8,\cy);
+    \fill[Tinta] (\cx,\cy) circle (1mm);
+    \draw[Secundaria] (\cx,\cy)--(57,\cy);
+    \node[anchor=west,font=\bfseries\tipo{10.5}{12}] at (57,\cy) {#2};
+    \node[font=\tipo{10}{12}] at (6,5) {0};
+    \node[font=\tipo{10}{12}] at (52,5) {40};
+    \node[font=\tipo{10}{12}] at (8,58) {40};
+    \node[font=\itshape\tipo{10}{12}] at (58,9) {x};
+    \node[font=\itshape\tipo{10}{12}] at (3,53) {y};
+  \end{tikzpicture}}
+
+% Corte ampliado. O número em cada segmento mede sua espessura em px.
+\newcommand{\camadas}[1]{%
+  \begin{tikzpicture}[x=.85mm,y=.85mm]
+    \fill[Luz,rounded corners=3mm] (0,0) rectangle (93,66);
+    \fill[Tinta] (8,7)--(8,26) arc (180:90:32)--(85,58)--(85,7)--cycle;
+    \fill[Oceano] (10,7)--(10,26) arc (180:90:30)--(85,56)--(85,7)--cycle;
+    \fill[white] (18,7)--(18,{48-#1}) arc (180:90:#1)--(85,48)--(85,7)--cycle;
+    \draw[white,line width=.5pt] (72,48)--(72,56);
+    \node[white,font=\bfseries\tipo{10}{12}] at (78,52) {8};
+    \draw[Tinta,line width=.5pt] (72,57)--(72,60)--(76,60);
+    \node[font=\bfseries\tipo{10}{12}] at (80,61) {2};
+    \draw[Secundaria,densely dashed] (40,48)--(40,26)--(18,26);
+    \fill[Tinta] (40,26) circle (1mm) ({18+#1},{48-#1}) circle (1mm);
+    \node[anchor=west,text=Secundaria,font=\tipo{11}{13}] at (48,26) {$r=#1$};
+  \end{tikzpicture}}
+
+% Mesmo texto e largura. B empilha os pares para preservar os valores.
+\newcommand{\editorAmpliado}[1]{%
+  \begin{tikzpicture}[x=1mm,y=1mm]
+    \fill[Nevoa,rounded corners=6mm] (0,0) rectangle (79,90);
+    \node[anchor=west,inner sep=0pt,font=\bfseries\tipo{13}{16}] at (5,82) {Editar evento};
+    \fill[white,rounded corners=4mm] (4,24) rectangle (75,74);
+    \begin{scope}[every node/.style={inner sep=0pt,font=\tipo{13}{15}}]
+    \ifnum#1=0
+      \node[anchor=west,text=Secundaria] at (8,61) {Início};
+      \node[anchor=east] at (71,61) {Sábado, 14 de\ldots};
+      \node[anchor=west,text=Secundaria] at (8,37) {Fim};
+      \node[anchor=east] at (71,37) {Sábado, 14 de\ldots};
+    \else
+      \node[anchor=west,text=Secundaria] at (8,67) {Início};
+      \node[anchor=west] at (8,57) {Sábado, 14 de maio, 10h};
+      \node[anchor=west,text=Secundaria] at (8,42) {Fim};
+      \node[anchor=west] at (8,32) {Sábado, 14 de maio, 11h30};
+    \fi
+    \end{scope}
+    \draw[Linha] (8,49)--(71,49);
+    \fill[Azul,rounded corners=7mm] (4,5) rectangle (75,19);
+    \node[white,font=\bfseries\tipo{13}{15}] at (39.5,12) {Salvar alterações};
+  \end{tikzpicture}}
