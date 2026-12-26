@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Onde embarcar? · Laboratório 4 · Formação em UI/UX</title>
+<style>
+:root {
+  font:100%/1.5 system-ui,sans-serif; color-scheme:light;
+  --tinta:#101b31; --texto:#41516b; --gelo:#eff4fc; --azul:#1946bd; --linha:#c7d3e2;
+  color:var(--tinta); background:white
+}
+* { box-sizing:border-box }
+[hidden] { display:none !important }
+body { margin:0 auto; padding:0 5%; max-width:74rem; overflow-wrap:anywhere }
+p,h1,h2,h3,fieldset,dd,dl { margin:0 }
+fieldset,legend { padding:0; border:0; min-width:0; max-width:100% }
+p,footer,dt,small { color:var(--texto) }
+header,.linha { display:flex; flex-wrap:wrap; align-items:center; gap:.5rem 1rem }
+header { padding:1.15rem 0; border-bottom:1px solid var(--linha); color:var(--azul); justify-content:space-between }
+h1,h2,h3,legend { letter-spacing:-.035em; line-height:1.15; font-weight:700 }
+h1 { font-size:clamp(2rem,4.7vw,3.2rem); margin:1.8rem 0 .65rem }
+.intro { font-size:1.12rem; max-width:62ch }
+#laboratorio { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);
+  gap:1.5rem 6%; margin:2rem 0; align-items:start }
+label,button { cursor:pointer; min-height:44px; max-width:100% }
+label { display:flex; align-items:center; gap:.6rem }
+button { border:1px solid currentColor; background:white; color:var(--azul); font:inherit;
+  font-weight:650; padding:.65rem 1rem; border-radius:2rem; overflow-wrap:anywhere }
+button:hover,.opcao:hover .nome { text-decoration:underline; text-underline-offset:.18em }
+input { flex:none; margin:0; width:1.15rem; height:1.15rem; accent-color:var(--azul) }
+:focus-visible,[tabindex="-1"]:focus,.opcao:focus-within {
+  outline:3px solid var(--tinta); outline-offset:3px; box-shadow:0 0 0 3px white
+}
+legend,h2 { font-size:1.4rem; margin-bottom:.75rem }
+#referencias { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.5rem }
+#referencias label { padding:.5rem .7rem; border:1px solid #8492a8; border-radius:.8rem }
+#referencias label:first-child { grid-column:1/-1 }
+#referencias label:has(:checked) { background:var(--gelo); border-color:var(--azul); font-weight:650 }
+#pista { margin:.85rem 0 .45rem; min-height:4.6em }
+#tela { background:var(--fundo,var(--gelo)); color:var(--tinta); border:1px solid var(--linha);
+  padding:clamp(16px,3vw,36px); border-radius:1.6rem; --acao:#204ccb; --curva:2rem; --largura:100% }
+#tela legend,#tela h2 { font-size:1.6rem; margin:.8rem 0 1.1rem; padding-top:.7rem }
+#tela h2 { padding-top:0 }
+#opcoes { background:white; border-radius:1rem }
+.opcao { position:relative; min-height:56px; padding:.95rem .85rem; gap:.8rem; scroll-margin:2rem }
+.opcao + .opcao { border-top:1px solid var(--linha) }
+.opcao:focus-within { z-index:1; border-radius:.45rem }
+.opcao input { position:absolute; width:100%; height:100%; inset:0; opacity:0; cursor:pointer; scroll-margin:2rem }
+.sinal { flex:none; width:1.25rem; height:1.25rem; border:2px solid var(--acao);
+  border-radius:50%; display:grid; place-items:center; margin-top:.14rem }
+.opcao input:checked + .sinal::before { content:""; border-radius:50%; background:var(--acao);
+  width:65%; height:65% }
+.nome { min-width:0 }
+small { display:block; font-size:.94em; font-weight:400 }
+.botoes { margin-top:1.4rem; display:flex; flex-wrap:wrap; gap:.8rem; justify-content:var(--lado,center) }
+.primario { background:var(--acao); color:white; border-color:var(--acao);
+  border-radius:var(--curva); width:var(--largura); min-height:48px; padding:.65rem 1.4rem }
+.secundario { border:0; background:transparent; text-decoration:underline; color:var(--acao) }
+dt { margin-top:.85rem }
+dd { font-size:1.15rem; font-weight:650 }
+#resultado dd { background:white; padding:1rem; margin-top:.5rem; border-radius:1rem }
+#tela[data-estilo="ios"] .sinal { order:1; margin-left:auto; border:none }
+#tela[data-estilo="ios"] input:checked + .sinal::before {
+  width:.47rem; height:.93rem; border:solid var(--acao); border-width:0 3px 3px 0;
+  background:none; border-radius:0; transform:translateY(-.15rem) rotate(45deg)
+}
+#tela:not([data-estilo="ios"]) { --largura:auto; --lado:flex-start; --curva:0 }
+#tela:not([data-estilo="ios"]) #opcoes { background:none }
+#tela:not([data-estilo="ios"]) .opcao { border:0; align-items:flex-start; padding-left:.35rem }
+#tela[data-estilo="material"] { --acao:#553394; --fundo:#f7f5ff; --lado:flex-end; --curva:2rem }
+[data-estilo="material"] legend { color:var(--acao) }
+[data-estilo="material"] .opcao { background:white; border-radius:.8rem; margin-bottom:.2rem }
+#tela[data-estilo="material"] .opcao { padding-left:.85rem }
+[data-estilo="material"] .opcao:has(:checked) { background:#ebe5ff; font-weight:700; color:var(--acao) }
+#tela[data-estilo="fluent"] { --acao:#105d9c; --fundo:white; --curva:.3rem; --lado:flex-end }
+[data-estilo="fluent"] .opcao:has(:checked) { background:#f3f6fb }
+[data-estilo="fluent"] .botoes { border-top:1px solid var(--linha); padding-top:1rem }
+#tela[data-estilo="carbon"] { --acao:#0845c3; --fundo:#f4f4f4; color:#161616 }
+[data-estilo="carbon"] #opcoes { border-top:1px solid #92969d }
+[data-estilo="carbon"] .sinal,[data-estilo="gov"] .sinal { --acao:#161616 }
+[data-estilo="carbon"] .primario { text-align:left; min-width:min(11rem,100%) }
+#tela[data-estilo="gov"] { --acao:#006037; --fundo:white; color:#101010 }
+[data-estilo="gov"] .sinal { width:1.8rem; height:1.8rem; margin:0 }
+[data-estilo="gov"] .primario { box-shadow:0 3px 0 #002d1b }
+#erro { margin:1rem 0; padding:.8rem; border:3px solid #b10e1e; background:white }
+#erro h3 { font-size:1.18rem; margin:.3rem 0 .6rem }
+#erro a,#aviso { color:#a10e1d; font-weight:650 }
+#aviso { margin:0 0 1rem }
+#ensaio { grid-column:1/-1; margin:0; padding:1.3rem 0; border-top:1px solid var(--linha) }
+#ensaio p { margin-bottom:.8rem; max-width:67ch }
+#restaurar { padding:.55rem 0; text-decoration:underline; border:0; background:transparent }
+footer { border-top:1px solid var(--linha); padding:1.3rem 0 2rem }
+@media (max-width:48rem) {
+  #laboratorio { grid-template-columns:minmax(0,1fr) }
+  #pista { min-height:0 }
+}
+@media (max-width:23rem) { #referencias { grid-template-columns:minmax(0,1fr) } }
+@media (forced-colors:active) {
+  .opcao input { position:static; width:1.2rem; height:1.2rem; opacity:1 }
+  .opcao .sinal { display:none }
+  :focus-visible,[tabindex="-1"]:focus,.opcao:focus-within { outline-color:Highlight }
+}
+</style>
+</head>
+<body>
+<header><strong>Formação em UI/UX</strong><span>Laboratório 4 · Dérive</span></header>
+<main>
+  <h1>O ponto de embarque</h1>
+  <p class="intro">Seu grupo espera em frente ao Museu de Arte. Escolha o ponto, confira a resposta e salve no roteiro. Em que momento a escolha passa a valer?</p>
+  <noscript>
+    <h2>Teste em papel</h2>
+    <p>Escreva Estação Central, Museu de Arte e Teatro Municipal. Em uma cópia, marque a estação. Na outra, deixe a lista vazia. Tente avançar sem escolher e compare com a figura 4.7. Use uma ficha para a escolha e outra para o ponto salvo. Só mova a segunda ao confirmar a revisão.</p>
+  </noscript>
+  <div id="laboratorio" hidden>
+    <div>
+      <fieldset>
+        <legend>Referência visual</legend>
+        <div id="referencias">
+          <label><input type="radio" name="estilo" value="ios" checked>Dérive no iPhone</label>
+          <label><input type="radio" name="estilo" value="material">Material 3 Expressive</label>
+          <label><input type="radio" name="estilo" value="fluent">Fluent 2</label>
+          <label><input type="radio" name="estilo" value="carbon">IBM Carbon</label>
+          <label><input type="radio" name="estilo" value="gov">GOV.UK</label>
+        </div>
+      </fieldset>
+      <p id="pista" role="status"></p>
+      <label><input id="longo" type="checkbox">Mostrar a entrada do teatro</label>
+    </div>
+    <div>
+      <section id="tela" data-estilo="ios" aria-label="Simulação do roteiro">
+        <p>Passeio das <time datetime="09:00">09h</time></p>
+        <form id="escolha" novalidate autocomplete="off">
+          <div id="erro" role="group" aria-labelledby="tituloErro" aria-describedby="corrigir" tabindex="-1" hidden>
+            <h3 id="tituloErro">Há um problema</h3>
+            <a id="corrigir" href="#estacao">Escolha um ponto de embarque.</a>
+          </div>
+          <fieldset>
+            <legend>Onde embarcar?</legend>
+            <p id="aviso" hidden>Escolha um ponto de embarque.</p>
+            <div id="opcoes">
+              <label class="opcao">
+                <input type="radio" name="ponto" id="estacao" value="Estação Central" required>
+                <span class="sinal" aria-hidden="true"></span><span class="nome">Estação Central</span>
+              </label>
+              <label class="opcao">
+                <input type="radio" name="ponto" id="museu" value="Museu de Arte" required>
+                <span class="sinal" aria-hidden="true"></span><span class="nome">Museu de Arte</span>
+              </label>
+              <label class="opcao">
+                <input type="radio" name="ponto" id="teatro" value="Teatro Municipal" required>
+                <span class="sinal" aria-hidden="true"></span>
+                <span class="nome">Teatro Municipal<small id="entrada" hidden>Entrada pela praça</small></span>
+              </label>
+            </div>
+          </fieldset>
+          <div class="botoes"><button id="continuar" class="primario" type="submit">Continuar</button></div>
+        </form>
+        <section id="revisao" hidden>
+          <h2 tabindex="-1" id="rever">Revise o ponto</h2>
+          <dl>
+            <dt>Ainda no roteiro</dt><dd id="anterior"></dd>
+            <dt>Nova escolha</dt><dd id="novo"></dd>
+          </dl>
+          <div class="botoes">
+            <button class="secundario" id="alterar">Alterar</button>
+            <button class="primario" id="salvar">Salvar no roteiro</button>
+          </div>
+        </section>
+        <section id="resultado" hidden>
+          <h2 id="fim" tabindex="-1">Ponto salvo</h2>
+          <dl><dt>No roteiro</dt><dd id="salvo"></dd></dl>
+          <div class="botoes"><button class="secundario" id="editar">Editar ponto</button></div>
+        </section>
+      </section>
+      <button id="restaurar">Restaurar valores</button>
+      <p>Recarregar ou restaurar apaga a simulação. Nenhuma reserva é feita.</p>
+    </div>
+    <section id="ensaio">
+      <h2>Compare o início</h2>
+      <p>Escolha uma referência e mantenha a mesma nos dois ensaios. Cada botão reinicia a lista. Tente continuar sem tocar nas opções.</p>
+      <div class="linha">
+        <button id="com">A · Estação marcada</button>
+        <button id="sem">B · Sem resposta</button>
+      </div>
+    </section>
+  </div>
+</main>
+<footer>Estudos autorais em HTML e CSS. As cinco aparências usam o mesmo formulário web. A leitura com tecnologias assistivas e os controles nativos de cada plataforma precisam de verificação própria.</footer>
+<script>
+const porId = id => document.getElementById(id);
+const estilos = document.querySelectorAll('input[name="estilo"]');
+const pontos = document.querySelectorAll('input[name="ponto"]');
+const escolha = porId("escolha");
+const pistas = {
+  ios: "Procure a marca no fim da linha. O botão de maior destaque leva à próxima etapa.",
+  material: "Observe como o círculo, o peso do nome e a faixa destacam a mesma escolha.",
+  fluent: "Observe a lista vertical e o divisor que separa a ação. O que acontece com um nome longo?",
+  carbon: "O indicador acompanha a primeira linha. Experimente mudar a escolha com as setas e sair do grupo com Tab.",
+  gov: "Leia a pergunta e o botão em voz alta. O que você espera que fique salvo depois de continuar?"
+};
+let salvo = null;
+
+function aplicar(estilo) {
+  porId("tela").dataset.estilo = estilo.value;
+  porId("pista").textContent = pistas[estilo.value];
+}
+function exibirErro(mostrarErro) {
+  porId("erro").hidden = porId("aviso").hidden = !mostrarErro;
+  for (const ponto of pontos) {
+    if (mostrarErro) {
+      ponto.setAttribute("aria-invalid", "true");
+      ponto.setAttribute("aria-describedby", "aviso");
+    } else {
+      ponto.removeAttribute("aria-invalid");
+      ponto.removeAttribute("aria-describedby");
+    }
+  }
+}
+function abrir(etapa, foco) {
+  for (const id of ["escolha", "revisao", "resultado"]) porId(id).hidden = id !== etapa;
+  porId("ensaio").hidden = salvo !== null;
+  foco.focus();
+}
+function marcado() {
+  return escolha.querySelector("input:checked");
+}
+function nome(ponto) {
+  return ponto ? ponto.value : "Nenhum ponto";
+}
+function iniciar(estacao) {
+  escolha.reset();
+  pontos[0].checked = estacao;
+  exibirErro(false);
+  abrir("escolha", pontos[0]);
+}
+function restaurar(focar) {
+  salvo = null;
+  escolha.reset();
+  exibirErro(false);
+  estilos[0].checked = true;
+  aplicar(estilos[0]);
+  porId("longo").checked = false;
+  porId("entrada").hidden = true;
+  if (focar) abrir("escolha", estilos[0]);
+  for (const id of ["anterior", "novo", "salvo"]) porId(id).textContent = "";
+}
+for (const estilo of estilos) estilo.onchange = () => aplicar(estilo);
+porId("longo").onchange = evento => { porId("entrada").hidden = !evento.target.checked; };
+porId("com").onclick = () => iniciar(true);
+porId("sem").onclick = () => iniciar(false);
+porId("restaurar").onclick = () => restaurar(true);
+porId("corrigir").onclick = evento => {
+  evento.preventDefault();
+  pontos[0].focus();
+};
+escolha.onchange = () => exibirErro(false);
+escolha.onsubmit = evento => {
+  evento.preventDefault();
+  if (!marcado()) {
+    exibirErro(true);
+    porId("erro").focus();
+    return;
+  }
+  porId("anterior").textContent = nome(salvo);
+  porId("novo").textContent = nome(marcado());
+  abrir("revisao", porId("rever"));
+};
+porId("alterar").onclick = () => abrir("escolha", marcado());
+porId("salvar").onclick = () => {
+  salvo = marcado();
+  porId("salvo").textContent = nome(salvo);
+  abrir("resultado", porId("fim"));
+};
+porId("editar").onclick = () => {
+  salvo.checked = true;
+  abrir("escolha", salvo);
+};
+restaurar(false);
+porId("laboratorio").hidden = false;
+</script>
+</body>
+</html>
