@@ -35,7 +35,7 @@ Start-Process .\volume-1\build\previa.pdf
 
 Em Linux ou macOS, execute `python3 scripts/previa.py`. A saída é `volume-1/build/previa.pdf` em todos os sistemas.
 
-O índice usa o [controle de produção](../planejamento/capitulos.csv) e o [sumário](../planejamento/SUMARIO.md). Todos os títulos aparecem no plano. Os textos em rascunho, revisão ou aprovados entram na íntegra com a numeração original e a indicação do estado. A amostra gráfica sai automaticamente quando o capítulo 14 recebe um texto próprio.
+O índice usa o [controle de produção](../planejamento/capitulos.csv) e o [sumário](../planejamento/SUMARIO.md). Todos os títulos aparecem no plano. Os textos em rascunho, revisão ou aprovados entram na íntegra com a numeração original e a indicação do estado. Cada capítulo termina com um link de retorno ao nível de origem.
 
 ## Compilação de controle
 

@@ -1,6 +1,186 @@
-% Capítulo 14: Curvas, arredondamentos e concentricidade
-% Estado: pesquisa. Consulte planejamento/MATRIZ-DE-COBERTURA.md.
-% Produzir a partir do modelo em templates/capitulo.tex.
+% Estado: rascunho. Medidas fictícias, em unidades de desenho salvo indicação.
 \chapter{Curvas, arredondamentos e concentricidade}
 \label{cap:curvas-arredondamentos-e-concentricidade}
-\emph{Capítulo planejado. Conteúdo e referências ainda serão desenvolvidos e validados.}
+\begingroup
+\input{figuras/cap14.tex}
+\newcommand{\parteCurvas}[3]{%
+  \clearpage\pdfbookmark[1]{#3}{curvas-#1}%
+  \rotulo{#2}\par\vspace{2mm}\tituloPagina{#3}\vspace{3mm}}
+\newcommand{\leituraCurvas}[1]{\vfill\nota{#1}}
+
+\abertura{Na tela de edição do Dérive, o horário precisa ser fácil de encontrar. Siga a faixa azul até o canto superior esquerdo. Qual moldura se mantém regular sem chamar atenção para a curva?}
+
+\comparacao{fig:14-eventos}
+  {O mesmo evento nas duas versões. O recuo mede 12 unidades. Só o raio interno muda.}
+  {\variante{\evento{12.04mm}}{Raios iguais}{Raio externo de 28 unidades.\\Raio interno de 28 unidades.}}
+  {\variante{\evento{6.88mm}}{Raios ajustados}{Raio externo de 28 unidades.\\Raio interno de 16 unidades.}}
+
+\intertitulo{Comece pelas partes retas}
+A distância entre as bordas retas é o \textbf{recuo} (\emph{inset}). Ele é igual nos dois cartões. Ao chegar à diagonal, a faixa se alarga em A e mantém a espessura em B. Se queremos uma moldura regular, B é a escolha.
+
+\intertitulo{O que você vai saber decidir}
+Quando repetir um raio, quando calculá-lo a partir da moldura e quando deixar a altura do botão definir a forma. No final, você vai revisar o editor com texto ampliado e separar um problema de geometria de um problema de leitura.
+
+\leituraCurvas{\textbf{Para acompanhar}\quad O raio é a distância do centro de um círculo até sua borda. Você só precisa de uma régua e papel quadriculado para os exemplos iniciais. As medidas são didáticas e não representam dimensões oficiais da Apple.}
+
+\parteCurvas{centros}{GEOMETRIA\quad / \quad RAIOS INTERNO E EXTERNO}{Onde fica o centro da curva?}
+\abertura{Dois arcos circulares são concêntricos quando têm o mesmo centro. Siga os tracejados de cada arco até o encontro das duas linhas.}
+
+\comparacao{fig:14-centros}
+  {Ampliação do canto superior esquerdo da figura~\ref{fig:14-eventos}. Os pontos marcam os centros.}
+  {\variante{\detalhe{52}{13}{28}}{Dois centros}{O centro interno se desloca 12 unidades para a direita e 12 para baixo.}}
+  {\variante{\detalhe{40}{25}{16}}{Um centro comum}{Os raios partem de C. A faixa mede 12 unidades em todo o canto.}}
+
+\intertitulo{Construa de fora para dentro}
+Marque o centro a 28 unidades do topo e da esquerda. Trace o arco externo de raio $R$. Para a borda interna, avance o recuo $d$ a partir de cada lado. O centro continua no lugar. A distância que resta é o raio interno $r$.
+
+{\color{Azul}\tipo{20}{25}$r=R-d=28-12=16$\enspace unidades\par}
+
+Isso vale para arcos circulares, com o mesmo recuo nas duas direções e $0\leq d<R$. Ao longo de qualquer raio comum, a diferença entre as duas distâncias é $d$.
+
+\intertitulo{Por que a faixa de A engrossa?}
+Na diagonal de 45\textdegree{}, os raios iguais se cancelam ao comparar as bordas. Sobra a distância de C1 a C2. Pelo teorema de Pitágoras, ela vale $\sqrt{12^2+12^2}\approx16{,}97$. São quase cinco unidades a mais do que nas laterais.
+
+\leituraCurvas{Apple Developer\quad \fonteEstudo{https://developer.apple.com/documentation/swiftui/edge/corner/style/concentric}{SwiftUI · Edge.Corner.Style.concentric}\quad O estilo calcula o raio em função do contêiner. A construção acima explica o caso circular.}
+
+\parteCurvas{recuos}{DIAGNÓSTICO\quad / \quad ESPAÇAMENTO}{Quando a subtração falha?}
+\abertura{Se o canto ainda parece torto, meça o recuo em cada eixo. Aqui, o raio externo é 28 e o interno é 16 nas duas versões.}
+
+\comparacao{fig:14-recuos}
+  {Topo e esquerda medidos perpendicularmente às bordas. Em B, só o recuo lateral foi corrigido.}
+  {\variante{\recuos{8}{Dois centros}}{8 à esquerda, 12 no topo}{O centro interno fica quatro unidades à esquerda do centro externo.}}
+  {\variante{\recuos{12}{Um centro}}{12 nos dois lados}{A mesma subtração funciona nas duas direções. Os centros coincidem.}}
+
+\intertitulo{Uma conta por direção}
+Adote o canto da caixa externa como origem. O centro externo fica em $(28,28)$. Em A, o centro interno fica em $(8+16,12+16)=(24,28)$. Para alinhar pelo eixo horizontal, seria preciso um raio de 20. Para alinhar pelo vertical, 16.
+
+Um círculo tem um só raio. Se a diferença entre os recuos for necessária para alinhar o conteúdo, preserve a hierarquia e aceite a assimetria. Se a prioridade for a moldura regular, iguale os recuos, como em B.
+
+\intertitulo{E quando o recuo consome o raio?}
+Com $R=12$ e $d=12$, obtemos zero. O canto interno vira um vértice. Se o recuo passar para 14, desenhar um raio negativo não faz sentido. Use zero como limite de desenho ou reveja o raio externo e o recuo. Já não há dois arcos para comparar.
+
+\leituraCurvas{\textbf{Para conferir}\quad Escolha $R=32$ e $d=12$. Marque o centro a 32 unidades de cada borda externa. A distância até cada borda interna deve ser 20.}
+
+\parteCurvas{curvatura}{PERFIL\quad / \quad CANTO CIRCULAR E CONTÍNUO}{Como a reta começa a virar?}
+\abertura{Passe o dedo de P até Q. Os dois traçados entram na curva na mesma direção. A diferença está na velocidade com que a direção muda ao longo do caminho.}
+
+\comparacao{fig:14-perfis}
+  {Mesmo espaço de 40 por 40 unidades e mesmos pontos de união. O tracejado prolonga as retas.}
+  {\variante{\juncao{2}}{Quarto de círculo}{A curva começa a virar imediatamente após P e mantém o mesmo ritmo até Q.}}
+  {\variante{\juncao{4}}{Transição gradual}{O traçado fica perto da reta por mais tempo, vira mais no meio e suaviza ao chegar a Q.}}
+
+\intertitulo{Direção e curvatura}
+A \textbf{tangente} indica a direção em um ponto. Em P, ela é horizontal nas duas figuras. A \textbf{curvatura} mede quanto essa direção muda por unidade de caminho. Na reta, vale zero. Em um círculo de raio $R$, vale $1/R$.
+
+Em A, a direção se mantém na junção, mas a curvatura passa de zero a $1/40$ de uma vez. Em B, ela parte de zero, aumenta e volta a zero. Observe a vizinhança de P ao ampliar o desenho. Não há uma quina em nenhum dos dois casos.
+
+\intertitulo{Como interpretar os nomes no SwiftUI}
+A Apple distingue os estilos \emph{circular} e \emph{continuous}. O desenho B usa uma superelipse para ilustrar uma transição contínua. O nome da API não nos dá uma equação para reproduzir o contorno do sistema.
+
+\leituraCurvas{Apple Developer\quad \fonteEstudo{https://developer.apple.com/documentation/swiftui/roundedcornerstyle}{SwiftUI · RoundedCornerStyle · Getting corner styles}}
+
+\parteCurvas{superelipse}{APROFUNDAMENTO OPCIONAL\quad / \quad SUPERELIPSES}{Um parâmetro muda o perfil}
+\abertura{Mantenha fixo o quadrado e siga a diagonal desde a origem. Quanto mais longe estiver a interseção, mais a curva ocupa o canto.}
+
+\comparacao{fig:14-super}
+  {Cada divisão mede 10 unidades. O ponto marca o encontro com a diagonal.}
+  {\variante{\superModelo{2}{28,28}}{Expoente 2}{No círculo, as duas coordenadas do ponto são aproximadamente 28,28.}}
+  {\variante{\superModelo{4}{33,64}}{Expoente 4}{Na superelipse mais cheia, cada coordenada aumenta cerca de 5,35 unidades.}}
+
+\intertitulo{De onde vêm os valores?}
+Aqui $a$ e $b$ são a meia largura e a meia altura. O expoente $n\geq 2$ controla o perfil.
+{\color{Azul}\tipo{17}{22}
+\[
+\left|\frac{x}{a}\right|^n+\left|\frac{y}{b}\right|^n=1
+\qquad\qquad a=b=40
+\]}
+Na diagonal positiva, $x=y=t$. Os dois termos são iguais, então $2(t/40)^n=1$ e $t=40/2^{1/n}$. A legenda mostra o valor de cada coordenada.
+
+\intertitulo{O limite da aproximação}
+Reduzir os dois semieixos de 40 para 30 com $n=4$ tira 10 unidades nos eixos. Na diagonal, a distância entre os contornos é $\sqrt{2}\,(40-30)/2^{1/4}\approx11{,}89$. Encolher uma superelipse não garante uma faixa uniforme.
+
+\leituraCurvas{\fonteEstudo{https://mathworld.wolfram.com/Superellipse.html}{Wolfram MathWorld · Superellipse, equações 1 a 3}\quad Perfis didáticos.}
+
+\parteCurvas{botao}{FORMAS ADAPTATIVAS\quad / \quad CONTROLES}{E se o botão ficar mais alto?}
+\abertura{Ao ampliar o texto, o botão Salvar também ganha altura. Qual das duas regras conserva as pontas semicirculares?}
+
+\comparacao{fig:14-botoes}
+  {Alturas em unidades do desenho. A largura de 135 unidades e a tipografia coincidem em cada linha.}
+  {\variante{\botoesSalvar{6.4mm}}{Raio fixo}{O raio permanece em 16 unidades. No botão maior, aparece um trecho reto nas laterais.}}
+  {\variante{\botoesSalvar{10.4mm}}{Cápsula}{O raio acompanha a metade da altura e passa de 16 para 26 unidades.}}
+
+\intertitulo{Três perguntas para escolher}
+\textbf{Quero preservar uma medida?} Use um raio fixo enquanto ele couber. Na segunda linha de A, sobram $52-2\times16=20$ unidades de reta em cada ponta.
+
+\textbf{Quero preservar a ponta semicircular?} Em uma cápsula (\emph{capsule}), tome metade da menor dimensão. Se a largura for maior que a altura, vale $r=h/2$. Se ambas forem iguais, o modelo circular resulta em um círculo.
+
+\textbf{Quero acompanhar outro contorno?} Volte à figura~\ref{fig:14-centros} e confira os centros. A Apple apresenta essas três estratégias na WWDC25. Escolha em função do elemento.
+
+\intertitulo{Faça uma previsão}
+Aumente a altura para 60 unidades. Calcule os dois raios antes de desenhar o resultado. Por que só a primeira linha não permite descobrir qual regra o designer usou?
+
+\leituraCurvas{\fonteEstudo{https://developer.apple.com/videos/play/wwdc2025/356/?time=126}{Apple · WWDC25 · Get to know the new design system}\quad / \quad \fonteEstudo{https://developer.apple.com/documentation/swiftui/capsule}{SwiftUI · Capsule}}
+
+\parteCurvas{implementacao}{IMPLEMENTAÇÃO\quad / \quad DA MEDIDA AO CÓDIGO}{A borda também ocupa espaço}
+\abertura{Um painel do Dérive tem raio externo de 32 px, borda de 2 px e espaço interno de 8 px. O cartão branco começa depois das duas faixas. Qual é o recuo real?}
+
+\comparacao{fig:14-camadas}
+  {A faixa escura é a borda e a azul é o espaço interno. Medidas em px CSS.}
+  {\variante{\camadas{24}}{Só o espaço interno}{Descontar apenas 8 px produz um raio de 24 px e desloca o centro nos dois eixos.}}
+  {\variante{\camadas{22}}{Borda e espaço interno}{O recuo é de 10 px. Descontar as duas faixas produz o raio de 22 px.}}
+
+\intertitulo{SwiftUI e CSS na mesma tarefa}
+Em SwiftUI, o estilo \texttt{concentric} considera o contêiner. Em CSS, o navegador calcula o raio da face interna da própria borda. Um filho independente precisa de sua própria regra. Em B, sem margem no cartão, temos
+
+\begin{verbatim}
+.painel {
+  border: 2px solid #101b31; padding: 8px;
+  border-radius: 32px; background: #1247e2;
+}
+.painel > .cartao { border-radius: 22px; background: white; }
+\end{verbatim}
+
+\intertitulo{Inspecione o resultado}
+Numa caixa externa de 200 por 120 px, o espaço para o filho mede 180 por 100 px. Se os cantos adjacentes se sobrepuserem, o navegador reduz os raios.
+
+\leituraCurvas{\fonteEstudo{https://www.w3.org/TR/css-backgrounds-3/}{W3C · CSS Backgrounds and Borders 3, seções 4.2 e 4.5}}
+
+\parteCurvas{derive}{ESTUDO DE CASO\quad / \quad DÉRIVE}{Dá para conferir o horário?}
+\abertura{Antes de salvar, a pessoa quer saber se a visita termina às 11h ou às 11h30. Com texto ampliado, qual versão permite responder sem reabrir o evento?}
+
+\comparacao{fig:14-derive}
+  {Mesmos dados, corpo de texto e largura. Em A, o valor é truncado.}
+  {\variante{\editorAmpliado{0}}{Rótulo e data na mesma linha}{O início e o fim parecem iguais. A informação que os distingue ficou oculta.}}
+  {\variante{\editorAmpliado{1}}{Rótulo acima do valor}{A data e o horário cabem na largura disponível. A visita dura uma hora e meia.}}
+
+\intertitulo{Primeiro, preserve a informação}
+As diretrizes de layout da Apple orientam a adaptação a tamanhos de texto maiores (\emph{Dynamic Type}). No Dérive, escolhemos empilhar cada par quando a linha não comporta o valor. Se faltar espaço, permita a quebra e o crescimento da linha.
+
+\intertitulo{Depois, confira a geometria}
+Use uma cápsula para a ação de salvar se a meta for preservar as pontas. A lista branca tem um título acima e uma ação abaixo. Como ela não acompanha as quatro bordas do painel, não desconte automaticamente a margem lateral do raio externo.
+
+\leituraCurvas{\fonteEstudo{https://developer.apple.com/design/human-interface-guidelines/layout}{Apple · Human Interface Guidelines · Layout}\quad Demonstração estática com dados fictícios.}
+
+\parteCurvas{revisao}{REVISÃO\quad / \quad CAPÍTULO 14}{Como revisar a própria tela}
+\abertura{Cubra as respostas abaixo. Para cada elemento, explique o que deveria continuar igual depois de mudar o tamanho da tela.}
+
+\intertitulo{01\quad A moldura precisa manter a espessura}
+Meça o raio externo e os dois recuos a partir da mesma borda. Em arcos circulares concêntricos, desconte o recuo uniforme. Confira a diagonal. Se o recuo alcançar o raio, o arco interno desaparece.
+
+\intertitulo{02\quad O canto precisa acompanhar uma reta}
+Observe a direção e como a curva começa a virar. Se o perfil variar, substitua a conta de raio único por uma inspeção do contorno. Uma superelipse ajuda a estudar essa mudança sem atribuir um expoente ao sistema da Apple.
+
+\intertitulo{03\quad O botão precisa crescer com o texto}
+Teste duas alturas. Um raio fixo pode parecer uma cápsula em apenas uma delas. Depois, use o maior texto previsto, um rótulo longo e uma tela estreita. Confirme que ainda dá para identificar a ação e conferir os horários.
+
+\intertitulo{Prática independente}
+\textbf{No papel.} Desenhe duas molduras com raio externo 28 e recuo 12. Compare os raios internos 28 e 16. Marque os centros. Depois experimente um recuo de 20 e calcule o novo raio antes de desenhar.
+
+\textbf{No computador.} Abra o arquivo \texttt{laboratorio/14-concentricidade.html} em um navegador. Varie uma medida por vez, compare o resultado com a previsão e restaure os valores iniciais.
+
+\textbf{No Volume III.} Resolva as quatro atividades. Em cada uma, registre a medida, a razão da escolha e uma condição em que você mudaria de decisão.
+
+\vfill
+\nota{\fonteEstudo{\urlProjeto/tree/main/volume-3}{Caderno de atividades e gabaritos separados}\quad / \quad \fonteEstudo{\urlProjeto/tree/main/laboratorio}{Laboratório do capítulo 14}}
+\voltarAoPlano
+\endgroup
