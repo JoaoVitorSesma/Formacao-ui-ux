@@ -1,0 +1,188 @@
+% Desenhos originais do Dérive. As unidades em mm são da página impressa.
+% As cores e medidas descrevem estas figuras, sem reproduzir kits de interface.
+\definecolor{Holofote}{HTML}{56339B}
+\definecolor{LilasFundo}{HTML}{EEE6FF}
+\definecolor{LilasBase}{HTML}{F9F6FF}
+\definecolor{Lago}{HTML}{105C99}
+\definecolor{Noite}{HTML}{1A263E}
+\definecolor{Gelo}{HTML}{CFDEFF}
+\definecolor{Carvao}{HTML}{181818}
+\definecolor{BordaCinza}{HTML}{626775}
+\definecolor{Primaria}{HTML}{094DCE}
+\definecolor{VerdeBotao}{HTML}{006842}
+\definecolor{VermelhoErro}{HTML}{A21D20}
+\definecolor{LimaFoco}{HTML}{FFDC52}
+\tikzset{quadroIV/.style={x=1mm,y=1mm,inner sep=0pt,line join=round,
+  line cap=round,text=Tinta,font=\tipo{10.7}{13}},
+  rotuloIV/.style={font=\tipo{9.4}{11},text=Secundaria},
+  tituloIV/.style={font=\bfseries\tipo{14}{16}},
+  forteIV/.style={font=\bfseries\tipo{11}{13}}}
+\newcommand{\marcaIV}[3]{%
+  \draw[#3,line width=1.55pt,shift={(#1,#2)}] (-2.1,0)--(-.65,-1.45)--(2.15,1.65);}
+\newcommand{\radioIV}[5]{%
+  \draw[#3,line width=.95pt] (#1,#2) circle (#4);
+  \ifnum#5=1 \fill[#3] (#1,#2) circle (.55*#4);\fi}
+\newcommand{\botaoIV}[7]{%
+  \fill[#5,rounded corners=#6] (#1,#2) rectangle (#3,#4);
+  \node[forteIV,text=white] at ({(#1+#3)/2},{(#2+#4)/2}) {#7};}
+
+% A mesma linha é lida de modos diferentes conforme o acessório à direita.
+\newcommand{\acessorioIV}[1]{%
+  \begin{tikzpicture}[quadroIV]
+    \fill[Nevoa,rounded corners=3mm] (0,0) rectangle (79,37);
+    \node[rotuloIV,anchor=west] at (6,30.5) {Passeio das 09h};
+    \fill[white,rounded corners=3.2mm] (4,6) rectangle (75,24);
+    \node[anchor=west,font=\tipo{13}{15}] at (9,15) {Museu de Arte};
+    \ifnum#1=1
+      \draw[Azul,line width=1.55pt] (66,17.1)--(68.1,15)--(66,12.9);
+    \else
+      \marcaIV{67}{15}{Azul}
+    \fi
+  \end{tikzpicture}}
+
+\newcommand{\temaIV}[1]{%
+  \begin{tikzpicture}[quadroIV]
+    \ifnum#1=1
+      \def\baseIV{Nevoa}\def\papelIV{white}\def\corIV{Azul}\def\textoIV{Tinta}\def\acaoIV{white}
+    \else
+      \def\baseIV{Tinta}\def\papelIV{Noite}\def\corIV{Gelo}\def\textoIV{white}\def\acaoIV{Tinta}
+    \fi
+    \fill[\baseIV,rounded corners=3mm] (0,0) rectangle (79,48);
+    \node[forteIV,anchor=west,text=\textoIV] at (6,41) {Onde embarcar?};
+    \fill[\papelIV,rounded corners=3mm] (5,22) rectangle (74,35);
+    \node[anchor=west,text=\textoIV] at (9,28.5) {Museu de Arte};
+    \marcaIV{67}{28.5}{\corIV}
+    \fill[\corIV,rounded corners=5.5mm] (5,5) rectangle (74,16);
+    \node[forteIV,text=\acaoIV] at (39.5,10.5) {Continuar};
+  \end{tikzpicture}}
+
+% Cinco alternativas na mesma área, com a segunda opção já escolhida.
+% 0 = iPhone, 1 = Material, 2 = Fluent, 3 = Carbon, 4 = GOV.UK.
+\newcommand{\escolhaIV}[1]{%
+  \begin{tikzpicture}[quadroIV]
+    \path[use as bounding box] (0,0) rectangle (79,82);
+    \ifcase#1
+      \fill[Nevoa,rounded corners=4mm] (0,0) rectangle (79,82);
+      \fill[white,rounded corners=3.5mm] (4,21) rectangle (75,60);
+      \draw[Linha] (9,34)--(75,34) (9,47)--(75,47);
+      \marcaIV{68}{40.5}{Azul}
+      \botaoIV{5}{5}{74}{16}{Azul}{5.5mm}{Continuar}
+    \or
+      \fill[LilasBase,rounded corners=4mm] (0,0) rectangle (79,82);
+      \fill[LilasFundo,rounded corners=2.5mm] (4,34.2) rectangle (75,46.8);
+      \fill[white,rounded corners=2.5mm] (4,47.5) rectangle (75,60);
+      \fill[white,rounded corners=2.5mm] (4,21) rectangle (75,33.5);
+      \botaoIV{29}{4.5}{75}{17}{Holofote}{6mm}{Continuar}
+    \or
+      \path[fill=white,draw=Linha,rounded corners=2mm] (.25,.25) rectangle (78.75,81.75);
+      \fill[Luz,rounded corners=1mm] (4,34.5) rectangle (75,46.5);
+      \draw[Linha] (0,20)--(79,20);
+      \botaoIV{41}{5}{74}{15.5}{Lago}{1.2mm}{Continuar}
+    \or
+      \fill[black!4] (0,0) rectangle (79,82);
+      \draw[BordaCinza,line width=.55pt] (5,60)--(74,60);
+      \fill[Primaria] (5,4) rectangle (51,16);
+      \node[text=white,anchor=west] at (9,10) {Continuar};
+    \or
+      \path[fill=white,draw=Linha] (.25,.25) rectangle (78.75,81.75);
+      \fill[black] (5,4.1) rectangle (39,15.2);
+      \botaoIV{5}{5}{39}{16}{VerdeBotao}{.35mm}{Continuar}
+    \fi
+    \ifnum#1=1
+      \node[anchor=west,font=\bfseries\tipo{16}{18},text=Holofote] at (5,67) {Onde embarcar?};
+    \else
+      \node[tituloIV,anchor=west] at (5,67) {Onde embarcar?};
+    \fi
+    \node[rotuloIV,anchor=west] at (5,76) {Passeio das 09h};
+    \foreach \altura/\destino/\escolha in
+      {53.5/Estação Central/0,40.5/Museu de Arte/1,27.5/Teatro Municipal/0}{
+      \ifcase#1
+        \node[anchor=west] at (9,\altura) {\destino};
+      \or
+        \radioIV{11}{\altura}{Holofote}{2.35}{\escolha}
+        \ifnum\escolha=1
+          \node[anchor=west,forteIV,text=Holofote] at (18,\altura) {\destino};
+        \else
+          \node[anchor=west] at (18,\altura) {\destino};
+        \fi
+      \or
+        \radioIV{9}{\altura}{Lago}{2.1}{\escolha}
+        \node[anchor=west] at (15,\altura) {\destino};
+      \or
+        \radioIV{7.5}{\altura}{Carvao}{2.15}{\escolha}
+        \node[anchor=west,text=Carvao] at (13,\altura) {\destino};
+      \or
+        \radioIV{9}{\altura}{black}{3.65}{\escolha}
+        \node[anchor=west,text=black,font=\tipo{11.5}{14}] at (17,\altura) {\destino};
+      \fi}
+  \end{tikzpicture}}
+
+\newcommand{\inicialIV}[1]{%
+  \begin{tikzpicture}[quadroIV]
+    \path[fill=Luz,draw=Linha,rounded corners=2mm] (.25,.25) rectangle (78.75,56.75);
+    \node[anchor=west,forteIV] at (6,50) {Onde embarcar?};
+    \foreach \y/\opcao/\estado in {40/Estação Central/#1,30/Museu de Arte/0,20/Teatro Municipal/0}{
+      \radioIV{9}{\y}{Tinta}{2.15}{\estado}
+      \node[anchor=west] at (15,\y) {\opcao};}
+    \botaoIV{6}{3.5}{73}{13}{Azul}{2mm}{Continuar}
+  \end{tikzpicture}}
+
+\newcommand{\erroIV}[1]{%
+  \begin{tikzpicture}[quadroIV]
+    \path[fill=white,draw=Linha] (.25,.25) rectangle (78.75,66.75);
+    \ifnum#1=1
+      \draw[Tinta,line width=1pt] (2,40.5) rectangle (77,65);
+    \else
+      \fill[LimaFoco] (6.6,19.1) circle (4.6);
+    \fi
+    \draw[VermelhoErro,line width=1.7pt] (4,42.5) rectangle (75,63);
+    \node[forteIV,anchor=west] at (8,56.5) {Há um problema};
+    \node[text=VermelhoErro,anchor=west,font=\tipo{10}{12}] at (8,48.5)
+      {\underline{Escolha um ponto de embarque.}};
+    \node[forteIV,anchor=west] at (5,35.5) {Onde embarcar?};
+    \node[anchor=west,text=VermelhoErro,font=\tipo{10}{12}] at (5,28) {Escolha um ponto de embarque.};
+    \ifnum#1=2
+      \draw[black,line width=1pt] (6.6,19.1) circle (3.6);
+    \fi
+    \foreach \y/\lugar in {19.1/Estação Central,11.6/Museu de Arte,4.1/Teatro Municipal}{
+      \fill[white] (6.6,\y) circle (2.1);
+      \radioIV{6.6}{\y}{black}{2.1}{0}
+      \node[anchor=west] at (14,\y) {\lugar};}
+  \end{tikzpicture}}
+
+\newcommand{\areaIV}[1]{%
+  \begin{tikzpicture}[quadroIV]
+    \fill[Nevoa,rounded corners=2mm] (0,0) rectangle (79,46);
+    \fill[white,rounded corners=2mm] (5,10) rectangle (74,36);
+    \ifnum#1=1
+      \path[draw=Azul,fill=Azul!9,thick,dashed] (62.5,19.5) rectangle (69.5,26.5);
+    \else
+      \path[draw=Azul,fill=Azul!9,thick,dashed,rounded corners=2mm] (5,10) rectangle (74,36);
+    \fi
+    \node[anchor=west,forteIV] at (9,27) {Teatro Municipal};
+    \node[anchor=west] at (9,19) {Entrada pela praça};
+    \marcaIV{66}{23}{Azul}
+    \draw[Secundaria,line width=.7pt,->] (38,4)--(38,14);
+    \node[anchor=east,rotuloIV] at (35,5) {Toque};
+  \end{tikzpicture}}
+
+\newcommand{\roteiroIV}[1]{%
+  \begin{tikzpicture}[quadroIV]
+    \fill[Nevoa,rounded corners=3mm] (0,0) rectangle (79,62);
+    \ifnum#1=1
+      \node[tituloIV,anchor=west] at (5,54) {Revise o ponto};
+      \node[anchor=west,rotuloIV] at (5,44) {Ainda no roteiro};
+      \node[forteIV,anchor=west] at (5,38) {Estação Central};
+      \node[rotuloIV,anchor=west] at (5,29) {Nova escolha};
+      \node[forteIV,anchor=west] at (5,23) {Museu de Arte};
+      \node[text=Azul,anchor=east] at (74,23) {\underline{Alterar}};
+      \botaoIV{5}{5}{74}{16}{Azul}{5.5mm}{Salvar no roteiro}
+    \else
+      \node[tituloIV,anchor=west] at (5,54) {Ponto salvo};
+      \fill[white,rounded corners=3mm] (5,21) rectangle (74,45);
+      \node[rotuloIV,anchor=west] at (9,38) {Passeio das 09h};
+      \node[forteIV,anchor=west] at (9,29) {Museu de Arte};
+      \marcaIV{67}{32}{Azul}
+      \node[text=Azul,forteIV] at (39.5,10) {Editar ponto};
+    \fi
+  \end{tikzpicture}}
