@@ -46,8 +46,11 @@ Em duas folhas quadriculadas, trace uma horizontal e uma vertical. Posicione o c
 
 O código original segue a licença [MIT](../LICENSES/MIT.txt). Os exemplos funcionam sem servidor. A escolha dos arquivos locais não define a tecnologia do futuro site. Movimento, Liquid Glass, rolagem e outras experiências serão estudados nos respectivos capítulos.
 
-### Verificação da demonstração
+### Testes dos laboratórios
 
-A verificação de pull requests usa Chrome no Ubuntu 24.04. O log registra a versão do navegador. Para reproduzir com Chrome instalado, instale `playwright==1.56.0` em um ambiente Python separado e execute `python3 scripts/testar_cap14.py` na raiz.
+A verificação dos pull requests usa Chrome no Ubuntu 24.04 e registra a versão no log. Para reproduzir com Chrome instalado, instale `playwright==1.56.0` em um ambiente Python separado. Na raiz, execute `python3 scripts/testar_cap01.py` e `python3 scripts/testar_cap14.py`.
 
-O [teste](../scripts/testar_cap14.py) verifica a operação offline em 1280 px com teclado e foco, em 320 e 390 px com toque simulado e texto ampliado, e com JavaScript desligado. A simulação de movimento reduzido permanece ativa nos testes com interação. O roteiro não substitui leitura com VoiceOver nem teste em telefone físico.
+- [Capítulo 1](../scripts/testar_cap01.py) — gravação, segundo acionamento, retorno ao roteiro, conservação do rascunho, nova tentativa e restauração durante a espera.
+- [Capítulo 14](../scripts/testar_cap14.py) — controles de raio e recuo, exibição dos centros e restauração.
+
+Os testes verificam funcionamento offline, teclado e foco em 1280 px, toque simulado em 320 e 390 px, ampliação de texto em 320 px e alternativa sem JavaScript. A preferência por movimento reduzido fica ativa durante os testes de interação. A simulação não substitui a leitura com VoiceOver nem o uso em telefone físico.
