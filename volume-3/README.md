@@ -20,6 +20,15 @@ Use o [Volume I](../publicacao/Formacao_UI_UX_Volume_I.pdf) como referência. Ab
 | [03 · O marcador ficou para trás](exercicios/cap02-q03.md) | Conferir foco, seleção, mapa e histórico. | [Gabarito 03](gabaritos/cap02-q03.md) |
 | [04 · O portão mudou](exercicios/cap02-q04.md) | Avaliar o efeito de uma animação e a atualidade da informação. | [Gabarito 04](gabaritos/cap02-q04.md) |
 
+## Capítulo 3 · História e evolução do design
+
+| Atividade | O que você vai praticar | Depois de resolver |
+|---|---|---|
+| [01 · Que detalhe faz falta?](exercicios/cap03-q01.md) | Separar o aspecto de um objeto da função de cada pista. | [Gabarito 01](gabaritos/cap03-q01.md) |
+| [02 · A plataforma da segunda linha](exercicios/cap03-q02.md) | Testar uma grade com destinos de comprimentos diferentes. | [Gabarito 02](gabaritos/cap03-q02.md) |
+| [03 · O céu atrás do botão](exercicios/cap03-q03.md) | Calcular contraste e identificar o pior fundo. | [Gabarito 03](gabaritos/cap03-q03.md) |
+| [04 · Três passageiros, um controle](exercicios/cap03-q04.md) | Evitar a abertura do documento errado durante a rolagem. | [Gabarito 04](gabaritos/cap03-q04.md) |
+
 ## Capítulo 14 · Curvas, arredondamentos e concentricidade
 
 | Atividade | O que você vai praticar | Depois de resolver |

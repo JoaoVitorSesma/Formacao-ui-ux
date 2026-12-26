@@ -1,6 +1,13 @@
 # Histórico de alterações
 
-## Em preparação · Capítulo 2 · Filosofia de design da Apple
+## Em preparação · Capítulo 3 · História e evolução do design
+
+- A edição de leitura chega a 41 páginas. O capítulo 3 ocupa as páginas 22 a 32. O capítulo 14 passa para as páginas 33 a 41.
+- Nove figuras e uma linha do tempo com seis fontes clicáveis relacionam o bilhete de Serra Azul à evolução das interfaces da Apple. As páginas 28 a 31 tratam de materiais, movimento, contraste e design espacial.
+- O laboratório permite alternar entre seis linguagens visuais e medir quatro combinações de fundo e opacidade. A opção de fundo sólido mantém a atividade disponível sem desfoque.
+- Quatro atividades com gabaritos no Volume III levam o leitor do esboço ao teste com três passageiros. O teste automatizado inclui o novo laboratório.
+
+## Capítulo 2 · Filosofia de design da Apple · Integrado em 26 de dezembro de 2026
 
 - O Volume I tem 30 páginas. O capítulo 2 ocupa as páginas 13 a 21. O capítulo 14 passa para as páginas 22 a 30.
 - Sete figuras ilustram o encontro na estação. O guia da página 14 liga os oito princípios aos trechos da sessão 250 da WWDC26.

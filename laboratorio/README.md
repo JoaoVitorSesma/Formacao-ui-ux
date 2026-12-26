@@ -30,6 +30,22 @@ A função `renderizar` lê a escolha atual e atualiza o marcador, o resumo e o 
 
 Sem JavaScript, leia o exercício alternativo no arquivo. Sem navegador, use as fichas da figura 2.7 do [Volume I](../publicacao/Formacao_UI_UX_Volume_I.pdf) e o quadro de observação da [atividade 03](../volume-3/exercicios/cap02-q03.md). O histórico fica na memória e desaparece ao recarregar a página.
 
+## 3 · O bilhete de Serra Azul
+
+Baixe [03-bilhete.html](03-bilhete.html) e abra a cópia local em um navegador. Os horários, as pessoas e o embarque são fictícios. O arquivo funciona sem conexão e não armazena dados de viagem.
+
+1. Com **Papel** selecionado, procure a plataforma antes de abrir o bilhete. Use **Abrir bilhete**. Compare o número da plataforma com o do assento no documento.
+2. Mude para **Plano**. O destino e o estado aberto devem permanecer. Compare **Minimalismo**, **Brutalismo** e **Neumorfismo**. As variantes mudam conjuntos de características. Para isolar o efeito de uma pista, repita a [atividade 01](../volume-3/exercicios/cap03-q01.md).
+3. Em **Vidro fosco**, compare a paisagem sob o cartão com **Usar base opaca**. O exercício usa CSS. O fundo fica sólido em navegadores sem o filtro ou sem indicação de que a transparência é permitida. A simulação não implementa Liquid Glass nem avalia o visionOS.
+4. Na segunda parte, alterne o fundo e a opacidade. A amostra com o rótulo “Abrir bilhete” é uma ilustração, separada do botão interativo. Uma combinação tem contraste deliberadamente baixo. O resultado numérico aparece em texto separado. Confira a [atividade 03](../volume-3/exercicios/cap03-q03.md).
+5. Use **Restaurar valores** para fechar o bilhete, voltar ao papel e recuperar o fundo branco com 40% de preto.
+
+Com o teclado, use Tab para mudar de grupo, as setas para mudar de opção e espaço para acionar controles. O detalhe do bilhete aparece com um deslocamento breve de 180 ms se o sistema permitir movimento. Essa duração é uma decisão do exercício.
+
+A função `calcular` compõe cada canal em sRGB no modelo da página 30 do [Volume I](../publicacao/Formacao_UI_UX_Volume_I.pdf). Como os três canais são iguais, a luminância é o valor linearizado de um canal. O parecer usa a razão sem arredondamento. O exercício não mede os pixels da paisagem nem testa a acessibilidade de uma tela completa.
+
+Sem navegador, compare as figuras 3.1 a 3.6 em papel e refaça as quatro contas do exercício. Sem JavaScript, a página mostra uma atividade alternativa.
+
 ## 14 · Quanto mede a faixa no canto?
 
 Baixe [14-concentricidade.html](14-concentricidade.html) pelo botão de download do arquivo no GitHub ou abra a cópia da pasta clonada em um navegador. Tudo funciona localmente. O exercício acompanha as figuras 14.1 e 14.2 do [Volume I](../publicacao/Formacao_UI_UX_Volume_I.pdf) e a [atividade 02](../volume-3/exercicios/cap14-q02.md).

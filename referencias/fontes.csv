@@ -21,6 +21,28 @@ capitulo,titulo,url,data_consulta,versao,status,observacoes
 2,Playing haptics,https://developer.apple.com/design/human-interface-guidelines/playing-haptics,2026-12-26,Apple HIG,verificado,Best practices · resposta tátil opcional e complementar
 2,Motion,https://developer.apple.com/design/human-interface-guidelines/motion,2026-12-26,Apple HIG,verificado,Best practices · movimento opcional e comunicação de estado
 2,Layout,https://developer.apple.com/design/human-interface-guidelines/layout,2026-12-26,Apple HIG · iOS e iPadOS,verificado,Be prepared for text-size changes · adaptação do conteúdo ao tamanho do texto
+3,Skeuomorphism,https://www.nngroup.com/articles/skeuomorphism/,2026-12-26,NN/g · repertório visual,verificado,Metáfora de objeto físico e imitação de acabamento
+3,Flat Design,https://www.nngroup.com/articles/flat-design/,2026-12-26,NN/g · repertório visual,verificado,Efeitos tridimensionais e pistas de interação
+3,14 Years of Bauhaus,https://www.bauhaus.de/en/discover/article/14-years-of-bauhaus,2026-12-26,Bauhaus-Archiv · 1919 a 1933,verificado,Curso preliminar de Itten e estudos de material e contraste
+3,Swiss Style forever,https://www.aboutswitzerland.eda.admin.ch/en/swiss-style-forever-the-story-of-a-graphic-design-tradition,2026-12-26,Confederação Suíça · anos 1950 e 1960,verificado,Basileia e Zurique · assimetria e uso da grade
+3,Good design,https://www.vitsoe.com/gb/about/good-design,2026-12-26,Vitsœ · Dieter Rams,verificado,Utilidade e compreensão do produto · redução ao essencial
+3,The Characteristics of Minimalism in Web Design,https://www.nngroup.com/articles/characteristics-minimalism/,2026-12-26,NN/g · estudo de 112 sites,verificado,Diferença entre estratégia de redução e superfície plana
+3,Macintosh Selling Guide,https://archive.computerhistory.org/resources/text/Apple/Apple.Macintosh.1984.102646178.pdf,2026-12-26,Apple · 1984 · Computer History Museum,verificado,Página 10 do PDF · metáfora da mesa e uso do mouse
+3,Apple Unveils Mac OS X,https://www.apple.com/newsroom/2000/01/05Apple-Unveils-Mac-OS-X/,2026-12-26,Apple · janeiro de 2000,verificado,Anúncio do Aqua · luz e semitransparência
+3,Apple Reinventa Telefone com o iPhone,https://www.apple.com/br/newsroom/2007/01/09Apple-Reinvents-the-Phone-with-iPhone/,2026-12-26,Apple · janeiro de 2007,verificado,Tela multitoque e ampliação com os dedos
+3,Apple anuncia o iOS 7,https://www.apple.com/br/newsroom/2013/06/10Apple-Unveils-iOS-7/,2026-12-26,Apple · junho de 2013,verificado,Tipografia e camadas funcionais · translucidez e movimento
+3,Principles of spatial design,https://developer.apple.com/videos/play/wwdc2023/10072/,2026-12-26,WWDC23 · sessão 10072,verificado,Familiar e Dimensional · janelas e profundidade
+3,Apple apresenta novo design de software elegante e encantador,https://www.apple.com/br/newsroom/2025/06/apple-introduces-a-delightful-and-elegant-new-software-design/,2026-12-26,Apple · junho de 2025,verificado,Apresentação do Liquid Glass e sistemas da geração 26
+3,Brutalism and Antidesign,https://www.nngroup.com/articles/brutalism-antidesign/,2026-12-26,NN/g · web,verificado,Brutalismo na web · acabamento cru e links expostos
+3,Glassmorphism in design,https://www.figma.com/resource-library/glassmorphism/,2026-12-26,Figma · repertório visual,verificado,Comparação entre vidro fosco e relevo de sombras opostas
+3,Understanding SC 1.4.11 Non-text Contrast,https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html,2026-12-26,W3C · WCAG 2.2 nível AA,verificado,Sinais gráficos necessários para identificar componentes e estados
+3,Materials,https://developer.apple.com/design/human-interface-guidelines/materials,2026-12-26,Apple HIG · iOS e visionOS,verificado,Liquid Glass · controles e navegação · variantes e materiais padrão
+3,Meet Liquid Glass,https://developer.apple.com/videos/play/wwdc2025/219/,2026-12-26,WWDC25 · sessão 219,verificado,Dynamics 01:29 · Adaptivity 06:00 · Principles 10:31
+3,Compositing and Blending Level 1,https://www.w3.org/TR/compositing-1/,2026-12-26,W3C · composição,verificado,Simple alpha compositing · caso de camada sobre fundo opaco
+3,Web Content Accessibility Guidelines 2.2,https://www.w3.org/TR/WCAG22/,2026-12-26,W3C · WCAG 2.2,verificado,Definições de luminância relativa em sRGB e razão de contraste
+3,Understanding SC 1.4.3 Contrast Minimum,https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html,2026-12-26,W3C · WCAG 2.2 nível AA,verificado,Limite de contraste de texto comum e comparação antes do arredondamento
+3,Designing for visionOS,https://developer.apple.com/design/human-interface-guidelines/designing-for-visionos,2026-12-26,Apple HIG · visionOS,verificado,Olhar e gesto indireto
+3,Ornaments,https://developer.apple.com/design/human-interface-guidelines/ornaments,2026-12-26,Apple HIG · visionOS,verificado,Posição relativa à janela e comportamento durante a rolagem
 14,Get to know the new design system,https://developer.apple.com/videos/play/wwdc2025/356/,2026-12-25,WWDC25 · sessão 356,verificado,Design Language · raio fixo · cápsulas · ajuste ao contêiner
 14,RoundedCornerStyle,https://developer.apple.com/documentation/swiftui/roundedcornerstyle,2026-12-25,SwiftUI,verificado,Getting corner styles · circular e continuous
 14,concentric,https://developer.apple.com/documentation/swiftui/edge/corner/style/concentric,2026-12-25,SwiftUI · Edge.Corner.Style,verificado,Discussion · centro comum e distância entre os cantos

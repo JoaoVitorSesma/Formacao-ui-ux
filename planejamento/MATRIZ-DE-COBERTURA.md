@@ -52,6 +52,18 @@ As oito seções de [Design principles](https://developer.apple.com/design/human
 | Flexibility e hardware | Preservar a tarefa com outros tamanhos de texto e formas de entrada | Conferir teclado e toque. Tratar a resposta tátil nativa como proposta. |
 | Craft e Delight | Manter mapa, resumo e convite coerentes | Alternar o ponto e desfazer, inclusive com movimento reduzido. |
 
+## Capítulo 3 · História e evolução do design
+
+[Fontes de 26 de dezembro de 2026](../referencias/fontes.csv). As publicações de época documentam anúncios. As leituras de estilos são categorias de análise, sem pressupor uma influência direta sobre a Apple. A revisão editorial continua aberta.
+
+| Subtema | Base consultada | O que conferir no Dérive |
+|---|---|---|
+| Bauhaus, Suíça e Rams | Bauhaus-Archiv, Confederação Suíça e Vitsœ | Isolar contraste, alinhamento e compreensão de uma ação. |
+| Seis linguagens visuais | NN/g e Figma | Comparar o mesmo embarque e explicitar as variáveis de cada par. |
+| Marcos da Apple | Guia do Macintosh de 1984, anúncios da Apple e WWDC23 e 25 | Diferenciar mudança de material, modo de entrada e organização do conteúdo. |
+| Liquid Glass e design espacial | HIG sobre materiais, visionOS e ornamentos | Separar navegação e conteúdo. Conferir o que acompanha a janela. A demonstração web não reproduz os sistemas nativos. |
+| Legibilidade na web | W3C, composição alfa e WCAG 2.2, critérios 1.4.3 e 1.4.11 | Resolver o caso de cinza uniforme e explicar os limites da conta em fundos complexos. |
+
 ## Capítulo 14 · Curvas, arredondamentos e concentricidade
 
 Fontes conferidas em 25 e 26 de dezembro de 2026. O [registro](../referencias/fontes.csv) identifica seções, plataformas e datas por fonte. A revisão do capítulo é independente da verificação documental.

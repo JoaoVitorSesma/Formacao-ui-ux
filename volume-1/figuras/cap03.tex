@@ -1,0 +1,214 @@
+% Figuras autorais. Coordenadas em milímetros na página, sem medidas de plataforma.
+\definecolor{Serra}{HTML}{135D59}
+\definecolor{Vale}{HTML}{D2EEE4}
+\definecolor{Ceu}{HTML}{ACDBF3}
+\definecolor{Sol}{HTML}{FFCD70}
+\definecolor{Papel}{HTML}{FFF2D9}
+\definecolor{Sombra}{HTML}{9DACC1}
+\definecolor{Baixo}{HTML}{999999}
+\definecolor{Alto}{HTML}{666666}
+\tikzset{painel/.style={x=1mm,y=1mm,inner sep=0pt,font=\tipo{10}{12},
+  text=Tinta,line join=round,line cap=round},
+  dado/.style={font=\bfseries\tipo{15}{17}},
+  campo/.style={font=\tipo{9.5}{11},text=Secundaria},
+  acao/.style={font=\bfseries\tipo{11}{13}}}
+
+\newcommand{\tremSerra}[2]{%
+  \begin{scope}[shift={(#1,#2)}]
+    \fill[Serra,rounded corners=1.5mm] (-4,-3.2) rectangle (4,4.2);
+    \fill[white,rounded corners=.5mm] (-3,0) rectangle (3,2.8);
+    \draw[Serra,line width=.5mm] (0,0)--(0,3);
+    \foreach \a in {-1,1}{
+      \fill[white] (2.4*\a,-1.7) circle (.65);
+      \draw[Serra,line width=.65mm] (1.8*\a,-3)--(3.5*\a,-5);}
+    \draw[Serra,line width=.5mm] (-2.5,-4.3)--(2.5,-4.3);
+  \end{scope}}
+
+\newcommand{\dadosDaSerra}{%
+  \tremSerra{11}{48}
+  \node[dado,anchor=west] at (18,48) {Serra Azul};
+  \node[dado,anchor=east] at (72,48) {08h10};
+  \foreach \x/\titulo/\valor in {22/Plataforma/4,57/Assento/12}{
+    \node[campo] at (\x,34) {\titulo};
+    \node[font=\bfseries\tipo{19}{21}] at (\x,27) {\valor};}}
+
+% #1 escolhe o papel picotado ou a superfície plana.
+\newcommand{\bilheteSerra}[1]{%
+  \begin{tikzpicture}[painel]
+    \fill[Nevoa,rounded corners=3mm] (0,0) rectangle (79,60);
+    \ifnum#1=1
+      \fill[Sombra!60,rounded corners=2mm] (3,2) rectangle (76,56);
+      \path[fill=Papel,draw=Sol!60!Secundaria,rounded corners=2mm] (3,3) rectangle (76,57);
+      \foreach \x in {3,76}{\fill[Nevoa] (\x,40) circle (2.5);}
+      \draw[Secundaria,dash pattern=on 1mm off .9mm] (6.5,40)--(72.5,40);
+    \else
+      \fill[white,rounded corners=2mm] (3,3) rectangle (76,57);
+      \draw[Linha] (6.5,40)--(72.5,40);
+    \fi
+    \dadosDaSerra
+    \fill[Azul,rounded corners=5.5mm] (12,7) rectangle (67,18);
+    \node[acao,text=white] at (39.5,12.5) {Abrir bilhete};
+  \end{tikzpicture}}
+
+% Na versão A, os números acompanham o comprimento de cada destino.
+\newcommand{\quadroPartidas}[1]{%
+  \begin{tikzpicture}[painel]
+    \fill[Luz,rounded corners=2mm] (0,0) rectangle (79,49);
+    \fill[Serra,rounded corners=2mm] (0,38) rectangle (79,49);
+    \fill[Serra] (0,38) rectangle (79,43);
+    \node[acao,text=white,anchor=west] at (4,43.5) {Partidas};
+    \node[text=white,anchor=east] at (75,43.5) {Plataforma};
+    \foreach \y/\hora/\destino/\num/\pos in
+      {31.5/08h10/Serra Azul/4/49,19/08h20/Itu/1/37,6.5/08h45/Porto das Flores/8/59}{
+      \node[anchor=west] at (4,\y) {\hora};
+      \node[anchor=west] at (22,\y) {\destino};
+      \ifnum#1=1 \edef\coluna{\pos}\else\def\coluna{69}\fi
+      \fill[Vale,rounded corners=1.3mm] (\coluna-4,\y-4) rectangle ++(8,8);
+      \node[acao,text=Serra] at (\coluna,\y) {\num};
+    }
+    \draw[Linha] (4,25.25)--(75,25.25) (4,12.75)--(75,12.75);
+  \end{tikzpicture}}
+
+\newcommand{\abrirSerra}[1]{%
+  \begin{tikzpicture}[painel]
+    \fill[Nevoa,rounded corners=3mm] (0,0) rectangle (79,40);
+    \tremSerra{11}{30}
+    \node[anchor=west,acao] at (18,30) {Serra Azul · 08h10};
+    \node[anchor=west] at (7,21.5) {Plataforma 4\quad Assento 12};
+    \fill[Azul,rounded corners=5.5mm] (7,5) rectangle (72,16);
+    \begin{scope}[shift={(39.5,10.5)}]
+      \ifnum#1=1
+        \draw[white,line width=.8mm] (-1,2.4)--(1.4,0)--(-1,-2.4);
+      \else
+        \node[acao,text=white] {Abrir bilhete};
+      \fi
+    \end{scope}
+  \end{tikzpicture}}
+
+\newcommand{\linguagemSerra}[1]{%
+  \begin{tikzpicture}[painel]
+    \ifnum#1=1
+      \fill[Luz,rounded corners=2mm] (0,0) rectangle (79,60);
+      \dadosDaSerra
+      \fill[Serra,rounded corners=5.5mm] (12,7) rectangle (67,18);
+      \node[acao,text=white] at (39.5,12.5) {Abrir bilhete};
+    \else
+      \path[use as bounding box] (0,0) rectangle (79,60);
+      \draw[Tinta,line width=1.5pt] (1,57)--(78,57) (1,40)--(78,40) (1,20)--(78,20);
+      \node[font=\ttfamily\bfseries\tipo{17}{20},anchor=west] at (3,49) {SERRA AZUL};
+      \node[font=\ttfamily\bfseries\tipo{17}{20},anchor=east] at (76,49) {08h10};
+      \node[font=\ttfamily\tipo{12}{14},anchor=west] at (3,34) {Plataforma};
+      \node[font=\ttfamily\tipo{12}{14},anchor=west] at (3,26) {Assento};
+      \node[font=\ttfamily\bfseries\tipo{12}{14},anchor=east] at (76,34) {4};
+      \node[font=\ttfamily\bfseries\tipo{12}{14},anchor=east] at (76,26) {12};
+      \node[font=\ttfamily\bfseries\tipo{13}{15},text=Azul,anchor=west] at (3,10) {\underline{Abrir bilhete}};
+    \fi
+  \end{tikzpicture}}
+
+\newcommand{\relevoSerra}[1]{%
+  \begin{tikzpicture}[painel]
+    \fill[Nevoa,rounded corners=3mm] (0,0) rectangle (79,47);
+    \node[acao] at (39.5,39) {Serra Azul · 08h10};
+    \node at (39.5,32) {Plataforma 4\quad Assento 12};
+    \foreach \i in {8,7,...,1}{
+      \pgfmathsetmacro{\afasta}{.65+\i*.23}
+      \fill[Sombra,rounded corners=7mm,opacity=.13]
+        (12+\afasta,10-\afasta) rectangle (67+\afasta,24-\afasta);
+      \fill[white,rounded corners=7mm,opacity=.38]
+        (12-\afasta,10+\afasta) rectangle (67-\afasta,24+\afasta);}
+    \fill[Nevoa,rounded corners=7mm] (12,10) rectangle (67,24);
+    \ifnum#1=2
+      \draw[Tinta,rounded corners=7mm,line width=1.2pt] (12,10) rectangle (67,24);
+    \fi
+    \node[acao] at (39.5,17) {Abrir bilhete};
+  \end{tikzpicture}}
+
+% Paisagem esquemática para variar o fundo sob o conteúdo. Sem filtros nativos.
+\newcommand{\paisagemSerra}{%
+  \begin{scope}
+    \clip[rounded corners=3mm] (0,0) rectangle (79,65);
+    \shade[top color=Ceu,bottom color=Vale] (0,0) rectangle (79,65);
+    \fill[Sol] (61,52) circle (8.4);
+    \fill[white,opacity=.72,rounded corners=.85mm] (6,57) rectangle (28,59)
+      (14,59) rectangle (24,60.5) (52,48) rectangle (73,49.6);
+    \fill[Azul!38!Ceu] (0,20)--(0,47)--(8,42)--(21,53)--(34,43)--(43,47)--(79,22)--(79,0)--(0,0)--cycle;
+    \fill[white!85!Ceu] (12,45.4)--(21,53)--(29,46.8)--(24,48)--(21,46)--(18,48)--cycle;
+    \fill[Serra!75!Ceu] (0,0)--(0,36)--(23,26)--(45,36)--(56,32)--(79,43)--(79,0)--cycle;
+    \fill[Serra] (0,0)--(0,29) .. controls (24,23) and (34,15) .. (79,26)--(79,0)--cycle;
+    \foreach \x/\y/\h in {2/23/13,6/25/9,9/19/14,13/22/7,71/20/12,77/20/18,66/17/11}{
+      \fill[Tinta!62!Serra] (\x-3,\y)--(\x,\y+\h)--(\x+3,\y)--cycle;}
+    \draw[Vale,line width=1.7mm] (-1,4)..controls(10,15)and(60,6)..(81,20);
+    \draw[Serra,line width=.5mm] (-1,4)..controls(10,15)and(60,6)..(81,20);
+  \end{scope}}
+
+\newcommand{\vidroSerra}[1]{%
+  \begin{tikzpicture}[painel]
+    \paisagemSerra
+    \ifnum#1=1 \def\cobertura{.64}\else\def\cobertura{1}\fi
+    \path[draw=white,fill=white,fill opacity=\cobertura,rounded corners=3mm]
+      (6,21) rectangle (73,51);
+    \node[dado,anchor=west] at (11,44) {Serra Azul};
+    \node[acao,anchor=east] at (68,44) {08h10};
+    \node[campo] at (23,35) {Plataforma};
+    \node[campo] at (56,35) {Assento};
+    \node[dado] at (23,27.5) {4};
+    \node[dado] at (56,27.5) {12};
+    \path[draw=white,fill=white,fill opacity=.9,rounded corners=6mm] (11,5) rectangle (68,17);
+    \node[acao] at (39.5,11) {Abrir bilhete};
+  \end{tikzpicture}}
+
+\newcommand{\menuSerra}[1]{%
+  \begin{tikzpicture}[painel]
+    \fill[Nevoa,rounded corners=3mm] (0,0) rectangle (79,51);
+    \node[anchor=west,dado] at (5,43) {Serra Azul};
+    \node[anchor=west] at (5,34) {08h10};
+    \node[anchor=west] at (5,27) {Plataforma 4};
+    \node[anchor=west] at (5,20) {Assento 12};
+    \fill[Azul,rounded corners=4.5mm] (6,4) rectangle (73,13);
+    \node[acao,text=white] at (39.5,8.5) {Abrir bilhete};
+    \ifnum#1=1
+      \path[fill=white,draw=Sombra,rounded corners=5mm] (49,38) rectangle (74,48);
+      \node[acao] at (61.5,43) {Mais};
+    \else
+      \fill[Linha,rounded corners=4mm] (36,15.5) rectangle (75,47);
+      \path[fill=white,draw=Sombra,rounded corners=4mm] (35,17) rectangle (74,48);
+      \draw[Linha] (37,37.5)--(72,37.5) (37,27.5)--(72,27.5);
+      \node[acao] at (54.5,43) {Fechar};
+      \node at (54.5,32.5) {Ver percurso};
+      \node at (54.5,22) {Ver paradas};
+    \fi
+  \end{tikzpicture}}
+
+\newcommand{\cinzaSerra}[2]{%
+  \begin{tikzpicture}[painel]
+    \path[use as bounding box] (0,0) rectangle (79,30);
+    \fill[#1,rounded corners=7mm] (4,14) rectangle (75,28);
+    \node[text=white,acao] at (39.5,21) {Abrir bilhete};
+    \node[font=\ttfamily\tipo{11}{13}] at (39.5,6) {#2};
+  \end{tikzpicture}}
+
+\newcommand{\janelaSerra}[1]{%
+  \begin{tikzpicture}[painel]
+    \fill[Luz,rounded corners=3mm] (0,0) rectangle (79,56);
+    \ifnum#1=1
+      \path[fill=Vale,draw=Serra,rounded corners=3mm] (6,14) rectangle (73,52);
+      \node[dado] at (39.5,43) {Serra Azul};
+      \node[acao] at (39.5,35) {08h10};
+      \node at (39.5,26) {Plataforma 4\quad Assento 12};
+      \path[draw=Azul,line width=1pt,fill=white,rounded corners=5.5mm] (13,6) rectangle (66,17);
+      \node[acao,text=Azul] at (39.5,11.5) {Abrir bilhete};
+    \else
+      \fill[Vale] (48,14) rectangle (51,52);
+      \draw[Serra,line width=1.3pt] (49.5,14)--(49.5,52);
+      \draw[Azul,line width=3pt] (35,6)--(35,17);
+      \node[anchor=west,acao,text=Serra] at (54,39) {Janela};
+      \node[anchor=west,acao,text=Azul] at (5,11.5) {Controle};
+      \draw[->,Secundaria,line width=.8pt] (12,33)--(32,33);
+      \node[anchor=west] at (5,40) {Olhar};
+      \draw[Secundaria] (5,33) .. controls (7,36) and (9,36) .. (11,33)
+           .. controls (9,30) and (7,30) .. (5,33);
+      \fill[Secundaria] (8,33) circle (1);
+      \draw[<->,Tinta] (35,21)--(49.5,21);
+      \node[anchor=east,campo] at (32,21) {Distância};
+    \fi
+  \end{tikzpicture}}
