@@ -1,6 +1,13 @@
 # Histórico de alterações
 
-## Em preparação · Piloto do capítulo 14
+## Em preparação · Capítulo 1 · Introdução ao UI/UX
+
+- A edição de leitura tem 21 páginas. O capítulo 1 ocupa as páginas 5 a 12 e o capítulo 14 passa para as páginas 13 a 21.
+- O caso da visita ao museu apresenta UI, UX, CX, design de produto, pesquisa, interação e critérios de usabilidade. Seis figuras incluem uma sequência de uso e uma tabela de dados fictícios.
+- Quatro novas atividades com respostas comentadas no Volume III e simulação offline de gravação, falha e nova tentativa no Dérive.
+- O teste do laboratório no GitHub Actions passa a cobrir os dois capítulos.
+
+## Piloto do capítulo 14 · Integrado em 26 de dezembro de 2026
 
 - A edição de leitura passa a incluir o capítulo 14 no lugar da amostra temporária. O plano ocupa as páginas 2 a 4 e o capítulo, as páginas 5 a 13.
 - Oito comparações vetoriais abordam geometria, implementação em CSS e leitura dos horários no Dérive. As fontes distinguem as orientações da Apple dos modelos matemáticos.

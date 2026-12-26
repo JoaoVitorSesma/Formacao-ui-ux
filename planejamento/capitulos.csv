@@ -1,5 +1,5 @@
 capitulo,nivel,modulo,titulo,subtopicos,arquivo,estado,revisao
-1,1,1,Introdução ao UI/UX,"UI, UX, CX e Product Design | Design centrado no usuário | Design de interação | Estética, funcionalidade e usabilidade",volume-1/capitulos/01-introducao-ao-ui-ux.tex,rascunho,pendente
+1,1,1,Introdução ao UI/UX,"UI, UX, CX e Product Design | Design centrado no usuário | Design de interação | Estética, funcionalidade e usabilidade",volume-1/capitulos/01-introducao-ao-ui-ux.tex,revisão,em revisão
 2,1,1,Filosofia de design da Apple,"Purpose, Agency, Responsibility, Familiarity, Flexibility, Simplicity, Craft e Delight | Harmonia entre hardware e software | Conteúdo, familiaridade e identidade própria",volume-1/capitulos/02-filosofia-de-design-da-apple.tex,planejado,pendente
 3,1,1,História e evolução do design,"Bauhaus, Dieter Rams e design suíço | Skeuomorphism, Flat Design, minimalismo, brutalismo, neumorphism e glassmorphism | Evolução das interfaces Apple | Liquid Glass e design espacial",volume-1/capitulos/03-historia-e-evolucao-do-design.tex,planejado,pendente
 4,1,1,Sistemas de design de referência,"Apple HIG | Material 3 Expressive | Microsoft Fluent 2 e materiais | IBM Carbon | GOV.UK | Comparação controlada de estética, interação, acessibilidade e contexto",volume-1/capitulos/04-sistemas-de-design-de-referencia.tex,planejado,pendente
