@@ -46,6 +46,20 @@ A função `calcular` compõe cada canal em sRGB no modelo da página 30 do [Vol
 
 Sem navegador, compare as figuras 3.1 a 3.6 em papel e refaça as quatro contas do exercício. Sem JavaScript, a página mostra uma atividade alternativa.
 
+## 4 · O ponto de embarque
+
+Baixe [04-embarque.html](04-embarque.html) e abra o arquivo no navegador. O exemplo usa dados fictícios e funciona sem conexão. Todos os controles pertencem ao mesmo formulário web. As cinco interpretações visuais são desenhos didáticos em CSS, sem os componentes nativos das plataformas.
+
+1. Escolha **Museu de Arte** e alterne as referências. Observe a posição do indicador, o agrupamento e a ação principal nas figuras 4.3 a 4.6 do [Volume I](../publicacao/Formacao_UI_UX_Volume_I.pdf). A seleção deve permanecer. Marque **Mostrar a entrada do teatro** e toque na segunda linha. Confira qual opção ficou ativa.
+2. Mantenha uma referência. Em **Compare o início**, acione **A · Estação marcada** e continue sem mudar de ponto. Volte com **Alterar**. Repita com **B · Sem resposta**. Cada ensaio reinicia o rascunho e mantém a aparência. Os botões de ensaio saem da tela depois da primeira gravação para preservar a edição.
+3. Avance com o grupo vazio. O resumo de erro recebe o foco. Use Tab e Enter no link. A estação recebe o foco e continua desmarcada. A seta para baixo seleciona o museu. Tab leva a **Continuar**. Reproduza a [atividade 03](../volume-3/exercicios/cap04-q03.md).
+4. Na revisão, confira o que ainda está no roteiro. Use **Salvar no roteiro**, depois **Editar ponto**. Escolha o teatro e continue. Use **Alterar** e confira o rascunho. Volte à revisão. O museu continua salvo até uma nova confirmação.
+5. Use **Restaurar valores** para voltar à aparência de iPhone e limpar a seleção, os erros e o valor salvo. A simulação mantém tudo na memória da página e se perde ao recarregar.
+
+A função `marcado` lê a escolha atual. Apenas a confirmação copia essa escolha para `salvo`. As referências mudam o desenho e a pista de leitura. A regra de seleção, a ordem das opções e a navegação ficam constantes. A demonstração dispensa animações.
+
+Sem JavaScript, consulte a atividade no próprio arquivo. Sem navegador, copie as figuras 4.7, 4.8 e 4.10. Desloque uma moldura de papel para representar o foco e use duas fichas para separar a escolha em edição do valor salvo.
+
 ## 14 · Quanto mede a faixa no canto?
 
 Baixe [14-concentricidade.html](14-concentricidade.html) pelo botão de download do arquivo no GitHub ou abra a cópia da pasta clonada em um navegador. Tudo funciona localmente. O exercício acompanha as figuras 14.1 e 14.2 do [Volume I](../publicacao/Formacao_UI_UX_Volume_I.pdf) e a [atividade 02](../volume-3/exercicios/cap14-q02.md).
@@ -77,10 +91,12 @@ O código original segue a licença [MIT](../LICENSES/MIT.txt). Os exemplos func
 
 ### Testes dos laboratórios
 
-A verificação dos pull requests usa Chrome no Ubuntu 24.04 e registra a versão no log. Para reproduzir com Chrome instalado, instale `playwright==1.56.0` em um ambiente Python separado. Na raiz, execute `python3 scripts/testar_cap01.py`, `python3 scripts/testar_cap02.py` e `python3 scripts/testar_cap14.py`.
+A verificação dos pull requests usa Chrome no Ubuntu 24.04 e registra a versão no log. Para reproduzir com Chrome instalado, instale `playwright==1.56.0` em um ambiente Python separado. Na raiz, execute `python3 scripts/testar_cap01.py`, `python3 scripts/testar_cap02.py`, `python3 scripts/testar_cap03.py`, `python3 scripts/testar_cap04.py` e `python3 scripts/testar_cap14.py`.
 
 - [Capítulo 1](../scripts/testar_cap01.py) — gravação, segundo acionamento, retorno ao roteiro, conservação do rascunho, nova tentativa e restauração durante a espera.
 - [Capítulo 2](../scripts/testar_cap02.py) — seleção, foco, marcador, convite, histórico, mapa oculto, retorno à edição e restauração com redução de movimento. Também verifica o estado final após a animação.
+- [Capítulo 3](../scripts/testar_cap03.py) — seis linguagens, abertura do bilhete, base opaca e quatro combinações de contraste.
+- [Capítulo 4](../scripts/testar_cap04.py) — cinco referências, estado inicial, erro, retorno pelo teclado, rótulo longo, revisão e edição de um ponto salvo.
 - [Capítulo 14](../scripts/testar_cap14.py) — controles de raio e recuo, exibição dos centros e restauração.
 
 Os testes verificam funcionamento offline, teclado e foco em 1280 px, toque simulado em 320 e 390 px, ampliação de texto em 320 px e alternativa sem JavaScript. A preferência por movimento reduzido fica ativa durante os testes de interação. A simulação não substitui a leitura com VoiceOver nem o uso em telefone físico.

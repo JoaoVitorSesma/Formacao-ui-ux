@@ -1,6 +1,280 @@
-% Capítulo 04: Sistemas de design de referência
-% Estado: planejado. Consulte planejamento/SUMARIO.md.
-% Produzir a partir do modelo em templates/capitulo.tex.
+% Estado: em revisão. Exercício autoral. As telas são esquemas, sem escala de aparelho.
 \chapter{Sistemas de design de referência}
 \label{cap:sistemas-de-design-de-referencia}
-\emph{Capítulo planejado. Conteúdo e referências ainda serão desenvolvidos e validados.}
+\begingroup
+\input{figuras/cap04.tex}
+\newcommand{\paginaQuatro}[3]{%
+  \clearpage\pdfbookmark[1]{#3}{sistemas-#1}%
+  \rotulo{#2}\par\vspace{2mm}\tituloPagina{#3}\vspace{3mm}}
+\newcommand{\fonteQuatro}[1]{\vfill\nota{#1}}
+\newcommand{\parQuatro}[6]{%
+  \comparacao{fig:04-#1}{#2}
+  {\variante{\escolhaIV{0}}{Dérive no iPhone}{#3}}
+  {\variante{\escolhaIV{#4}}{#5}{#6}}}
+\newcommand{\faixaQuatro}[3]{%
+  \par\addvspace{1.5mm}\noindent
+  \begin{minipage}[t]{39mm}\raggedright\bfseries\color{Azul}#1\end{minipage}\hfill
+  \begin{minipage}[t]{57mm}\raggedright #2\end{minipage}\hfill
+  \begin{minipage}[t]{62mm}\raggedright #3\end{minipage}
+  \par\addvspace{1mm}{\color{Linha}\hrule height .4pt}}
+
+\abertura{Você vai embarcar no passeio das 09h em frente ao Museu de Arte. Ao tocar no nome do museu, que resultado espera em cada versão?}
+
+\comparacao{fig:04-sinal}
+  {Recortes da mesma linha. Só muda o símbolo à direita. Antes de ler as legendas, tente prever o próximo passo.}
+  {\variante{\acessorioIV{1}}{Abrir outro nível}{A seta sugere que há outra tela, talvez com os detalhes do local.}}
+  {\variante{\acessorioIV{2}}{Reconhecer a escolha}{A marca de verificação indica que o museu já está selecionado.}}
+
+\intertitulo{Uma forma carrega uma expectativa}
+Na orientação da Apple para listas, um indicador de navegação aponta para outro nível. Em uma lista de opções, uma marca pode permanecer na linha escolhida. Se o Dérive mostrar uma seta e o toque apenas mudar a seleção, a pessoa pode esperar por uma tela que nunca chega.
+
+Um \textbf{sistema de design} reúne princípios, componentes e convenções de uso. Ele ajuda a equipe a decidir quando usar cada sinal e como a interface deve reagir. Para quem usa o produto, o ganho é poder reaproveitar o que aprendeu em outra tela.
+
+\intertitulo{O que você vai aprender a comparar}
+Retome a diferença entre ação e resultado do \hyperref[cap:introducao-ao-ui-ux]{\textcolor{Azul}{capítulo 1}}. Aqui, a tarefa é escolher um único ponto, revisar a escolha e salvá-la no roteiro. A anotação é pessoal e não faz reserva.
+
+Nas próximas páginas, procure a escolha atual, a próxima ação e a forma de corrigir um engano. Ao final, você vai decidir quais ideias das outras referências ajudam o Dérive a continuar familiar no iPhone.
+
+\fonteQuatro{\fonteEstudo{https://developer.apple.com/design/human-interface-guidelines/lists-and-tables}{Apple HIG · Lists and tables · Seleção e navegação no iOS}\par Os desenhos são estudos autorais do Dérive. Cores, textos e dimensões servem ao exercício.}
+
+\paginaQuatro{camadas}{APPLE HIG\quad / \quad ANATOMIA DA INTERFACE}{O que permanece no escuro?}
+\abertura{Troque a aparência clara pela escura. O botão mudou de cor. Como você sabe que ainda faz a mesma coisa?}
+
+\comparacao{fig:04-tema}
+  {O mesmo recorte em duas aparências. A posição da marca, o texto do botão e a ordem de leitura se mantêm.}
+  {\variante{\temaIV{1}}{Aparência clara}{A superfície clara sustenta o nome. O botão de maior destaque conduz à revisão.}}
+  {\variante{\temaIV{2}}{Aparência escura}{A cor do texto do botão muda com a base. A marca ainda identifica o museu.}}
+
+\intertitulo{Do princípio à decisão}
+\textbf{Princípio.} A familiaridade, estudada no \hyperref[cap:filosofia-de-design-da-apple]{\textcolor{Azul}{capítulo 2}}, orienta a escolha de sinais conhecidos. Aqui a marca fica na linha selecionada, enquanto o botão conduz à etapa seguinte.
+
+\textbf{Componente.} Cada linha apresenta um ponto. Quando você escolhe outro, a marca anterior desaparece. Três interruptores independentes permitiriam combinações que a viagem não admite.
+
+\textbf{Padrão de uso.} Primeiro escolha, depois revise. O rótulo \textbf{Continuar} antecipa a mudança de etapa. Reservamos \textbf{Salvar no roteiro} para o momento em que a anotação realmente muda.
+
+\intertitulo{Por que dar nome à função de uma cor?}
+Um \emph{design token} associa um nome a um valor de design. No Fluent 2, um valor global pode alimentar um nome semântico. No exercício, podemos chamar o fundo do botão de \texttt{acaoPrimaria}. Cada tema fornece a cor necessária. Esse nome é uma convenção do projeto.
+
+\fonteQuatro{\fonteEstudo{https://developer.apple.com/design/human-interface-guidelines/buttons}{Apple HIG · Buttons · Destaque e conteúdo}\quad / \quad
+\fonteEstudo{https://fluent2.microsoft.design/design-tokens}{Fluent 2 · Design tokens · Global e Alias}\par
+\fonteEstudo{https://developer.apple.com/design/human-interface-guidelines/materials}{Apple HIG · Materials · Camada de controles e navegação}}
+
+\paginaQuatro{material}{IPHONE E ANDROID\quad / \quad HIERARQUIA}{O que atrai o primeiro olhar?}
+\abertura{Localize a opção escolhida. Depois procure a ação que leva à revisão. O destaque ajuda a encontrar as duas coisas ou faz uma competir com a outra?}
+
+\parQuatro{material}
+  {Mesmos nomes, ordem, seleção e área de desenho. Tipografia, agrupamento, cor e posição do botão variam em conjunto.}
+  {A marca fica no fim da linha. O botão preenchido é a ação principal.}
+  {1}{Material 3 Expressive}
+  {A faixa aproxima o círculo do texto. A opção escolhida também ganha peso tipográfico.}
+
+\intertitulo{Duas maneiras de distribuir a atenção}
+No iPhone, uma única ação ganha destaque. Em B, combinamos forma, cor e tamanho como sugere o estudo do Google. O roxo é uma escolha do exercício. O centro preenchido do círculo continua visível em tons de cinza.
+
+\intertitulo{A linha inteira pode responder}
+No exemplo do Android com Jetpack Compose, a linha assume a seleção. Tocar no nome também funciona. No Dérive, manteria esse comportamento e a marca à direita, visível mesmo com movimento reduzido.
+
+\fonteQuatro{\fonteEstudo{https://design.google/library/expressive-material-design-google-research}{Google Design · Expressive Design}\quad / \quad
+\fonteEstudo{https://developer.android.com/develop/ui/compose/components/radio-button}{Android · Compose · Radio button}\par
+\fonteEstudo{https://developer.apple.com/design/human-interface-guidelines/motion}{Apple HIG · Motion · Movimento opcional}\quad / \quad
+\fonteEstudo{https://developer.apple.com/design/human-interface-guidelines/lists-and-tables}{Apple HIG · Lists and tables}}
+
+\paginaQuatro{fluent}{IPHONE E FLUENT 2\quad / \quad CONTEXTO}{Onde entra o material?}
+\abertura{Você quer consultar detalhes do museu. O que fica na tela? O que aparece só durante a consulta?}
+
+\parQuatro{fluent}
+  {B é um estudo para a web. Os materiais do Windows descritos abaixo pertencem à plataforma nativa.}
+  {Os dados ocupam uma base estável. A ação fica separada das opções.}
+  {2}{Microsoft Fluent 2}
+  {O grupo é vertical. Um divisor separa o botão compacto da área de escolha.}
+
+\intertitulo{Um grupo para leitura rápida}
+O Fluent 2 para React recomenda a disposição vertical para facilitar a leitura e a tradução. Se dois nomes diferem só no fim, permita que ocupem duas linhas.
+
+\intertitulo{Mica, Acrylic e Liquid Glass}
+No Windows 11, o fundo opaco de \textbf{Mica} recebe uma tonalidade da área de trabalho. Já o efeito de vidro fosco de \textbf{Acrylic} cabe em painéis temporários. No iOS, o \textbf{Liquid Glass} pertence à camada de controles e navegação.
+
+No iPhone, usaria a navegação do sistema e uma base legível para os nomes.
+
+\fonteQuatro{\fonteEstudo{https://fluent2.microsoft.design/components/web/react/core/radiogroup/usage/}{Fluent 2 · Radio Group}\quad / \quad
+\fonteEstudo{https://learn.microsoft.com/en-us/windows/apps/design/signature-experiences/materials}{Microsoft Learn · Materials used in Windows apps}\par
+\fonteEstudo{https://developer.apple.com/design/human-interface-guidelines/materials}{Apple HIG · Materials}\quad / \quad
+\hyperref[cap:historia-e-evolucao-do-design]{\textcolor{Azul}{Capítulo 3 · Camadas e transparência}}}
+
+\paginaQuatro{carbon}{IPHONE E IBM CARBON\quad / \quad TECLADO}{Uma parada para três opções}
+\abertura{Você chegou ao grupo pela tecla Tab. O museu está marcado. O que deve acontecer ao pressionar a seta para baixo?}
+
+\parQuatro{carbon}
+  {No exemplo web, os três círculos pertencem à mesma pergunta. A área azul de Continuar identifica uma ação separada.}
+  {O alinhamento dos nomes permite percorrer os locais sem mover o olhar para a direita.}
+  {3}{IBM Carbon}
+  {O ponto no centro indica a resposta. Uma única ação primária fecha a seção.}
+
+\intertitulo{O que se aprende ao usar o teclado}
+No exemplo web do Carbon, Tab entra no grupo pela opção marcada. A seta para baixo move o foco e a seleção para \textbf{Teatro Municipal}. Outro Tab leva a \textbf{Continuar}. Em um grupo vazio, Tab foca a primeira opção sem selecioná-la.
+
+\intertitulo{O que levar para o Dérive}
+O Carbon alinha o indicador à primeira linha do rótulo longo. No iPhone, amplie o texto e veja se a marca continua associada ao nome correto. Verifique se o VoiceOver identifica o ponto escolhido.
+
+\fonteQuatro{\fonteEstudo{https://www.carbondesignsystem.com/building-blocks/core/components/radio-button/guidelines}{Carbon · Radio button}\quad / \quad
+\fonteEstudo{https://www.carbondesignsystem.com/building-blocks/core/components/radio-button/accessibility}{Teclado}\quad / \quad
+\fonteEstudo{https://carbondesignsystem.com/components/button/usage/}{Botão primário}\par
+\fonteEstudo{https://developer.apple.com/design/human-interface-guidelines/layout}{Apple HIG · Layout · Dynamic Type}\quad / \quad
+\fonteEstudo{https://developer.apple.com/design/human-interface-guidelines/accessibility}{Acessibilidade e VoiceOver}\quad / \quad \fonteEstudo{https://www.w3.org/WAI/ARIA/apg/patterns/radio/}{W3C · Radio Group}}
+
+\paginaQuatro{gov}{IPHONE E GOV.UK\quad / \quad REDAÇÃO}{O que significa continuar?}
+\abertura{Você tocou no museu. Agora leia o botão em voz alta. É possível saber se o ponto já foi salvo no roteiro?}
+
+\parQuatro{gov}
+  {O museu já foi escolhido. Compare o estado inicial na próxima página.}
+  {A marca confirma a seleção atual. O botão leva ao resumo do passeio.}
+  {4}{GOV.UK}
+  {A pergunta nomeia o grupo. Os círculos grandes indicam alternativas exclusivas.}
+
+\intertitulo{Uma pergunta, uma resposta}
+No GOV.UK Design System, a pergunta nomeia o grupo de opções. Se for a única da página, pode ser também o título. A orientação é deixar a escolha em aberto.
+
+\intertitulo{O texto depende do efeito da ação}
+O GOV.UK recomenda \emph{Continue} quando avançar não salva a resposta. Se o serviço a grava ao avançar, \emph{Save and continue} explicita esse efeito. No Dérive, a revisão oferece \textbf{Alterar} antes de \textbf{Salvar no roteiro}.
+
+Na revisão, pergunte o que ficou salvo e peça que a pessoa explique a resposta.
+
+\fonteQuatro{GOV.UK Design System\quad \fonteEstudo{https://design-system.service.gov.uk/components/radios/}{Radios}\quad / \quad
+\fonteEstudo{https://design-system.service.gov.uk/components/button/}{Button}\quad / \quad
+\fonteEstudo{https://design-system.service.gov.uk/patterns/check-answers/}{Check answers}\par
+\fonteEstudo{https://developer.apple.com/design/human-interface-guidelines/feedback}{Apple HIG · Feedback · Como comunicar o resultado de uma ação}}
+\paginaQuatro{inicio}{COMPARAÇÃO CONTROLADA\quad / \quad ESTADO INICIAL}{Quem escolheu a estação?}
+\abertura{O passageiro recebeu uma única instrução. O grupo espera em frente ao Museu de Arte. Ele abre a tela e toca em Continuar sem ler as opções. O que cada versão faz?}
+
+\comparacao{fig:04-inicial}
+  {A tela é a mesma. Só varia a existência de uma resposta inicial. Ainda não houve interação com as opções.}
+  {\variante{\inicialIV{1}}{Estação já marcada}{A revisão exibe Estação Central. O formulário aceita um valor que a pessoa talvez nem tenha visto.}}
+  {\variante{\inicialIV{0}}{Sem resposta}{O fluxo pede uma escolha. A pessoa precisa agir antes de chegar à revisão.}}
+
+\intertitulo{Duas orientações que divergem}
+Para grupos de opções no React, o Fluent 2 recomenda iniciar com a resposta mais lógica, colocada primeiro. O GOV.UK orienta deixar o grupo sem resposta para reduzir o risco de uma pergunta passar despercebida. O Carbon admite começar sem seleção.
+
+Uma visualização de calendário pode começar na semana atual. A pessoa vê o resultado e consegue trocá-lo. Um passageiro que só percebe o ponto errado na rua paga um custo maior pelo engano.
+
+\intertitulo{A decisão do Dérive}
+No primeiro acesso, começaria em B. Se alguém já escolheu o museu e voltou da revisão, recuperaria a escolha. Se já salvou um ponto, mostraria esse valor ao editar. Uma resposta lembrada e uma sugestão automática podem ter aparência idêntica. A origem do valor é diferente.
+
+\fonteQuatro{\fonteEstudo{https://fluent2.microsoft.design/components/web/react/core/radiogroup/usage/}{Fluent 2 · Default selection}\quad / \quad
+\fonteEstudo{https://design-system.service.gov.uk/components/radios/}{GOV.UK · Radios · How it works}\quad / \quad
+\fonteEstudo{https://www.carbondesignsystem.com/building-blocks/core/components/radio-button/accessibility}{Carbon · Keyboard interaction}}
+
+\paginaQuatro{erro}{ACESSIBILIDADE\quad / \quad RECUPERAÇÃO}{Como voltar ao campo certo?}
+\abertura{Sem escolher um ponto, acione Continuar. Imagine que o formulário é comprido e o campo ficou fora da tela. Como voltar até ele sem procurar linha por linha?}
+
+\comparacao{fig:04-erro}
+  {Dois momentos do fluxo web. A moldura indica o foco. O centro da primeira opção continua vazio em B.}
+  {\variante{\erroIV{1}}{O resumo recebe foco}{A mensagem identifica a resposta ausente e funciona como link.}}
+  {\variante{\erroIV{2}}{O link leva ao grupo}{O foco está na primeira opção. A pessoa ainda pode escolher o museu.}}
+
+\intertitulo{Como a correção funciona na web}
+O padrão de resumo de erros do GOV.UK leva o foco ao resumo e repete a mensagem junto à pergunta. Quando a resposta é um grupo de opções, o link aponta para a primeira delas. Ao ativá-lo, verifique se o campo fica visível e se o foco chega lá sem escolher a estação.
+
+Em HTML, \texttt{fieldset} reúne as alternativas e \texttt{legend} nomeia o grupo. Use o mesmo atributo \texttt{name} nos três campos do tipo \texttt{radio}. Associe cada nome de local ao respectivo controle por meio de \texttt{label}.
+
+\intertitulo{O que muda no iPhone}
+Em uma tela nativa curta, começaria por uma mensagem junto à lista e verificaria se a correção é perceptível com VoiceOver. A Apple orienta graduar a interrupção conforme a importância da informação. Uma escolha ausente pode ser corrigida no próprio contexto.
+
+\fonteQuatro{\fonteEstudo{https://design-system.service.gov.uk/components/error-summary/}{GOV.UK · Error summary}\quad / \quad
+\fonteEstudo{https://www.w3.org/WAI/tutorials/forms/grouping/}{W3C · Grupos}\quad / \quad
+\fonteEstudo{https://developer.apple.com/design/human-interface-guidelines/feedback}{Apple HIG · Feedback}}
+
+\paginaQuatro{alvo}{ACESSIBILIDADE\quad / \quad TOQUE E TEXTO AMPLIADO}{Quanto da linha responde?}
+\abertura{O teatro ganhou uma segunda linha com a entrada correta. O dedo encosta abaixo do rótulo, no ponto indicado pela seta. Em qual caso a interface reconhece o toque?}
+
+\comparacao{fig:04-alvo}
+  {A linha tracejada representa a região que aceita a ação. Ela aparece só para explicar o teste. A seta indica o mesmo toque nas duas versões.}
+  {\variante{\areaIV{1}}{Só o símbolo responde}{O toque fica fora do alvo. O nome parece fazer parte da escolha, mas a pessoa precisa acertar a marca.}}
+  {\variante{\areaIV{2}}{A linha responde}{O toque cai na área selecionável. O nome e a marca acionam o mesmo controle.}}
+
+\intertitulo{Meça na unidade da plataforma}
+Para botões no iOS, a Apple apresenta como regra geral uma região de pelo menos \(44\times44\) pontos. Um símbolo menor pode ficar dentro dessa região. No exercício, a área acompanha a linha toda e cresce quando o texto ocupa mais espaço.
+
+Na web, o critério 2.5.8 das WCAG 2.2, nível AA, estabelece \(24\times24\) pixels CSS e prevê exceções, inclusive por espaçamento. Avalie o alvo em sua plataforma. Copiar um número de pontos para pixels CSS não demonstra equivalência física nem conformidade.
+
+\intertitulo{Teste o começo e o fim}
+Escolha a estação. Depois toque no começo e no fim do rótulo do teatro em tentativas separadas. Amplie a fonte e repita. Verifique a quebra de linha, a ausência de sobreposição e se há apenas uma opção selecionada. No teclado, confirme que o contorno de foco continua visível.
+
+\fonteQuatro{\fonteEstudo{https://developer.apple.com/design/human-interface-guidelines/buttons}{Apple HIG · Buttons · Hit region}\quad / \quad
+\fonteEstudo{https://developer.apple.com/design/human-interface-guidelines/layout}{Layout}\quad / \quad
+\fonteEstudo{https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html}{W3C · WCAG 2.2 · Target Size (Minimum)}}
+
+\paginaQuatro{salvar}{EXEMPLO RESOLVIDO\quad / \quad DÉRIVE}{O que fica salvo ao voltar?}
+\abertura{A estação já está no roteiro. Você muda de ideia e escolhe o museu. Antes de salvar, quer conferir se o teatro seria melhor. Como evitar uma troca acidental?}
+
+\comparacao{fig:04-revisao}
+  {Duas etapas do exercício. A revisão distingue o valor anterior da nova escolha. A tela final mostra o resultado da gravação simulada.}
+  {\variante{\roteiroIV{1}}{Antes de salvar}{Alterar devolve a pessoa à lista com o museu selecionado. A estação continua no roteiro.}}
+  {\variante{\roteiroIV{2}}{Depois de salvar}{O museu passa a ser o ponto do passeio. Editar ponto começa com esse valor.}}
+
+\intertitulo{Uma solução com dois valores}
+\textbf{Rascunho} é a escolha em edição. \textbf{Salvo} é o ponto do roteiro. No laboratório, os dois vivem na memória da página. Recarregá-la apaga a simulação.
+
+\textbf{1.} Salve a estação. Use \textbf{Editar ponto}, escolha o museu e continue. O resumo deve apresentar os dois nomes em papéis diferentes, como em A.
+
+\textbf{2.} Acione \textbf{Alterar}, escolha o teatro e volte à revisão. Só o rascunho muda. Altere outra vez, retorne ao museu e confira a revisão.
+
+\textbf{3.} Selecione \textbf{Salvar no roteiro}. Verifique se o resultado corresponde a B. Ao editar novamente, o museu deve estar marcado.
+
+\intertitulo{Quando repetir a revisão?}
+Para uma preferência fácil de reverter, salvar na hora pode ser suficiente. Neste caso, escolhemos a revisão porque ir ao local errado pode custar o passeio. A decisão é do Dérive.
+
+\fonteQuatro{\fonteEstudo{https://design-system.service.gov.uk/patterns/check-answers/}{GOV.UK · Check answers}\quad / \quad
+\fonteEstudo{https://developer.apple.com/design/human-interface-guidelines/feedback}{Apple HIG · Feedback}\quad / \quad
+\fonteEstudo{\urlProjeto/tree/main/laboratorio}{Laboratório do embarque}}
+
+\paginaQuatro{avaliar}{MÉTODO\quad / \quad EXEMPLO COM DADOS FICTÍCIOS}{Qual versão ajuda a acertar?}
+\abertura{A versão A chega mais rápido à revisão. É suficiente para recomendá-la? Defina o que conta como sucesso antes de abrir os resultados.}
+
+\intertitulo{Como planejar a comparação}
+Use as telas da figura~\ref{fig:04-inicial} com dois grupos comparáveis. Peça a todos que escolham o museu. Mantenha aparelho, textos, ordem e tempo disponível iguais. Evite revelar o que muda.
+
+Registre o local na primeira revisão, o tempo até ela e o ponto salvo. Conte os abandonos à parte. Aqui, todos concluíram a tarefa.
+
+\intertitulo{Faça as contas}
+\faixaQuatro{Medida}{A · Estação marcada}{B · Sem resposta}
+\faixaQuatro{Primeira revisão}{6 de 8 no museu}{7 de 8 no museu}
+\faixaQuatro{Tempo mediano}{5 segundos}{8 segundos}
+\faixaQuatro{Resultado salvo}{7 de 8 no museu}{8 de 8 no museu}
+\vspace{2mm}
+\nota{Números inventados para praticar a análise. O tempo vai da abertura da lista à primeira revisão. Cada coluna representa um grupo diferente.}
+
+\intertitulo{Uma leitura possível}
+Na primeira revisão, A teve \(6/8=75\%\) de acertos e B teve \(7/8=87{,}5\%\). A diferença é de \textbf{12,5 pontos percentuais}. A mediana de A foi três segundos menor. No resultado salvo, um dos oito registros de A ainda está errado.
+
+Perguntaria como cada pessoa escolheu o local. Os totais não revelam quem corrigiu a resposta, se o erro foi a estação ou o teatro, nem sua causa. Com tão poucos casos, a diferença é uma pista para a próxima rodada.
+
+
+Para reduzir o risco de perder o passeio, priorize o local salvo. Considere o tempo junto com os erros.
+
+\fonteQuatro{\hyperref[cap:introducao-ao-ui-ux]{\textcolor{Azul}{Capítulo 1 · Eficácia, eficiência e avaliação de uma tarefa}}\quad / \quad
+\hyperlink{sistemas-inicio.1}{\textcolor{Azul}{Rever a comparação controlada}}}
+
+\paginaQuatro{revisao}{REVISÃO\quad / \quad FIM DO MÓDULO 1}{Que ideias levar ao Dérive?}
+\abertura{Que ideia você levaria para o iPhone? Justifique sua decisão com algo que se possa observar durante a tarefa.}
+
+\faixaQuatro{Referência}{Pista para observar}{Teste no Dérive}
+\faixaQuatro{\hyperlink{sistemas-camadas.1}{Apple HIG}}{Marca de seleção e ação principal distintas.}{Dizer qual é o ponto e o que o botão fará.}
+\faixaQuatro{\hyperlink{sistemas-material.1}{Material 3 Expressive}}{Forma e cor reforçam a escolha.}{Localizar a opção sem depender de movimento.}
+\faixaQuatro{\hyperlink{sistemas-fluent.1}{Fluent 2}}{Ordem e resposta inicial mudam o percurso.}{Separar escolha anterior de sugestão automática.}
+\faixaQuatro{\hyperlink{sistemas-carbon.1}{IBM Carbon}}{Um grupo, uma seleção.}{Trocar o ponto com as setas e sair com Tab.}
+\faixaQuatro{\hyperlink{sistemas-gov.1}{GOV.UK}}{Pergunta explícita e erro com caminho de volta.}{Avançar sem resposta e corrigir a omissão.}
+
+\intertitulo{01\quad Compare e isole}
+No laboratório, selecione o museu. Alterne as cinco referências e observe o indicador e o botão. Depois, mantenha a aparência e varie só a resposta inicial. Qual ensaio permite investigar uma causa específica?
+
+\intertitulo{02\quad Resolva uma mudança de regra}
+O grupo pode embarcar em até \textbf{dois pontos}. Redesenhe a pergunta, os controles e a revisão. Como mostrar que a segunda escolha preserva a primeira? E se tentarem marcar uma terceira?
+
+\intertitulo{03\quad Feche o módulo}
+Retome a visita ao museu, o encontro na estação e o bilhete de Serra Azul. Para cada caso, escreva uma ação, uma consequência, uma pista visual e um teste. O que mudaria ao passar do telefone para o computador?
+
+\fonteQuatro{\fonteEstudo{\urlProjeto/tree/main/volume-3}{Volume III · Quatro atividades e gabaritos do capítulo 4}\quad / \quad
+\fonteEstudo{\urlProjeto/tree/main/laboratorio}{Laboratório do embarque}\par
+\hyperref[cap:curvas-arredondamentos-e-concentricidade]{\textcolor{Azul}{Leitura complementar · Capítulo 14 · Curvas dos componentes}}}
+\voltarAoPlano
+\endgroup
