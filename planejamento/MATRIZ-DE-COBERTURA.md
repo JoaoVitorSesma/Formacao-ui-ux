@@ -40,6 +40,18 @@ Fontes consultadas em 26 de dezembro de 2026. O [registro de fontes](../referenc
 | Design de interação | Apple HIG, Feedback, Buttons e Writing | A sequência de estados e a preservação do rascunho são escolhas do exemplo. |
 | Estética, funcionalidade e usabilidade | ISO 9241-11, resumo público. W3C WAI. Apple HIG, Accessibility | O contraste e o agrupamento ajudam a distinguir estados. A compreensão depende de avaliação com pessoas. |
 
+## Capítulo 2 · Filosofia de design da Apple
+
+As oito seções de [Design principles](https://developer.apple.com/design/human-interface-guidelines/design-principles) e a [sessão 250 da WWDC26](https://developer.apple.com/videos/play/wwdc2026/250/) fundamentam o capítulo. Termos em português, perguntas de revisão, figuras e exemplos do Dérive são escolhas editoriais. Consulte o [registro de fontes](../referencias/fontes.csv) para localizar cada orientação.
+
+| Subtema | Aplicação | Como conferir |
+|---|---|---|
+| Purpose e Simplicity | Apresentar o encontro com hora, saída e referência | Identificar o lugar mesmo sem a ilustração. |
+| Agency e Responsibility | Desfazer uma mudança e limitar os dados do convite | Corrigir a saída sem solicitar localização nem comunicar uma entrega fictícia. |
+| Familiarity e identidade | Separar o que identifica o produto daquilo que permite agir | Comparar a leitura do ponto de encontro com duas hierarquias de marca. |
+| Flexibility e hardware | Preservar a tarefa com outros tamanhos de texto e formas de entrada | Conferir teclado e toque. Tratar a resposta tátil nativa como proposta. |
+| Craft e Delight | Manter mapa, resumo e convite coerentes | Alternar o ponto e desfazer, inclusive com movimento reduzido. |
+
 ## Capítulo 14 · Curvas, arredondamentos e concentricidade
 
 Fontes conferidas em 25 e 26 de dezembro de 2026. O [registro](../referencias/fontes.csv) identifica seções, plataformas e datas por fonte. A revisão do capítulo é independente da verificação documental.
