@@ -43,6 +43,28 @@ capitulo,titulo,url,data_consulta,versao,status,observacoes
 3,Understanding SC 1.4.3 Contrast Minimum,https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html,2026-12-26,W3C · WCAG 2.2 nível AA,verificado,Limite de contraste de texto comum e comparação antes do arredondamento
 3,Designing for visionOS,https://developer.apple.com/design/human-interface-guidelines/designing-for-visionos,2026-12-26,Apple HIG · visionOS,verificado,Olhar e gesto indireto
 3,Ornaments,https://developer.apple.com/design/human-interface-guidelines/ornaments,2026-12-26,Apple HIG · visionOS,verificado,Posição relativa à janela e comportamento durante a rolagem
+4,Lists and tables,https://developer.apple.com/design/human-interface-guidelines/lists-and-tables,2026-12-26,Apple HIG · iOS,verificado,Seleção com marca de verificação e indicador de navegação
+4,Buttons,https://developer.apple.com/design/human-interface-guidelines/buttons,2026-12-26,Apple HIG · iOS,verificado,Destaque da ação principal e área de toque
+4,Materials,https://developer.apple.com/design/human-interface-guidelines/materials,2026-12-26,Apple HIG · iOS 26,verificado,Camada funcional do Liquid Glass
+4,Design tokens,https://fluent2.microsoft.design/design-tokens,2026-12-26,Microsoft Fluent 2,verificado,Valores globais e nomes com função semântica
+4,Feedback,https://developer.apple.com/design/human-interface-guidelines/feedback,2026-12-26,Apple HIG,verificado,Retorno próximo ao conteúdo e proporcional à importância
+4,Expressive Design,https://design.google/library/expressive-material-design-google-research,2026-12-26,Google Design · Material 3 Expressive,verificado,Cor e forma a serviço da hierarquia
+4,Radio button,https://developer.android.com/develop/ui/compose/components/radio-button,2026-12-26,Android · Jetpack Compose,verificado,Grupo selecionável e ação de toque na linha
+4,Motion,https://developer.apple.com/design/human-interface-guidelines/motion,2026-12-26,Apple HIG,verificado,Movimento opcional e evidências persistentes
+4,React Radio Group,https://fluent2.microsoft.design/components/web/react/core/radiogroup/usage/,2026-12-26,Microsoft Fluent 2 · Web React,verificado,Ordem das opções e recomendação de uma opção inicial
+4,Materials used in Windows apps,https://learn.microsoft.com/en-us/windows/apps/design/signature-experiences/materials,2026-12-26,Microsoft Learn · Windows 11,verificado,Mica opaco e Acrylic para superfícies temporárias
+4,Radio button · Guidelines,https://www.carbondesignsystem.com/building-blocks/core/components/radio-button/guidelines,2026-12-26,IBM Carbon · Web,verificado,Seleção exclusiva e alinhamento com rótulos em várias linhas
+4,Radio button · Accessibility,https://www.carbondesignsystem.com/building-blocks/core/components/radio-button/accessibility,2026-12-26,IBM Carbon · Web,verificado,Entrada por Tab e troca da opção com setas
+4,Button · Guidelines,https://carbondesignsystem.com/components/button/usage/,2026-12-26,IBM Carbon · Web,verificado,Uma ação primária por página
+4,Radios,https://design-system.service.gov.uk/components/radios/,2026-12-26,GOV.UK Design System · Web,verificado,Pergunta do grupo e orientação contra respostas pré-marcadas
+4,Button,https://design-system.service.gov.uk/components/button/,2026-12-26,GOV.UK Design System · Web,verificado,Distinção entre continuar e salvar ao avançar
+4,Error summary,https://design-system.service.gov.uk/components/error-summary/,2026-12-26,GOV.UK Design System · Web,verificado,Foco no resumo e link para a primeira opção do grupo
+4,Check answers,https://design-system.service.gov.uk/patterns/check-answers/,2026-12-26,GOV.UK Design System · Web,verificado,Revisão e alteração da resposta antes da conclusão
+4,Grouping Controls,https://www.w3.org/WAI/tutorials/forms/grouping/,2026-12-26,W3C WAI · HTML,verificado,Agrupamento de campos com fieldset e legend
+4,Radio Group Pattern,https://www.w3.org/WAI/ARIA/apg/patterns/radio/,2026-12-26,W3C WAI · APG,verificado,Teclado fora de barras de ferramentas e variações de foco nos navegadores
+4,Understanding SC 2.5.8 Target Size Minimum,https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html,2026-12-26,W3C · WCAG 2.2 nível AA,verificado,Alvo de 24 por 24 pixels CSS e exceções
+4,Accessibility,https://developer.apple.com/design/human-interface-guidelines/accessibility,2026-12-26,Apple HIG · iOS,verificado,VoiceOver e pistas além da cor
+4,Layout,https://developer.apple.com/design/human-interface-guidelines/layout,2026-12-26,Apple HIG · iOS,verificado,Dynamic Type e adaptação do conteúdo
 14,Get to know the new design system,https://developer.apple.com/videos/play/wwdc2025/356/,2026-12-25,WWDC25 · sessão 356,verificado,Design Language · raio fixo · cápsulas · ajuste ao contêiner
 14,RoundedCornerStyle,https://developer.apple.com/documentation/swiftui/roundedcornerstyle,2026-12-25,SwiftUI,verificado,Getting corner styles · circular e continuous
 14,concentric,https://developer.apple.com/documentation/swiftui/edge/corner/style/concentric,2026-12-25,SwiftUI · Edge.Corner.Style,verificado,Discussion · centro comum e distância entre os cantos

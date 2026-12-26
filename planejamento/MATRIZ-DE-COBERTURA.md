@@ -64,6 +64,21 @@ As oito seções de [Design principles](https://developer.apple.com/design/human
 | Liquid Glass e design espacial | HIG sobre materiais, visionOS e ornamentos | Separar navegação e conteúdo. Conferir o que acompanha a janela. A demonstração web não reproduz os sistemas nativos. |
 | Legibilidade na web | W3C, composição alfa e WCAG 2.2, critérios 1.4.3 e 1.4.11 | Resolver o caso de cinza uniforme e explicar os limites da conta em fundos complexos. |
 
+## Capítulo 4 · Sistemas de design de referência
+
+[Fontes consultadas em 26 de dezembro de 2026](../referencias/fontes.csv). A referência principal é o iPhone. Cada par mantém a tarefa, o tamanho da área desenhada, os dados, a ordem e a seleção. A comparação da resposta inicial constitui um ensaio separado.
+
+| Referência | O que se verifica nas fontes | O que o exercício testa |
+|---|---|---|
+| Apple HIG | Seleção e navegação, áreas de toque, retorno, acessibilidade e materiais | Distinguir escolher, revisar e salvar no roteiro. |
+| Material 3 Expressive | Hierarquia por forma e cor, seleção de uma linha no Compose | Reconhecer a escolha sem depender de animação. |
+| Fluent 2 e Windows 11 | Seleção inicial no React, valores semânticos e materiais nativos | Separar uma sugestão de uma resposta e distinguir Mica de Acrylic. |
+| IBM Carbon | Agrupamento, rótulos com quebra de linha e teclado | Conferir uma escolha exclusiva com texto longo. |
+| GOV.UK | Ausência de resposta inicial, revisão, resumo e correção de erros | Recuperar uma omissão e permitir uma mudança antes de salvar. |
+| W3C | Agrupamento HTML, teclado e tamanho dos alvos na web | Registrar a unidade medida e o percurso de foco no protótipo. |
+
+Os desenhos e o HTML são interpretações do Dérive. A comparação entre famílias não isola uma causa. Os dados numéricos são fictícios e a avaliação com pessoas está pendente.
+
 ## Capítulo 14 · Curvas, arredondamentos e concentricidade
 
 Fontes conferidas em 25 e 26 de dezembro de 2026. O [registro](../referencias/fontes.csv) identifica seções, plataformas e datas por fonte. A revisão do capítulo é independente da verificação documental.
