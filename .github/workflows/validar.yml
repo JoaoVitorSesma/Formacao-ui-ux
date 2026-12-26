@@ -21,6 +21,22 @@ jobs:
           persist-credentials: false
       - run: python3 scripts/validar.py
 
+  laboratorio:
+    name: Interação no laboratório 14
+    if: github.event_name == 'pull_request'
+    needs: estrutura
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          persist-credentials: false
+      - name: Conferir o laboratório offline no Chrome
+        run: |
+          python3 -m venv "$RUNNER_TEMP/teste"
+          "$RUNNER_TEMP/teste/bin/pip" install playwright==1.56.0
+          "$RUNNER_TEMP/teste/bin/python" scripts/testar_cap14.py
+
   apostila:
     name: Compilação do Volume I
     needs: estrutura
