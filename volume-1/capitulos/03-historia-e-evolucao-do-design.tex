@@ -1,6 +1,249 @@
-% Capítulo 03: História e evolução do design
-% Estado: pesquisa. Consulte planejamento/SUMARIO.md.
-% Produzir a partir do modelo em templates/capitulo.tex.
+% Estado: rascunho. Aplicações autorais com dados fictícios de viagem.
 \chapter{História e evolução do design}
 \label{cap:historia-e-evolucao-do-design}
-\emph{Capítulo planejado. Conteúdo e referências ainda serão desenvolvidos e validados.}
+\begingroup
+\input{figuras/cap03.tex}
+\newcommand{\paginaTres}[3]{%
+  \clearpage\pdfbookmark[1]{#3}{historia-#1}%
+  \rotulo{#2}\par\vspace{2mm}\tituloPagina{#3}\vspace{3mm}}
+\newcommand{\fonteTres}[1]{\vfill\nota{#1}}
+\newcommand{\marcoTres}[4]{%
+  \par\addvspace{3.2mm}\noindent
+  \begin{minipage}[t]{27mm}
+    {\bfseries\color{Azul}\tipo{19}{22}#1\par}
+    \nota{#2}
+  \end{minipage}\hfill
+  \begin{minipage}[t]{134mm}\raggedright
+    {\bfseries\tipo{12.5}{15}#3\par}\vspace{.8mm}#4
+  \end{minipage}\par\addvspace{2.5mm}{\color{Linha}\hrule height .4pt}}
+
+\abertura{O trem para Serra Azul sai às 08h10. Antes de chegar à catraca, localize a plataforma e aponte onde abriria o bilhete. Que detalhes ajudaram em cada decisão?}
+
+\comparacao{fig:03-papel}
+  {O conteúdo, a posição dos dados e o botão são iguais. Muda o acabamento do cartão.}
+  {\variante{\bilheteSerra{1}}{Papel destacado}{Os recortes laterais e o picote lembram um canhoto de passagem.}}
+  {\variante{\bilheteSerra{2}}{Superfície plana}{Uma linha contínua separa o destino dos dados de embarque.}}
+
+\intertitulo{O que o papel ensina?}
+O \emph{esqueumorfismo} (\emph{skeuomorphism}) traz para a tela traços de um objeto conhecido. Em A, talvez você reconheça uma passagem antes de ler o título. O picote também sugere destacar uma parte. O que aconteceria se alguém tentasse arrastá-la?
+
+No \emph{flat design}, superfícies planas dispensam a ilusão de relevo. B ainda usa a metáfora de um bilhete e o desenho de um trem. Uma interface pode combinar referências de épocas diferentes.
+
+\intertitulo{Guarde duas pistas}
+A plataforma é a \textbf{4}. O assento é o \textbf{12}. Os rótulos distinguem os números. O verbo em \textbf{Abrir bilhete} indica uma ação. Acompanhe essas pistas nas próximas páginas e retome a pergunta do \hyperref[cap:filosofia-de-design-da-apple]{\textcolor{Azul}{capítulo 2}}. O que a pessoa precisa conseguir fazer?
+
+\fonteTres{NN/g\quad \fonteEstudo{https://www.nngroup.com/articles/skeuomorphism/}{Skeuomorphism}\quad / \quad \fonteEstudo{https://www.nngroup.com/articles/flat-design/}{Flat Design · Three-Dimensional Effects}\par Todas as viagens e telas deste capítulo são exemplos fictícios do Dérive.}
+
+\paginaTres{grade}{1919 A 1933\quad / \quad ANOS 1950 E 1960}{O que uma grade organiza?}
+\abertura{Encontre primeiro a plataforma de Itu. Depois, leia apenas as três plataformas de cima para baixo. Em qual versão seu olhar precisou mudar de direção?}
+
+\comparacao{fig:03-grade}
+  {Apenas a posição horizontal dos números varia. Tamanho, cor, ordem e intervalos entre linhas permanecem constantes.}
+  {\variante{\quadroPartidas{1}}{Perto de cada nome}{A distância curta aproxima o número de seu destino. Os nomes crescem e a coluna se desfaz.}}
+  {\variante{\quadroPartidas{2}}{Um eixo para a coluna}{Os números ocupam uma faixa previsível. Em linhas curtas, o olhar precisa atravessar mais espaço.}}
+
+\intertitulo{Bauhaus e o estudo do contraste}
+Na Bauhaus, escola alemã que funcionou de 1919 a 1933, o curso preliminar de Johannes Itten incluía estudos de materiais e contrastes de forma e luz. Adapte o método. Cubra os nomes e siga as três manchas de cada quadro. Em B, elas formam uma vertical.
+
+Se tirar a cor dos números, o alinhamento continua visível? Assim você isola o efeito da posição.
+
+\intertitulo{O design suíço e a leitura em série}
+Nos anos 1950 e 1960, Basileia e Zurique ganharam projeção internacional com composições assimétricas, tipografia sem serifa e uso econômico de cor. Em Zurique, a grade teve papel destacado. Uma grade estabelece posições compartilhadas entre elementos que variam.
+
+No Dérive, usaria B para comparar partidas. Para um único destino, a proximidade de A pode bastar. Repita o teste com um destino de duas linhas e confira a qual linha o número pertence.
+
+\fonteTres{\fonteEstudo{https://www.bauhaus.de/en/discover/article/14-years-of-bauhaus}{Bauhaus-Archiv · Cronologia e curso preliminar}\par
+\fonteEstudo{https://www.aboutswitzerland.eda.admin.ch/en/swiss-style-forever-the-story-of-a-graphic-design-tradition}{Confederação Suíça · Swiss Style forever · Basileia e Zurique}}
+
+\paginaTres{rams}{DESIGN DE PRODUTO\quad / \quad DIETER RAMS}{O que vale a pena retirar?}
+\abertura{Na catraca, você quer mostrar o bilhete. Ao tocar na seta, espera ver o documento, o percurso do trem ou a próxima viagem?}
+
+\comparacao{fig:03-verbo}
+  {A área do botão é a mesma. A única mudança é o sinal que anuncia a ação.}
+  {\variante{\abrirSerra{1}}{Uma direção}{A seta sugere avanço. O destino desse avanço depende do contexto.}}
+  {\variante{\abrirSerra{2}}{Uma consequência}{O rótulo antecipa o documento que vai aparecer. Ainda falta verificar o que o toque realmente abre.}}
+
+\intertitulo{Do objeto para a interface}
+Dieter Rams formulou princípios para o design de produtos. Entre eles estão a utilidade, a compreensão do funcionamento e a redução ao essencial. Pense em um rádio. Retirar marcas da escala deixa o painel mais vazio. Como voltar à frequência que você ouviu ontem?
+
+Na passagem, retirar o rótulo faz o passageiro adivinhar o destino da seta. Para uma ação ocasional, eu manteria o verbo.
+
+\intertitulo{Minimalismo e superfície plana}
+O \emph{minimalismo} pergunta o que a tarefa dispensa. O desenho plano descreve o acabamento. Os dois botões da figura~\ref{fig:03-verbo} são planos. O de B usa mais caracteres e pode exigir menos interpretação.
+
+\intertitulo{Um teste antes do toque}
+Mostre uma variante a cada participante e pergunte o que vai acontecer. Anote a previsão antes de revelar o bilhete. Se as pessoas esperarem a tela do percurso, investigue o rótulo e o contexto. Testar as duas versões em sequência com a mesma pessoa pode ensinar a resposta.
+
+\fonteTres{\fonteEstudo{https://www.vitsoe.com/gb/about/good-design}{Vits\oe{} · Good design · princípios de Dieter Rams}\par
+\fonteEstudo{https://www.nngroup.com/articles/characteristics-minimalism/}{NN/g · The Characteristics of Minimalism in Web Design}}
+
+\paginaTres{marcos}{APPLE\quad / \quad SEIS MARCOS DOCUMENTADOS}{O que mudou nas interfaces?}
+\abertura{Leia os anos como pontos de observação. Em cada um, procure o que mudou na forma de agir ou de perceber a interface. Os títulos em azul levam às fontes.}
+
+\marcoTres{1984}{Macintosh}{\fonteEstudo{https://archive.computerhistory.org/resources/text/Apple/Apple.Macintosh.1984.102646178.pdf}{A mesa de trabalho}}{O guia comercial apresenta pastas e outros objetos de escritório na tela. O mouse permite apontar e manipular representações familiares. No Dérive, o bilhete explora uma memória parecida.}
+\marcoTres{2000}{Mac OS X}{\fonteEstudo{https://www.apple.com/newsroom/2000/01/05Apple-Unveils-Mac-OS-X/}{Aqua e a luz}}{Ao anunciar o Aqua, a Apple descreveu elementos luminosos, semitransparência e animações. Um brilho pode sugerir que o botão se eleva sobre o fundo.}
+\marcoTres{2007}{iPhone}{\fonteEstudo{https://www.apple.com/br/newsroom/2007/01/09Apple-Reinvents-the-Phone-with-iPhone/}{Os dedos entram em cena}}{A tela multitoque permite ampliar uma região com os dedos. Um detalhe antes indicado pelo ponteiro precisa continuar compreensível quando a mão cobre parte da tela.}
+\marcoTres{2013}{iOS 7}{\fonteEstudo{https://www.apple.com/br/newsroom/2013/06/10Apple-Unveils-iOS-7/}{Camadas com menos ornamento}}{Tipografia, translucidez e movimento ajudam a distinguir planos. Chamar o sistema inteiro de plano deixa de fora a profundidade percebida quando uma camada desliza sobre outra.}
+\marcoTres{2023}{WWDC23}{\fonteEstudo{https://developer.apple.com/videos/play/wwdc2023/10072/}{Uma janela no espaço}}{A Apple descreve janelas, escala e profundidade no design espacial. Um controle pode acompanhar uma janela enquanto o conteúdo rola dentro dela.}
+\marcoTres{2025}{Geração 26}{\fonteEstudo{https://www.apple.com/br/newsroom/2025/06/apple-introduces-a-delightful-and-elegant-new-software-design/}{Liquid Glass}}{O material reage ao entorno e à interação. No iOS 26, por exemplo, a navegação pode flutuar acima do conteúdo enquanto ele continua visível por baixo.}
+
+\fonteTres{O ano identifica o documento, anúncio ou sessão. A comparação com o Dérive é autoral.\par
+\fonteEstudo{https://developer.apple.com/videos/play/wwdc2025/219/}{WWDC25 · Meet Liquid Glass · Abertura e antecedentes do material}}
+
+\paginaTres{web}{REPERTÓRIO\quad / \quad MINIMALISMO E BRUTALISMO}{Duas maneiras de usar pouco}
+\abertura{Nos dois desenhos há uma única ação. Cubra a parte inferior por um instante. O que você espera encontrar ao voltar a vê-la?}
+
+\comparacao{fig:03-web}
+  {Mesmo embarque e mesma ação. Tipografia, espaçamento, alinhamento e aparência do controle mudam em conjunto.}
+  {\variante{\linguagemSerra{1}}{Um botão isolado}{O preenchimento destaca a ação. O espaço em volta aproxima os dados de cada rótulo.}}
+  {\variante{\linguagemSerra{2}}{Um link exposto}{Fios, texto monoespaçado e um link sublinhado lembram uma página web com pouca estilização.}}
+
+\intertitulo{Por que B parece tão diferente?}
+Uma vertente do \emph{brutalismo na web} exibe a estrutura da página com acabamento deliberadamente cru. Em B, o link sublinhado recorre a uma convenção de navegação. É possível reconhecer a ação mesmo sem uma cápsula ao redor.
+
+A aparência de painel de estação pode combinar com uma lista pública de horários. No celular, o sublinhado diz pouco sobre o tamanho da área de toque.
+
+\intertitulo{Como comparar com justiça}
+No iPhone, partiria de A e de um botão do sistema. Para testar o sublinhado na web, faça duas cópias de B. Retire o traço de uma delas. Mantenha o destino, o texto, a área clicável e a cor. Registre onde cada pessoa tenta abrir o bilhete primeiro.
+
+\fonteTres{\fonteEstudo{https://www.nngroup.com/articles/brutalism-antidesign/}{NN/g · Brutalism and Antidesign · Brutalism}\par A e B são interpretações didáticas. O par permite comparar conjuntos de escolhas.}
+
+\paginaTres{relevo}{REPERTÓRIO\quad / \quad NEUMORPHISM}{Onde termina o botão?}
+\abertura{Imagine que a luz da estação se reflete na tela. Siga o limite do botão na parte superior esquerda. Qual sinal ainda permite encontrar sua borda?}
+
+\comparacao{fig:03-sombra}
+  {O fundo, as sombras e o texto são iguais. B acrescenta um contorno escuro.}
+  {\variante{\relevoSerra{1}}{Sombras opostas}{A luz em cima e a sombra embaixo sugerem uma superfície moldada.}}
+  {\variante{\relevoSerra{2}}{Um limite adicional}{A linha preserva a silhueta mesmo se a diferença entre luz e sombra ficar difícil de ver.}}
+
+\intertitulo{Uma superfície que parece moldada}
+O \emph{neumorphism}, ou neumorfismo, usa cores próximas na base e na peça. As sombras sugerem que uma parte sobe ou afunda. Na figura~\ref{fig:03-papel}, o picote evoca o papel. Aqui reconhecemos um volume sem precisar identificar o material.
+
+\intertitulo{O que medir na web}
+O critério 1.4.11 das WCAG 2.2 trata dos sinais visuais necessários para identificar componentes e estados. Se uma borda for indispensável para identificar um controle personalizado, ela precisa de contraste de pelo menos \(3{:}1\) com as cores adjacentes. Nem todo botão precisa de borda. O rótulo pode ser suficiente para identificar a ação.
+
+\intertitulo{Faça o relevo desaparecer}
+Remova mentalmente as sombras de A. Se o resultado parecer um título, experimente B ou um preenchimento sólido. Confira também o foco pelo teclado. Um contorno permanente em todos os botões não identifica qual deles tem foco.
+
+\fonteTres{\fonteEstudo{https://www.figma.com/resource-library/glassmorphism/}{Figma · Glassmorphism in design · Comparação com neumorfismo}\par
+\fonteEstudo{https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html}{W3C · WCAG 2.2 · Entendendo o contraste de elementos não textuais}}
+
+\paginaTres{vidro}{APPLE\quad / \quad CONTEÚDO E NAVEGAÇÃO}{Onde faz sentido usar vidro?}
+\abertura{Observe a linha das montanhas atrás do horário e dos números. Se a paisagem mudar a cada viagem, qual parte da tela precisa de uma base previsível?}
+
+\comparacao{fig:03-vidro}
+  {Só muda a opacidade do painel de dados. A paisagem e o controle inferior permanecem iguais. Esquema sem refração.}
+  {\variante{\vidroSerra{1}}{Paisagem sob os dados}{O contorno da serra cruza o painel. Uma foto diferente mudaria o fundo de cada palavra.}}
+  {\variante{\vidroSerra{2}}{Uma base estável}{O horário e a plataforma têm fundo uniforme. A paisagem continua visível na periferia e sob a ação.}}
+
+\intertitulo{O efeito de vidro fosco}
+O \emph{glassmorphism} sugere vidro fosco ao combinar translucidez, desfoque do fundo e uma borda clara. O desenho isola a translucidez para mostrar as linhas que atravessam o painel.
+
+\intertitulo{A orientação da Apple}
+Nas HIG, o \emph{Liquid Glass} forma uma camada funcional de controles e navegação sobre o conteúdo. O material reage à luz, ao fundo e à interação. Para organizar o próprio conteúdo, a Apple recomenda recorrer a materiais padrão quando necessário.
+
+No Dérive, seguiria B. Usaria uma base sólida para os dados e controles do sistema para abrir o bilhete. O branco é uma escolha deste exemplo. Na aparência escura, voltaria a testar o contraste.
+
+\fonteTres{\fonteEstudo{https://www.figma.com/resource-library/glassmorphism/}{Figma · Vidro fosco}\quad / \quad
+\fonteEstudo{https://developer.apple.com/design/human-interface-guidelines/materials}{Apple HIG · Materials · Liquid Glass e Standard materials}\par
+\fonteEstudo{https://developer.apple.com/videos/play/wwdc2025/219/?time=631}{WWDC25 · Meet Liquid Glass · 10:31 · Principles}}
+
+\paginaTres{movimento}{APPLE\quad / \quad INTERAÇÃO E MOVIMENTO}{De onde veio esse menu?}
+\abertura{Você quer consultar as paradas antes do embarque. Localize o botão Mais, acompanhe o canto superior direito e descubra como voltar ao bilhete.}
+
+\comparacao{fig:03-menu}
+  {Dois estados de uma proposta para o Dérive. O canto superior direito serve de referência durante a mudança.}
+  {\variante{\menuSerra{1}}{Antes do toque}{A ação principal fica disponível. Mais reúne opções de consulta.}}
+  {\variante{\menuSerra{2}}{Depois do toque}{O menu ocupa o espaço ao lado dos dados. Fechar permite retornar ao estado anterior.}}
+
+\intertitulo{O que acontece entre os quadros?}
+Ponha uma folha sobre A. Marque o canto superior direito do botão e, sem mover a marca, desenhe a borda de B. O controle se expande para baixo e para a esquerda. A origem estável ajuda a relacionar o menu com o toque. Em uma tela estreita, confira se há espaço.
+
+Na demonstração da Apple, o material muda de aparência conforme a superfície cresce. O desfoque fixo reproduz só uma parte das pistas. A figura~\ref{fig:03-menu} mostra a geometria dos estados.
+
+\intertitulo{Duas verificações independentes}
+Com \textbf{Reduzir Movimento}, teste a troca direta de estados. Confira se as opções e o caminho de volta continuam claros. Com \textbf{Reduzir Transparência}, reveja os dados sobre uma base mais opaca.
+
+Para um controle personalizado, partiria da variante \emph{regular}. As HIG reservam \emph{clear} para fundos visualmente ricos. Confira o contraste em cada fundo.
+
+\fonteTres{\fonteEstudo{https://developer.apple.com/videos/play/wwdc2025/219/?time=89}{WWDC25 · 01:29 · Dynamics}\quad / \quad
+\fonteEstudo{https://developer.apple.com/videos/play/wwdc2025/219/?time=360}{06:00 · Adaptivity}\quad / \quad
+\fonteEstudo{https://developer.apple.com/design/human-interface-guidelines/materials}{Apple HIG · Materials · Variantes}\par
+\hyperref[cap:filosofia-de-design-da-apple]{\textcolor{Azul}{Capítulo 2 · Entrada e resposta · Exercício de movimento reduzido}}}
+
+\paginaTres{contraste}{EXEMPLO RESOLVIDO\quad / \quad ACESSIBILIDADE NA WEB}{Quando o fundo fica claro}
+\abertura{Um botão com letras brancas fica sobre uma foto. Se um trecho branco passar atrás dele, uma camada preta com 40\% de opacidade será suficiente?}
+
+\comparacao{fig:03-cinza}
+  {Texto branco sobre cinza uniforme. A amostra A reproduz de propósito um contraste insuficiente. Os códigos abaixo identificam as duas cores.}
+  {\variante{\cinzaSerra{Baixo}{\#999999}}{Preto a 40\% sobre branco}{O fundo resultante dá contraste de cerca de \(2{,}85{:}1\).}}
+  {\variante{\cinzaSerra{Alto}{\#666666}}{Preto a 60\% sobre branco}{O contraste sobe para cerca de \(5{,}74{:}1\).}}
+
+\intertitulo{Decisão para o bilhete}
+Para texto comum na web, a referência AA do critério 1.4.3 das WCAG 2.2 é \(4{,}5{:}1\). A fica abaixo desse limite. B o supera neste cenário. Compare antes de arredondar. O resultado vale para este par de cores e não certifica a acessibilidade da tela inteira.
+
+\intertitulo{Como refazer a conta}
+\textbf{1. Componha o cinza.} Neste modelo, misturamos canais sRGB codificados, de 0 a 1. Com preto sobre branco, cada canal vale \(c=1-\alpha\), em que \(\alpha\) é a opacidade do preto. Em A, \(c=0{,}60\). Multiplique por 255 para obter 153, ou 99 em hexadecimal.
+
+\textbf{2. Calcule a luminância.} Como os canais são iguais e \(c>0{,}04045\) nas duas amostras, a luminância relativa é \(L=((c+0{,}055)/1{,}055)^{2{,}4}\). Em A, \(L\) vale aproximadamente \(0{,}3185\). Em B, use \(c=0{,}40\) e obtenha \(L\) próximo de \(0{,}1329\).
+
+\textbf{3. Compare com branco.} A razão é a luminância mais clara acrescida de \(0{,}05\) dividida pela mais escura acrescida de \(0{,}05\). O branco tem luminância 1. Em B, \(1{,}05/0{,}1829\) resulta em cerca de \(5{,}74\).
+
+\textbf{Limite do exemplo.} Cada amostra é uniforme. Em uma foto, o mesmo botão pode atravessar céu e floresta. Teste o trecho de menor contraste em cada posição. A conta não descreve o mecanismo óptico do Liquid Glass.
+
+\fonteTres{W3C\quad \fonteEstudo{https://www.w3.org/TR/compositing-1/}{Composição alfa}\quad / \quad
+\fonteEstudo{https://www.w3.org/TR/WCAG22/}{WCAG 2.2 · Luminância e contraste}\quad / \quad
+\fonteEstudo{https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html}{Critério 1.4.3 · Texto}}
+
+\paginaTres{espaco}{VISIONOS\quad / \quad DESIGN ESPACIAL}{E se a janela se mover?}
+\abertura{Aproxime a janela e depois role a lista de viagens. Em qual dos dois movimentos o controle muda de lugar na sala?}
+
+\comparacao{fig:03-espaco}
+  {O mesmo arranjo de frente e de perfil, sem escala. A distância foi ampliada para mostrar dois planos paralelos.}
+  {\variante{\janelaSerra{1}}{Vista de frente}{A ação acompanha a borda inferior. Os dados estão dentro da janela.}}
+  {\variante{\janelaSerra{2}}{Vista de perfil}{O controle ocupa um plano um pouco mais próximo da pessoa.}}
+
+\intertitulo{O que é um ornamento?}
+No visionOS, um \emph{ornament} reúne controles ou informações junto à janela. Ele acompanha a janela quando ela se move e fica no lugar quando apenas a lista rola. Uma barra de ferramentas do sistema já pode assumir esse papel.
+
+\intertitulo{Um erro que o desenho pode esconder}
+A figura~\ref{fig:03-espaco} mostra uma viagem. Se a lista rolar e outro destino ocupar o lugar de Serra Azul, de qual viagem o botão fixo abrirá o bilhete?
+
+No Dérive, vincularia a ação a cada linha da lista. Usaria o botão fixo na janela de uma só viagem. Outra opção é mostrar junto ao controle qual viagem continua selecionada.
+
+
+\textbf{Teste em papel.} Recorte a janela e o botão. Mova o par e depois deslize uma tira dentro da janela. O conforto e a seleção por olhar e gesto indireto exigem teste no dispositivo.
+
+\fonteTres{\fonteEstudo{https://developer.apple.com/design/human-interface-guidelines/designing-for-visionos}{Apple HIG · Designing for visionOS}\quad / \quad
+\fonteEstudo{https://developer.apple.com/design/human-interface-guidelines/ornaments}{Ornaments}\quad / \quad
+\fonteEstudo{https://developer.apple.com/videos/play/wwdc2023/10072/?time=502}{WWDC23 · 08:22 · Dimensional}}
+
+\paginaTres{revisao}{REVISÃO\quad / \quad CAPÍTULO 3}{Que pistas você manteria?}
+\abertura{Esboce o embarque para Serra Azul de memória. Outra pessoa consegue dizer onde esperar e como mostrar a passagem?}
+
+\intertitulo{01\quad Reconheça seis linguagens}
+Cubra as palavras em negrito e tente nomear cada decisão. Uma tela pode reunir várias delas.
+
+\textbf{Esqueumorfismo}\quad O picote evoca o papel de uma passagem.\\[1.2mm]
+\textbf{Flat design}\quad A superfície dispensa o relevo simulado.\\[1.2mm]
+\textbf{Minimalismo}\quad Saem os elementos que pouco ajudam na tarefa.\\[1.2mm]
+\textbf{Brutalismo web}\quad A estrutura e os links ficam expostos.\\[1.2mm]
+\textbf{Neumorfismo}\quad Luz e sombra moldam um controle sobre a base.\\[1.2mm]
+\textbf{Glassmorphism}\quad Um painel fosco deixa perceber o que há atrás.
+
+\intertitulo{02\quad Recupere a história}
+O que muda entre a luz do Aqua, as camadas do iOS 7 e o Liquid Glass? Pense em uma ação por época e confira os \hyperlink{historia-marcos.1}{\textcolor{Azul}{seis marcos da Apple}}.
+
+\intertitulo{03\quad Defenda uma escolha}
+Compare duas versões no laboratório. Abra o bilhete, volte e altere o fundo da amostra de contraste. Descreva o que mudou e o que faria você rever a decisão.
+
+\textbf{Exemplo.} Usaria uma base estável porque a paisagem varia. Se ainda confundirem plataforma e assento, revisaria o agrupamento antes de mudar a transparência.
+
+\intertitulo{04\quad Mude de contexto}
+Há três bilhetes no mesmo celular. Enquanto a lista rola, que dado deve acompanhar cada ação? Como saber se a pessoa abriu o documento certo?
+
+\fonteTres{\fonteEstudo{\urlProjeto/tree/main/volume-3}{Volume III · Atividades e gabaritos do capítulo 3}\quad / \quad
+\fonteEstudo{\urlProjeto/tree/main/laboratorio}{Laboratório do bilhete}\par
+\hyperref[cap:curvas-arredondamentos-e-concentricidade]{\textcolor{Azul}{Leitura complementar · Capítulo 14 · A geometria dos controles}}}
+\voltarAoPlano
+\endgroup
