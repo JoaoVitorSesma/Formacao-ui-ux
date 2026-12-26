@@ -1,6 +1,206 @@
-% Capítulo 02: Filosofia de design da Apple
-% Estado: pesquisa. Consulte planejamento/SUMARIO.md.
-% Produzir a partir do modelo em templates/capitulo.tex.
+% Estado: rascunho. Caso fictício do Dérive. Traduções e comparações autorais.
 \chapter{Filosofia de design da Apple}
 \label{cap:filosofia-de-design-da-apple}
-\emph{Capítulo planejado. Conteúdo e referências ainda serão desenvolvidos e validados.}
+\begingroup
+\input{figuras/cap02.tex}
+\newcommand{\paginaDois}[3]{%
+  \clearpage\pdfbookmark[1]{#3}{filosofia-#1}%
+  \rotulo{#2}\par\vspace{2mm}\tituloPagina{#3}\vspace{3mm}}
+\newcommand{\fonteDois}[1]{\vfill\nota{#1}}
+\newcommand{\principioDois}[5]{%
+  \par\addvspace{3.6mm}\noindent
+  \begin{minipage}[t]{50mm}\raggedright
+    {\bfseries\tipo{12}{14}#1\par}
+    \nota{#2}
+  \end{minipage}\hfill
+  \begin{minipage}[t]{92mm}\raggedright\tipo{11}{14}#3\end{minipage}\hfill
+  \begin{minipage}[t]{18mm}\raggedleft
+    \fonteEstudo{https://developer.apple.com/videos/play/wwdc2026/250/?time=#4}{\textbf{#5}}
+  \end{minipage}\par\addvspace{3mm}{\color{Linha}\hrule height .4pt}}
+
+\abertura{Seu grupo vai se encontrar na Estação Central às 17h30. Há duas saídas. Em qual cartão você confiaria se precisasse explicar o caminho por telefone?}
+
+\comparacao{fig:02-mapa}
+  {Mesmo mapa e mesmo ponto. Em B, uma linha acrescenta a saída e uma referência local.}
+  {\variante{\cartaoEncontro{1}{}}{A posição está no mapa}{O grupo precisa localizar o marcador e interpretar de que lado fica a saída.}}
+  {\variante{\cartaoEncontro{1}{Saída Norte · Praça do Relógio}}{A posição também tem nome}{É possível dizer onde esperar mesmo sem ver o desenho.}}
+
+\intertitulo{Comece pelo propósito}
+O primeiro princípio da Apple, \emph{Purpose}, convida a definir o que tem valor para a pessoa. Neste caso, o grupo precisa chegar ao mesmo lugar. Para decidir o que exibir, cubra o mapa com a mão e tente completar a frase “Encontro vocês na\ldots”.
+
+Em B, a Praça do Relógio ajuda até quem já conhece a estação e dispensa o mapa. Essa referência é uma escolha do Dérive. Em uma trilha sem pontos reconhecíveis, outras pistas poderiam ser mais úteis.
+
+\intertitulo{O que você vai aprender a decidir}
+Use oito princípios para justificar o que mostrar, quais dados pedir e como corrigir um engano. Como no \hyperref[cap:introducao-ao-ui-ux]{\textcolor{Azul}{capítulo 1}}, diferencie a ação de seu resultado.
+
+\fonteDois{\fonteEstudo{https://developer.apple.com/design/human-interface-guidelines/design-principles}{Apple HIG · Design principles · Purpose}\quad / \quad \fonteEstudo{https://developer.apple.com/design/human-interface-guidelines/maps}{Maps · Best practices}\par Ilustração esquemática de um lugar fictício, sem escala geográfica.}
+
+\paginaDois{principios}{REFERÊNCIA\quad / \quad HUMAN INTERFACE GUIDELINES}{Oito perguntas para uma tela}
+\abertura{Os nomes em inglês vêm da Apple. As traduções e as perguntas abaixo são uma forma de aplicar cada princípio ao encontro na estação.}
+
+\vspace{3mm}
+\principioDois{Purpose}{Propósito}{Que informação permite que duas pessoas se encontrem sem telefonar uma para a outra?}{68}{01:08}
+\principioDois{Agency}{Autonomia}{Se eu tocar na saída errada, como recupero a escolha anterior?}{112}{01:52}
+\principioDois{Responsibility}{Responsabilidade}{Quais dados são indispensáveis para preparar o convite? De quem são esses dados?}{218}{03:38}
+\principioDois{Familiarity}{Familiaridade}{Como reconheço o ponto escolhido e o controle que permite alterá-lo?}{364}{06:04}
+\principioDois{Flexibility}{Flexibilidade}{Consigo conferir a saída com texto maior, sem o mapa ou usando um teclado?}{532}{08:52}
+\principioDois{Simplicity}{Simplicidade}{O que posso tirar sem obrigar o grupo a adivinhar onde esperar?}{673}{11:13}
+\principioDois{Craft}{Cuidado na execução}{O marcador, o texto e a prévia continuam de acordo depois de desfazer uma edição?}{822}{13:42}
+\principioDois{Delight}{Encanto}{Que detalhe traria tranquilidade a quem está atrasado em uma estação cheia?}{947}{15:47}
+
+\intertitulo{Quando dois princípios parecem competir}
+Retirar uma linha pode deixar o cartão mais compacto e dificultar seu uso por telefone. Volte ao propósito. Se o nome da praça resolve uma dúvida real, preserve-o e procure outro elemento que possa sair. Os princípios ajudam a explicar essa escolha.
+
+\fonteDois{\fonteEstudo{https://developer.apple.com/videos/play/wwdc2026/250/}{Apple · WWDC26 · Principles of great design}\quad Os tempos à direita abrem cada trecho da sessão. Para estudar sem conexão, responda às perguntas antes de avançar.}
+
+\paginaDois{controle}{AUTONOMIA E RESPONSABILIDADE\quad / \quad AGENCY E RESPONSIBILITY}{Quem controla a mudança?}
+\abertura{Você escolheu a Saída Sul por engano. A versão anterior dizia Saída Norte. Como voltar ao combinado sem refazer o convite?}
+
+\comparacao{fig:02-escolha}
+  {A mesma prévia local, antes de qualquer envio. Em B, há uma ação para recuperar o ponto anterior.}
+  {\variante{\reverPonto{0}}{Uma única ação visível}{Para corrigir, a pessoa precisa descobrir se há outro caminho de volta.}}
+  {\variante{\reverPonto{1}}{Uma correção ao alcance}{Desfazer restaura a Saída Norte e a Praça do Relógio. A hora continua igual.}}
+
+\intertitulo{Autonomia começa antes da confirmação}
+A Apple recomenda facilitar a recuperação de erros. No exemplo, \textbf{Concluir} fecha a revisão local. Se o grupo interpretar esse verbo como envio, teste um rótulo mais preciso, como \textbf{Ver convite}.
+
+\intertitulo{Um lugar escolhido exige acesso ao GPS?}
+A estação, a saída, a referência e a hora já estão no roteiro. Pedir a localização atual poderia sugerir que o grupo receberá a posição de quem cria o convite.
+
+A posição atual ganha uma finalidade ao calcular uma rota a partir de onde a pessoa está. Explique o uso nesse momento e ofereça a opção de digitar a origem.
+
+
+\textbf{O limite de desfazer.} É possível voltar à saída anterior no rascunho. Uma cópia já entregue por outro serviço continuaria com os dados antigos.
+
+\fonteDois{\fonteEstudo{https://developer.apple.com/design/human-interface-guidelines/undo-and-redo}{Apple HIG · Undo and redo}\quad / \quad \fonteEstudo{https://developer.apple.com/design/human-interface-guidelines/privacy}{Privacy · Requesting permission}}
+
+\paginaDois{marca}{FAMILIARIDADE\quad / \quad FAMILIARITY}{O que identifica o Dérive?}
+\abertura{Procure a saída em cada cartão. Depois observe o que reconheceu como marca. O tamanho das letras orientou a sua primeira leitura?}
+
+\comparacao{fig:02-marca}
+  {Mesmo conteúdo, posições e cores. O nome do app e o da saída trocam de tamanho.}
+  {\variante{\marcaPonto{19}{12}}{A marca ganha destaque}{O primeiro nome em destaque identifica quem produziu o cartão.}}
+  {\variante{\marcaPonto{12}{19}}{A saída ganha destaque}{A informação que diferencia as duas entradas recebe mais espaço.}}
+
+\intertitulo{Aproveite o que a pessoa já conhece}
+Na figura~\ref{fig:02-mapa}, o marcador representa o lugar combinado. Se o mesmo símbolo passasse a indicar a posição atual, seria preciso reaprender seu significado durante a edição.
+
+A familiaridade vem também da consistência interna. Use \textbf{Saída Norte} na seleção, na prévia e no convite. Alternar entre “Norte”, “Acesso 1” e “Portão azul” exigiria saber que são o mesmo lugar.
+
+\intertitulo{Preserve uma voz própria}
+No Dérive, o azul destaca a ação. O tom do convite também expressa a identidade do produto. Experimente ler em voz alta “Nos vemos às 17h30 na Saída Norte, junto à Praça do Relógio”.
+
+
+\textbf{Quando a prioridade muda.} Em uma página de apresentação, reconhecer o produto pode ser a primeira tarefa. Na estação, a saída merece atenção inicial. Peça a alguém que localize a saída e identifique o aplicativo.
+
+\fonteDois{\fonteEstudo{https://developer.apple.com/design/human-interface-guidelines/branding}{Apple HIG · Branding · Voz, cor e prioridade do conteúdo}\quad Escolha visual do Dérive.}
+
+\paginaDois{adaptacao}{FLEXIBILIDADE E SIMPLICIDADE\quad / \quad FLEXIBILITY E SIMPLICITY}{Quando usar outra linha?}
+\abertura{Na estação há uma Praça do Relógio e uma Praça das Artes. Com o texto ampliado, confira se ainda dá para escolher a praça certa.}
+
+\comparacao{fig:02-texto}
+  {Mesma largura e mesmo corpo de letra. O segundo cartão permite que o conteúdo ocupe outra linha.}
+  {\variante{\textoPonto{0}}{Altura limitada}{A palavra que distingue as praças fica escondida depois das reticências.}}
+  {\variante{\textoPonto{1}}{Altura adaptável}{A referência completa cabe quando o cartão cresce na vertical.}}
+
+\intertitulo{O que precisa permanecer visível?}
+Em B, a linha extra preserva uma palavra decisiva. Uma interface simples mantém por perto os elementos necessários para agir. O custo dessa linha pode ser menor do que o de abrir outra tela para descobrir o nome da praça.
+
+\intertitulo{Como adaptar a composição}
+No iPhone e no iPad, o \emph{Dynamic Type} permite ampliar as letras. Teste a largura disponível. Agrupe a saída e a referência, deixe o cartão crescer e aproxime a hora do local. Se faltar altura, permita rolagem até a ação.
+
+\textbf{Decisão do Dérive.} Se o mapa precisar ceder espaço, preserve o nome completo do lugar. Mantenha uma forma de consultar o desenho para quem depende dele.
+
+
+\textbf{Faça o teste inverso.} Troque o nome da praça por “Coreto”. Uma linha pode voltar a funcionar. Escolha a altura de acordo com o conteúdo disponível, inclusive em outras línguas.
+
+\fonteDois{\fonteEstudo{https://developer.apple.com/design/human-interface-guidelines/layout}{Apple HIG · Layout · Adaptação ao tamanho do texto}\quad Figuras didáticas em escala editorial.}
+
+\paginaDois{entrada}{HARDWARE E SOFTWARE\quad / \quad ENTRADA E RESPOSTA}{Como o sistema responde?}
+\abertura{A Saída Norte ainda está marcada. Observe o instante anterior à mudança para a Sul. Qual sinal indica a seleção atual e qual indica a próxima ação?}
+
+\comparacao{fig:02-entrada}
+  {A marca de verificação indica a seleção. O círculo de toque e o contorno de foco são anotações didáticas.}
+  {\variante{\controlePonto{0}}{Toque na linha}{O círculo indica onde a pessoa pretende tocar. A linha inteira aceita a ação.}}
+  {\variante{\controlePonto{1}}{Foco do teclado}{O contorno indica qual botão receberá a ação. O ponto combinado ainda é o Norte.}}
+
+\intertitulo{Entrada, mudança e resposta}
+No iPhone, a pessoa toca na linha Sul. No exemplo web, Tab percorre os botões e Enter ou espaço ativa a escolha. Esses comandos descrevem o protótipo. As convenções variam conforme a plataforma e o tipo de controle.
+
+\textbf{Depois da ativação,} a marca passa para Sul. O texto muda para Jardim do Lago e o mapa indica o novo ponto. Se houver suporte tátil, um pulso breve pode reforçar a troca. A pessoa precisa conseguir reconhecer a mudança com a vibração desligada.
+
+\intertitulo{Quando um gesto ajuda}
+Arrastar um marcador pode ser conveniente. Se for o único meio de escolher a saída, quem não consegue fazer o movimento perde acesso à tarefa. Mantenha uma alternativa direta, como a lista de saídas.
+
+\fonteDois{\fonteEstudo{https://developer.apple.com/design/human-interface-guidelines/gestures}{Apple HIG · Gestures}\quad / \quad
+\fonteEstudo{https://developer.apple.com/design/human-interface-guidelines/keyboards}{Keyboards}\quad / \quad
+\fonteEstudo{https://developer.apple.com/design/human-interface-guidelines/playing-haptics}{Playing haptics}\par A resposta tátil é uma proposta para um aplicativo nativo.}
+
+\paginaDois{cuidado}{CUIDADO NA EXECUÇÃO E ENCANTO\quad / \quad CRAFT E DELIGHT}{O detalhe que muda o destino}
+\abertura{O grupo acabou de trocar a saída. Confira se alguém que segue o marcador vai esperar no mesmo lugar que alguém que lê o texto.}
+
+\comparacao{fig:02-erro}
+  {Mesma troca para a Saída Sul. Só varia a posição final do marcador.}
+  {\variante{\cartaoEncontro{1}{Saída Sul · Jardim do Lago}}{Uma informação ficou antiga}{A legenda diz Sul. O marcador continua apontando para o lado Norte.}}
+  {\variante{\cartaoEncontro{0}{Saída Sul · Jardim do Lago}}{Mapa e texto de acordo}{Quem usa o mapa e quem lê a referência recebem a mesma orientação.}}
+
+\intertitulo{Cuidado na execução}
+Uma captura da tela inicial pode esconder o defeito de A. Para encontrá-lo, percorra a troca de saída e depois desfaça a mudança. Confira o marcador, a referência e o convite em cada passo. Inclua no teste um retorno à etapa de edição.
+
+\intertitulo{Que sensação vale criar?}
+Para alguém atrasado, o alívio de conferir o lugar em um instante pode valer mais que uma comemoração. No Dérive, a proposta é mostrar a escolha imediatamente e manter a correção disponível. O efeito emocional precisa ser investigado com pessoas.
+
+Se o marcador receber uma breve animação, o texto deve acompanhar a escolha sem esperar pelo fim do efeito. Repita o percurso com movimento reduzido. O resultado ainda deve ser compreensível quando a mudança for instantânea.
+
+\fonteDois{\fonteEstudo{https://developer.apple.com/design/human-interface-guidelines/motion}{Apple HIG · Motion · Movimento opcional}\quad / \quad \fonteEstudo{https://developer.apple.com/videos/play/wwdc2026/250/?time=947}{WWDC26 · Delight}}
+
+\paginaDois{exemplo}{EXEMPLO RESOLVIDO\quad / \quad DÉRIVE}{Uma escolha em três lugares}
+\abertura{Como impedir a contradição da figura~\ref{fig:02-erro}? Guarde qual saída foi escolhida e consulte os dados dela sempre que desenhar o mapa, o resumo e o convite.}
+
+\vspace{4mm}
+\sequenciaPonto
+
+\intertitulo{Monte duas fichas}
+Na primeira, escreva \textbf{Norte}, Praça do Relógio e marcador acima da estação. Na segunda, escreva \textbf{Sul}, Jardim do Lago e marcador abaixo da estação. A hora, 17h30, pertence ao encontro e fica fora das fichas.
+
+\intertitulo{Percorra o exemplo}
+\textbf{01\quad Antes.} Coloque a ficha Norte sobre a mesa. Use seus dados para desenhar o marcador e escrever o convite. Se a pessoa pedir para desfazer, ainda não existe uma escolha anterior.
+
+\textbf{02\quad Troca.} Coloque a ficha Sul sobre a primeira. Leia apenas a ficha de cima. O texto, o ponto no desenho e a referência do convite mudam juntos. Nenhuma mensagem foi enviada.
+
+\textbf{03\quad Desfazer.} Retire a última ficha. A escolha Norte reaparece com a praça correta. O horário não mudou. Se a pessoa tocar de novo em Norte, preserve o histórico sem criar uma correção desnecessária.
+
+\intertitulo{Do papel para o código}
+No laboratório, uma lista registra as escolhas. A função \texttt{renderizar} lê a última e atualiza as três representações. Para conhecer o princípio, basta reproduzir o exercício com as duas fichas. Para examinar a implementação, abra o arquivo HTML em um editor de texto.
+
+\fonteDois{\textbf{Limite do exemplo}\quad O histórico vale enquanto a página está aberta. O caso de um convite já entregue exigiria outra decisão de produto.}
+
+\paginaDois{revisao}{REVISÃO\quad / \quad CAPÍTULO 2}{Como defender a sua escolha}
+\abertura{Abra \texttt{laboratorio/02-encontro.html} em um navegador ou use as fichas da página anterior. Antes de testar, anote o que deve mudar e o que precisa continuar igual.}
+
+\intertitulo{01\quad Prepare o convite}
+Troque a saída para Sul. Confira o nome, a referência e o horário. Abra a prévia, volte à edição e desfaça a troca. Aponte os sinais que permitem saber que o rascunho continua privado.
+
+\intertitulo{02\quad Retire uma pista}
+Oculte o mapa. Peça a alguém que explique onde encontrar o grupo. Em seguida, use o teclado e amplie o texto. Registre a primeira dificuldade observada e uma maneira de resolvê-la sem mudar a tarefa.
+
+\intertitulo{03\quad Justifique uma decisão}
+Para treinar, complete a frase abaixo com o nome de um princípio e uma condição que poderia mudar sua escolha.
+
+\begin{center}
+\begin{minipage}{151mm}
+{\bfseries\color{Azul}\tipo{16}{21}Mantive o nome da praça porque\ldots\par
+Eu reveria essa escolha se\ldots\par}
+\end{minipage}
+\end{center}
+
+\textbf{Uma resposta possível.} Mantive o nome porque o grupo precisa reconhecer o lugar mesmo com o mapa oculto. Isso aplica flexibilidade. Se a praça mudar de nome sem atualização das placas, verificarei qual referência as pessoas realmente encontram na estação.
+
+\intertitulo{04\quad Transfira para outro cenário}
+Em um aeroporto, o portão pode mudar depois que o convite sai do aplicativo. Quais dados precisam de horário de atualização? Qual é a fonte mais confiável para conferi-los? O que uma pessoa ainda consegue corrigir depois de enviar uma cópia?
+
+\fonteDois{\fonteEstudo{\urlProjeto/tree/main/volume-3}{Volume III · Quatro atividades e gabaritos do capítulo 2}\quad / \quad
+\fonteEstudo{\urlProjeto/tree/main/laboratorio}{Laboratório do encontro}\par
+\hyperref[cap:curvas-arredondamentos-e-concentricidade]{\textcolor{Azul}{Leitura complementar · Capítulo 14 · Como o cartão se adapta ao texto}}}
+\voltarAoPlano
+\endgroup
