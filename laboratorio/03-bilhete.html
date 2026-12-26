@@ -1,0 +1,291 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>O bilhete de Serra Azul · Laboratório 3 · Formação em UI/UX</title>
+<style>
+:root {
+  font:100%/1.5 system-ui,sans-serif;
+  --tinta:#101b31; --azul:#1946bd; --verde:#135d59; --fraco:#40516b;
+  --gelo:#eff4fc; --linha:#c7d3e2;
+  color:var(--tinta); color-scheme:light; background:white
+}
+* { box-sizing:border-box }
+[hidden] { display:none !important }
+body { margin:0 auto; padding:0 5%; max-width:74rem; overflow-wrap:anywhere }
+p,h1,h2,h3,dl,dd,fieldset { margin:0 }
+p,footer,dt { color:var(--fraco) }
+header,.linha,.escolhas,.valores,.dados,.topo {
+  display:flex; align-items:center; flex-wrap:wrap; gap:.6rem 1rem
+}
+header,.linha,.dados,.topo { justify-content:space-between }
+header { padding:1.15rem 0; color:var(--azul); border-bottom:1px solid var(--linha) }
+h1,h2,h3 { letter-spacing:-.035em; line-height:1.12 }
+h1 { font-size:clamp(2rem,4.7vw,3.2rem); margin:2rem 0 .65rem }
+h2 { font-size:1.42rem; margin-bottom:.65rem }
+h3 { font-size:1.6rem }
+.intro { font-size:1.12rem; max-width:62ch }
+.dupla { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.12fr); align-items:center;
+  gap:2rem 5%; margin:2rem 0 }
+fieldset { border:0; padding:0; min-width:0 }
+legend { padding:0; font-weight:700; margin-bottom:.55rem }
+label,button { cursor:pointer; min-height:44px; max-width:100% }
+label { display:flex; align-items:center; gap:.55rem }
+input { width:1.18rem; height:1.18rem; margin:0; flex:none; accent-color:var(--azul) }
+button { font:inherit; font-weight:650; padding:.65rem 1.1rem; border-radius:2rem;
+  color:var(--azul); background:white; border:1px solid currentColor; white-space:normal; overflow-wrap:anywhere }
+button:hover { text-decoration:underline; text-underline-offset:.18em }
+:focus-visible { outline:3px solid var(--tinta); outline-offset:4px }
+.escolhas { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.5rem }
+.escolhas label { border:1px solid #8492a8; border-radius:.9rem; padding:.64rem .8rem }
+.escolhas label:has(:checked) { border-color:var(--azul); background:var(--gelo); font-weight:650 }
+.escolhas label:focus-within { outline:2px solid var(--azul); outline-offset:2px }
+#pista { min-height:5.1em; margin:.9rem 0 .4rem }
+#cenario { display:grid; align-items:center; justify-items:center; position:relative; isolation:isolate;
+  border-radius:1.6rem; padding:clamp(1rem,4vw,3.2rem) 6%; min-height:24rem; background:var(--gelo) }
+#serra { position:absolute; z-index:-1; inset:0; width:100%; height:100%; border-radius:inherit }
+#cartao { padding:1.35rem; background:white; width:min(100%,24rem); min-width:0; border-radius:1.2rem }
+#cartao time { font-size:1.22rem; font-weight:700; font-variant-numeric:tabular-nums }
+#cartao h3 { display:flex; gap:.5rem; flex-wrap:wrap; align-items:center }
+#trem { width:1.65rem; height:1.8rem; color:var(--verde); flex:none }
+.dados { margin:1.15rem 0; padding-top:1.1rem; border-top:1px solid var(--linha) }
+.dados div { flex:1 1 6rem; text-align:center }
+.dados dd { font-size:1.9rem; font-weight:700; line-height:1.2; margin-top:.18rem }
+#abrir { width:100%; background:var(--azul); color:white; border:2px solid transparent }
+#comprovante { border-top:2px dashed var(--fraco); padding-top:1rem; margin-top:1rem }
+#comprovante p { margin-top:.4rem }
+#cartao[data-estilo=papel] { background:#fff2d9; border:1px solid #ac7840; box-shadow:0 4px 0 #1320432b }
+[data-estilo=papel] .dados { border-top:2px dashed #876e46 }
+[data-estilo=papel] .dados::before, [data-estilo=papel] .dados::after {
+  content:""; width:.65rem; height:1.3rem; background:var(--gelo);
+  position:absolute; top:-.72rem; border-radius:0 2rem 2rem 0
+}
+[data-estilo=papel] .dados { position:relative }
+[data-estilo=papel] .dados::before { left:calc(-1.35rem - 1px) }
+[data-estilo=papel] .dados::after { right:calc(-1.35rem - 1px); transform:rotate(180deg) }
+[data-estilo=minimo] #trem, [data-estilo=bruto] #trem { display:none }
+[data-estilo=minimo] .dados { border:0 }
+[data-estilo=minimo] #abrir { background:var(--verde) }
+#cartao[data-estilo=bruto] { border-radius:0; font-family:ui-monospace,monospace; border-block:3px solid }
+[data-estilo=bruto] h3 { text-transform:uppercase }
+[data-estilo=bruto] .dados { display:block; border-block:2px solid; padding:.75rem 0 }
+[data-estilo=bruto] .dados div { display:flex; justify-content:space-between; flex-wrap:wrap; gap:.25rem }
+[data-estilo=bruto] dd { font-size:1rem }
+[data-estilo=bruto] #abrir { background:white; color:#143cc2; text-align:left; padding-left:0; text-decoration:underline }
+#cartao[data-estilo=relevo] { background:var(--gelo) }
+[data-estilo=relevo] #abrir { background:var(--gelo); color:var(--tinta); border-color:#52617c;
+  box-shadow:-7px -7px 12px white, 7px 7px 12px #a8b5ca }
+[data-estilo=relevo] #abrir:active { box-shadow:inset 3px 3px 6px #a8b5ca }
+@supports (backdrop-filter:blur(1px)) {
+  @media (prefers-reduced-transparency:no-preference) {
+    #cartao[data-estilo=vidro]:not(.solido) {
+      background:rgb(255 255 255 / .87); border:1px solid white; backdrop-filter:blur(12px)
+    }
+  }
+}
+#medicao { border-top:1px solid var(--linha); padding-top:1.8rem; align-items:start }
+#medicao fieldset { margin-top:1rem }
+.amostra { text-align:center; border:1px solid var(--linha); border-radius:1.3rem; padding:1.8rem 1rem }
+#tinta { display:block; margin:auto; max-width:18rem; border-radius:2rem; padding:.8rem 1rem;
+  font-size:1rem; font-weight:600; color:white }
+#resultado { margin-top:1rem; display:block; font-variant-numeric:tabular-nums }
+#resultado strong { font-size:1.45rem; display:block; margin-bottom:.35rem }
+footer { padding:1rem 0 2rem; border-top:1px solid var(--linha); font-size:.94rem }
+footer p { max-width:82ch }
+@media (prefers-reduced-motion:no-preference) {
+  #comprovante:not([hidden]) { animation:abrir .18s ease-out }
+  @keyframes abrir { from { transform:translateY(-.4rem) } to { transform:translateY(0) } }
+}
+@media (max-width:50rem) {
+  .dupla { grid-template-columns:minmax(0,1fr); gap:1rem }
+  #pista { min-height:0 }
+  #cenario { min-height:0; padding:1.8rem 5% }
+}
+@media (max-width:24rem) {
+  .escolhas { grid-template-columns:minmax(0,1fr) }
+  #cartao { padding:1rem }
+  [data-estilo=papel] .dados::before { left:calc(-1rem - 1px) }
+  [data-estilo=papel] .dados::after { right:calc(-1rem - 1px) }
+}
+@media (forced-colors:active) {
+  #serra { display:none }
+  #cartao,#abrir { border:2px solid ButtonText }
+  /* A amostra é apenas uma ilustração. O resultado em texto respeita o tema. */
+  #fundo { forced-color-adjust:none }
+}
+</style>
+</head>
+<body>
+<header><strong>Formação em UI/UX</strong><span>Laboratório 3 · Dérive</span></header>
+<main>
+  <h1>O bilhete de Serra Azul</h1>
+  <p class="intro">Localize a plataforma e abra o bilhete. Mude o estilo e repita a tarefa. O que ajuda a distinguir o local de embarque do número do assento?</p>
+  <noscript>
+    <h2>Teste em papel</h2>
+    <p>Desenhe o trem das 08h10 para Serra Azul, plataforma 4 e assento 12. Desenhe um botão “Abrir bilhete”. Adicione o picote de papel em uma cópia. Compare as duas e explique que ação o picote sugere.</p>
+    <p>Na página 30 do Volume I, compare texto branco em #999999 e #666666. Os contrastes são aproximadamente 2,85 e 5,74 para 1. Qual atende a 4,5 para 1?</p>
+  </noscript>
+  <form id="laboratorio" hidden>
+    <div class="dupla">
+      <div>
+        <fieldset>
+          <legend>1 · Escolha uma linguagem</legend>
+          <div class="escolhas">
+            <label><input type="radio" name="estilo" value="papel" checked>Papel</label>
+            <label><input type="radio" name="estilo" value="plano">Plano</label>
+            <label><input type="radio" name="estilo" value="minimo">Minimalismo</label>
+            <label><input type="radio" name="estilo" value="bruto">Brutalismo</label>
+            <label><input type="radio" name="estilo" value="relevo">Neumorfismo</label>
+            <label><input type="radio" name="estilo" value="vidro">Vidro fosco</label>
+          </div>
+        </fieldset>
+        <p id="pista" aria-live="polite"></p>
+        <label id="opcao" hidden><input type="checkbox" id="opaco">Usar base opaca</label>
+        <p id="estado" hidden></p>
+      </div>
+      <div id="cenario">
+        <svg id="serra" hidden aria-hidden="true" viewBox="0 0 540 430" preserveAspectRatio="xMidYMid slice">
+          <rect width="540" height="430" fill="#acdbf3"/>
+          <circle cx="410" cy="80" r="53" fill="#ffcd70"/>
+          <path d="M33 65h154m-91-13h56m215 60h118" fill="none" stroke="white" stroke-width="12" stroke-linecap="round"/>
+          <path d="M0 107 57 164 145 68 224 153 302 118 540 296V430H0Z" fill="#7fa7db"/>
+          <path d="M85 133 145 68 200 127 162 111 144 121 125 108Z" fill="#f6fcff"/>
+          <path d="M0 179 162 254 314 187 396 209 540 138V430H0Z" fill="#3e8b8a"/>
+          <path d="M0 231Q245 338 540 254V430H0Z" fill="#135d59"/>
+          <path d="M-6 295 14 211 35 295H22L47 188 72 295ZM466 311 482 231 497 311H481L517 172 552 311Z" fill="#0c3941"/>
+          <path d="M-9 417C132 329 384 403 553 290" stroke="#d2eee4" stroke-width="10" fill="none"/>
+          <path d="M-9 417C132 329 384 403 553 290" stroke="#135d59" stroke-width="3" fill="none"/>
+        </svg>
+        <article id="cartao" aria-labelledby="destino" data-estilo="papel">
+          <div class="topo">
+            <h3 id="destino">
+              <svg id="trem" viewBox="0 0 36 40" aria-hidden="true">
+                <rect x="2" y="1" width="32" height="30" rx="6" fill="currentColor"/>
+                <path d="M6 7h10v11H6zm14 0h10v11H20z" fill="white"/>
+                <circle cx="9" cy="24" r="2.4" fill="white"/><circle cx="27" cy="24" r="2.4" fill="white"/>
+                <path d="M12 30 5 39M24 30 31 39M9 35H27" stroke="currentColor" stroke-width="3"/>
+              </svg>
+              Serra Azul
+            </h3>
+            <time datetime="08:10">08h10</time>
+          </div>
+          <dl class="dados">
+            <div><dt>Plataforma</dt><dd>4</dd></div>
+            <div><dt>Assento</dt><dd>12</dd></div>
+          </dl>
+          <button type="button" id="abrir" aria-expanded="false" aria-controls="comprovante">Abrir bilhete</button>
+          <div id="comprovante" hidden>
+            <strong>Bilhete de treino · SA 0412</strong>
+            <p>Serra Azul às 08h10. Embarque na plataforma 4. Ocupe o assento 12.</p>
+            <p>Exemplo fictício, sem validade para embarque.</p>
+          </div>
+        </article>
+      </div>
+    </div>
+    <section id="medicao" class="dupla" aria-labelledby="titulo">
+      <div>
+        <h2 id="titulo">2 · Meça o contraste</h2>
+        <p>Este recorte usa cores uniformes e texto branco. Ele é independente da passagem acima. A amostra reproduz inclusive o caso com pouco contraste da página 30.</p>
+        <fieldset>
+          <legend>Cor do fundo</legend>
+          <div class="valores">
+            <label><input type="radio" name="base" value="255" checked>Branco</label>
+            <label><input type="radio" name="base" value="85">Cinza #555555</label>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend>Opacidade da camada preta</legend>
+          <div class="valores">
+            <label><input type="radio" name="alfa" value="40" checked>40%</label>
+            <label><input type="radio" name="alfa" value="60">60%</label>
+          </div>
+        </fieldset>
+      </div>
+      <div>
+        <div id="fundo" class="amostra" aria-hidden="true">
+          <span id="tinta">Abrir bilhete</span>
+        </div>
+        <output id="resultado" aria-live="polite" aria-atomic="true"></output>
+      </div>
+    </section>
+    <div class="linha"><button id="restaurar" type="button">Restaurar valores</button><p id="aviso" role="status"></p></div>
+  </form>
+</main>
+<footer>
+  <p>Simulação offline com HTML e CSS. O vidro fosco é um exercício de composição. Para estudar o Liquid Glass da Apple e a posição dos controles no visionOS, veja as páginas 28 a 31 do Volume I.</p>
+</footer>
+<script>
+const porId = id => document.getElementById(id);
+const form = porId('laboratorio');
+const cartao = porId('cartao');
+const abrir = porId('abrir');
+const opaco = porId('opaco');
+const preferencia = matchMedia('(prefers-reduced-transparency: no-preference)');
+const pistas = {
+  papel: 'Esqueumorfismo. Os recortes e o picote lembram um bilhete de papel. Tente prever o que aconteceria ao puxar o canhoto.',
+  plano: 'Flat design. A linha separa as informações sem sugerir volume. Compare com o papel e localize o que continua igual.',
+  minimo: 'Minimalismo. O ícone e a linha saíram. Os nomes dos campos continuam. Qual seria o custo de retirar mais uma palavra?',
+  bruto: 'Brutalismo web. O texto sublinhado lembra um link. O comando abre um detalhe aqui mesmo. Ele ainda é um botão.',
+  relevo: 'Neumorfismo. As sombras sugerem relevo. O contorno ajuda a reconhecer a área de toque mesmo sem as sombras.',
+  vidro: 'Glassmorphism. Observe o relevo da serra sob os dados e compare com a base opaca. O efeito disponível depende do navegador.'
+};
+function mostrarEstilo() {
+  const estilo = form.elements.estilo.value;
+  const vidro = estilo === 'vidro';
+  cartao.dataset.estilo = estilo;
+  porId('pista').textContent = pistas[estilo];
+  porId('opcao').hidden = porId('estado').hidden = !vidro;
+  // O SVG usa um atributo de apresentação próprio. Controle a visibilidade explicitamente.
+  porId('serra').toggleAttribute('hidden', !vidro);
+  cartao.classList.toggle('solido', opaco.checked);
+  const filtro = getComputedStyle(cartao).backdropFilter;
+  porId('estado').textContent = filtro && filtro !== 'none'
+    ? 'Desfoque ativo atrás do cartão.'
+    : 'Base opaca ativa por escolha, preferência do sistema ou compatibilidade.';
+}
+function mostrarBilhete(aberto) {
+  porId('comprovante').hidden = !aberto;
+  abrir.setAttribute('aria-expanded', String(aberto));
+  abrir.textContent = aberto ? 'Fechar bilhete' : 'Abrir bilhete';
+}
+function calcular() {
+  // Composição sobre cinzas uniformes em sRGB codificado. WCAG 2.2, 1.4.3.
+  const fundo = Number(form.elements.base.value);
+  const porcentagem = Number(form.elements.alfa.value);
+  const canal = fundo * (100 - porcentagem) / 100;
+  const c = canal / 255;
+  const luz = c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
+  const razao = 1.05 / (luz + 0.05);
+  const cor = '#' + canal.toString(16).padStart(2, '0').repeat(3);
+  porId('fundo').style.backgroundColor = 'rgb(' + [fundo,fundo,fundo].join(',') + ')';
+  porId('tinta').style.backgroundColor = cor;
+  const numero = document.createElement('strong');
+  numero.textContent = razao.toFixed(2).replace('.', ',') + ' para 1';
+  const parecer = razao >= 4.5 ? 'Atinge' : 'Fica abaixo de';
+  porId('resultado').replaceChildren(numero, 'Branco sobre ' + cor + '. ' + parecer +
+    ' 4,5 para 1, o limite AA para texto comum na web.');
+}
+abrir.addEventListener('click', () => mostrarBilhete(porId('comprovante').hidden));
+form.addEventListener('change', evento => {
+  porId('aviso').textContent = '';
+  if (evento.target.name === 'estilo' || evento.target === opaco) mostrarEstilo();
+  else calcular();
+});
+preferencia.addEventListener('change', mostrarEstilo);
+function restaurar() {
+  form.reset();
+  mostrarBilhete(false);
+  mostrarEstilo();
+  calcular();
+}
+porId('restaurar').addEventListener('click', () => {
+  restaurar();
+  form.elements.estilo[0].focus();
+  porId('aviso').textContent = 'Valores iniciais restaurados.';
+});
+form.hidden = false;
+restaurar();
+</script>
+</body>
+</html>
