@@ -1,5 +1,30 @@
 # Laboratório interativo
 
-A primeira demonstração prevista acompanha o capítulo 14. O estudante poderá comparar curvas e variar o espaçamento entre formas aninhadas. Cada demonstração terá objetivo, parâmetros, exemplo de código, alternativa acessível e ligação com o material de estudo.
+## 14 · Quanto mede a faixa no canto?
 
-As próximas experiências abordarão movimento, Liquid Glass, rolagem, ponteiro, toque, 3D e avaliações de interfaces geradas com IA. A escolha da tecnologia e a implantação do site ficam para uma etapa posterior.
+Baixe [14-concentricidade.html](14-concentricidade.html) pelo botão de download do arquivo no GitHub ou abra a cópia da pasta clonada em um navegador. Tudo funciona localmente. O exercício acompanha as figuras 14.1 e 14.2 do [Volume I](../publicacao/Formacao_UI_UX_Volume_I.pdf) e a [atividade 02](../volume-3/exercicios/cap14-q02.md).
+
+1. Comece com o raio externo em 28 e o recuo em 12. Observe a faixa sem as guias. Ative **Mostrar centros e raios** e conte os pontos em cada figura.
+2. Altere o recuo para 20. Compare a largura da faixa reta com a medida na diagonal. Mantenha o recuo e reduza o raio externo até 20. O que aconteceu com o segundo arco?
+3. Use **Restaurar valores**. Agora teste a previsão da atividade 02. Tab percorre os controles. Use as setas nos seletores, espaço na caixa de seleção e Enter no botão.
+
+### Como o desenho funciona
+
+O raio externo R varia de 12 a 48 e o recuo uniforme d vai de 2 a 24, em unidades de desenho. Os dois painéis têm a mesma escala. A única diferença é a regra para calcular o raio interno.
+
+```js
+const raioA = R;
+const raioB = Math.max(0, R - d);
+```
+
+Em A, o deslocamento entre centros é d em cada direção e a faixa na diagonal mede d × √2. Em B, enquanto d for menor que R, a faixa mede d. Quando d alcança R, o arco interno desaparece. O vértice passa a ficar a d de cada lado. A distância sobre a diagonal é então R + (d − R) × √2. Veja a função `atualizar` no arquivo para acompanhar a conta.
+
+O exemplo usa arcos circulares com o mesmo recuo nos dois eixos. As curvas contínuas e os recuos desiguais são discutidos no capítulo. A demonstração não reproduz uma API nativa.
+
+### Alternativa no papel
+
+Em duas folhas quadriculadas, trace uma horizontal e uma vertical. Posicione o centro externo a 28 quadrículas de cada linha e desenhe o quarto de círculo. Recue as linhas em 12. Trace o arco interno com centro em (40, 40) e raio 28 na primeira folha, depois com centro em (28, 28) e raio 16 na segunda. Compare as interseções com a diagonal. Uma explicação textual permanece disponível no arquivo com JavaScript desligado.
+
+### Escopo
+
+O código original segue a licença [MIT](../LICENSES/MIT.txt). Este protótipo não exige servidor e não define a tecnologia do futuro site. Movimento, Liquid Glass, rolagem e outras experiências serão estudados nos respectivos capítulos.

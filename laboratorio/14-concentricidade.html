@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Concentricidade · Laboratório 14 · Formação em UI/UX</title>
+<style>
+:root {
+  color-scheme: light;
+  --tinta: #101b31;
+  --azul: #1247df;
+  --papel: #f2f6fd;
+  --secundaria: #404f6b;
+  --linha: #b7c7e2;
+  font: 100%/1.5 system-ui, sans-serif;
+  color: var(--tinta);
+  background: white;
+}
+* { box-sizing: border-box }
+[hidden] { display: none !important }
+body { margin: 0 auto; max-width: 66rem; padding: 0 5% 2rem; overflow-wrap: anywhere }
+header, .ajustes, .opcoes, .par, .medida { display: flex; gap: 1rem; flex-wrap: wrap }
+header, .opcoes, .medida { justify-content: space-between; align-items: center }
+header { padding: 1.2rem 0; border-bottom: 1px solid var(--linha); color: var(--azul); font-size: .94rem }
+h1, h2, p, figure { margin: 0 }
+h1 { font-size: clamp(2rem, 5vw, 3.5rem); letter-spacing: -.045em; line-height: 1.08; margin: 2rem 0 .75rem }
+h2 { font-size: 1.23rem; line-height: 1.3; letter-spacing: -.02em }
+p { max-width: 68ch; color: var(--secundaria); margin-top: .45rem }
+.entrada { font-size: 1.1rem }
+form { padding: 1.4rem 0 1rem }
+.ajustes { gap: .5rem 2rem }
+.ajuste, figure { flex: 1 1 18rem; min-width: 0 }
+label, button { cursor: pointer; font-weight: 600 }
+.medida { gap: .2rem .8rem }
+.valor { font-variant-numeric: tabular-nums; color: var(--azul); font-size: 1.16rem }
+input { accent-color: var(--azul); cursor: pointer; margin: 0 }
+input[type=range] { min-height: 44px; width: 100%; display: block }
+input[type=checkbox] { width: 1.25rem; height: 1.25rem; flex-shrink: 0 }
+.opcoes { gap: .5rem; margin-top: .4rem }
+.opcoes label { display: flex; align-items: center; gap: .65rem; min-height: 44px }
+button { background: var(--papel); color: var(--azul); border: 1px solid var(--azul); border-radius: 1.5rem;
+  padding: .55em 1.1em; min-height: 44px; max-width: 100%; font: inherit; font-weight: 600 }
+button:hover, button:active { color: white; background: var(--azul) }
+:focus-visible { outline: 3px solid var(--tinta); outline-offset: 3px }
+figure { padding: 1rem; border-radius: 1.2rem; background: var(--papel) }
+figure strong { margin-right: .45rem; color: var(--azul) }
+svg { display: block; width: 100%; max-height: 17rem; margin: 0 auto .75rem }
+.faixa { fill: var(--azul) }
+.centro { fill: var(--tinta); stroke: white; stroke-width: .6 }
+.raios { fill: none; stroke: var(--tinta); stroke-width: .55; stroke-dasharray: 1.25 1 }
+.guia { fill: none; stroke: white; stroke-width: .95 }
+.diagonal { fill: none; stroke: #607392; stroke-width: .4; stroke-dasharray: 1 1 }
+figcaption p { font-variant-numeric: tabular-nums; font-size: .96rem }
+section, aside { margin-top: 1.6rem }
+#conclusao { border-left: .24rem solid var(--azul); padding-left: 1rem }
+#conclusao p { color: var(--tinta) }
+footer { margin-top: 2rem; border-top: 1px solid var(--linha); padding-top: 1rem; color: var(--secundaria); font-size: .88rem }
+@media (forced-colors: active) {
+  .faixa { fill: Highlight }
+  .centro { fill: CanvasText; stroke: Canvas }
+  .raios, .diagonal { stroke: CanvasText }
+  .guia { stroke: Canvas }
+  .fundo { fill: Canvas }
+}
+</style>
+</head>
+<body>
+<header><b>Formação em UI/UX</b><span>Laboratório 14</span></header>
+<main>
+  <h1>Quanto mede a faixa no canto?</h1>
+  <p class="entrada">Compare o mesmo canto de um cartão do Dérive. Mude uma medida por vez e siga a faixa azul da lateral até a diagonal.</p>
+  <div id="experimento" hidden>
+    <form>
+      <div class="ajustes">
+        <div class="ajuste">
+          <label class="medida" for="raio">Raio externo (R) <span aria-hidden="true" class="valor" id="valorR"></span></label>
+          <input type="range" id="raio" min="12" max="48" value="28" step="1" aria-describedby="unidades">
+        </div>
+        <div class="ajuste">
+          <label class="medida" for="recuo">Recuo uniforme (d) <span aria-hidden="true" class="valor" id="valorD"></span></label>
+          <input type="range" id="recuo" min="2" max="24" value="12" step="1" aria-describedby="unidades">
+        </div>
+      </div>
+      <div class="opcoes">
+        <label><input type="checkbox" checked id="centros">Mostrar centros e raios</label>
+        <button type="button" id="restaurar">Restaurar valores</button>
+      </div>
+    </form>
+    <div class="par">
+      <figure>
+        <svg viewBox="0 0 107 84" aria-hidden="true" id="igual"></svg>
+        <figcaption><h2><strong>A</strong> Raio repetido</h2><p id="textoA"></p></figcaption>
+      </figure>
+      <figure>
+        <svg viewBox="0 0 107 84" aria-hidden="true" id="ajustado"></svg>
+        <figcaption><h2><strong>B</strong> Raio ajustado</h2><p id="textoB"></p></figcaption>
+      </figure>
+    </div>
+    <p id="unidades">Medidas em unidades de desenho. Os pontos marcam os centros dos arcos. A linha inclinada indica a diagonal de 45°.</p>
+    <section id="conclusao" role="status" aria-atomic="true">
+      <h2 id="conta"></h2><p id="resultado"></p>
+    </section>
+    <aside>
+      <h2>Faça uma previsão</h2>
+      <p>Restaure os valores. Se o recuo passar de 12 para 20, quanto vai sobrar de raio em B? Confira com as setas do teclado ou arraste o controle. Depois diminua o raio externo até o arco interno desaparecer.</p>
+    </aside>
+  </div>
+  <section id="papel">
+    <h2>Experimente no papel</h2>
+    <p>Desenhe um canto circular de raio 28 em papel quadriculado. Marque o centro a 28 unidades de cada lado. Recue 12 unidades no topo e à esquerda.</p>
+    <p>Em A, repita o raio 28. O centro interno fica a 40 unidades dos lados externos. A faixa passa de 12 na lateral para 16,97 na diagonal.</p>
+    <p>Em B, use raio 16. Os dois centros coincidem e a faixa mede 12 em todo o arco. Se o recuo aumentar para 20, o raio interno passa a 8.</p>
+  </section>
+</main>
+<footer>Volume I · Figuras 14.1 e 14.2. Modelo de arcos circulares com recuos iguais nos dois eixos. As medidas são fictícias.</footer>
+<script>
+"use strict";
+const porId = id => document.getElementById(id);
+const raio = porId("raio");
+const recuo = porId("recuo");
+const centros = porId("centros");
+const decimal = new Intl.NumberFormat("pt-BR", {maximumFractionDigits: 2});
+
+function contorno(inicio, r) {
+  const c = inicio + r;
+  const curva = r ? "A " + r + " " + r + " 0 0 1 " + c + " " + inicio : "";
+  return "M " + inicio + " 80" + " V " + c + " " + curva + " H 102 V 80 Z";
+}
+
+function marcar(inicio, r) {
+  const c = inicio + r;
+  const caminho = "M " + inicio + " " + c + " H " + c + " V " + inicio;
+  return '<path class="guia" d="' + caminho + '"/><path class="raios" d="' + caminho +
+    '"/><circle class="centro" cx="' + c + '" cy="' + c + '" r="1.05"/>';
+}
+
+function desenhar(alvo, R, d, r) {
+  const origem = 5;
+  const exterior = contorno(origem, R);
+  const interior = contorno(origem + d, r);
+  let guias = "";
+  if (centros.checked) {
+    guias = marcar(origem, R);
+    if (r > 0 && d + r !== R) guias += marcar(origem + d, r);
+  }
+  porId(alvo).innerHTML = '<path class="faixa" d="' + exterior + '"/>' +
+    '<path class="fundo" fill="white" d="' + interior + '"/>' +
+    '<path class="guia" d="M 3 3 L 80 80"/><path class="diagonal" d="M 3 3 L 80 80"/>' + guias;
+}
+
+function atualizar() {
+  const R = raio.valueAsNumber;
+  const d = recuo.valueAsNumber;
+  const r = Math.max(0, R - d);
+  const diagonalA = decimal.format(d * Math.SQRT2);
+  const diagonalB = decimal.format(r ? d : R + (d - R) * Math.SQRT2);
+  porId("valorR").textContent = R;
+  porId("valorD").textContent = d;
+  desenhar("igual", R, d, R);
+  desenhar("ajustado", R, d, r);
+  porId("textoA").textContent = "Raio interno " + R + " · Faixa na diagonal " + diagonalA;
+  porId("textoB").textContent = "Raio interno " + r + " · Faixa na diagonal " + diagonalB;
+  porId("conta").textContent = r ? "Raio interno em B = " + R + " − " + d + " = " + r :
+    "Em B, o canto interno virou um vértice";
+  const resumo = "Em A, os centros se afastam " + d + " em cada eixo. A faixa passa de " + d +
+    " na lateral para " + diagonalA + " na diagonal. ";
+  porId("resultado").textContent = resumo + (r ?
+    "Em B, os arcos têm o mesmo centro. A faixa mede " + d + " em toda a curva." :
+    "Em B, o recuo atingiu ou ultrapassou o raio externo. O raio interno fica em zero e a faixa mede " +
+    diagonalB + " na diagonal. Já não há dois arcos para comparar.");
+}
+
+document.querySelector("form").addEventListener("input", atualizar);
+porId("restaurar").addEventListener("click", () => {
+  document.querySelector("form").reset();
+  atualizar();
+});
+atualizar();
+porId("papel").hidden = true;
+porId("experimento").hidden = false;
+</script>
+</body>
+</html>
