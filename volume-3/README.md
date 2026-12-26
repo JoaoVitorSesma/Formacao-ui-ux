@@ -2,6 +2,15 @@
 
 Use o [Volume I](../publicacao/Formacao_UI_UX_Volume_I.pdf) como referência. Abra o enunciado, registre sua resposta e só então consulte o gabarito com o mesmo identificador. As medidas e os eventos dos exercícios são fictícios.
 
+## Capítulo 1 · Introdução ao UI/UX
+
+| Atividade | O que você vai praticar | Depois de resolver |
+|---|---|---|
+| [01 · Quem pode trocar a passagem?](exercicios/cap01-q01.md) | Distinguir UI, UX, CX e design de produto. | [Gabarito 01](gabaritos/cap01-q01.md) |
+| [02 · O que levou a pessoa a abrir o bilhete?](exercicios/cap01-q02.md) | Separar observações e hipóteses e planejar um teste. | [Gabarito 02](gabaritos/cap01-q02.md) |
+| [03 · Uma tentativa e três desfechos](exercicios/cap01-q03.md) | Comunicar sucesso, falha e resultado incerto. | [Gabarito 03](gabaritos/cap01-q03.md) |
+| [04 · A tela mais rápida](exercicios/cap01-q04.md) | Comparar acertos, tempo e percepção de facilidade. | [Gabarito 04](gabaritos/cap01-q04.md) |
+
 ## Capítulo 14 · Curvas, arredondamentos e concentricidade
 
 | Atividade | O que você vai praticar | Depois de resolver |

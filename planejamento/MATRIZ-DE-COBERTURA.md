@@ -29,6 +29,17 @@ Para cada subtema: URL, título da página, versão, data de consulta, capítulo
 - WCAG — https://www.w3.org/WAI/standards-guidelines/wcag/
 - Referências criativas: Awwwards, Codrops, sites de produtos Apple, GSAP Showcase, Three.js; fontes primárias de ferramentas e pesquisas sobre homogeneização da IA, incluindo estudos empíricos e análises publicadas pelos fabricantes. Verificar datas, escopo e metodologia.
 
+## Capítulo 1 · Introdução ao UI/UX
+
+Fontes consultadas em 26 de dezembro de 2026. O [registro de fontes](../referencias/fontes.csv) indica o trecho usado. Os termos UI e UX recebem definições didáticas a partir do exemplo. A descrição do trabalho de produto ilustra uma prática profissional. O Dérive e os resultados numéricos do exercício são fictícios.
+
+| Subtema | Base de estudo | Limite da interpretação |
+|---|---|---|
+| UI, UX, CX e Product Design | Apple HIG, Buttons e Feedback. Performance.gov e GitLab Handbook | O escopo do serviço e as atribuições das equipes variam entre organizações. |
+| Design centrado no usuário | ISO 9241-210, resumo público. Apple WWDC17, sessão 818. GOV.UK Service Manual | O roteiro de teste é uma proposta e não foi aplicado a participantes. |
+| Design de interação | Apple HIG, Feedback, Buttons e Writing | A sequência de estados e a preservação do rascunho são escolhas do exemplo. |
+| Estética, funcionalidade e usabilidade | ISO 9241-11, resumo público. W3C WAI. Apple HIG, Accessibility | O contraste e o agrupamento ajudam a distinguir estados. A compreensão depende de avaliação com pessoas. |
+
 ## Capítulo 14 · Curvas, arredondamentos e concentricidade
 
 Fontes conferidas em 25 e 26 de dezembro de 2026. O [registro](../referencias/fontes.csv) identifica seções, plataformas e datas por fonte. A revisão do capítulo é independente da verificação documental.

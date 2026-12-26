@@ -1,6 +1,182 @@
-% Capítulo 01: Introdução ao UI/UX
-% Estado: planejado. Consulte planejamento/SUMARIO.md.
-% Produzir a partir do modelo em templates/capitulo.tex.
+% Estado: revisão. Situações e dados fictícios para fins didáticos.
 \chapter{Introdução ao UI/UX}
 \label{cap:introducao-ao-ui-ux}
-\emph{Capítulo planejado. Conteúdo e referências ainda serão desenvolvidos e validados.}
+\begingroup
+\input{figuras/cap01.tex}
+\newcommand{\paginaUm}[3]{%
+  \clearpage\pdfbookmark[1]{#3}{intro-#1}%
+  \rotulo{#2}\par\vspace{2mm}\tituloPagina{#3}\vspace{3mm}}
+\newcommand{\rodapeUm}[1]{\vfill\nota{#1}}
+
+\abertura{Seu bilhete do museu vale para as 10h. Você está no ônibus e decide visitar o museu às 11h30. Antes de tocar no botão, o que espera que o Dérive altere?}
+
+\comparacao{fig:01-rotulo}
+  {Mesma visita, mesmo horário escolhido, mesma ação disponível. Só o texto do botão muda.}
+  {\variante{\editarVisita{Salvar}}{Salvar}{O verbo indica uma ação. O destino da mudança depende do contexto.}}
+  {\variante{\editarVisita{Salvar no roteiro}}{Salvar no roteiro}{O rótulo identifica qual registro o aplicativo vai atualizar.}}
+
+\intertitulo{O que mudou no roteiro e no bilhete?}
+Neste exemplo, o Dérive organiza a viagem. O museu emite o bilhete. Nas duas versões, quando o aplicativo confirmar a gravação, o roteiro mostrará 11h30. O bilhete continuará marcado para as 10h. Para remarcar a entrada, ainda será preciso falar com o museu.
+
+A Apple recomenda que o botão comunique sua finalidade. Escolhemos a versão B porque há dois registros possíveis. Em uma lista pessoal de compras, por exemplo, talvez baste escrever \textbf{Salvar}. A escolha depende da dúvida que existe naquela tarefa.
+
+\intertitulo{O que você vai aprender a avaliar}
+Ao terminar, você saberá descrever o que a interface oferece, prever a resposta do sistema e testar se a pessoa entendeu o resultado. Comece com uma folha de papel. Anote o horário do roteiro e o do bilhete antes e depois do toque.
+
+\rodapeUm{\fonteEstudo{https://developer.apple.com/design/human-interface-guidelines/buttons}{Apple · Human Interface Guidelines · Buttons · Content}\quad Exemplo fictício do Dérive.}
+
+\paginaUm{escopo}{FUNDAMENTOS\quad / \quad UI, UX, CX E PRODUTO}{Onde começa a experiência?}
+\abertura{Agora acompanhe a visita inteira. A pessoa chega à portaria às 11h30 com o bilhete original. Em que momento o desencontro poderia ter sido percebido?}
+
+\placaUm{fig:01-trajeto}{O Dérive controla a etapa central. O museu decide se aceita a entrada em outro horário.}{\trajetoVisita}
+
+\intertitulo{Interface do usuário · UI}
+A \emph{user interface} reúne informações e controles. Na figura~\ref{fig:01-rotulo}, inclui o campo de horário, o botão e o rótulo que um leitor de tela anuncia.
+
+\intertitulo{Experiência do usuário · UX}
+A \emph{user experience} inclui expectativas, percepções e reações ao uso. Alguém pode achar fácil salvar e ainda chegar inseguro à portaria. Para entender por quê, observe a tarefa e ouça o relato da pessoa.
+
+\intertitulo{Experiência do cliente · CX}
+A \emph{customer experience} abrange a relação com uma organização ao longo dos contatos. Para o museu, inclui compra, atendimento e entrada. Para o Dérive, inclui o uso do app e um eventual pedido de ajuda.
+
+\intertitulo{Design de produto · Product Design}
+A equipe decide que necessidade atender e o que é viável oferecer. O Dérive edita roteiros. Para remarcar ingressos, precisaria de autorização e confirmação do museu.
+
+\rodapeUm{\fonteEstudo{https://www.performance.gov/cx/}{Performance.gov · CX em serviços públicos}\quad / \quad \fonteEstudo{https://handbook.gitlab.com/job-description-library/product/product-designer/}{GitLab · Product Designer · Exemplo de atuação}}
+
+\paginaUm{pesquisa}{MÉTODO\quad / \quad DESIGN CENTRADO NO USUÁRIO}{Antes de redesenhar o botão}
+\abertura{Imagine uma sessão de teste. Depois de salvar a visita, uma viajante abre o e-mail com o bilhete. Um colega propõe aumentar o botão. O que sustenta essa proposta?}
+
+\intertitulo{Separe o que viu do que supôs}
+\textbf{Observação.} A viajante tocou em Salvar e abriu o e-mail. Sabemos que ela encontrou o botão. Ainda não sabemos por que mudou de aplicativo.
+
+\textbf{Hipótese 1.} Ela queria conferir se o museu recebeu a mudança. Nesse caso, explicar o alcance da ação pode ajudar.
+
+\textbf{Hipótese 2.} Ela já sabia que o bilhete continuava igual e procurava o código de entrada. Nesse caso, facilitar o acesso ao bilhete pode ser mais útil.
+
+\begin{center}
+\begin{minipage}{152mm}
+{\color{Azul}\bfseries\tipo{17}{21}O que você procurava quando abriu o e-mail?\par}
+\vspace{2mm}
+\nota{Uma pergunta aberta deixa espaço para uma terceira explicação. Perguntar se o botão confundiu a pessoa já sugere uma resposta.}
+\end{minipage}
+\end{center}
+
+\intertitulo{Transforme a dúvida em um teste}
+O design centrado no usuário envolve quem vai usar o produto nas decisões, desde a investigação inicial até a avaliação da solução.
+
+\textbf{1\quad Entenda o contexto.} Descubra onde a pessoa guarda os bilhetes e o que faz quando o horário muda. Peça que conte um episódio recente.
+
+\textbf{2\quad Defina a necessidade.} Se a primeira hipótese ganhar apoio, escreva o resultado desejado. Depois da edição, a pessoa precisa distinguir o que mudou e o que ainda depende do museu.
+
+\textbf{3\quad Faça um protótipo.} Desenhe as duas versões da figura~\ref{fig:01-rotulo}. Mostre uma delas, peça uma previsão e simule o resultado virando a folha. Um protótipo é uma representação que permite experimentar uma ideia antes de implementá-la.
+
+\textbf{4\quad Observe e ajuste.} Registre as palavras da pessoa. Se a dúvida só aparecer após o toque, teste uma mudança na resposta do aplicativo. Conserve o rótulo para saber qual alteração está avaliando.
+
+\rodapeUm{\fonteEstudo{https://www.iso.org/standard/77520.html}{ISO 9241-210:2019 · Resumo público}\quad / \quad \fonteEstudo{https://developer.apple.com/videos/play/wwdc2017/818/}{Apple · WWDC17 · 60-Second Prototyping}\par Situação fictícia para estudo. Nenhuma entrevista foi realizada.}
+
+\paginaUm{interacao}{DESIGN DE INTERAÇÃO\quad / \quad ESTADOS E RESPOSTAS}{O que acontece depois do toque?}
+\abertura{A intenção é salvar 11h30 no roteiro. Se a gravação falhar, qual valor precisa aparecer quando a pessoa tentar novamente?}
+
+\comparacao{fig:01-estados}
+  {A mesma tentativa pode terminar de duas formas. A seta representa a passagem do tempo.}
+  {\variante{\resultadoVisita{Roteiro atualizado}{Visita salva para 11h30.}{O bilhete continua às 10h.}{Ver roteiro}}{Gravação confirmada}{O novo valor já pode aparecer no roteiro. A confirmação delimita o que mudou.}}
+  {\variante{\resultadoVisita{Não foi possível salvar}{O roteiro ainda indica 10h.}{Rascunho mantido às 11h30.}{Tentar novamente}}{Falha de gravação}{O valor escolhido permanece disponível para repetir a tentativa.}}
+
+\intertitulo{Desenhe a mudança de estado}
+O \textbf{design de interação} define como uma ação muda o sistema e como ele comunica o resultado. Um estado é a situação atual. Uma transição é a passagem entre duas situações. Aqui, tocar em Salvar leva da edição à espera. A resposta da gravação determina o próximo estado.
+
+\textbf{Durante a espera,} informe que a ação está em andamento e evite o envio duplicado. \textbf{No sucesso,} mostre o horário salvo. \textbf{Na falha,} explique o que aconteceu perto da ação e ofereça uma saída.
+
+\intertitulo{O que o aplicativo sabe com certeza?}
+Em B, o aplicativo sabe que a gravação falhou. Se apenas perdeu a conexão antes de receber uma resposta, o resultado é incerto. Nesse caso, informe que falta confirmar a alteração e consulte o estado do roteiro antes de repetir a operação.
+
+\rodapeUm{\fonteEstudo{https://developer.apple.com/design/human-interface-guidelines/feedback}{Apple HIG · Feedback · Best practices}\quad / \quad \fonteEstudo{https://developer.apple.com/design/human-interface-guidelines/writing}{Writing · Mensagens de erro}\par Preservar o rascunho é uma decisão do Dérive.}
+
+\paginaUm{qualidade}{CRITÉRIOS\quad / \quad ESTÉTICA, FUNÇÃO E USABILIDADE}{Que diferença faz o destaque?}
+\abertura{Cubra as legendas. Localize o horário do bilhete em cada cartão. Depois identifique qual horário pertence ao roteiro.}
+
+\comparacao{fig:01-peso}
+  {As duas versões têm o mesmo conteúdo, tamanho e alinhamento. Só muda o peso tipográfico dos horários.}
+  {\variante{\pesosVisita{}}{Peso uniforme}{Rótulos e horários têm a mesma intensidade visual.}}
+  {\variante{\pesosVisita{\bfseries}}{Horários em negrito}{Os números ganham destaque. Ainda é preciso associar cada valor ao rótulo correto.}}
+
+\intertitulo{Três critérios para a mesma escolha}
+\textbf{Estética.} Observe como peso, ritmo, proporção e espaço organizam a composição. Em B, o negrito cria uma coluna de números mais evidente. Você pode preferir a leveza de A. Registre qual característica motivou sua preferência.
+
+\textbf{Funcionalidade.} Verifique se o produto executa o que promete. Salve 11h30 e volte ao roteiro. Se ele ainda mostrar 10h depois de confirmar a gravação, alterar a tipografia terá pouco efeito sobre a causa do problema.
+
+\textbf{Usabilidade.} Considere quem usa, o objetivo e as condições. A pessoa encontrou o horário correto? Quanto esforço dedicou à busca? Como avaliou a tarefa? Essas perguntas tratam de eficácia, eficiência e satisfação.
+
+\intertitulo{Como escolher entre A e B}
+Peça a pessoas que consultam roteiros pelo celular que localizem o horário do bilhete. Observe acertos, hesitações e a avaliação de cada uma. Se o negrito acelerar a leitura dos números, mas as pessoas trocarem as linhas, investigue o agrupamento dos rótulos.
+
+\rodapeUm{\fonteEstudo{https://www.iso.org/standard/63500.html}{ISO 9241-11:2018 · Resumo público}\quad / \quad \fonteEstudo{https://www.w3.org/WAI/fundamentals/accessibility-usability-inclusion/}{W3C WAI · Accessibility, Usability, and Inclusion}}
+
+\paginaUm{acesso}{ACESSIBILIDADE\quad / \quad INFORMAÇÃO E CONTEXTO}{O que significa esse ponto?}
+\abertura{O Dérive tem uma cópia dos dados do bilhete. Os horários divergem. Imagine a tela sob sol forte ou a página impressa em preto e branco. O aviso continua claro?}
+
+\comparacao{fig:01-aviso}
+  {Mesmo indicador e mesmos horários. Só B explicita o sentido do ponto.}
+  {\variante{\conflitoVisita{0}}{Indicador isolado}{O ponto pode significar uma pendência, uma categoria ou um item novo.}}
+  {\variante{\conflitoVisita{1}}{Indicador acompanhado de texto}{O aviso identifica a diferença mesmo quando a cor é difícil de perceber.}}
+
+\intertitulo{Aplique a orientação da Apple}
+As \emph{Human Interface Guidelines} (HIG) recomendam combinar a cor com outra pista. Aqui, uma frase explica por que vale a pena conferir o bilhete.
+
+\intertitulo{Confira em três condições}
+\textbf{Sem cor.} Imprima a versão B em tons de cinza. Ainda dá para explicar o aviso?
+
+\textbf{Com texto ampliado.} Permita que o aviso ocupe outra linha. Confira se o cartão cresce sem esconder o horário ou a ação seguinte.
+
+\textbf{Com leitor de tela.} Confira no VoiceOver se a leitura segue do local aos pares de rótulo e horário e termina no aviso. Evite anunciar também o ponto se ele só repetir a frase.
+
+\textbf{E se faltar o horário do bilhete?} O app precisa dos dois valores para identificar uma divergência. Se faltar um deles, indique onde consultar o bilhete.
+
+\rodapeUm{\fonteEstudo{https://developer.apple.com/design/human-interface-guidelines/accessibility}{Apple HIG · Accessibility · Informações que dependem da cor}\quad Avaliação proposta.}
+
+\paginaUm{medidas}{AVALIAÇÃO\quad / \quad EXEMPLO RESOLVIDO}{A tentativa mais rápida deu certo?}
+\abertura{Para concluir a tarefa, a pessoa precisa salvar 11h30 no roteiro e informar corretamente o horário do bilhete. Examine as quatro tentativas fictícias.}
+
+\placaUm{fig:01-medidas}{A coluna do bilhete registra o que a pessoa respondeu. O bilhete continua válido para as 10h. Na escala de facilidade, 1 significa muito difícil e 5, muito fácil.}{\resultadosFicticios}
+
+\intertitulo{Defina o sucesso antes de medir}
+\textbf{Eficácia.} As quatro tentativas gravaram 11h30 no roteiro. Na tentativa 2, a pessoa também atribuiu esse horário ao bilhete. Apenas três das quatro atenderam aos dois critérios. O resultado da tarefa completa foi $3/4=75\%$.
+
+\textbf{Eficiência.} As três tentativas corretas levaram 25, 35 e 30 segundos. Em ordem crescente, os tempos ficam em 25, 30 e 35. O valor central, a mediana, é \textbf{30 segundos}. Registre também a falha de 17 segundos. Ela mostra o risco de avaliar apenas a rapidez.
+
+\textbf{Satisfação.} A nota de facilidade foi máxima na tentativa 2, mesmo com o erro. Essa pergunta cobre apenas parte da experiência. Para investigar a satisfação, pergunte também o que deixou a pessoa segura ou frustrada.
+
+\intertitulo{Que conclusão os dados permitem?}
+Esses números ilustram um cálculo. Não foram coletados com usuários, nem comparam os botões A e B. Para investigar o rótulo, mantenha o cenário e a resposta do sistema iguais e varie apenas o texto do botão entre os grupos.
+
+\rodapeUm{\fonteEstudo{https://www.gov.uk/service-manual/user-research/using-moderated-usability-testing}{GOV.UK · Using moderated usability testing · Preparação das tarefas}\par Dados criados para o exercício.}
+
+\paginaUm{pratica}{REVISÃO\quad / \quad CAPÍTULO 1}{Faça o teste com outro viajante}
+\abertura{Use o exemplo do museu para treinar uma observação. Depois transfira o raciocínio para uma passagem de trem.}
+
+\intertitulo{01\quad Prepare o cenário}
+Mostre o bilhete das 10h e uma versão do editor da figura~\ref{fig:01-rotulo}. Se for testar o rótulo inicial, esconda as legendas e deixe a outra versão fora de vista. Leia a instrução a seguir sem explicar o funcionamento do botão.
+
+\begin{center}
+\begin{minipage}{152mm}
+{\color{Azul}\bfseries\tipo{16}{21}Seu plano mudou. Registre a visita ao museu para as 11h30. Mostre como você faria isso.\par}
+\end{minipage}
+\end{center}
+
+\intertitulo{02\quad Observe sem dar a resposta}
+Antes do toque, pergunte o que a pessoa espera que aconteça. Mostre o resultado da figura~\ref{fig:01-estados}. Depois, peça que explique o que ficou marcado e o que ainda faria antes de sair de casa. Anote separadamente o que ela fez, o que disse e sua interpretação.
+
+\textbf{No laboratório.} Abra \texttt{laboratorio/01-roteiro.html} em um navegador. Compare os rótulos. Simule uma falha e tente de novo. O exemplo funciona sem internet e usa dados fictícios.
+
+\intertitulo{03\quad Mude o contexto}
+Uma viajante quer trocar o trem de volta das 18h para as 20h. Faça um desenho para um app que só organiza a viagem e outro para uma operadora que pode reemitir a passagem. Em qual momento seria seguro afirmar que a troca foi concluída?
+
+\intertitulo{Para lembrar}
+A interface dá pistas sobre a ação. A interação define as mudanças possíveis. A experiência inclui o que a pessoa esperava e o que entendeu. Para avaliar a solução, confronte essas expectativas com o registro que o produto realmente alterou.
+
+\rodapeUm{\fonteEstudo{\urlProjeto/tree/main/volume-3}{Volume III · Quatro atividades e gabaritos}\quad / \quad
+\fonteEstudo{\urlProjeto/tree/main/laboratorio}{Laboratório do capítulo 1}\par
+\hyperref[cap:curvas-arredondamentos-e-concentricidade]{\textcolor{Azul}{Leitura complementar · Capítulo 14 · A geometria do editor de eventos}}}
+\voltarAoPlano
+\endgroup
