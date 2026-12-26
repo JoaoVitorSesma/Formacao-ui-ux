@@ -1,6 +1,13 @@
 # Histórico de alterações
 
-## Em preparação · Capítulo 3 · História e evolução do design
+## Em preparação · Capítulo 4 · Sistemas de design de referência
+
+- A edição de leitura chega a 53 páginas. O capítulo 4 ocupa as páginas 33 a 44 e encerra o módulo 1. O capítulo 14 passa para as páginas 45 a 53.
+- Dez figuras mostram o ponto de embarque do Dérive. As comparações partem da proposta para iPhone e exploram Material 3 Expressive, Fluent 2, IBM Carbon e GOV.UK.
+- O laboratório permite alternar referências, comparar estados iniciais, corrigir uma omissão e conferir a escolha antes de salvar. O teste automatizado acompanha a edição por teclado e toque simulado.
+- Quatro atividades com gabaritos comentados completam 20 pares no Volume III. A página 43 do Volume I propõe uma análise de dados fictícios.
+
+## Capítulo 3 · História e evolução do design · Integrado em 26 de dezembro de 2026
 
 - A edição de leitura chega a 41 páginas. O capítulo 3 ocupa as páginas 22 a 32. O capítulo 14 passa para as páginas 33 a 41.
 - Nove figuras e uma linha do tempo com seis fontes clicáveis relacionam o bilhete de Serra Azul à evolução das interfaces da Apple. As páginas 28 a 31 tratam de materiais, movimento, contraste e design espacial.
