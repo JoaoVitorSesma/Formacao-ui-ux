@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Editar uma visita · Laboratório 1 · Formação em UI/UX</title>
+<style>
+:root {
+  font: 100%/1.5 system-ui, sans-serif;
+  color-scheme: light;
+  --tinta: #101b31;
+  --texto: #404f6b;
+  --azul: #1946bd;
+  --linha: #bac8df;
+  --papel: #eff4fc;
+  background: white;
+  color: var(--tinta);
+}
+* { box-sizing: border-box }
+[hidden] { display: none !important }
+body { margin: 0 auto; padding: 0 5%; max-width: 69rem; overflow-wrap: anywhere }
+header, .linha, .opcoes { display: flex; align-items: center; gap: .6rem 1rem; flex-wrap: wrap }
+header, .linha { justify-content: space-between }
+header { padding: 1.2rem 0; border-bottom: 1px solid var(--linha); color: var(--azul) }
+main { padding: clamp(1.5rem,5vw,4rem) 0 2rem }
+h1, h2, h3, p, fieldset { margin: 0 }
+h1 { font-size: clamp(2rem,4.7vw,3.3rem); line-height: 1.09; letter-spacing: -.04em }
+h2 { font-size: 1.4rem; line-height: 1.25; letter-spacing: -.025em }
+h3 { font-size: 1.1rem }
+p { color: var(--texto); margin-top: .4rem }
+.dupla { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 7%; align-items: start }
+.desafio > p { font-size: 1.16rem; margin-top: 1rem }
+.bilhete { margin-top: 1.7rem; border: 1px solid var(--linha); border-radius: 1.25rem; padding: 1.2rem }
+.bilhete h2 { display: flex; align-items: center; gap: .7rem; font-size: 1.05rem; color: var(--azul) }
+.bilhete svg { width: 1.8rem; flex: 0 0 1.8rem }
+.bilhete .linha { border-top: 1px dashed var(--linha); margin-top: .95rem; padding-top: .95rem }
+.bilhete b { font-size: 1.6rem; font-variant-numeric: tabular-nums }
+.painel { background: var(--papel); border-radius: 1.8rem; padding: clamp(1rem,3vw,1.55rem) }
+.painel > h2 { padding-left: .2rem }
+.ficha { margin: 1.1rem 0; background: white; border-radius: 1rem; padding: 1rem }
+.ficha .linha { border-top: 1px solid var(--linha); padding-top: .8rem; margin-top: 1rem }
+select, button, input { cursor: pointer; font: inherit; max-width: 100%; min-height: 44px }
+select { color: var(--azul); font-weight: 700; background: var(--papel); border: 1px solid #667996;
+  padding: .3rem .8rem; border-radius: .7rem }
+button { font-weight: 650; border-radius: 1.6rem; padding: .65rem 1.2rem; border: 1px solid var(--azul);
+  background: white; color: var(--azul); white-space: normal; overflow-wrap: anywhere }
+#acao { width: 100%; background: var(--azul); color: white }
+button:hover, #acao:hover { background: var(--tinta); border-color: var(--tinta); color: white }
+[aria-disabled=true], select:disabled { cursor: wait }
+#resposta:not(:empty) { padding: 0 .25rem 1rem }
+#resposta strong { display: block; margin-bottom: .25rem }
+#resposta.falha strong { color: #942611 }
+details { margin-top: 2rem; border-top: 1px solid var(--linha); padding: .5rem 0 }
+summary { cursor: pointer; font-weight: 650; color: var(--azul); padding: .75rem 0 }
+fieldset { padding: 0; border: 0; min-width: 0 }
+legend { padding: 0; font-weight: 650; max-width: 100% }
+.opcoes label, .erro { display: flex; align-items: center; gap: .55rem; cursor: pointer; min-height: 44px }
+input { margin: 0; width: 1.15rem; height: 1.15rem; flex-shrink: 0; accent-color: var(--azul) }
+.restauro { padding-top: .7rem }
+:focus-visible { outline: 3px solid var(--tinta); outline-offset: 3px }
+footer { font-size: .94rem; border-top: 1px solid var(--linha); color: var(--texto); padding: 1rem 0 2rem }
+@media (max-width: 49rem) {
+  .dupla { grid-template-columns: minmax(0,1fr); gap: 1.5rem }
+  .bilhete { margin-top: 1rem; padding: 1rem }
+  .bilhete .linha { margin-top: .6rem; padding-top: .6rem }
+}
+</style>
+</head>
+<body>
+<header><b>Formação em UI/UX</b><span>Laboratório 1</span></header>
+<main>
+  <div class="dupla">
+    <section class="desafio">
+      <h1>Editar uma visita</h1>
+      <p>Seu plano mudou. Registre a visita ao museu para as 11h30. Antes de confirmar, anote o que espera que aconteça.</p>
+      <div class="bilhete">
+        <h2>
+          <svg aria-hidden="true" viewBox="0 0 32 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M2 3H30V9a3 3 0 0 0 0 6v6H2v-6a3 3 0 0 0 0-6Z"/>
+            <path stroke-dasharray="3 2" d="M21 3V21"/>
+          </svg>
+          Bilhete do museu
+        </h2>
+        <div class="linha"><span>Museu do Porto<br>Sábado, 14 de maio</span><b>10h</b></div>
+      </div>
+    </section>
+    <section id="editor" class="painel" hidden aria-labelledby="titulo">
+      <h2 id="titulo">Editar visita</h2>
+      <div class="ficha">
+        <h3>Museu do Porto</h3>
+        <p>Sábado, 14 de maio</p>
+        <div class="linha" id="campo">
+          <label for="hora">Início</label>
+          <select id="hora"><option>10h</option><option>11h30</option></select>
+        </div>
+        <div class="linha" id="resumo" hidden>Início no roteiro <b id="horario"></b></div>
+      </div>
+      <div id="resposta" role="status" aria-atomic="true"></div>
+      <button type="button" id="acao">Salvar</button>
+    </section>
+    <section id="alternativa">
+      <h2>Experimento no papel</h2>
+      <p>Desenhe a visita às 10h e troque o horário para 11h30. Compare os botões “Salvar” e “Salvar no roteiro”. Faça sua previsão antes de ler os resultados.</p>
+      <details>
+        <summary>Conferir os desfechos</summary>
+        <p>Após a gravação, o roteiro indica 11h30 e o bilhete continua às 10h. Se a gravação falhar, o roteiro permanece às 10h. Conserve 11h30 no rascunho para tentar novamente.</p>
+      </details>
+    </section>
+  </div>
+  <div id="controles" hidden>
+    <details>
+      <summary>Preparar a demonstração</summary>
+      <fieldset id="ajustes">
+        <legend>Rótulo durante a edição</legend>
+        <div class="opcoes">
+          <label><input type="radio" name="variante" value="A" checked>A · Salvar</label>
+          <label><input type="radio" name="variante" value="B">B · Salvar no roteiro</label>
+        </div>
+        <label class="erro"><input id="falhar" type="checkbox">Simular uma falha na próxima gravação</label>
+        <p>Escolha uma versão e feche este painel antes de começar. O atraso é simulado. Para repetir em condições iguais, restaure os valores antes de trocar de versão.</p>
+      </fieldset>
+    </details>
+    <div class="restauro"><button type="button" id="restaurar">Restaurar valores</button></div>
+  </div>
+</main>
+<footer>Volume I · Capítulo 1 · Dérive. Simulação offline com dados fictícios. Ao recarregar a página, a simulação recomeça.</footer>
+<script>
+"use strict";
+const elemento = id => document.getElementById(id);
+const hora = elemento("hora");
+const acao = elemento("acao");
+const falhar = elemento("falhar");
+const ajustes = elemento("ajustes");
+const resposta = elemento("resposta");
+let salvo = "10h";
+let estado = "edicao";
+let temporizador;
+
+function avisar(titulo, mensagem = "") {
+  const destaque = document.createElement("strong");
+  destaque.textContent = titulo;
+  resposta.replaceChildren(destaque, mensagem);
+  resposta.classList.toggle("falha", estado === "falha");
+}
+
+function mudar(novo) {
+  estado = novo;
+  const ocupado = estado === "espera";
+  const leitura = estado === "roteiro" || estado === "sucesso";
+  ajustes.disabled = ocupado;
+  hora.disabled = ocupado;
+  elemento("campo").hidden = leitura;
+  elemento("resumo").hidden = !leitura;
+  elemento("horario").textContent = salvo;
+  elemento("titulo").textContent = estado === "roteiro" ? "Meu roteiro" : "Editar visita";
+  const variante = document.querySelector("input[name=variante]:checked").value;
+  acao.textContent = {
+    edicao: variante === "A" ? "Salvar" : "Salvar no roteiro",
+    espera: "Salvando…",
+    sucesso: "Ver roteiro",
+    falha: "Tentar novamente",
+    roteiro: "Editar novamente"
+  }[estado];
+  acao.setAttribute("aria-disabled", String(ocupado));
+  resposta.replaceChildren();
+}
+
+function gravar() {
+  const escolhido = hora.value;
+  const recusar = falhar.checked;
+  mudar("espera");
+  avisar("Salvando no roteiro…");
+  temporizador = setTimeout(() => {
+    falhar.checked = false;
+    if (recusar) {
+      mudar("falha");
+      avisar("Não foi possível salvar", "O roteiro ainda indica " + salvo +
+        ". Rascunho mantido às " + escolhido + ".");
+    } else {
+      salvo = escolhido;
+      mudar("sucesso");
+      avisar("Roteiro atualizado", "Visita salva para " + salvo + ". O bilhete continua às 10h.");
+    }
+  }, 900);
+}
+
+acao.addEventListener("click", () => {
+  if (estado === "espera") return;
+  if (estado === "sucesso") {
+    mudar("roteiro");
+    avisar(salvo === "10h" ? "Os horários coincidem." : "Os horários são diferentes.",
+      "Bilhete das 10h. Para remarcar a entrada, consulte o museu.");
+  } else if (estado === "roteiro") {
+    mudar("edicao");
+    hora.focus();
+  } else if (hora.value === salvo) {
+    avisar("O horário já está no roteiro.", "Escolha outro horário para alterar a visita.");
+  } else {
+    gravar();
+  }
+});
+hora.addEventListener("change", () => mudar("edicao"));
+ajustes.addEventListener("change", evento => {
+  if (evento.target.name === "variante" && estado === "edicao") mudar("edicao");
+});
+function restaurar() {
+  clearTimeout(temporizador);
+  salvo = "10h";
+  hora.value = salvo;
+  falhar.checked = false;
+  document.querySelector("input[value=A]").checked = true;
+  document.querySelector("#controles details").open = false;
+  mudar("edicao");
+}
+elemento("restaurar").addEventListener("click", () => {
+  restaurar();
+  avisar("Valores restaurados", "Versão A. Início às 10h.");
+  hora.focus();
+});
+restaurar();
+elemento("editor").hidden = false;
+elemento("controles").hidden = false;
+elemento("alternativa").hidden = true;
+</script>
+</body>
+</html>

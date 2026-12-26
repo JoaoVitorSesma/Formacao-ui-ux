@@ -1,5 +1,22 @@
 # Laboratório interativo
 
+## 1 · Editar uma visita
+
+Baixe [01-roteiro.html](01-roteiro.html) e abra o arquivo em um navegador. A simulação usa horários fictícios, não envia dados e mantém a edição apenas enquanto a página estiver aberta.
+
+1. Observe o bilhete das 10h. No campo **Início**, escolha **11h30**. Antes de acionar o botão, registre o que espera que aconteça.
+2. Salve, leia a resposta e selecione **Ver roteiro**. Compare os dois horários. Use **Editar novamente** para voltar.
+3. Selecione **Restaurar valores**. Em **Preparar a demonstração**, marque a versão B. Feche o painel e repita o percurso. Somente o texto do botão de salvar muda entre A e B.
+4. Restaure o exemplo, marque **Simular uma falha na próxima gravação** e altere o horário. Tente salvar. Observe o que permanece no campo e escolha **Tentar novamente**.
+
+Use Tab para percorrer os controles, setas para escolher opções e espaço ou Enter para acionar os botões. A espera é de 900 milissegundos nas duas versões. O tempo é fictício e serve para observar o estado de gravação. O botão de restauração cancela a espera e volta à versão A, com o roteiro às 10h.
+
+### Como conferir a interação
+
+A função `gravar` em [01-roteiro.html](01-roteiro.html) copia o horário do campo para o roteiro somente após o sucesso. O estado de falha conserva a escolha. O bilhete é independente. O caso de resposta incerta proposto na [atividade 03](../volume-3/exercicios/cap01-q03.md) é uma extensão no papel.
+
+Sem JavaScript, use a alternativa textual no arquivo. Sem computador, copie os cartões das figuras 1.1 e 1.3 do [Volume I](../publicacao/Formacao_UI_UX_Volume_I.pdf). Mostre o primeiro cartão, peça uma previsão e revele um dos dois desfechos. Para avaliar um rótulo, evite mostrar a outra versão antes da resposta.
+
 ## 14 · Quanto mede a faixa no canto?
 
 Baixe [14-concentricidade.html](14-concentricidade.html) pelo botão de download do arquivo no GitHub ou abra a cópia da pasta clonada em um navegador. Tudo funciona localmente. O exercício acompanha as figuras 14.1 e 14.2 do [Volume I](../publicacao/Formacao_UI_UX_Volume_I.pdf) e a [atividade 02](../volume-3/exercicios/cap14-q02.md).
@@ -25,9 +42,9 @@ O exemplo usa arcos circulares com o mesmo recuo nos dois eixos. As curvas cont�
 
 Em duas folhas quadriculadas, trace uma horizontal e uma vertical. Posicione o centro externo a 28 quadrículas de cada linha e desenhe o quarto de círculo. Recue as linhas em 12. Trace o arco interno com centro em (40, 40) e raio 28 na primeira folha, depois com centro em (28, 28) e raio 16 na segunda. Compare as interseções com a diagonal. Uma explicação textual permanece disponível no arquivo com JavaScript desligado.
 
-### Escopo
+## Escopo dos laboratórios
 
-O código original segue a licença [MIT](../LICENSES/MIT.txt). Este protótipo não exige servidor e não define a tecnologia do futuro site. Movimento, Liquid Glass, rolagem e outras experiências serão estudados nos respectivos capítulos.
+O código original segue a licença [MIT](../LICENSES/MIT.txt). Os exemplos funcionam sem servidor. A escolha dos arquivos locais não define a tecnologia do futuro site. Movimento, Liquid Glass, rolagem e outras experiências serão estudados nos respectivos capítulos.
 
 ### Verificação da demonstração
 
