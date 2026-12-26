@@ -29,14 +29,15 @@ Para cada subtema: URL, título da página, versão, data de consulta, capítulo
 - WCAG — https://www.w3.org/WAI/standards-guidelines/wcag/
 - Referências criativas: Awwwards, Codrops, sites de produtos Apple, GSAP Showcase, Three.js; fontes primárias de ferramentas e pesquisas sobre homogeneização da IA, incluindo estudos empíricos e análises publicadas pelos fabricantes. Verificar datas, escopo e metodologia.
 
-## Capítulo 14 · Pesquisa para a amostra
+## Capítulo 14 · Curvas, arredondamentos e concentricidade
 
-Em 25 de dezembro de 2026, conferimos as fontes da Apple abaixo. O [registro de fontes](../referencias/fontes.csv) contém os endereços e as seções. A verificação documental não equivale à aprovação do capítulo.
+Fontes conferidas em 25 e 26 de dezembro de 2026. O [registro](../referencias/fontes.csv) identifica seções, plataformas e datas por fonte. A revisão do capítulo é independente da verificação documental.
 
-| Subtema | Evidência e alcance | Estado |
+| Subtema | Referência e limite | Estado |
 |---|---|---|
-| Raios e recuo | SwiftUI, `Edge.Corner.Style.concentric`. A construção circular da amostra usa valores próprios. | Verificado |
-| Canto circular e contínuo | SwiftUI, `RoundedCornerStyle`. A documentação distingue os estilos. A comparação visual das curvaturas fica para o piloto. | Verificado |
-| Cápsulas e raio fixo | WWDC25, sessão 356, Design Language. A figura compara controles horizontais no mesmo estado. | Verificado |
-| Superelipses | Selecionar referência matemática e demonstrar o limite da aproximação. | A verificar |
-| Aplicação no Dérive | A atividade cap14-q01 usa um desenho fictício. A aplicação em protótipo e os testes de texto ampliado permanecem pendentes. | A verificar |
+| Raios interno e externo | SwiftUI, `Edge.Corner.Style.concentric`. As medidas dos exemplos são didáticas. | Verificado |
+| Curvas circulares e contínuas | SwiftUI, `RoundedCornerStyle`. A API distingue os estilos sem especificar a equação do perfil contínuo. | Verificado |
+| Superelipses | MathWorld, Superellipse, equações 1 a 3. Modelo matemático para comparar perfis. | Verificado |
+| Cápsulas | WWDC25, sessão 356, e SwiftUI, `Capsule`. Considerar a menor dimensão. | Verificado |
+| Espaçamento | W3C, CSS Backgrounds and Borders 3, seções 4.2 e 4.5. A borda de uma caixa e um componente filho são casos distintos. | Verificado |
+| Dérive | Apple HIG, Layout. Preservar leitura com texto ampliado. O editor é um estudo autoral. A validação em aplicativo nativo segue pendente. | Diretriz verificada |
