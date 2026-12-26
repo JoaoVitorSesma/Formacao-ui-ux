@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ponto de encontro · Laboratório 2 · Formação em UI/UX</title>
+<style>
+:root {
+  font: 100%/1.48 system-ui, sans-serif;
+  --tinta:#101b31; --texto:#404f6b; --azul:#1946bd;
+  --papel:#eff4fc; --linha:#c4cfe1;
+  color-scheme:light; background:white; color:var(--tinta);
+}
+* { box-sizing:border-box }
+[hidden] { display:none !important }
+body { max-width:71rem; margin:0 auto; padding:0 5%; overflow-wrap:anywhere }
+h1,h2,p,figure,blockquote { margin:0 }
+header, .linha, .ajustes, .acoes { display:flex; align-items:center; gap:.65rem 1rem; flex-wrap:wrap }
+header, .linha, .ajustes { justify-content:space-between }
+header { color:var(--azul); padding:1.2rem 0; border-bottom:1px solid var(--linha) }
+main { margin:clamp(1.4rem,4vw,3.3rem) 0 1.3rem }
+h1 { font-size:clamp(2rem,4.5vw,3.3rem); letter-spacing:-.045em; line-height:1.1 }
+h2 { font-size:1.4rem; letter-spacing:-.025em; line-height:1.2 }
+p, footer, small { color:var(--texto) }
+.intro { max-width:63ch; font-size:1.1rem; margin:.8rem 0 1.8rem }
+.dupla { display:grid; grid-template-columns:minmax(0,1.2fr) minmax(0,1fr); align-items:start; gap:5% }
+figure { background:var(--papel); border-radius:1.6rem; overflow:hidden }
+figcaption { padding:1rem 1.35rem 1.2rem }
+.linha { font-size:1.16rem; gap:.25em .8rem }
+time { color:var(--azul); font-weight:700; font-variant-numeric:tabular-nums }
+#resumo { margin-top:.3rem }
+#mapa { display:block; width:100%; height:auto; background:#e6edf6 }
+#mapa text { font-family:system-ui,sans-serif; font-weight:650; font-size:20px }
+#mapa .lado { fill:var(--tinta); paint-order:stroke; stroke:white; stroke-width:5; stroke-linejoin:round }
+#ponto { transform:translate(246px,116px) }
+#ponto.sul { transform:translate(246px,293px) }
+@media (prefers-reduced-motion:no-preference) {
+  #ponto { transition:transform .22s ease-out }
+}
+button { display:block; font:inherit; color:var(--azul); background:white; border:1px solid var(--azul);
+  min-height:44px; max-width:100%; cursor:pointer; border-radius:1.75rem; padding:.65rem 1rem;
+  font-weight:600; overflow-wrap:anywhere; white-space:normal }
+button:hover:not(:disabled) { background:var(--papel) }
+:focus-visible { outline:3px solid var(--tinta); outline-offset:4px }
+button:disabled { color:#58677c; border-color:var(--linha); cursor:default }
+.opcao { display:grid; grid-template-columns:1.6rem minmax(0,1fr); align-items:center; text-align:left;
+  gap:.7rem; border:2px solid #b1bfd3; color:var(--tinta); border-radius:1rem; width:100%; margin-top:.9rem; padding:1rem }
+.opcao[aria-pressed=true] { border-color:var(--azul); background:var(--papel) }
+.opcao[aria-pressed=false] svg { visibility:hidden }
+.opcao strong { display:block; font-size:1.09rem }
+.opcao small { display:block; font-weight:450; font-size:.98rem }
+.primario { background:var(--azul); color:white; width:100%; margin-top:1.05rem }
+.primario:hover:not(:disabled) { background:var(--tinta) }
+.acoes { margin-top:1.05rem }
+.acoes button { flex:1 1 7.4rem }
+blockquote { font-size:1.32rem; line-height:1.45; padding-left:1rem; border-left:4px solid var(--azul); margin:1.4rem 0 }
+#aviso { font-size:.94rem; margin:.85rem 0 0 }
+.ajustes { border-top:1px solid var(--linha); padding-top:1rem; margin-top:1.75rem }
+label { display:flex; align-items:center; gap:.75rem; min-height:44px; cursor:pointer }
+input { width:1.35rem; height:1.35rem; flex:none; margin:0; accent-color:var(--azul) }
+footer { font-size:.9rem; padding:.4rem 0 2rem }
+#papel { max-width:65ch }
+#papel p { margin-top:.8rem }
+@media(max-width:49rem) {
+  .dupla { grid-template-columns:minmax(0,1fr); gap:1.45rem }
+  .intro { margin-bottom:1.15rem }
+  .opcao { padding:.75rem }
+  figcaption { padding:1rem }
+}
+@media(forced-colors:active) {
+  .opcao[aria-pressed=true] { border-color:Highlight }
+  #mapa { forced-color-adjust:none }
+}
+</style>
+</head>
+<body>
+<header><strong>Formação em UI/UX</strong><span>Laboratório 2</span></header>
+<main>
+  <h1>Ponto de encontro</h1>
+  <p class="intro">O grupo decidiu se encontrar no Jardim do Lago. Escolha a saída, confira o convite e experimente desfazer a troca.</p>
+  <div id="laboratorio" hidden>
+    <div class="dupla">
+      <figure>
+        <svg id="mapa" viewBox="0 0 492 322" role="img" aria-labelledby="descricao">
+          <title id="descricao">Estação Central</title>
+          <defs>
+            <g id="arvore">
+              <circle cy="2" r="9" fill="#96d0b2"/>
+              <circle cy="-1.5" r="7.5" fill="#65b591"/>
+            </g>
+            <pattern id="quadras" width="100" height="72" patternUnits="userSpaceOnUse">
+              <rect x="4" y="4" width="92" height="64" rx="7" fill="#d4dfed"/>
+              <path d="M16 56V16H53M62 16H83V56H37" stroke="#e5ecf6" fill="none" stroke-width="8"/>
+            </pattern>
+          </defs>
+          <rect width="492" height="322" fill="url(#quadras)"/>
+          <path d="M-12 239C72 191 113 237 165 220L217 347H-12Z" fill="#c8ead5"/>
+          <path d="M345 356L295 270L385 211H514V349Z" fill="#c8ead5"/>
+          <path d="M336 336C324 285 395 303 416 259S439 235 509 187V344Z" fill="#8ed3f5"/>
+          <g fill="none" stroke="white">
+            <path d="M0 71H492M0 220H492M197 0V323M326 0V323M246 0V323" stroke-width="12"/>
+            <path d="M-6 115L148 98L192 71M0 307L121 224M341 325L308 250L470 108L511 85" stroke-width="8"/>
+            <circle cx="124" cy="66" r="33" fill="#bfe4ca" stroke-width="9"/>
+          </g>
+          <g fill="#fff" stroke="#516785" stroke-width="3">
+            <circle cx="124" cy="66" r="14"/>
+            <path d="M124 56V66L131 70" fill="none" stroke-linecap="round"/>
+          </g>
+          <g>
+            <use href="#arvore" x="30" y="249"/><use href="#arvore" x="67" y="237"/>
+            <use href="#arvore" x="129" y="269"/><use href="#arvore" x="151" y="291"/>
+            <use href="#arvore" x="85" y="298"/><use href="#arvore" x="172" y="246"/>
+            <use href="#arvore" x="388" y="268"/><use href="#arvore" x="410" y="240"/>
+            <use href="#arvore" x="361" y="284"/>
+          </g>
+          <path stroke="#98aac4" stroke-width="10" d="M0 151H492M0 168H492"/>
+          <path stroke="white" stroke-width="4" stroke-dasharray="5 5" d="M0 151H492M0 168H492"/>
+          <rect x="129" y="129" width="234" height="61" rx="13" fill="#354963"/>
+          <text x="246" y="167" text-anchor="middle" fill="white">Estação Central</text>
+          <text x="275" y="111" class="lado">Norte</text>
+          <text x="275" y="217" class="lado">Sul</text>
+          <g id="ponto">
+            <ellipse cy="1" rx="13" ry="4" fill="#162e65" opacity=".22"/>
+            <path d="M0 0C-4 -8 -25 -26 -25 -44A25 25 0 1 1 25 -44C25 -26 4 -8 0 0Z"
+              fill="#1946bd" stroke="white" stroke-width="3.5"/>
+            <circle cy="-44" r="9" fill="white"/>
+          </g>
+        </svg>
+        <figcaption>
+          <div class="linha"><strong>Estação Central</strong><time datetime="17:30">17h30</time></div>
+          <p id="resumo"></p>
+        </figcaption>
+      </figure>
+      <div>
+        <section id="edicao" aria-labelledby="escolha">
+          <h2 id="escolha">Escolher saída</h2>
+          <button type="button" class="opcao" id="norte" aria-pressed="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12L9 18L21 5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>
+            <span><strong>Saída Norte</strong><small>Praça do Relógio</small></span>
+          </button>
+          <button type="button" class="opcao" id="sul" aria-pressed="false">
+            <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12L9 18L21 5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>
+            <span><strong>Saída Sul</strong><small>Jardim do Lago</small></span>
+          </button>
+        </section>
+        <section id="previa" hidden aria-labelledby="titulo">
+          <h2 id="titulo" tabindex="-1">Prévia do convite</h2>
+          <blockquote id="convite"></blockquote>
+          <p>Rascunho privado. Nenhuma mensagem foi enviada.</p>
+        </section>
+        <div class="acoes">
+          <button id="desfazer" type="button">Desfazer</button>
+          <button id="refazer" type="button">Refazer</button>
+        </div>
+        <button class="primario" id="alternar" type="button">Ver convite</button>
+        <p id="aviso" role="status" aria-atomic="true"></p>
+      </div>
+    </div>
+    <div class="ajustes">
+      <label><input id="ocultar" type="checkbox">Ocultar o mapa</label>
+      <button id="restaurar" type="button">Restaurar valores</button>
+    </div>
+  </div>
+  <section id="papel">
+    <h2>Experimento no papel</h2>
+    <p>Escreva “Saída Norte · Praça do Relógio” em uma ficha e “Saída Sul · Jardim do Lago” em outra. Marque o encontro na Estação Central às 17h30.</p>
+    <p>Comece pela ficha Norte. Coloque a Sul por cima e leia o convite com o novo local. Retire a última ficha para desfazer. O horário deve permanecer igual.</p>
+  </section>
+</main>
+<footer>Estação fictícia · Desenho sem escala. A demonstração funciona offline, sem consultar sua localização. Recarregar a página apaga as escolhas.</footer>
+<script>
+"use strict";
+const porId = id => document.getElementById(id);
+const opcoes = [...document.querySelectorAll(".opcao")];
+const historico = ["norte"];
+let indice = 0;
+
+function renderizar(aviso = "") {
+  const id = historico[indice];
+  const selecionado = porId(id);
+  const saida = selecionado.querySelector("strong").textContent;
+  const lugar = selecionado.querySelector("small").textContent;
+  const sul = id === "sul";
+  for (const opcao of opcoes) opcao.setAttribute("aria-pressed", String(opcao === selecionado));
+  porId("ponto").classList.toggle("sul", sul);
+  porId("descricao").textContent = "Estação Central. Marcador " +
+    (sul ? "abaixo" : "acima") + " da estação, na " + saida + ".";
+  porId("resumo").textContent = saida + " · " + lugar;
+  porId("convite").textContent = "Nos vemos às 17h30 na " + saida +
+    " da Estação Central, " + (sul ? "junto ao " : "junto à ") + lugar + ".";
+  const foco = document.activeElement;
+  porId("desfazer").disabled = indice === 0;
+  porId("refazer").disabled = indice === historico.length - 1;
+  if (foco === porId("desfazer") && foco.disabled) porId("refazer").focus();
+  if (foco === porId("refazer") && foco.disabled) porId("desfazer").focus();
+  porId("aviso").textContent = aviso ? aviso + " " + saida + ", " + lugar + ", 17h30." : "";
+}
+
+for (const opcao of opcoes) {
+  opcao.addEventListener("click", () => {
+    if (historico[indice] === opcao.id) return;
+    historico.splice(indice + 1, historico.length, opcao.id);
+    indice++;
+    renderizar("Ponto atualizado.");
+  });
+}
+porId("desfazer").addEventListener("click", () => {
+  if (indice > 0) { indice--; renderizar("Troca desfeita."); }
+});
+porId("refazer").addEventListener("click", () => {
+  if (indice < historico.length - 1) { indice++; renderizar("Troca refeita."); }
+});
+
+function mostrarPrevia(abrir) {
+  porId("edicao").hidden = abrir;
+  porId("previa").hidden = !abrir;
+  porId("alternar").textContent = abrir ? "Voltar à edição" : "Ver convite";
+  porId("aviso").textContent = "";
+  if (abrir) porId("titulo").focus();
+  else porId(historico[indice]).focus();
+}
+porId("alternar").addEventListener("click", () => mostrarPrevia(porId("previa").hidden));
+porId("ocultar").addEventListener("change", () => {
+  porId("mapa").toggleAttribute("hidden", porId("ocultar").checked);
+});
+porId("restaurar").addEventListener("click", () => {
+  historico.splice(1);
+  indice = 0;
+  porId("ocultar").checked = false;
+  porId("mapa").removeAttribute("hidden");
+  mostrarPrevia(false);
+  renderizar("Valores restaurados.");
+});
+porId("ocultar").checked = false;
+renderizar();
+porId("papel").hidden = true;
+porId("laboratorio").hidden = false;
+</script>
+</body>
+</html>

@@ -6,11 +6,15 @@
 
 <a href="publicacao/Formacao_UI_UX_Volume_I.pdf"><img src="volume-1/editorial/do-esboco-ao-icone.png" width="300" alt="Abrir o Volume I em PDF — Do esboço ao ícone"></a>
 
-**Comece pelo capítulo 1, nas páginas 5 a 12.** Você alterou o horário da visita no roteiro. Será que o bilhete do museu mudou também? Use o Dérive para estudar o que o botão comunica e o que a pessoa entende ao salvar.
+**Novidade no Volume I · Filosofia de design da Apple, páginas 13 a 21.** Use os oito princípios para combinar um ponto de encontro no Dérive. Na página 14, cada horário leva ao trecho correspondente da sessão da Apple na WWDC26.
 
-**O capítulo 14 está nas páginas 13 a 21.** Compare cantos e botões e veja como o editor se adapta ao texto ampliado. As páginas 2 a 4 apresentam os 60 capítulos previstos e dão acesso aos textos disponíveis.
+| Capítulo | Páginas | O que você vai praticar |
+|---|---|---|
+| 1 · Introdução ao UI/UX | 5 a 12 | Distinguir a edição do roteiro da remarcação de um bilhete. |
+| 2 · Filosofia de design da Apple | 13 a 21 | Escolher uma saída da estação, conferir o convite e desfazer a mudança. |
+| 14 · Curvas, arredondamentos e concentricidade | 22 a 30 | Comparar a geometria de cartões e botões com texto ampliado. |
 
-[Experimentar os dois laboratórios](laboratorio/) · [Resolver as oito atividades](volume-3/)
+[Experimentar os três laboratórios](laboratorio/) · [Resolver as doze atividades](volume-3/)
 
 Formação independente em UI/UX, em português, com as *Human Interface Guidelines* da Apple como referência principal. O projeto acompanha a criação do **Dérive**, um aplicativo de viagens, para estudar como decisões de interface afetam tarefas como editar um evento, consultar um roteiro ou navegar por um mapa.
 

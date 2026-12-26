@@ -10,6 +10,17 @@ capitulo,titulo,url,data_consulta,versao,status,observacoes
 1,Federal Customer Experience,https://www.performance.gov/cx/,2026-12-26,Performance.gov · serviços públicos,verificado,Definição de CX · percepção das interações com o serviço
 1,Product Designer,https://handbook.gitlab.com/job-description-library/product/product-designer/,2026-12-26,GitLab Handbook · funções de produto,verificado,Responsibilities · pesquisa e protótipos ligados a necessidades e resultados
 1,Using moderated usability testing,https://www.gov.uk/service-manual/user-research/using-moderated-usability-testing,2026-12-26,GOV.UK Service Manual,verificado,Planning · tarefas realistas sem dar pistas da solução
+2,Design principles,https://developer.apple.com/design/human-interface-guidelines/design-principles,2026-12-26,Apple HIG · multiplataforma,verificado,Discussion e oito seções de Purpose a Delight · termos em português são traduções didáticas
+2,Principles of great design,https://developer.apple.com/videos/play/wwdc2026/250/,2026-12-26,WWDC26 · sessão 250,verificado,Apresentação e capítulos de 1min08 a 15min47 · exemplos da Apple e pontos de entrada
+2,Maps,https://developer.apple.com/design/human-interface-guidelines/maps,2026-12-26,Apple HIG · MapKit,verificado,Best practices e Custom information · interação e ênfase no mapa
+2,Privacy,https://developer.apple.com/design/human-interface-guidelines/privacy,2026-12-26,Apple HIG,verificado,Requesting permission · necessidade de dados e momento da solicitação
+2,Undo and redo,https://developer.apple.com/design/human-interface-guidelines/undo-and-redo,2026-12-26,Apple HIG,verificado,Best practices · prever a operação e tornar visível seu resultado
+2,Branding,https://developer.apple.com/design/human-interface-guidelines/branding,2026-12-26,Apple HIG,verificado,Best practices · voz e cor de destaque e prioridade do conteúdo
+2,Gestures,https://developer.apple.com/design/human-interface-guidelines/gestures,2026-12-26,Apple HIG · iOS e iPadOS,verificado,Custom gestures · atalhos complementares a interações conhecidas
+2,Keyboards,https://developer.apple.com/design/human-interface-guidelines/keyboards,2026-12-26,Apple HIG · iPadOS e macOS,verificado,Best practices · acesso pelo teclado e convenções de atalhos
+2,Playing haptics,https://developer.apple.com/design/human-interface-guidelines/playing-haptics,2026-12-26,Apple HIG,verificado,Best practices · resposta tátil opcional e complementar
+2,Motion,https://developer.apple.com/design/human-interface-guidelines/motion,2026-12-26,Apple HIG,verificado,Best practices · movimento opcional e comunicação de estado
+2,Layout,https://developer.apple.com/design/human-interface-guidelines/layout,2026-12-26,Apple HIG · iOS e iPadOS,verificado,Be prepared for text-size changes · adaptação do conteúdo ao tamanho do texto
 14,Get to know the new design system,https://developer.apple.com/videos/play/wwdc2025/356/,2026-12-25,WWDC25 · sessão 356,verificado,Design Language · raio fixo · cápsulas · ajuste ao contêiner
 14,RoundedCornerStyle,https://developer.apple.com/documentation/swiftui/roundedcornerstyle,2026-12-25,SwiftUI,verificado,Getting corner styles · circular e continuous
 14,concentric,https://developer.apple.com/documentation/swiftui/edge/corner/style/concentric,2026-12-25,SwiftUI · Edge.Corner.Style,verificado,Discussion · centro comum e distância entre os cantos

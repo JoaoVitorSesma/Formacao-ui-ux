@@ -11,6 +11,15 @@ Use o [Volume I](../publicacao/Formacao_UI_UX_Volume_I.pdf) como referência. Ab
 | [03 · Uma tentativa e três desfechos](exercicios/cap01-q03.md) | Comunicar sucesso, falha e resultado incerto. | [Gabarito 03](gabaritos/cap01-q03.md) |
 | [04 · A tela mais rápida](exercicios/cap01-q04.md) | Comparar acertos, tempo e percepção de facilidade. | [Gabarito 04](gabaritos/cap01-q04.md) |
 
+## Capítulo 2 · Filosofia de design da Apple
+
+| Atividade | O que você vai praticar | Depois de resolver |
+|---|---|---|
+| [01 · O convite que cabe numa ligação](exercicios/cap02-q01.md) | Priorizar a informação e a identidade do Dérive. | [Gabarito 01](gabaritos/cap02-q01.md) |
+| [02 · De quem é a localização?](exercicios/cap02-q02.md) | Avaliar privacidade, escolha e correção de um convite. | [Gabarito 02](gabaritos/cap02-q02.md) |
+| [03 · O marcador ficou para trás](exercicios/cap02-q03.md) | Conferir foco, seleção, mapa e histórico. | [Gabarito 03](gabaritos/cap02-q03.md) |
+| [04 · O portão mudou](exercicios/cap02-q04.md) | Avaliar o efeito de uma animação e a atualidade da informação. | [Gabarito 04](gabaritos/cap02-q04.md) |
+
 ## Capítulo 14 · Curvas, arredondamentos e concentricidade
 
 | Atividade | O que você vai praticar | Depois de resolver |

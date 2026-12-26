@@ -1,0 +1,125 @@
+% Ilustrações originais. Estação, arredores, horários e nomes são fictícios.
+% A posição do marcador e a legenda são independentes para o diagnóstico de 2.6.
+\newcommand{\mapaEncontro}[1]{%
+  \begin{scope}
+    \clip[rounded corners=4mm] (0,0) rectangle (79,46);
+    \fill[Nevoa] (0,0) rectangle (79,46);
+    \fill[green!12!white] (0,0) rectangle (30,18);
+    \fill[cyan!17!white] (50,-1) .. controls (57,12) and (69,6) .. (75,25)
+      --(82,22)--(82,-1)--cycle;
+    \foreach \x/\y/\largura/\altura in
+      {2/34/9/9,13/34/12/9,1/24/15/7,18/24/7/7,3/17/11/4,
+       55/36/11/7,68/36/10/7,58/25/13/7,55/16/8/5,46/34/6/10}{
+      \fill[Linha!60!white,rounded corners=1mm] (\x,\y) rectangle ++(\largura,\altura);
+    }
+    \draw[white,line width=2.4mm] (-2,22.5)--(81,22.5) (27,-2)--(27,49)
+      (53,-1)--(53,48) (-2,32.5)--(81,32.5) (-1,13)--(74,13);
+    \draw[white,line width=2mm] (-2,4)--(30,4)--(40,13)--(40,47);
+    \foreach \x/\y in {4/9,10/6,15/9,20/6,22/10,8/17,19/17,3/4}{
+      \fill[green!33!blue!36!white] (\x,\y) circle (1.45);}
+    \fill[Secundaria,rounded corners=1.6mm] (21,18) rectangle (59,27);
+    \node[text=white,font=\bfseries\tipo{10.5}{12}] at (40,22.5) {Estação Central};
+    \node[anchor=west,font=\bfseries\tipo{10}{12}] at (46,30.6) {Norte};
+    \node[anchor=west,font=\bfseries\tipo{10}{12}] at (46,14.5) {Sul};
+    \ifnum#1=1 \def\altPin{28.5}\else \def\altPin{3.8}\fi
+    \begin{scope}[shift={(40,\altPin)}]
+      \path[fill=Oceano,draw=white,line width=1.2pt]
+        (0,0)..controls(-1,2)and(-5.5,6)..(-5.5,9)
+        arc (180:0:5.5)..controls(5.5,6)and(1,2)..(0,0)--cycle;
+      \fill[white] (0,9) circle (2.1);
+    \end{scope}
+  \end{scope}}
+
+\newcommand{\cartaoEncontro}[2]{%
+  \begin{tikzpicture}[x=1mm,y=1mm,every node/.style={inner sep=0pt}]
+    \fill[Luz,rounded corners=4mm] (0,0) rectangle (79,69);
+    \begin{scope}[shift={(0,23)}]\mapaEncontro{#1}\end{scope}
+    \node[anchor=west,font=\bfseries\tipo{12}{15}] at (4,15) {Estação Central};
+    \node[anchor=east,text=Azul,font=\bfseries\tipo{12}{15}] at (75,15) {17h30};
+    \node[anchor=west,font=\tipo{10.8}{12},text=Secundaria] at (4,7.2) {#2};
+  \end{tikzpicture}}
+
+% Uma escolha de local gera uma prévia privada. A segunda ação varia.
+\newcommand{\reverPonto}[1]{%
+  \begin{tikzpicture}[x=1mm,y=1mm,every node/.style={inner sep=0pt}]
+    \fill[Nevoa,rounded corners=5mm] (0,0) rectangle (79,60);
+    \node[anchor=west,font=\bfseries\tipo{12.5}{14}] at (5,53) {Prévia do convite};
+    \fill[white,rounded corners=3mm] (4,22) rectangle (75,46);
+    \node[anchor=west,font=\bfseries\tipo{11}{13}] at (8,39) {Estação Central, 17h30};
+    \node[anchor=west,font=\tipo{10.5}{12}] at (8,30) {Saída Sul · Jardim do Lago};
+    \fill[Azul,rounded corners=5.5mm] (40,5) rectangle (75,16);
+    \node[white,font=\bfseries\tipo{10.5}{12}] at (57.5,10.5) {Concluir};
+    \ifnum#1=1
+      \node[text=Azul,font=\bfseries\tipo{10.5}{12}] at (20.5,10.5) {Desfazer};
+    \fi
+  \end{tikzpicture}}
+
+% Os mesmos textos e o mesmo símbolo ocupam o mesmo espaço nas duas opções.
+\newcommand{\marcaPonto}[2]{%
+  \begin{tikzpicture}[x=1mm,y=1mm,every node/.style={inner sep=0pt}]
+    \fill[Luz,rounded corners=5mm] (0,0) rectangle (79,55);
+    \fill[Azul] (5,42)--(14,47)--(11,38)--(9.5,42.3)--cycle;
+    \node[anchor=west,font=\bfseries\tipo{#1}{20},text=Azul] at (17,43) {Dérive};
+    \draw[Linha] (5,34)--(74,34);
+    \node[anchor=west,font=\bfseries\tipo{#2}{20}] at (5,24.5) {Saída Norte};
+    \node[anchor=west,font=\tipo{11}{13}] at (5,14.5) {Praça do Relógio};
+    \node[anchor=west,font=\tipo{10.5}{13},text=Secundaria] at (5,7) {Estação Central · 17h30};
+  \end{tikzpicture}}
+
+% As letras e a largura do cartão mantêm a escala. Só varia a quebra.
+\newcommand{\textoPonto}[1]{%
+  \begin{tikzpicture}[x=1mm,y=1mm,every node/.style={inner sep=0pt}]
+    \fill[Nevoa,rounded corners=5mm] (0,0) rectangle (79,59);
+    \node[anchor=west,font=\bfseries\tipo{13.5}{16}] at (5,51) {Encontro};
+    \ifnum#1=0
+      \fill[white,rounded corners=3mm] (4,17) rectangle (75,44);
+      \node[anchor=west,font=\bfseries\tipo{14}{17}] at (8,36) {Saída Norte · Praça\ldots};
+      \node[anchor=west,font=\tipo{13}{16}] at (8,25) {Estação Central};
+    \else
+      \fill[white,rounded corners=3mm] (4,6) rectangle (75,44);
+      \node[anchor=west,font=\bfseries\tipo{14}{17}] at (8,36) {Saída Norte};
+      \node[anchor=west,font=\bfseries\tipo{14}{17}] at (8,27) {Praça do Relógio};
+      \node[anchor=west,font=\tipo{13}{16}] at (8,15) {Estação Central};
+    \fi
+  \end{tikzpicture}}
+
+% Dois botões de escolha. Marca de seleção em Norte e foco de teclado em Sul.
+\newcommand{\controlePonto}[1]{%
+  \begin{tikzpicture}[x=1mm,y=1mm,every node/.style={inner sep=0pt}]
+    \fill[Luz,rounded corners=5mm] (0,0) rectangle (79,59);
+    \node[anchor=west,font=\bfseries\tipo{12}{14}] at (5,52) {Escolher saída};
+    \fill[white,rounded corners=3mm] (4,5) rectangle (75,45);
+    \draw[Linha] (7,25)--(72,25);
+    \foreach \y/\saida/\local in {35/Norte/Praça do Relógio,15/Sul/Jardim do Lago}{
+      % Marca de seleção desenhada somente na opção ativa.
+      \node[anchor=west,font=\bfseries\tipo{11}{13}] at (18,\y+3) {Saída \saida};
+      \node[anchor=west,font=\tipo{10}{12},text=Secundaria] at (18,\y-3.2) {\local};
+    }
+    \draw[Azul,line width=1.6pt,line cap=round,line join=round] (8,35)--(10.5,32.5)--(14.2,37.5);
+    \ifnum#1=0
+      \draw[Azul,line width=1pt] (63,15) circle (5);
+      \fill[Azul!20!white] (63,15) circle (3.5);
+      \fill[Azul] (63,15) circle (1.8);
+    \else
+      \draw[Azul,line width=1.35pt,rounded corners=3mm] (4,5) rectangle (75,25);
+    \fi
+  \end{tikzpicture}}
+
+% Sequência de rascunhos locais. A seta é uma ação e não uma confirmação de envio.
+\newcommand{\sequenciaPonto}{%
+  \begin{minipage}{\linewidth}
+    \refstepcounter{figure}\label{fig:02-fluxo}
+    \begin{tikzpicture}[x=1mm,y=1mm,every node/.style={inner sep=0pt}]
+      \foreach \x/\passo/\saida/\lugar in
+        {23/01/Norte/Praça do Relógio,82.5/02/Sul/Jardim do Lago,142/03/Norte/Praça do Relógio}{
+        \fill[Luz,rounded corners=3mm] (\x-23,0) rectangle (\x+23,43);
+        \node[text=Azul,font=\bfseries\tipo{10}{12}] at (\x,37) {\passo};
+        \node[font=\bfseries\tipo{12}{14}] at (\x,26.5) {Saída \saida};
+        \node[font=\tipo{10.2}{12}] at (\x,18) {\lugar};
+        \node[text=Secundaria,font=\tipo{10.5}{12}] at (\x,8) {17h30};
+      }
+      \foreach \x in {48,107.5}{\draw[->,Azul,line width=1pt] (\x,21.5)--++(9.5,0);}
+    \end{tikzpicture}
+    \par\vspace{2mm}
+    \nota{\textbf{Figura \thefigure}\quad Selecione Sul e desfaça a mudança. Cada quadro mostra o mesmo convite, ainda privado.}
+  \end{minipage}}

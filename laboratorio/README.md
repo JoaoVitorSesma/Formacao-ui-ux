@@ -17,6 +17,19 @@ A função `gravar` em [01-roteiro.html](01-roteiro.html) copia o horário do ca
 
 Sem JavaScript, use a alternativa textual no arquivo. Sem computador, copie os cartões das figuras 1.1 e 1.3 do [Volume I](../publicacao/Formacao_UI_UX_Volume_I.pdf). Mostre o primeiro cartão, peça uma previsão e revele um dos dois desfechos. Para avaliar um rótulo, evite mostrar a outra versão antes da resposta.
 
+## 2 · Ponto de encontro
+
+Baixe [02-encontro.html](02-encontro.html) e abra a cópia local no navegador. O mapa é um desenho fictício, sem escala. O protótipo não acessa a localização do aparelho, não precisa de conexão e não envia convites.
+
+1. Comece na Saída Norte, junto à Praça do Relógio. Use Tab para mover o foco até a Sul. Observe que a marca de seleção continua em Norte.
+2. Ative **Saída Sul** com Enter, espaço ou toque. Confira o Jardim do Lago, o marcador abaixo da estação e a hora de 17h30. Abra **Ver convite** e confira a frase inteira.
+3. Desfaça e refaça a troca na prévia. Volte à edição. Escolher de novo a mesma saída preserva o histórico. Uma nova escolha após desfazer substitui as etapas seguintes.
+4. Marque **Ocultar o mapa** e repita a tarefa. Amplie a fonte ou ative a redução de movimento no sistema. O texto deve bastar para explicar o lugar. Use **Restaurar valores** para recomeçar.
+
+A função `renderizar` lê a escolha atual e atualiza o marcador, o resumo e o convite. O marcador se desloca em 220 ms quando a preferência do sistema permite movimento. O texto muda imediatamente. A duração é uma escolha do protótipo. A animação não representa uma rota. A página não reproduz resposta tátil nativa.
+
+Sem JavaScript, leia o exercício alternativo no arquivo. Sem navegador, use as fichas da figura 2.7 do [Volume I](../publicacao/Formacao_UI_UX_Volume_I.pdf) e o quadro de observação da [atividade 03](../volume-3/exercicios/cap02-q03.md). O histórico fica na memória e desaparece ao recarregar a página.
+
 ## 14 · Quanto mede a faixa no canto?
 
 Baixe [14-concentricidade.html](14-concentricidade.html) pelo botão de download do arquivo no GitHub ou abra a cópia da pasta clonada em um navegador. Tudo funciona localmente. O exercício acompanha as figuras 14.1 e 14.2 do [Volume I](../publicacao/Formacao_UI_UX_Volume_I.pdf) e a [atividade 02](../volume-3/exercicios/cap14-q02.md).
@@ -44,13 +57,14 @@ Em duas folhas quadriculadas, trace uma horizontal e uma vertical. Posicione o c
 
 ## Escopo dos laboratórios
 
-O código original segue a licença [MIT](../LICENSES/MIT.txt). Os exemplos funcionam sem servidor. A escolha dos arquivos locais não define a tecnologia do futuro site. Movimento, Liquid Glass, rolagem e outras experiências serão estudados nos respectivos capítulos.
+O código original segue a licença [MIT](../LICENSES/MIT.txt). Os exemplos funcionam sem servidor. A escolha dos arquivos locais não define a tecnologia do futuro site. Liquid Glass, rolagem e outras experiências serão estudados nos respectivos capítulos.
 
 ### Testes dos laboratórios
 
-A verificação dos pull requests usa Chrome no Ubuntu 24.04 e registra a versão no log. Para reproduzir com Chrome instalado, instale `playwright==1.56.0` em um ambiente Python separado. Na raiz, execute `python3 scripts/testar_cap01.py` e `python3 scripts/testar_cap14.py`.
+A verificação dos pull requests usa Chrome no Ubuntu 24.04 e registra a versão no log. Para reproduzir com Chrome instalado, instale `playwright==1.56.0` em um ambiente Python separado. Na raiz, execute `python3 scripts/testar_cap01.py`, `python3 scripts/testar_cap02.py` e `python3 scripts/testar_cap14.py`.
 
 - [Capítulo 1](../scripts/testar_cap01.py) — gravação, segundo acionamento, retorno ao roteiro, conservação do rascunho, nova tentativa e restauração durante a espera.
+- [Capítulo 2](../scripts/testar_cap02.py) — seleção, foco, marcador, convite, histórico, mapa oculto, retorno à edição e restauração com redução de movimento. Também verifica o estado final após a animação.
 - [Capítulo 14](../scripts/testar_cap14.py) — controles de raio e recuo, exibição dos centros e restauração.
 
 Os testes verificam funcionamento offline, teclado e foco em 1280 px, toque simulado em 320 e 390 px, ampliação de texto em 320 px e alternativa sem JavaScript. A preferência por movimento reduzido fica ativa durante os testes de interação. A simulação não substitui a leitura com VoiceOver nem o uso em telefone físico.
