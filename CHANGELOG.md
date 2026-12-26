@@ -1,6 +1,13 @@
 # Histórico de alterações
 
-## Em preparação · Capítulo 1 · Introdução ao UI/UX
+## Em preparação · Capítulo 2 · Filosofia de design da Apple
+
+- O Volume I tem 30 páginas. O capítulo 2 ocupa as páginas 13 a 21. O capítulo 14 passa para as páginas 22 a 30.
+- Sete figuras ilustram o encontro na estação. O guia da página 14 liga os oito princípios aos trechos da sessão 250 da WWDC26.
+- O laboratório local permite alterar a saída, ocultar o mapa, conferir o convite, desfazer e refazer. O Volume III ganha quatro atividades e seus gabaritos.
+- O teste no navegador confere o marcador, a prévia e o histórico de escolhas com teclado e toque simulado.
+
+## Capítulo 1 · Introdução ao UI/UX · Integrado em 26 de dezembro de 2026
 
 - A edição de leitura tem 21 páginas. O capítulo 1 ocupa as páginas 5 a 12 e o capítulo 14 passa para as páginas 13 a 21.
 - O caso da visita ao museu apresenta UI, UX, CX, design de produto, pesquisa, interação e critérios de usabilidade. Seis figuras incluem uma sequência de uso e uma tabela de dados fictícios.
