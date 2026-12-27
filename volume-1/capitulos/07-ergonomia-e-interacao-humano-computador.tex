@@ -1,6 +1,277 @@
-% Capítulo 07: Ergonomia e interação humano-computador
-% Estado: planejado. Consulte planejamento/SUMARIO.md.
-% Produzir a partir do modelo em templates/capitulo.tex.
+% Estado: rascunho. Terminal e armários fictícios. A anotação é pessoal.
 \chapter{Ergonomia e interação humano-computador}
 \label{cap:ergonomia-e-interacao-humano-computador}
-\emph{Capítulo planejado. Conteúdo e referências ainda serão desenvolvidos e validados.}
+\begingroup
+\input{figuras/cap07.tex}
+\newcommand{\paginaSete}[3]{%
+  \clearpage\pdfbookmark[1]{#3}{ergo-#1}%
+  \rotulo{#2}\par\vspace{2mm}\tituloPagina{#3}\vspace{3mm}}
+\newcommand{\relerSete}[2]{\hyperlink{ergo-#1.1}{\textcolor{Azul}{#2}}}
+\newcommand{\capSete}[2]{\hyperref[cap:#1]{\textcolor{Azul}{#2}}}
+\abertura{No terminal, você guardou a mala no armário B15. O Dérive mostra B12. Com uma mão livre, onde é mais fácil salvar a correção?}
+
+\comparacao{fig:07-entrada}
+  {A posição do botão muda. O tamanho, o texto e os dados da anotação permanecem iguais.}
+  {\variante{\entradaVII{1}}{Ação no alto}{Teste se consegue tocar no botão sem deslizar o aparelho na mão.}}
+  {\variante{\entradaVII{2}}{Ação na base}{Confira também se a mão cobre o número enquanto você confirma.}}
+
+\intertitulo{A tarefa cabe na mão?}
+A \textbf{ergonomia} estuda a relação entre a pessoa, a tarefa e as condições de uso. Aqui, você precisa ler dois números parecidos, alcançar o botão e reconhecer o resultado.
+
+No \capSete{principios-de-usabilidade}{capítulo 6}, você separou escolher de salvar. Agora observe a mão entre essas ações. Conte os ajustes de pegada e confira o número salvo.
+
+\intertitulo{O que está em jogo}
+A anotação ajuda a encontrar a mala na volta. O Dérive não abre nem reserva armários. Use apenas o número fictício da porta.
+
+\vfill\nota{\fonteEstudo{https://developer.apple.com/design/human-interface-guidelines/designing-for-ios}{Apple HIG · Designing for iOS}\quad / \quad
+\fonteEstudo{https://developer.apple.com/design/human-interface-guidelines/layout}{Layout e áreas seguras}\par
+Recortes de interface e ilustrações originais.}
+
+\paginaSete{alcance}{ALCANCE\quad / \quad USO COM UMA MÃO}{Até onde chega o polegar?}
+\abertura{Parta da marca escura e tente chegar ao círculo do alto com cada polegar. Em que momento você precisa mudar o apoio do aparelho?}
+
+\comparacao{fig:07-alcance}
+  {Área segura tracejada e alvo azul fixos. Os pontos iniciais são ilustrativos.}
+  {\variante{\alcanceVII{1}}{Polegar direito}{Comece no canto inferior direito.}}
+  {\variante{\alcanceVII{2}}{Polegar esquerdo}{Comece no canto inferior esquerdo.}}
+
+\intertitulo{Dois limites diferentes}
+A \textbf{área segura} (\textit{safe area}) evita que o conteúdo fique sob barras ou recortes. O \textbf{alcance} depende de quem segura a tela, de como a apoia e de qual dedo usa. O alvo está dentro da área segura nas duas situações.
+
+Nos testes de Lehmann e Kipp, o desempenho variou com a pegada. Larsen e colegas associaram comprimento do polegar e precisão. Um mapa único de zonas fáceis e difíceis perde essa variação.
+
+\intertitulo{Faça um mapa da sua pegada}
+Contorne o aparelho numa folha. Sentado, segure-o e tente alcançar pontos da tela sem forçar. No papel, marque um círculo onde chegou com conforto e uma cruz onde mudou o apoio. Repita do outro lado.
+
+Teste as duas posições do botão com e sem o Acesso Fácil do iPhone, que aproxima o topo da tela.
+
+\vfill\nota{\fonteEstudo{https://developer.apple.com/design/human-interface-guidelines/layout}{Apple HIG · Layout}\quad / \quad
+\fonteEstudo{https://support.apple.com/guide/iphone/use-reachability-iph145eba8e9/ios}{Manual do iPhone · Acesso Fácil}\par
+\fonteEstudo{https://michaelkipp.de/publication/LehmannKipp18.pdf}{Lehmann e Kipp · Pegadas}\quad / \quad
+\fonteEstudo{https://curis.ku.dk/ws/portalfiles/portal/228455309/FingerSize.pdf}{Larsen et al. · Precisão}}
+
+\paginaSete{toque}{TOQUE\quad / \quad DIMENSÕES NO iOS}{Qual é o tamanho do botão?}
+\abertura{Os dois símbolos têm a mesma altura. Um toque termina 16 pontos à direita do centro, na linha horizontal central. Em qual versão a ação pode ser acionada?}
+
+\comparacao{fig:07-toque}
+  {O tracejado azul mostra a região que aceita o toque. O desenho interno tem 20 pontos de altura nominal.}
+  {\variante{\toqueVII{1}}{Área menor}{Do centro à borda há 12 pt. O toque fica 4 pt para fora.}}
+  {\variante{\toqueVII{2}}{Área ampliada}{Do centro à borda há 22 pt. Sobram 6 pt até o limite.}}
+
+\intertitulo{O desenho é só uma das medidas}
+Um ícone pode ocupar a parte central de uma região maior. Na figura, o \textbf{alvo de toque} (\textit{hit region}) inclui o espaço branco. Aumentar a margem externa entre dois botões só amplia o alvo se a implementação também aceitar o toque nesse espaço.
+
+\intertitulo{Como ler os números da Apple}
+Para iOS e iPadOS, a tabela de acessibilidade da Apple indica \(44\times44\) pt como tamanho padrão de controle e \(28\times28\) pt como mínimo. A orientação específica de botões recomenda, em geral, uma região acionável de pelo menos \(44\times44\) pt.
+
+Para o botão do Dérive no iPhone, partiria dessa região de 44 pt em cada eixo. Conferiria o centro, as bordas e os espaços entre vizinhos. A versão A é um contraexemplo. Os pontos de interface podem corresponder a quantidades diferentes de pixels físicos.
+
+\vfill\nota{\fonteEstudo{https://developer.apple.com/design/human-interface-guidelines/buttons}{Apple HIG · Buttons}\quad / \quad
+\fonteEstudo{https://developer.apple.com/design/human-interface-guidelines/accessibility}{Accessibility · Controles}\quad / \quad
+\fonteEstudo{https://developer.apple.com/design/human-interface-guidelines/images}{Images · Pontos}\par
+\relerSete{espaco}{Compare com os pixels CSS na web}}
+
+\paginaSete{espaco}{PRECISÃO\quad / \quad WCAG 2.2 NA WEB}{Quanto espaço separa os alvos?}
+\abertura{Cada quadrado mede 20 por 20 pixels CSS. Imagine um círculo de 24 pixels CSS de diâmetro centrado em cada quadrado. Em qual par os círculos se cruzam?}
+
+\comparacao{fig:07-espaco}
+  {O lado dos alvos permanece igual. Só o intervalo horizontal varia. Os círculos são guias de inspeção.}
+  {\variante{\espacoVII{1}}{Os círculos se cruzam}{20 + 2 = 22 px entre centros. Faltam 2 px para a soma dos raios.}}
+  {\variante{\espacoVII{2}}{Há espaço entre os círculos}{20 + 8 = 28 px entre centros. Restam 4 px entre os círculos.}}
+
+\intertitulo{O que a exceção permite}
+Na web, o critério 2.5.8 da WCAG 2.2 (nível AA) estabelece alvos de pelo menos \(24\times24\) px CSS, com exceções. Para a de \textbf{espaçamento}, centralize o círculo na caixa de cada alvo pequeno. Ele não pode invadir outro alvo nem o círculo de outro alvo pequeno.
+
+No par isolado, B atende a essa exceção e A falha nela. Em uma grade, examine também as outras linhas e os controles ao redor. O critério 2.5.5 (AAA) usa \(44\times44\) px CSS e tem exceções próprias. A regra dos círculos de 24 não se transfere a ele.
+
+\intertitulo{A decisão do laboratório}
+O pixel CSS é uma unidade da web. Os pontos da interface do iPhone seguem outra referência. Para o laboratório, adotamos alvos com pelo menos 48 px CSS por eixo. O diagrama dos quadrados pequenos serve só para fazer a conta.
+
+\vfill\nota{\fonteEstudo{https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html}{W3C · 2.5.8}\quad / \quad
+\fonteEstudo{https://www.w3.org/WAI/WCAG22/Understanding/target-size-enhanced.html}{2.5.5}\quad / \quad
+\fonteEstudo{https://www.w3.org/TR/css-values-4/}{CSS · Unidades de comprimento}\par
+\fonteEstudo{\urlProjeto/tree/main/laboratorio}{Laboratório · Distância entre centros}}
+
+\paginaSete{oclusao}{TOQUE\quad / \quad OCLUSÃO}{O que o dedo esconde?}
+\abertura{Cubra o centro das duas figuras com a ponta do dedo. Tente dizer em voz alta qual número está marcado sem deduzi-lo pela sequência dos vizinhos.}
+
+\comparacao{fig:07-oclusao}
+  {Mesmo dedo sobre a mesma opção. Em B, o número escolhido aparece também acima da área de contato.}
+  {\variante{\oclusaoVII{1}}{Resposta sob o dedo}{Você vê a borda do destaque, mas o rótulo fica coberto.}}
+  {\variante{\oclusaoVII{2}}{Resposta em outra posição}{A linha de resumo permite ler a escolha enquanto a opção está coberta.}}
+
+\intertitulo{Ver o alvo e acertá-lo}
+Quando a mão encobre informação útil, ocorre \textbf{oclusão}. Há ainda um segundo problema. A ponta do dedo toca uma superfície extensa e a pessoa pode não saber qual ponto o sistema vai considerar.
+
+No estudo \textit{Shift}, Vogel e Baudisch exploraram uma vista deslocada da região sob o dedo com um indicador de seleção. O desenho B toma uma ideia mais simples para o Dérive. Como só precisamos conferir um número, podemos repeti-lo fora da grade.
+
+\intertitulo{Em que momento mostrar a escolha?}
+A figura mostra uma opção já marcada. O laboratório atualiza o resumo ao concluir o toque e o mantém visível. Uma prévia durante o contato exigiria um teste separado.
+
+No papel, embaralhe os números e repita a leitura. Isso reduz a chance de adivinhar B15 pela posição.
+
+\vfill\nota{\fonteEstudo{https://www.patrickbaudisch.com/publications/2007-Vogel-CHI07-Shift.pdf}{Vogel e Baudisch · Shift}\quad / \quad
+\fonteEstudo{https://www.w3.org/WAI/WCAG22/Understanding/pointer-cancellation.html}{W3C · Cancelamento do ponteiro}\par
+\relerSete{ponteiro}{Rever a diferença entre apontar e escolher}}
+
+\paginaSete{distancia}{VISÃO\quad / \quad DISTÂNCIA E LEITURA}{Por que o número parece menor?}
+\abertura{Aproxime e afaste a página. A tinta ocupa o mesmo espaço no papel. Observe o ângulo entre as linhas azuis quando a distância dobra.}
+
+\comparacao{fig:07-distancia}
+  {Esquema sem escala física. A abertura foi exagerada para mostrar a diferença. O segmento vertical tem a mesma altura nos dois casos.}
+  {\variante{\distanciaVII{1}}{A 30 cm}{A altura de 3 mm ocupa uma parte maior do campo visual.}}
+  {\variante{\distanciaVII{2}}{A 60 cm}{A mesma altura ocupa aproximadamente metade do ângulo visual.}}
+
+\intertitulo{Uma conta opcional}
+Imagine um segmento de altura \(h\), de frente para o olho e a uma distância \(d\) do seu centro. Uma linha até o centro divide o triângulo ao meio. Pela tangente de metade do ângulo visual, \(\tan(\theta/2)=(h/2)/d\). Logo,
+\[
+  \theta=2\arctan\!\left(\frac{h}{2d}\right).
+\]
+Use a mesma unidade para as duas medidas. Com \(h=3\) mm e \(d=300\) mm, o ângulo é cerca de \(0{,}57^\circ\). Com \(d=600\) mm, fica em \(0{,}29^\circ\). Dobrar também a altura recupera o ângulo inicial.
+
+\intertitulo{O que a conta deixa de fora}
+Esses 3 mm representam uma altura física ilustrativa. A legibilidade de B15 e B16 também depende do desenho dos algarismos, do contraste e da visão de quem lê. Amplie o texto e confira se os códigos e a ação continuam inteiros em uma tela estreita.
+
+\vfill\nota{\fonteEstudo{https://developer.apple.com/design/human-interface-guidelines/typography}{Apple HIG · Typography}\quad / \quad
+\fonteEstudo{https://www.w3.org/WAI/WCAG22/Understanding/reflow.html}{W3C · Redistribuição}\quad / \quad
+\fonteEstudo{https://www.w3.org/TR/css-values-4/}{CSS · Ângulo visual}\par
+A fórmula resulta da construção geométrica acima. As distâncias são exemplos de cálculo.}
+
+\paginaSete{ponteiro}{PONTEIRO\quad / \quad MOUSE E TRACKPAD}{Apontar já muda a escolha?}
+\abertura{B15 está em edição. Mova o ponteiro até B16 e pare. Observe o sublinhado, a marca de seleção e a anotação atual. O que deve mudar só depois do clique?}
+
+\comparacao{fig:07-ponteiro}
+  {Recortes com o ponteiro sobre B16. O traço indica a passagem do ponteiro. A marca branca identifica a escolha.}
+  {\variante{\ponteiroVII{1}}{Antes do clique}{B16 está sob o ponteiro. B15 ainda é o número escolhido.}}
+  {\variante{\ponteiroVII{2}}{Depois do clique}{B16 passa a ser a escolha. A anotação salva continua em B12.}}
+
+\intertitulo{Três ações com consequências diferentes}
+A passagem do ponteiro (\textit{hover}) pode indicar que existe uma ação disponível. Um clique na opção muda o rascunho. Só \textbf{Salvar anotação} substitui o valor anterior. Quem usa a tela por toque precisa encontrar o número e concluir a tarefa sem passar um cursor sobre a grade.
+
+As diretrizes da Apple para dispositivos apontadores tratam o ponteiro no iPad como uma forma adicional de interagir. O sublinhado é uma decisão desta comparação web. O resultado de selecionar B16 deve continuar previsível ao alternar entre o mouse e o toque.
+
+\intertitulo{Um teste de cancelamento}
+No laboratório, pressione o botão de salvar com o mouse, mova o ponteiro para fora dele e solte sobre a margem. O valor salvo deve continuar igual. Conclua então um clique sobre o botão. Um controle web padrão permite esperar pela ativação antes de gravar.
+
+Executar a gravação já no primeiro contato eliminaria essa oportunidade de recuar.
+
+\vfill\nota{\fonteEstudo{https://developer.apple.com/design/human-interface-guidelines/pointing-devices}{Apple HIG · Pointing devices}\quad / \quad
+\fonteEstudo{https://www.w3.org/WAI/WCAG22/Understanding/pointer-cancellation.html}{W3C · 2.5.2}\par
+\capSete{principios-de-usabilidade}{Capítulo 6 · Cancelar e desfazer}}
+
+\paginaSete{foco}{TECLADO\quad / \quad FOCO E SELEÇÃO}{Onde vai agir a próxima tecla?}
+\abertura{A marca branca está em B15 nos dois desenhos. Siga o contorno escuro. Se você pressionar a barra de espaço agora, em qual tela vai salvar?}
+
+\comparacao{fig:07-foco}
+  {O foco mudou com Tab. A escolha continua em B15. As figuras mostram parte do grupo de opções.}
+  {\variante{\focoVII{1}}{Foco na opção}{Espaço marca a opção em foco. Como B15 já está marcada, a escolha permanece.}}
+  {\variante{\focoVII{2}}{Foco na ação}{Espaço aciona o botão e grava o número escolhido.}}
+
+\intertitulo{O que cada marca comunica}
+A \textbf{seleção} identifica o item escolhido. O \textbf{foco} indica o componente que recebe as próximas ações do teclado. Um único destaque para os dois estados pode fazer a pessoa interpretar a saída do grupo como perda da escolha.
+
+\intertitulo{Percorra a página sem mouse}
+No laboratório, use Tab para entrar no grupo de opções. Se B12 estiver marcada, comece por ela. Pressione a seta para a direita três vezes, passando por B13 e B14 até B15. Tab leva a \textbf{Salvar anotação}. Shift + Tab permite voltar ao grupo antes de confirmar.
+
+Esse é o percurso de um grupo de botões de opção na web, fora de uma barra de ferramentas. A navegação nativa varia com a plataforma e os ajustes do teclado. Confira se o foco permanece visível e se nenhum rodapé cobre o controle.
+
+\vfill\nota{\fonteEstudo{https://developer.apple.com/design/human-interface-guidelines/focus-and-selection}{Apple HIG · Focus and selection}\quad / \quad
+\fonteEstudo{https://developer.apple.com/design/human-interface-guidelines/keyboards}{Keyboards}\quad / \quad
+\fonteEstudo{https://www.w3.org/WAI/ARIA/apg/patterns/radio/}{W3C · Radio Group}\par
+\fonteEstudo{https://www.w3.org/WAI/WCAG22/Understanding/keyboard.html}{Teclado · 2.1.1}\quad / \quad
+\fonteEstudo{https://www.w3.org/WAI/WCAG22/Understanding/focus-visible.html}{Foco visível · 2.4.7}\quad / \quad
+\fonteEstudo{https://www.w3.org/WAI/WCAG22/Understanding/focus-not-obscured-minimum.html}{Foco encoberto · 2.4.11}}
+
+\paginaSete{gesto}{GESTOS\quad / \quad ALTERNATIVAS AO ARRASTE}{É preciso segurar até o fim?}
+\abertura{Uma versão pede que arraste B15 até a faixa de destino. A outra oferece um botão. O que cada gesto exige de quem está com uma mão livre?}
+
+\comparacao{fig:07-gesto}
+  {As duas propostas salvam a mesma anotação. Compare as exigências do gesto depois de selecionar B15.}
+  {\variante{\gestoVII{1}}{Arrastar e soltar}{Mantenha o contato até atingir a faixa de destino e solte ali.}}
+  {\variante{\gestoVII{2}}{Acionar o botão}{Interrompa o contato depois da seleção. Confirme quando quiser.}}
+
+\intertitulo{O custo de manter o contato}
+Arrastar exige manter o contato ao longo do percurso. Quem solta cedo pode ter de recomeçar. A própria mão pode esconder o destino. Há pouco ganho em mover o objeto quando só existe um lugar para soltá-lo.
+
+\intertitulo{Uma alternativa precisa fazer a mesma coisa}
+No Dérive, separar a escolha da gravação permite uma pausa. Se houvesse duas malas em armários diferentes, seria preciso indicar também a mala de destino. Um botão que salvasse sempre na primeira mala perderia parte da função.
+
+Na web, o critério 2.5.7 da WCAG 2.2 pede uma alternativa com um único ponteiro sem arrastar, salvo quando o arraste é essencial ou quando a operação é determinada pelo navegador sem alteração do autor. Oferecer só um atalho de teclado deixaria sem opção quem usa apenas um dedo.
+
+\vfill\nota{\fonteEstudo{https://developer.apple.com/design/human-interface-guidelines/gestures}{Apple HIG · Gestures}\quad / \quad
+\fonteEstudo{https://www.w3.org/WAI/WCAG22/Understanding/dragging-movements.html}{W3C · Arraste}\quad / \quad
+\fonteEstudo{https://www.w3.org/WAI/WCAG22/Understanding/keyboard.html}{Operação por teclado}\par
+\relerSete{oclusao}{Rever a oclusão do destino}}
+
+\paginaSete{volta}{MOBILIDADE\quad / \quad ATENÇÃO INTERROMPIDA}{Em que ponto eu parei?}
+\abertura{O alto-falante anuncia uma mudança de portão. Você baixa o telefone. Quando puder parar e retomar a tarefa, qual desenho mostra se B15 já foi salvo?}
+
+\comparacao{fig:07-volta}
+  {A mesma seleção reaparece depois de uma pausa. A segunda versão distingue o rascunho do registro anterior.}
+  {\variante{\voltaVII{1}}{Seleção sem contexto}{A marca mostra o número escolhido. Falta saber o que já está anotado.}}
+  {\variante{\voltaVII{2}}{Retomada com contexto}{B12 continua salvo. Para substituí-lo por B15, ainda é preciso confirmar.}}
+
+\intertitulo{A mão ocupada muda a tarefa}
+Ng, Brewster e Williamson avaliaram pessoas que caminhavam com e sem sacolas, em três formas de interação com o telefone. Transportar os objetos prejudicou a aquisição dos alvos nas condições do estudo. O efeito observado ali não fornece uma taxa de erro para o Dérive.
+
+Ao projetar para um terminal, permita que a pessoa pare, guarde o aparelho e volte quando puder prestar atenção. Preserve a escolha e mostre o que ficou salvo. Evite exigir uma resposta rápida para manter o trabalho feito.
+
+\intertitulo{Como testar sem caminhar}
+Sentado, escolha B15. Use \textbf{Fazer uma pausa}. Desvie a atenção por alguns instantes e retome. Antes de tocar, responda qual número ficou salvo e o que ainda falta fazer.
+
+O ensaio avalia a retomada na mesma página. Para estudar a marcha, seriam necessárias outras condições de teste. Recarregar esta simulação apaga as alterações.
+
+\vfill\nota{\fonteEstudo{https://eprints.gla.ac.uk/117068/1/117068.pdf}{Ng, Brewster e Williamson · Mobilidade}\quad / \quad
+\fonteEstudo{https://developer.apple.com/design/human-interface-guidelines/designing-for-ios}{Apple HIG · Contexto do iPhone}\par
+\fonteEstudo{\urlProjeto/tree/main/laboratorio}{Laboratório · Pausa e retomada}}
+
+\paginaSete{grade}{EXEMPLO RESOLVIDO\quad / \quad DÉRIVE}{Quantas colunas cabem?}
+\abertura{A grade da ala B dispõe de 240 px CSS depois das margens. O projeto pede alvos com pelo menos 48 px de largura e altura e vãos de 12 px. Teste os dois arranjos.}
+
+\comparacao{fig:07-grade}
+  {Mesmos seis números e mesma altura de 48 px CSS. A largura disponível exclui as margens externas. O prefixo B foi omitido nos desenhos.}
+  {\variante{\gradeVII{1}}{Seis colunas}{Cinco vãos ocupam 60 px. Sobram 180 px para os seis alvos.}}
+  {\variante{\gradeVII{2}}{Três colunas}{Dois vãos ocupam 24 px. Sobram 216 px para os três alvos de cada linha.}}
+
+\intertitulo{Desconte só os intervalos internos}
+Com largura útil \(L\), número de colunas \(n\) e vão \(g\), a largura de cada alvo é
+\[
+  w=\frac{L-(n-1)g}{n}.
+\]
+Em A, \(w=180/6=30\) px. Em B, \(w=216/3=72\) px. A também supera 24 px nos dois eixos, mas falha na meta de 48 px deste projeto. B exige mais altura. Duas linhas de 48 px com um vão de 12 px ocupam 108 px.
+
+\intertitulo{Por que escolher três se cabem quatro?}
+Quatro colunas dariam 51 px por alvo e uma última linha com dois itens. Para seis armários, três colunas formam duas linhas completas e deixam mais espaço para o prefixo B. Se o texto crescer, reduza as colunas e mantenha a ordem dos códigos.
+
+\vfill\nota{\fonteEstudo{https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html}{W3C · Tamanho mínimo}\quad / \quad
+\fonteEstudo{https://www.w3.org/WAI/WCAG22/Understanding/reflow.html}{Redistribuição}\quad / \quad
+\fonteEstudo{\urlProjeto/tree/main/laboratorio}{Laboratório · Grade}\par
+A conta distribui igualmente a largura restante. A meta de 48 px é uma escolha do exercício.}
+
+\paginaSete{revisao}{REVISÃO\quad / \quad ERGONOMIA}{O que você mudaria primeiro?}
+\abertura{O relato é curto. “Eu vi B15, mas quando voltei estava B12.” Antes de aumentar o botão, descubra se a pessoa chegou a selecionar, confirmar e reconhecer o resultado.}
+
+\intertitulo{01\quad Alcance ou precisão?}
+O botão está inteiramente visível, mas a pessoa precisa mudar o apoio do celular para tocá-lo. Em outro teste, alcança o botão sem esforço e aciona o vizinho. Que variável você mudaria primeiro em cada situação?
+
+\nota{\relerSete{alcance}{Pegada}\quad / \quad \relerSete{toque}{Região acionável}\quad / \quad \relerSete{espaco}{Espaçamento}}
+
+\intertitulo{02\quad Informação coberta ou pequena?}
+A pessoa lê o número ao afastar o dedo. Outra precisa trazer o aparelho para perto do rosto. Explique por que repetir o código acima da grade pode ajudar apenas no primeiro caso.
+
+\nota{\relerSete{oclusao}{Oclusão}\quad / \quad \relerSete{distancia}{Tamanho aparente}}
+
+\intertitulo{03\quad Qual ação foi concluída?}
+O ponteiro está em B16. A marca está em B15. O foco está no botão de salvar. A anotação atual é B12. O que acontece se a pessoa aciona o botão com Espaço? Como verificar o resultado após uma pausa?
+
+\nota{\relerSete{ponteiro}{Ponteiro}\quad / \quad \relerSete{foco}{Teclado}\quad / \quad \relerSete{volta}{Retomada}}
+
+\intertitulo{04\quad Transfira para outro problema}
+Imagine um seletor de assentos de ônibus. Se a pessoa precisar arrastar uma mala até um assento, desenhe outro caminho para cumprir a tarefa. Preserve a identificação da fileira e do lado da janela quando o texto crescer.
+
+\nota{\relerSete{gesto}{Alternativas ao arraste}\quad / \quad \relerSete{grade}{Cálculo da grade}}
+
+\vfill\nota{\fonteEstudo{\urlProjeto/tree/main/volume-3}{Volume III · Atividades e gabaritos}\quad / \quad
+\fonteEstudo{\urlProjeto/tree/main/laboratorio}{Laboratório do armário}}
+\voltarAoPlano
+\endgroup
