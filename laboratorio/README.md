@@ -115,6 +115,19 @@ Use Tab para navegar, setas para escolher a versão ou classificar a nota, espa�
 
 Copie a captura da figura 8.1 e os dois convites da figura 8.10 em folhas separadas. Entregue a captura e leia a tarefa da página “Como conduzir a primeira sessão?”. Quando a pessoa pedir o convite, entregue uma das outras folhas. Para simular a falha, apresente primeiro a mensagem “Não foi possível conferir o local atual” com a opção de tentar novamente. Há instruções no arquivo para leitura sem JavaScript.
 
+## 9 · Travessia da Ilha do Farol
+
+Baixe [09-travessia.html](09-travessia.html) e abra no navegador. O bilhete é fictício. A página funciona offline e não grava respostas.
+
+1. Leia a situação e responda antes de consultar a explicação. Em **Escala**, alterne as versões A e B. Confira se o prazo e a partida continuam associados aos rótulos ao ampliar o texto.
+2. Em **Botões**, repita a comparação. Abra a passagem e consulte o trajeto. Ao escolher **Voltar**, verifique se o foco retorna ao botão de origem. A função `comparar` muda apenas o tamanho do prazo ou o estilo de “Ver trajeto” dentro de cada comparação.
+3. Em **Largura**, selecione 320, 335 e 336 px CSS. O controle vai de 288 a 416 em passos de 1 px CSS. A função `medir` reserva 16 px nas laterais e entre as colunas. Abaixo de 144 px por coluna, os elementos se empilham. O diagrama representa o cálculo em escala. A largura real do cartão de cima acompanha a janela e o texto do navegador.
+4. Use Tab para percorrer os controles, setas para os grupos e o controle de largura, espaço ou Enter nos botões. **Restaurar valores** fecha os detalhes e volta à escala A e à largura simulada de 320 px.
+
+### Alternativa no papel
+
+Copie a figura 9.3 em duas folhas. Mantenha o tamanho da página e mude só a escala de 14h20. Depois use a figura 9.9 para testar os botões. Desenhe o esquema da figura 9.8 com uma quadrícula a cada 8 px e confira a [atividade 02](../volume-3/exercicios/cap09-q02.md) com outras medidas. Há instruções no HTML para leitura sem JavaScript.
+
 ## 14 · Quanto mede a faixa no canto?
 
 Baixe [14-concentricidade.html](14-concentricidade.html) pelo botão de download do arquivo no GitHub ou abra a cópia da pasta clonada em um navegador. Tudo funciona localmente. O exercício acompanha as figuras 14.1 e 14.2 do [Volume I](../publicacao/Formacao_UI_UX_Volume_I.pdf) e a [atividade 02](../volume-3/exercicios/cap14-q02.md).
