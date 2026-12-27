@@ -1,0 +1,361 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Encontro na estação · Laboratório 8 · Formação em UI/UX</title>
+<style>
+:root {
+  font:100%/1.5 system-ui,sans-serif; color-scheme:light;
+  --tinta:#101b31; --texto:#41516b; --azul:#1946bd; --linha:#c7d3e2;
+  --gelo:#eff4fc; --verde:#075e65;
+  color:var(--tinta); background:white
+}
+* { box-sizing:border-box }
+[hidden] { display:none !important }
+body { margin:0 auto; max-width:74rem; padding:0 5%; overflow-wrap:anywhere }
+header,.linha { display:flex; align-items:center; justify-content:space-between; gap:.4rem 1rem; flex-wrap:wrap }
+header { padding:1.1rem 0; color:var(--azul); border-bottom:1px solid var(--linha) }
+h1,h2,h3,p,fieldset,figure { margin:0 }
+h1,h2,h3 { line-height:1.16; letter-spacing:-.035em }
+h1 { font-size:clamp(2rem,4.7vw,3.2rem); margin:1.65rem 0 .7rem }
+h2 { font-size:1.48rem; margin:.4rem 0 .8rem }
+h3 { font-size:1.24rem }
+p,ol,footer,figcaption { color:var(--texto) }
+.intro { font-size:1.1rem; max-width:65ch }
+section { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.04fr); gap:1.5rem 6%;
+  align-items:start; padding:2rem 0 }
+section + section,footer { border-top:1px solid var(--linha) }
+ol { padding-left:1.5rem }
+li + li { margin-top:.6rem }
+li::marker,.passo { color:var(--azul); font-weight:700 }
+.passo { font-size:.9rem }
+button,label,input { cursor:pointer; accent-color:var(--azul) }
+button,label { min-height:48px; max-width:100%; font:inherit; font-weight:600 }
+button { background:var(--azul); color:white; border:2px solid var(--azul);
+  border-radius:1.6rem; padding:.55rem 1rem; line-height:1.3; overflow-wrap:anywhere }
+.secundario { color:var(--azul); background:white }
+label { display:flex; gap:.55rem; align-items:center }
+input { width:1.2rem; height:1.2rem; flex:none; margin:0 }
+fieldset { padding:0; border:0; min-inline-size:0 }
+legend { font-weight:bold; max-width:100%; padding:0 }
+:focus-visible { outline:3px solid var(--tinta); outline-offset:4px }
+.opcoes { display:flex; flex-wrap:wrap; gap:.2rem 1.2rem }
+.espaco { margin:1rem 0 }
+.cartao { background:var(--gelo); padding:1rem; border-radius:1.5rem }
+.cartao svg { width:100%; display:block; border-radius:.7rem }
+.cartao h3 { font-size:1.75rem; margin:.3rem 0 .7rem }
+.cartao p { margin:.8rem 0 .5rem; font-weight:550 }
+.cartao strong { color:var(--azul); font-size:1.3rem }
+.painel { display:grid; gap:1rem; justify-items:start }
+.aviso { color:#923315; font-weight:bold }
+blockquote { font-weight:600; margin:1rem 0; padding-left:1rem; border-left:3px solid var(--azul) }
+.fichas { display:flex; flex-wrap:wrap; gap:.5rem; margin:.75rem 0 }
+.fichas span { font-weight:700; border-radius:.5rem; min-width:2rem; text-align:center;
+  padding:.55rem .35rem; color:white; background:var(--verde) }
+.fichas .ajuda { background:var(--azul) }
+.fichas .praca { background:#983c21 }
+.resultado { font-weight:700; color:var(--verde) }
+#notas p { margin:.6rem 0 1rem }
+#contagem h3 { margin-top:1.2rem }
+#contagem h3:first-child { margin-top:0 }
+footer { padding:1.3rem 0 2.6rem }
+@media(max-width:48rem) {
+  section { grid-template-columns:minmax(0,1fr) }
+  h1 { font-size:1.72rem }
+  h2,.cartao h3 { font-size:1.36rem }
+  .cartao { padding:.72rem }
+}
+@media(forced-colors:active) {
+  .cartao,.fichas span { border:1px solid CanvasText }
+}
+</style>
+</head>
+<body>
+<header><b>Formação em UI/UX</b><span>Laboratório 8 · Dérive</span></header>
+<main>
+<h1>Encontro na estação</h1>
+<noscript>
+  <h2>Ensaio no papel</h2>
+  <p>Escreva “Praça do Relógio · Saída Norte · 17h” numa folha. Em outra, escreva “Jardim do Lago · Saída Sul · 17h”.
+  Acima do jardim, use “Encontro do grupo” ou “Novo local do encontro”. Apresente a primeira folha como uma captura das 16h10.
+  Entregue a outra quando a pessoa consultar o convite. Pergunte aonde ela iria e por quê.</p>
+  <h2>Contagem no papel</h2>
+  <p>Conte apenas S nas sequências S S A P e S S A S. Depois inclua A. Mantenha quatro fichas em cada grupo.
+  S indica jardim sem ajuda, A indica jardim com ajuda e P indica praça. Confira a resolução na figura 8.11 do Volume I.</p>
+</noscript>
+<div id="laboratorio" hidden>
+  <div id="ensaio" hidden>
+    <p id="tarefa" class="intro">Você chegou à estação às 16h50 e vai encontrar seu grupo às 17h. Consulte o convite e me diga para onde você iria.</p>
+    <section aria-label="Convite do grupo">
+      <div id="anterior"></div>
+      <div class="painel">
+        <p class="aviso" id="aviso" role="status"></p>
+        <button id="consultar" aria-describedby="tarefa">Consultar convite</button>
+        <div id="atual" tabindex="-1" role="group" hidden aria-labelledby="assunto destino" aria-describedby="detalhes"></div>
+      </div>
+    </section>
+    <footer><button class="secundario" id="encerrar">Encerrar ensaio</button></footer>
+  </div>
+  <div id="estudo">
+    <p class="intro">Uma captura ficou na galeria do celular. O convite do grupo chegou depois. Como descobrir qual informação orientou a escolha de quem desembarcou?</p>
+    <section>
+      <div>
+        <div class="passo">01 · Modo de ensaio</div>
+        <h2>Prepare a primeira leitura</h2>
+        <p>Escolha uma versão antes de entregar a tela. Durante o ensaio, as opções e as respostas ficam ocultas. Leia a tarefa e aguarde a primeira escolha sem dar pistas.</p>
+        <fieldset class="espaco">
+          <legend>Convite a apresentar</legend>
+          <div class="opcoes">
+            <label><input type="radio" name="versao" id="a" checked> Versão A</label>
+            <label><input type="radio" name="versao" id="b"> Versão B</label>
+          </div>
+          <label><input type="checkbox" id="falha"> Simular falha na primeira consulta</label>
+        </fieldset>
+        <button id="iniciar">Iniciar ensaio</button>
+      </div>
+      <div id="captura"></div>
+    </section>
+    <section>
+      <div>
+        <div class="passo">02 · Comparação</div>
+        <h2>Que pista o título oferece?</h2>
+        <p>Alterne os títulos depois do ensaio. Cubra a primeira linha com a mão e confira o que permanece igual. Quem já viu os dois títulos conhece a diferença.</p>
+        <p class="espaco" id="letra" role="status"></p>
+        <button class="secundario" id="alternar">Ver versão B</button>
+      </div>
+      <div id="comparacao"></div>
+    </section>
+    <section>
+      <div>
+        <div class="passo">03 · Notas de campo</div>
+        <h2>Quem disse isso?</h2>
+        <p>Classifique cada nota fictícia. Imagine o que precisaria ter visto ou ouvido para registrá-la dessa forma.</p>
+      </div>
+      <div id="notas">
+        <blockquote id="frase"></blockquote>
+        <fieldset aria-describedby="frase">
+          <legend id="numero"></legend>
+          <label><input type="radio" name="tipo" value="0"> Observação</label>
+          <label><input type="radio" name="tipo" value="1"> Relato</label>
+          <label><input type="radio" name="tipo" value="2"> Interpretação</label>
+        </fieldset>
+        <p id="retorno" role="status"></p>
+        <div class="opcoes">
+          <button id="conferir">Conferir</button>
+          <button class="secundario" id="proxima">Próxima nota</button>
+        </div>
+      </div>
+    </section>
+    <section>
+      <div>
+        <div class="passo">04 · Fichas fictícias</div>
+        <h2>O que conta como acerto?</h2>
+        <p>Estas oito fichas vêm da figura 8.11. São exemplos inventados, independentes do seu ensaio.</p>
+        <p class="espaco"><b>S</b> · Jardim sem ajuda<br><b>A</b> · Jardim com ajuda<br><b>P</b> · Praça</p>
+        <label><input type="checkbox" id="ajuda"> Incluir escolhas com ajuda</label>
+        <p role="status" class="espaco" id="diferenca"></p>
+        <p>Uma ficha em quatro vale 25 pontos percentuais. O que você perguntaria a quem precisou de uma pista?</p>
+      </div>
+      <div id="contagem" class="cartao"></div>
+    </section>
+    <footer class="linha"><span>Exemplo fictício e offline. A página não grava nem envia respostas.</span>
+      <button class="secundario" id="restaurar">Restaurar valores</button>
+    </footer>
+  </div>
+</div>
+</main>
+<template id="modelo">
+  <article class="cartao">
+    <svg viewBox="0 0 710 240" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+      <rect width="710" height="240" fill="#d8ebfe"/>
+      <circle cx="540" cy="70" r="42" fill="#ffd16d"/>
+      <path fill="#99ded9" d="M0 140Q80 80 230 135T500 113T710 90V240H0Z"/>
+      <path fill="#389689" d="M0 150C180 180 240 45 460 140Q535 178 710 140V240H0Z"/>
+    </svg>
+    <p></p>
+    <h3></h3>
+    <div class="linha"><span></span><strong>17h</strong></div>
+  </article>
+</template>
+<template id="praca">
+  <svg xmlns="http://www.w3.org/2000/svg">
+    <path fill="#08625d" d="M0 200H710V240H0Z"/>
+    <path fill="#ffe4aa" d="M180 200H270L370 240H65Z"/>
+    <path fill="white" d="M180 200V60H270V200Z"/>
+    <path fill="#983c21" d="M160 60L225 10L290 60Z"/>
+    <g stroke="#101b31" stroke-width="5" fill="none" stroke-linecap="round">
+      <circle cx="225" cy="95" r="24"/>
+      <path d="M225 77V95H239M420 150H520M420 170H520M430 150V200M510 150V200"/>
+    </g>
+    <path fill="#101b31" d="M205 200V160A20 20 0 0 1 245 160V200Z"/>
+  </svg>
+</template>
+<template id="jardim">
+  <svg xmlns="http://www.w3.org/2000/svg">
+    <path fill="#99ded9" d="M0 160H710V240H0Z"/>
+    <path fill="#08625d" d="M0 140L160 160L230 190L50 240H0ZM490 190L710 140V240H640Z"/>
+    <g stroke="#101b31" stroke-linecap="round" fill="none">
+      <path stroke-width="5" d="M160 160Q360 70 560 160"/>
+      <path stroke-width="3" d="M180 152v30M220 137v30M260 126v30M300 119v30M340 116v30M380 116v30M420 119v30M460 126v30M500 137v30M540 152v30"/>
+      <path stroke="#983c21" stroke-width="9" d="M160 190Q360 100 560 190"/>
+      <path stroke="white" stroke-width="3" d="M260 200h60M370 185h110M290 220h120M470 215h40"/>
+    </g>
+  </svg>
+</template>
+<template id="arvore">
+  <svg xmlns="http://www.w3.org/2000/svg">
+    <g>
+      <path fill="#08625d" d="M-20-40C-40-80-10-130 0-130S40-60 20-40Q0-15-20-40Z"/>
+      <path stroke="#101b31" stroke-width="4" d="M0 0V-75M0-45L11-58"/>
+    </g>
+  </svg>
+</template>
+<script>
+"use strict";
+const porId = id => document.getElementById(id);
+const titulos = ["Encontro do grupo", "Novo local do encontro"];
+const tipos = [...document.querySelectorAll('input[name="tipo"]')];
+const notas = [
+  ["Abriu a captura das 16h10 e voltou à mensagem das 16h40.", 0,
+    "A sequência pode ser vista na tela. O motivo continua em aberto."],
+  ["Achou que o grupo marcou dois encontros diferentes.", 2,
+    "É uma explicação possível da equipe. A pessoa também poderia estar conferindo o horário."],
+  ["“Guardei a imagem para usar sem internet.”", 1,
+    "O motivo vem das palavras da pessoa. Só olhar a tela não permitiria conhecê-lo."]
+];
+let falhar, versao, nota;
+
+// A e B usam a mesma estrutura. Só a linha acima do destino depende da versão.
+function cartao(id, indice) {
+  const antigo = indice === undefined;
+  const folha = porId("modelo").content.firstElementChild.cloneNode(true);
+  const svg = folha.querySelector("svg");
+  const fundo = porId(antigo ? "praca" : "jardim").content.querySelector("svg").cloneNode(true);
+  svg.append(...fundo.children);
+  const locais = antigo ? [[110,200],[340,200],[640,200]] : [[60,160],[130,170],[610,170],[680,150]];
+  for (const [x,y] of locais) {
+    const arvore = porId("arvore").content.querySelector("g").cloneNode(true);
+    arvore.setAttribute("transform", "translate(" + x + " " + y + ")");
+    svg.append(arvore);
+  }
+  const titulo = folha.querySelector("p");
+  const lugar = folha.querySelector("h3");
+  titulo.textContent = antigo ? "Captura das 16h10" : titulos[indice];
+  lugar.textContent = antigo ? "Praça do Relógio" : "Jardim do Lago";
+  folha.querySelector("span").textContent = antigo ? "Saída Norte" : "Saída Sul";
+  if (id === "atual") {
+    titulo.id = "assunto";
+    lugar.id = "destino";
+    folha.querySelector(".linha").id = "detalhes";
+  }
+  porId(id).replaceChildren(folha);
+}
+
+porId("iniciar").onclick = () => {
+  falhar = porId("falha").checked;
+  porId("estudo").hidden = true;
+  porId("ensaio").hidden = false;
+  porId("atual").hidden = true;
+  porId("atual").replaceChildren();
+  porId("aviso").textContent = "";
+  porId("consultar").hidden = false;
+  porId("consultar").textContent = "Consultar convite";
+  porId("consultar").focus();
+  window.scrollTo(0, 0);
+};
+porId("consultar").onclick = () => {
+  if (falhar) {
+    falhar = false;
+    porId("aviso").textContent = "Não foi possível conferir o local atual.";
+    porId("consultar").textContent = "Tentar novamente";
+    porId("consultar").focus();
+    return;
+  }
+  porId("aviso").textContent = "";
+  porId("consultar").hidden = true;
+  cartao("atual", porId("b").checked ? 1 : 0);
+  porId("atual").hidden = false;
+  porId("atual").focus();
+};
+porId("encerrar").onclick = () => {
+  porId("ensaio").hidden = true;
+  porId("estudo").hidden = false;
+  porId("iniciar").focus();
+};
+
+function comparar(indice) {
+  versao = indice;
+  cartao("comparacao", versao);
+  porId("letra").textContent = (indice ? "B · " : "A · ") + titulos[indice];
+  porId("alternar").textContent = indice ? "Ver versão A" : "Ver versão B";
+}
+porId("alternar").onclick = () => comparar(1 - versao);
+
+function exibirNota(indice) {
+  nota = indice;
+  porId("frase").textContent = notas[nota][0];
+  porId("numero").textContent = "Nota " + (nota + 1) + " de " + notas.length;
+  porId("retorno").textContent = "";
+  tipos.forEach(opcao => { opcao.checked = false; });
+}
+porId("notas").onchange = () => { porId("retorno").textContent = ""; };
+porId("conferir").onclick = () => {
+  const escolha = tipos.findIndex(opcao => opcao.checked);
+  porId("retorno").textContent = escolha < 0 ? "Escolha uma resposta para conferir."
+    : (escolha === notas[nota][1] ? "Correto. " : "Reveja a classificação. ") + notas[nota][2];
+};
+porId("proxima").onclick = () => {
+  exibirNota((nota + 1) % notas.length);
+  tipos[0].focus();
+};
+
+function recontar() {
+  const incluir = porId("ajuda").checked;
+  const painel = porId("contagem");
+  painel.replaceChildren();
+  const resultados = ["SSAP", "SSAS"].map((grupo, i) => {
+    const titulo = document.createElement("h3");
+    titulo.textContent = (i ? "B · " : "A · ") + titulos[i];
+    const linha = document.createElement("div");
+    linha.className = "fichas";
+    let total = 0;
+    for (const codigo of grupo) {
+      const item = document.createElement("span");
+      item.textContent = codigo;
+      item.className = {S:"sem-ajuda", A:"ajuda", P:"praca"}[codigo];
+      linha.append(item);
+      if (codigo === "S" || (incluir && codigo === "A")) total++;
+    }
+    const valor = document.createElement("p");
+    valor.className = "resultado";
+    const percentual = 100 * total / grupo.length;
+    valor.textContent = total + " de " + grupo.length + " (" + percentual + "%)";
+    painel.append(titulo, linha, valor);
+    return percentual;
+  });
+  porId("diferenca").textContent = (incluir ? "Com ou sem ajuda" : "Sem ajuda")
+    + " · A " + resultados[0] + "% e B " + resultados[1] + "%. Diferença de "
+    + (resultados[1] - resultados[0]) + " pontos percentuais.";
+}
+porId("ajuda").onchange = recontar;
+
+function restaurar() {
+  porId("a").checked = true;
+  porId("falha").checked = false;
+  porId("ajuda").checked = false;
+  comparar(0);
+  exibirNota(0);
+  recontar();
+}
+porId("restaurar").onclick = () => {
+  restaurar();
+  porId("a").focus();
+};
+cartao("captura");
+cartao("anterior");
+restaurar();
+porId("laboratorio").hidden = false;
+</script>
+</body>
+</html>

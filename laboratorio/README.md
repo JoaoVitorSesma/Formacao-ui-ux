@@ -100,6 +100,21 @@ Baixe [07-armario.html](07-armario.html) e abra no navegador. O Dérive começa 
 
 Desenhe uma grade de seis portas e mantenha duas fichas, uma para o número escolhido e outra para o salvo. Faça a [atividade 3](../volume-3/exercicios/cap07-q03.md) e mova um clipe para indicar o foco. Para comparar o espaçamento, desenhe dois quadrados de 20 mm com cada vão e círculos de 12 mm de raio nos centros. A escala no papel é apenas didática.
 
+## 8 · Encontro na estação
+
+Baixe [08-encontro.html](08-encontro.html) e abra o arquivo no navegador. Os convites e as oito fichas são fictícios. O ensaio não coleta respostas.
+
+1. Escolha A ou B e selecione **Iniciar ensaio** antes de passar a tela a outra pessoa. O modo de ensaio oculta a configuração e os exercícios. Leia a tarefa. Depois de **Consultar convite**, pergunte o que orientou a escolha. Use **Encerrar ensaio** para voltar.
+2. Em outra rodada, marque **Simular falha na primeira consulta**. A captura da praça continua visível quando a consulta falha. Use **Tentar novamente** para obter o convite do jardim. Registre a recuperação separadamente da compreensão do convite.
+3. No painel de comparação, use **Ver versão B** e **Ver versão A**. A função `cartao` troca apenas o título entre os convites do jardim. Essa comparação é para estudo posterior. Na primeira exposição, mostre uma só versão por pessoa.
+4. Classifique as três notas. Depois, conte as fichas da figura 8.11. Marque **Incluir escolhas com ajuda** e verifique o que muda em cada grupo. A função `recontar` preserva as quatro fichas de cada versão. Compare com a [atividade 03](../volume-3/exercicios/cap08-q03.md), que usa outros dados.
+
+Use Tab para navegar, setas para escolher a versão ou classificar a nota, espaço para marcar e Enter nos botões. **Restaurar valores** volta à versão A, sem falha, à primeira nota e à contagem sem ajuda.
+
+### Alternativa no papel
+
+Copie a captura da figura 8.1 e os dois convites da figura 8.10 em folhas separadas. Entregue a captura e leia a tarefa da página “Como conduzir a primeira sessão?”. Quando a pessoa pedir o convite, entregue uma das outras folhas. Para simular a falha, apresente primeiro a mensagem “Não foi possível conferir o local atual” com a opção de tentar novamente. Há instruções no arquivo para leitura sem JavaScript.
+
 ## 14 · Quanto mede a faixa no canto?
 
 Baixe [14-concentricidade.html](14-concentricidade.html) pelo botão de download do arquivo no GitHub ou abra a cópia da pasta clonada em um navegador. Tudo funciona localmente. O exercício acompanha as figuras 14.1 e 14.2 do [Volume I](../publicacao/Formacao_UI_UX_Volume_I.pdf) e a [atividade 02](../volume-3/exercicios/cap14-q02.md).
