@@ -86,6 +86,20 @@ Baixe [06-lembrete.html](06-lembrete.html) e abra no navegador. O relógio fica 
 
 Use as três fichas da [atividade 3](../volume-3/exercicios/cap06-q03.md) e confira o momento em que o horário anterior é registrado. Para comparar alvos, marque o início e um centro a 144 mm dele. Desenhe primeiro 24 mm de largura e depois 48 mm em torno do mesmo centro. Calcule log₂(1 + D/W). Os valores são índices de dificuldade, sem unidade de tempo.
 
+## 7 · O armário do terminal
+
+Baixe [07-armario.html](07-armario.html) e abra no navegador. O Dérive começa com o armário B12 anotado. Use os códigos fictícios do exercício. A página não controla portas nem armazena dados fora da aba.
+
+1. Use Tab para entrar na grade. A partir de B12, pressione a seta direita três vezes. Veja B15 na escolha e B12 no registro salvo. Se preferir, toque em B15.
+2. Cubra a opção com o dedo e leia a linha acima. Use **Fazer uma pausa** e **Retomar edição**. O foco volta à opção marcada. A pausa simula uma interrupção com a pessoa parada.
+3. Passe o mouse sobre B16 sem clicar e confira se a escolha continua em B15. Pressione o botão de salvar e solte sobre a margem. Confira o número salvo. Volte ao botão e conclua o clique. Repita por teclado com Tab e Espaço.
+4. Altere **Largura da grade**. Com texto padrão e espaço disponível, 240 px CSS comportam três colunas de 72 px, 216 px comportam três de 64 px e 156 px comportam duas de 72 px. Amplie o texto e observe a largura efetiva e a redistribuição dos itens. O espaço de 12 px permanece.
+5. Na segunda experiência, alterne o vão de 2 para 8 px. Os alvos ilustrativos de 20 px ficam com os centros a 22 e 28 px, respectivamente. O desenho não altera a grade acionável. **Restaurar valores** reinicia os dois ensaios e retorna a B12.
+
+### Alternativa no papel
+
+Desenhe uma grade de seis portas e mantenha duas fichas, uma para o número escolhido e outra para o salvo. Faça a [atividade 3](../volume-3/exercicios/cap07-q03.md) e mova um clipe para indicar o foco. Para comparar o espaçamento, desenhe dois quadrados de 20 mm com cada vão e círculos de 12 mm de raio nos centros. A escala no papel é apenas didática.
+
 ## 14 · Quanto mede a faixa no canto?
 
 Baixe [14-concentricidade.html](14-concentricidade.html) pelo botão de download do arquivo no GitHub ou abra a cópia da pasta clonada em um navegador. Tudo funciona localmente. O exercício acompanha as figuras 14.1 e 14.2 do [Volume I](../publicacao/Formacao_UI_UX_Volume_I.pdf) e a [atividade 02](../volume-3/exercicios/cap14-q02.md).

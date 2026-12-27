@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>O armário do terminal · Laboratório 7 · Formação em UI/UX</title>
+<style>
+:root {
+  font:100%/1.5 system-ui,sans-serif; color-scheme:light;
+  --tinta:#101b31; --texto:#41516b; --azul:#1946bd; --linha:#c7d3e2;
+  --gelo:#eff4fc; --verde:#075e65;
+  color:var(--tinta); background:white
+}
+* { box-sizing:border-box }
+[hidden] { display:none !important }
+body { margin:0 auto; max-width:74rem; padding:0 5%; overflow-wrap:anywhere }
+header,.linha { display:flex; align-items:center; justify-content:space-between; gap:.4rem 1rem; flex-wrap:wrap }
+header { padding:1.1rem 0; color:var(--azul); border-bottom:1px solid var(--linha) }
+h1,h2,h3,p,fieldset,figure { margin:0 }
+h1,h2,h3 { line-height:1.16; letter-spacing:-.035em }
+h1 { font-size:clamp(2rem,4.7vw,3.2rem); margin:1.65rem 0 .7rem }
+h2 { font-size:1.48rem; margin:.4rem 0 .8rem }
+h3 { font-size:1.24rem }
+p,ol,footer,figcaption { color:var(--texto) }
+.intro { font-size:1.1rem; max-width:65ch }
+section { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.04fr); gap:1.5rem 6%;
+  align-items:start; padding:2rem 0 }
+section + section,footer { border-top:1px solid var(--linha) }
+ol { padding-left:1.5rem }
+li + li { margin-top:.6rem }
+li::marker,.passo { color:var(--azul); font-weight:700 }
+.passo { font-size:.9rem }
+button,select,input,label { cursor:pointer; accent-color:var(--azul) }
+label,button,select { min-height:48px }
+button,select { font:inherit; border-radius:2rem; padding:.55rem .95rem; max-width:100%;
+  border:1px solid currentColor; color:var(--azul); background:white; font-weight:650; overflow-wrap:anywhere }
+button:hover,.porta:hover span { text-decoration:underline; text-underline-offset:.18em }
+:focus-visible,.porta input:focus-visible + span { outline:3px solid var(--tinta); outline-offset:3px }
+label { display:flex; align-items:center; gap:.6rem; flex-wrap:wrap }
+input { margin:0 }
+fieldset,legend { min-inline-size:0; padding:0; border:0; max-width:100% }
+legend { font-weight:700; margin-bottom:.65rem }
+.painel { background:var(--gelo); padding:clamp(.8rem,2vw,1.35rem); border-radius:1.6rem;
+  font-variant-numeric:tabular-nums; min-width:0 }
+svg { display:block; width:100%; height:auto }
+.terminal { display:flex; flex-wrap:wrap; gap:.8rem; align-items:center; padding-bottom:.85rem }
+.terminal svg { max-width:6rem; border-radius:.75rem }
+.terminal div { flex:1 1 9rem }
+.dados { border-block:1px solid var(--linha); padding:.8rem 0; margin-bottom:1rem }
+.dados strong { color:var(--verde) }
+#grade { display:grid; gap:12px; margin:auto;
+  grid-template-columns:repeat(auto-fit,minmax(min(100%,max(48px, 3.6rem, (100% - 24px) / 3)),1fr)) }
+.porta { position:relative; display:block }
+.porta input { position:absolute; inset:0; height:100%; width:100%; opacity:0 }
+.porta span { display:flex; align-items:center; justify-content:center; gap:.25rem;
+  min-height:max(3rem,48px); width:100%; border:1px solid var(--texto); color:var(--tinta);
+  border-radius:.7rem; font-weight:650; background:white }
+.porta input:checked + span,#salvar,#retomar {
+  background:var(--azul); color:white; border-color:var(--azul) }
+.porta input:checked + span::before { content:""; flex:none; width:.52rem; height:.26rem;
+  border:solid currentColor; border-width:0 0 .14rem .14rem; transform:translateY(-.06rem) rotate(-45deg) }
+#editor button,#retomar { margin-top:.85rem; width:100% }
+#aviso:not(:empty) { padding:.75rem 0 0; font-weight:650; color:var(--verde) }
+.ajuste { margin-top:1.25rem }
+#medidas { font-size:.94rem; margin-top:.75rem }
+#pausa h3 { margin-bottom:.6rem }
+#restaurar { margin-top:1rem }
+#conta { display:block; font-weight:700; font-size:1.12rem; color:var(--verde); margin:.5rem 0 }
+#circulos { max-width:25rem; margin:auto }
+footer { padding:1.25rem 0 2rem }
+@media (max-width:48rem) { section { grid-template-columns:minmax(0,1fr) } }
+@media (forced-colors:active) {
+  .porta input:checked + span { border:3px double Highlight }
+  .porta input:focus-visible + span { outline-color:CanvasText }
+}
+</style>
+</head>
+<body>
+<header><strong>Formação em UI/UX</strong><span>Laboratório 7 · Ergonomia</span></header>
+<main>
+<h1>O armário do terminal</h1>
+<p class="intro">A mala está no B15. O Dérive ainda mostra B12. Corrija a anotação e descubra
+se dá para retomar a tarefa depois de uma pausa.</p>
+<noscript>
+<h2>Teste em papel</h2>
+<p>Desenhe duas fileiras com os números B11 a B16. Escreva “Salvo B12” numa ficha.
+Marque B15 e copie “Em edição B15” acima da grade. Cubra B15 com o dedo. Ainda dá para saber
+qual número será salvo? Faça uma pausa e confira as duas informações antes de trocar a ficha.</p>
+<h2>Espaçamento no papel</h2>
+<p>Desenhe dois quadrados de 20 mm de lado. Compare vãos de 2 e 8 mm. Trace círculos de raio
+12 mm sobre os centros. O vão menor produz 2 mm de sobreposição e o maior deixa 4 mm de folga.
+Cada milímetro representa uma unidade neste esquema.</p>
+</noscript>
+<div id="laboratorio" hidden>
+<section aria-labelledby="tarefa">
+  <div>
+    <span class="passo">01 · Escolha e confirmação</span>
+    <h2 id="tarefa">Onde a mala ficou?</h2>
+    <ol>
+      <li>Com Tab, entre na grade. A partir de B12, pressione a seta para a direita três vezes. Com toque, selecione B15.</li>
+      <li>Cubra a opção com o dedo e confira o resumo. Use <strong>Fazer uma pausa</strong> e retome. Qual número ficou salvo?</li>
+      <li>Passe o mouse sobre B16 sem clicar. Use Tab para chegar a <strong>Salvar anotação</strong> e confirme com Espaço. Confira o resultado.</li>
+    </ol>
+    <p>Teste também com o mouse. Pressione o botão de salvar, saia dele sem soltar e solte na margem. Compare com um clique inteiro no botão.</p>
+    <p class="ajuste">Faça o exercício em repouso. Esta página guarda apenas uma anotação fictícia e não controla nenhuma porta.</p>
+  </div>
+  <div class="painel">
+    <div id="editor">
+      <div class="terminal">
+        <svg aria-hidden="true" viewBox="0 0 120 82">
+          <path d="M0 0H120V82H0Z" fill="#d9e9fe"/>
+          <circle cx="20" cy="18" r="12" fill="#ffce6a"/>
+          <path d="M0 39L32 30L79 52L120 31V82H0Z" fill="#a4dcd9"/>
+          <path fill="#075e65" d="M53 11H79V71H53Z M81 11H107V71H81Z M109 11H120V71H109Z"/>
+          <path d="M53 41H120" stroke="#eff4fc" stroke-width="2"/>
+          <path d="M60 18h12m-12 4h12m16-4h12m-12 4h12M60 48h12m-12 4h12m16-4h12m-12 4h12" stroke="#a4dcd9" stroke-width="1.6"/>
+          <path d="M57 28v6m0 24v6m28-36v6m0 24v6m28-36v6m0 24v6" stroke="#ffce6a" stroke-width="4"/>
+          <path d="M0 71H120V82H0Z" fill="#101b31"/>
+          <path d="M27 36V24H40V36" stroke="#101b31" stroke-width="4" fill="none"/>
+          <rect x="15" y="34" width="37" height="35" rx="5" fill="#ffce6a"/>
+          <path d="M23 40v22m10-22v22m10-22v22" stroke="#9a381b" stroke-width="2"/>
+          <circle cx="23" cy="69" r="3" fill="#101b31"/><circle cx="44" cy="69" r="3" fill="#101b31"/>
+        </svg>
+        <div><h3>Terminal da Ilha</h3><p>Guarda-volumes · Ala B</p></div>
+      </div>
+      <div class="linha dados">
+        <span>Salvo <strong id="salvo">B12</strong></span>
+        <span>Em edição <strong id="escolha">B12</strong></span>
+      </div>
+      <fieldset>
+        <legend>Escolha o armário</legend>
+        <div id="grade">
+          <label class="porta"><input type="radio" name="armario" value="B11"><span>B11</span></label>
+          <label class="porta"><input type="radio" name="armario" value="B12" checked><span>B12</span></label>
+          <label class="porta"><input type="radio" name="armario" value="B13"><span>B13</span></label>
+          <label class="porta"><input type="radio" name="armario" value="B14"><span>B14</span></label>
+          <label class="porta"><input type="radio" name="armario" value="B15"><span>B15</span></label>
+          <label class="porta"><input type="radio" name="armario" value="B16"><span>B16</span></label>
+        </div>
+      </fieldset>
+      <button id="salvar" type="button">Salvar anotação</button>
+      <p role="status" aria-atomic="true" id="aviso"></p>
+      <button id="parar" type="button">Fazer uma pausa</button>
+      <label class="ajuste">Largura da grade
+        <select id="largura">
+          <option value="auto">Automática</option>
+          <option value="240px">240 px</option>
+          <option value="216px">216 px</option>
+          <option value="156px">156 px</option>
+        </select>
+      </label>
+      <p id="medidas" aria-live="polite"></p>
+    </div>
+    <div id="pausa" hidden>
+      <h3>Pausa no terminal</h3>
+      <p>Imagine que anunciaram outro portão. Quando estiver pronto, volte à grade e confira o que ainda falta salvar.</p>
+      <button id="retomar" type="button">Retomar edição</button>
+    </div>
+  </div>
+</section>
+<section aria-labelledby="espaco">
+  <div>
+    <span class="passo">02 · Medidas na web</span>
+    <h2 id="espaco">Os círculos se cruzam?</h2>
+    <p>Compare dois alvos de 20 × 20 px CSS com círculos de 24 px de diâmetro.
+    Aumente o vão sem mudar os alvos. Observe a distância entre os centros.</p>
+    <label class="ajuste">Espaço entre alvos
+      <select id="vao"><option value="2">2 px</option><option value="8">8 px</option></select>
+    </label>
+    <button id="restaurar" type="button">Restaurar valores</button>
+  </div>
+  <figure class="painel">
+    <svg id="circulos" viewBox="0 0 76 38" aria-hidden="true">
+      <g fill="white" stroke="#101b31" stroke-width=".35">
+        <rect x="-10" y="9" width="20" height="20"/>
+        <rect x="-10" y="9" width="20" height="20"/>
+      </g>
+      <g stroke="#1946bd" fill="none" stroke-dasharray="1.7 1" stroke-width=".55">
+        <circle cy="19" r="12"/><circle cy="19" r="12"/>
+      </g>
+      <g text-anchor="middle" fill="#101b31" font-weight="700" font-size="4.5">
+        <text y="20.6">B14</text><text y="20.6">B15</text>
+      </g>
+    </svg>
+    <output id="conta" for="vao"></output>
+    <figcaption>Esquema ampliado da exceção por espaçamento da WCAG 2.2, critério 2.5.8.
+    Os quadrados são ilustrações. Na grade acima, os controles têm pelo menos 48 px CSS por eixo.</figcaption>
+  </figure>
+</section>
+</div>
+</main>
+<footer>O exercício funciona offline. Pausar preserva a escolha nesta página. Recarregar volta aos valores iniciais.</footer>
+<script>
+"use strict";
+const el = id => document.getElementById(id);
+const grade = el("grade");
+const portas = [...grade.querySelectorAll("input")];
+const marcada = () => portas.find(porta => porta.checked);
+
+function descreverGrade() {
+  if (el("editor").hidden) return;
+  const caixa = grade.getBoundingClientRect();
+  const itens = portas.map(porta => porta.getBoundingClientRect());
+  const colunas = itens.filter(item => item.top === itens[0].top).length;
+  const medida = n => n.toLocaleString("pt-BR", {maximumFractionDigits:1});
+  const texto = "Grade de " + medida(caixa.width) + " px CSS · " + colunas +
+    (colunas === 1 ? " coluna" : " colunas") + " · " + medida(itens[0].width) + " × " +
+    medida(itens[0].height) + " px por alvo · vão de 12 px.";
+  if (el("medidas").textContent !== texto) el("medidas").textContent = texto;
+}
+
+function ajustarGrade() {
+  grade.style.maxWidth = el("largura").value === "auto" ? "100%" : el("largura").value;
+  descreverGrade();
+}
+
+function desenhar() {
+  const vao = Number(el("vao").value);
+  const distancia = 20 + vao;
+  const resultado = distancia < 24 ? "Sobreposição de " + (24 - distancia)
+    : "Folga de " + (distancia - 24);
+  for (const tipo of ["rect", "circle", "text"]) {
+    el("circulos").querySelectorAll(tipo).forEach((forma, i) => {
+      const x = 38 + (i - 0.5) * distancia;
+      forma.setAttribute("transform", "translate(" + x + " 0)");
+    });
+  }
+  el("conta").textContent = "20 + " + vao + " = " + distancia +
+    " px entre centros. " + resultado + " px.";
+}
+
+function pausar(ativa) {
+  el("editor").hidden = ativa;
+  el("pausa").hidden = !ativa;
+  if (!ativa) descreverGrade();
+}
+
+grade.onchange = () => {
+  el("escolha").textContent = marcada().value;
+  el("aviso").textContent = "";
+};
+el("salvar").onclick = () => {
+  const numero = marcada().value;
+  const mudou = el("salvo").textContent !== numero;
+  el("salvo").textContent = numero;
+  el("aviso").textContent = (mudou ? "Anotação salva. Armário " : "Sem alteração. Armário ") + numero + ".";
+};
+el("parar").onclick = () => {
+  pausar(true);
+  el("retomar").focus();
+};
+el("retomar").onclick = () => {
+  pausar(false);
+  marcada().focus();
+};
+el("largura").onchange = ajustarGrade;
+el("vao").onchange = desenhar;
+
+function restaurar() {
+  for (const porta of portas) porta.checked = porta.value === "B12";
+  el("salvo").textContent = el("escolha").textContent = "B12";
+  el("aviso").textContent = "";
+  el("largura").value = "auto";
+  el("vao").value = "2";
+  pausar(false);
+  ajustarGrade();
+  desenhar();
+}
+el("restaurar").onclick = () => {
+  restaurar();
+  marcada().focus();
+  el("aviso").textContent = "Valores restaurados. Armário B12.";
+};
+el("laboratorio").hidden = false;
+restaurar();
+if ("ResizeObserver" in window) {
+  new ResizeObserver(descreverGrade).observe(grade);
+} else {
+  window.addEventListener("resize", descreverGrade);
+}
+</script>
+</body>
+</html>
