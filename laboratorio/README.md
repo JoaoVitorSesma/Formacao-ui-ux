@@ -60,6 +60,18 @@ A função `marcado` lê a escolha atual. Apenas a confirmação copia essa esco
 
 Sem JavaScript, consulte a atividade no próprio arquivo. Sem navegador, copie as figuras 4.7, 4.8 e 4.10. Desloque uma moldura de papel para representar o foco e use duas fichas para separar a escolha em edição do valor salvo.
 
+## 5 · Baldeação em Vila Nova
+
+Baixe [05-baldeacao.html](05-baldeacao.html) e abra a cópia local no navegador. Os três experimentos funcionam offline, sem coleta de respostas. São exemplos independentes de animação e de recursos nativos do iOS.
+
+1. Procure a plataforma da partida das 10h18. Alterne **8 px**, **16 px** e **20 px**. Mantenha o texto e os controles restantes como estão. Observe a posição da plataforma 2 antes de consultar a figura 5.11 do [Volume I](../publicacao/Formacao_UI_UX_Volume_I.pdf).
+2. Mova o controle de 4 a 20 pixels CSS, de um em um, com o dedo ou as setas. A função `repartir` reserva dois vãos internos de tamanho d e um vão central de 48 − 2d. O total de 48 px exclui a altura das linhas e as margens externas. Compare com a [atividade 01](../volume-3/exercicios/cap05-q01.md).
+3. Com 20 px, marque **Contornar as etapas**. O que as bordas sugerem quando a distância favorece outro agrupamento? Use **Ampliar o texto do roteiro** e **Simular mudança de plataforma**. A chegada permanece na plataforma 2 e a partida passa da 5 para a 8. Desative a mudança para voltar ao início da viagem.
+4. Observe os quadrados e selecione **Usar o mesmo fundo**. Depois compare os círculos e marque **Ocultar os vizinhos**. Os discos centrais mantêm o raio de 5 unidades em desenhos SVG de 60 por 60 unidades. Confira a [atividade 03](../volume-3/exercicios/cap05-q03.md). A aparência dos estímulos pode mudar se o dispositivo ou o navegador modificar as cores.
+5. Use Tab e espaço para percorrer e acionar os controles. **Restaurar valores** repõe os três vãos de 16 px, os fundos e os discos vizinhos, retira a atualização e devolve o foco ao botão de 16 px.
+
+Sem JavaScript, o arquivo apresenta uma tarefa em papel. Sem navegador, disponha quatro tiras com os horários e plataformas em ordem. Use milímetros no lugar de pixels para comparar as proporções. Cubra os fundos e os vizinhos das figuras 5.7 e 5.8 com folhas recortadas.
+
 ## 14 · Quanto mede a faixa no canto?
 
 Baixe [14-concentricidade.html](14-concentricidade.html) pelo botão de download do arquivo no GitHub ou abra a cópia da pasta clonada em um navegador. Tudo funciona localmente. O exercício acompanha as figuras 14.1 e 14.2 do [Volume I](../publicacao/Formacao_UI_UX_Volume_I.pdf) e a [atividade 02](../volume-3/exercicios/cap14-q02.md).
