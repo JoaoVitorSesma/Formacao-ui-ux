@@ -94,6 +94,21 @@ Os desenhos e o HTML são interpretações do Dérive. A comparação entre fam�
 
 As distâncias em pixels CSS são parâmetros da demonstração. Os desenhos em papel e a simulação web têm escalas próprias. A implementação em iOS e a avaliação de acessibilidade em aparelho físico ficam pendentes.
 
+## Capítulo 6 · Princípios de usabilidade
+
+[Fontes consultadas em 26 de dezembro de 2026](../referencias/fontes.csv). O Dérive permite editar um lembrete pessoal de uma balsa. O horário da travessia é fixo. A simulação funciona em memória e dispensa permissões do aparelho.
+
+| Tema | Evidência verificada | Aplicação e limite |
+|---|---|---|
+| iPhone | HIG sobre familiaridade, listas, botões, entrada, alertas, feedback e reversão | Antecipar o efeito de uma ação, validar a hora e permitir a correção. |
+| UserNotifications | Autorização, apresentação e solicitação local | Separar a preferência salva de um pedido ao sistema e da entrega. |
+| Apontamento | Fitts e formulação de Shannon apresentada por MacKenzie | Comparar o índice de dificuldade para alvos definidos. Sem coeficientes medidos, não estimar tempos. |
+| Reação de escolha | Modelo de Hick-Hyman e revisão de Proctor e Schneider | Comparar alternativas equiprováveis e discutir os limites em menus reais. |
+| Expectativas | Lei de Jakob, modelos mentais e pistas de ação de Norman | Prever a interpretação de uma linha e conferir o comportamento real. |
+| Memória e erros | Baddeley e Nielsen Norman Group | Reduzir cálculos implícitos e distinguir deslizes de objetivos inadequados. |
+| Inspeção | Dez heurísticas de Nielsen | Relacionar cada princípio a uma hipótese verificável, sem simular depoimentos. |
+| Web | WCAG 2.2, critérios 3.3.1, 3.3.3 e 4.1.3 | Identificar erros, sugerir opções futuras e expor o resultado da ação. |
+
 ## Capítulo 14 · Curvas, arredondamentos e concentricidade
 
 Fontes conferidas em 25 e 26 de dezembro de 2026. O [registro](../referencias/fontes.csv) identifica seções, plataformas e datas por fonte. A revisão do capítulo é independente da verificação documental.

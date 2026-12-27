@@ -83,6 +83,30 @@ capitulo,titulo,url,data_consulta,versao,status,observacoes
 5,Understanding SC 1.3.2 Meaningful Sequence,https://www.w3.org/WAI/WCAG22/Understanding/meaningful-sequence.html,2026-12-26,W3C · WCAG 2.2 nível A,verificado,Sequência de leitura quando a ordem interfere no significado
 5,Understanding SC 1.4.1 Use of Color,https://www.w3.org/WAI/WCAG22/Understanding/use-of-color.html,2026-12-26,W3C · WCAG 2.2 nível A,verificado,Alternativa visual à cor como único sinal de informação
 5,Understanding SC 1.4.3 Contrast Minimum,https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html,2026-12-26,W3C · WCAG 2.2 nível AA,verificado,Exemplo de razão entre luminâncias relativas para texto comum
+6,Design principles,https://developer.apple.com/design/human-interface-guidelines/design-principles,2026-12-26,Apple HIG · iOS,verificado,Familiaridade e controle ao realizar tarefas conhecidas
+6,Lists and tables,https://developer.apple.com/design/human-interface-guidelines/lists-and-tables,2026-12-26,Apple HIG · iOS,verificado,Acessórios que distinguem navegar de selecionar
+6,Buttons,https://developer.apple.com/design/human-interface-guidelines/buttons,2026-12-26,Apple HIG · iOS,verificado,Rótulo da ação e região de toque
+6,Entering data,https://developer.apple.com/design/human-interface-guidelines/entering-data,2026-12-26,Apple HIG,verificado,Escolher o momento de verificar um valor e orientar a correção
+6,Feedback,https://developer.apple.com/design/human-interface-guidelines/feedback,2026-12-26,Apple HIG,verificado,Estado da ação e comunicação do resultado
+6,Undo and redo,https://developer.apple.com/design/human-interface-guidelines/undo-and-redo,2026-12-26,Apple HIG,verificado,Descrever a reversão e tornar seu efeito perceptível
+6,Alerts,https://developer.apple.com/design/human-interface-guidelines/alerts,2026-12-26,Apple HIG,verificado,Calibrar o uso de interrupções diante de consequências importantes
+6,Managing notifications,https://developer.apple.com/design/human-interface-guidelines/managing-notifications,2026-12-26,Apple HIG · iOS,verificado,Consentimento e controle de notificações
+6,Asking permission to use notifications,https://developer.apple.com/documentation/UserNotifications/asking-permission-to-use-notifications,2026-12-26,Apple · UserNotifications,verificado,Verificar as configurações de autorização e os tipos de apresentação permitidos
+6,Scheduling a notification locally from your app,https://developer.apple.com/documentation/UserNotifications/scheduling-a-notification-locally-from-your-app,2026-12-26,Apple · UserNotifications,verificado,Agendar uma solicitação e cancelar pedidos pendentes quando necessário
+6,The information capacity of the human motor system in controlling the amplitude of movement,https://pubmed.ncbi.nlm.nih.gov/13174710/,2026-12-26,Fitts · 1954,verificado,Trabalho original sobre movimentos rápidos dirigidos a alvos
+6,Fitts' Law as a Research and Design Tool in Human-Computer Interaction,https://www.yorku.ca/mack/hci1992.html,2026-12-26,MacKenzie · 1992,verificado,Equação 10 · formulação de Shannon e definição de amplitude e largura
+6,Motor Behaviour Models for Human-Computer Interaction,https://www.yorku.ca/mack/mackenzie_chapter.html,2026-12-26,MacKenzie · capítulo 2.1.1,verificado,Equação 1 · tempo de reação de escolha e ajuste empírico
+6,Hick's law for choice reaction time: A review,https://pubmed.ncbi.nlm.nih.gov/28434379/,2026-12-26,Proctor e Schneider · 2018,verificado,Resumo · alternativas de estímulo e resposta e limites da relação
+6,Jakob's Law of Internet User Experience,https://www.nngroup.com/videos/jakobs-law-internet-ux/,2026-12-26,Nielsen Norman Group · vídeo,verificado,Descrição · expectativas adquiridas em outros produtos
+6,Mental Models,https://www.nngroup.com/articles/mental-models/,2026-12-26,Nielsen Norman Group,verificado,Expectativa de funcionamento e representação do sistema
+6,"Signifiers, not affordances",https://jnd.org/signifiers-not-affordances/,2026-12-26,Don Norman · ensaio,verificado,Indícios percebidos e possibilidades de ação
+6,Working memory,https://pubmed.ncbi.nlm.nih.gov/1736359/,2026-12-26,Baddeley · 1992,verificado,Resumo · manutenção temporária e manipulação de informação
+6,Minimize Cognitive Load to Maximize Usability,https://www.nngroup.com/articles/minimize-cognitive-load/,2026-12-26,Nielsen Norman Group,verificado,Esforço mental evitável em interfaces
+6,Preventing User Errors: Avoiding Unconscious Slips,https://www.nngroup.com/articles/slips/,2026-12-26,Nielsen Norman Group,verificado,Distinção entre falha de execução e erro de entendimento
+6,10 Usability Heuristics for User Interface Design,https://www.nngroup.com/articles/ten-usability-heuristics/,2026-12-26,Nielsen Norman Group · dez heurísticas,verificado,Revisão aplicada às etapas do lembrete com títulos e exemplos autorais
+6,Understanding SC 3.3.1 Error Identification,https://www.w3.org/WAI/WCAG22/Understanding/error-identification.html,2026-12-26,W3C · WCAG 2.2 nível A,verificado,Identificar o campo e descrever em texto o erro detectado
+6,Understanding SC 3.3.3 Error Suggestion,https://www.w3.org/WAI/WCAG22/Understanding/error-suggestion.html,2026-12-26,W3C · WCAG 2.2 nível AA,verificado,Sugerir correção conhecida quando apropriado
+6,Understanding SC 4.1.3 Status Messages,https://www.w3.org/WAI/WCAG22/Understanding/status-messages.html,2026-12-26,W3C · WCAG 2.2 nível AA,verificado,Expor resultados sem depender de mudança de foco
 14,Get to know the new design system,https://developer.apple.com/videos/play/wwdc2025/356/,2026-12-25,WWDC25 · sessão 356,verificado,Design Language · raio fixo · cápsulas · ajuste ao contêiner
 14,RoundedCornerStyle,https://developer.apple.com/documentation/swiftui/roundedcornerstyle,2026-12-25,SwiftUI,verificado,Getting corner styles · circular e continuous
 14,concentric,https://developer.apple.com/documentation/swiftui/edge/corner/style/concentric,2026-12-25,SwiftUI · Edge.Corner.Style,verificado,Discussion · centro comum e distância entre os cantos
