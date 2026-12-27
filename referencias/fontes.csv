@@ -156,6 +156,24 @@ capitulo,titulo,url,data_consulta,versao,status,observacoes
 8,Accessibility,https://developer.apple.com/design/human-interface-guidelines/accessibility,2026-12-27,Apple HIG,verificado,Legibilidade e verificação com recursos assistivos
 8,Quantitative vs. Qualitative Usability Testing,https://www.nngroup.com/articles/quant-vs-qual/,2026-12-27,Nielsen Norman Group,verificado,Distinguir diagnóstico qualitativo de comparação estatística
 8,Sharing user research findings,https://www.gov.uk/service-manual/user-research/sharing-user-research-findings,2026-12-27,GOV.UK · Service Manual,verificado,Comunicar o achado com contexto e próximos passos
+9,Layout,https://developer.apple.com/design/human-interface-guidelines/layout,2026-12-27,Apple HIG · iOS e iPadOS,verificado,Alinhamento e adaptação de colunas ao espaço disponível
+9,Typography,https://developer.apple.com/design/human-interface-guidelines/typography,2026-12-27,Apple HIG · iOS e iPadOS,verificado,Estilos semânticos e hierarquia tipográfica
+9,Color,https://developer.apple.com/design/human-interface-guidelines/color,2026-12-27,Apple HIG · iOS e iPadOS,verificado,Contraste e alternativas à identificação apenas por cor
+9,Buttons,https://developer.apple.com/design/human-interface-guidelines/buttons,2026-12-27,Apple HIG · iOS e iPadOS,verificado,Destaque da ação mais provável pelo estilo e relação entre tamanhos
+9,Get started with Dynamic Type,https://developer.apple.com/videos/play/wwdc2024/10074/,2026-12-27,Apple · WWDC24 · sessão 10074,verificado,Scaled text aos 3min11s e Dynamic layouts aos 6min
+9,VoiceOver evaluation criteria,https://developer.apple.com/help/app-store-connect/manage-app-accessibility/voiceover-evaluation-criteria,2026-12-27,Apple · App Store Connect Help,verificado,Clareza dos rótulos ao navegar fora da sequência visual
+9,Spacing,https://carbondesignsystem.com/elements/spacing/overview/,2026-12-27,IBM · Carbon Design System,verificado,Escala de espaçamento e relações criadas por proximidade e repetição
+9,Button,https://design-system.service.gov.uk/components/button/,2026-12-27,GOV.UK Design System,verificado,Ação principal e usos do botão secundário na web
+9,The effect of spatial distance between objects on categorization level,https://pmc.ncbi.nlm.nih.gov/articles/PMC8858281/,2026-12-27,Artigo · 2022,verificado,Spatial distance and categorization · proximidade como pista de agrupamento
+9,Headings,https://www.w3.org/WAI/tutorials/page-structure/headings/,2026-12-27,W3C · WAI,verificado,Estrutura de seções por títulos na web
+9,Info and Relationships,https://www.w3.org/WAI/WCAG22/Understanding/info-and-relationships.html,2026-12-27,WCAG 2.2 · 1.3.1 A,verificado,Associação de rótulos e valores na estrutura da página
+9,Meaningful Sequence,https://www.w3.org/WAI/WCAG22/Understanding/meaningful-sequence.html,2026-12-27,WCAG 2.2 · 1.3.2 A,verificado,Ordem de leitura quando a sequência afeta o sentido
+9,Focus Order,https://www.w3.org/WAI/WCAG22/Understanding/focus-order.html,2026-12-27,WCAG 2.2 · 2.4.3 A,verificado,Preservação do sentido e da operação ao percorrer controles
+9,Focus Visible,https://www.w3.org/WAI/WCAG22/Understanding/focus-visible.html,2026-12-27,WCAG 2.2 · 2.4.7 AA,verificado,Indicação do foco do teclado nos controles
+9,Contrast (Minimum),https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html,2026-12-27,WCAG 2.2 · 1.4.3 AA,verificado,Contraste de texto comum em fundo opaco sem arredondar o resultado para aprovação
+9,Use of Color,https://www.w3.org/WAI/WCAG22/Understanding/use-of-color.html,2026-12-27,WCAG 2.2 · 1.4.1 A,verificado,Identificação textual da função de cada horário
+9,Resize Text,https://www.w3.org/WAI/WCAG22/Understanding/resize-text.html,2026-12-27,WCAG 2.2 · 1.4.4 AA,verificado,Texto ampliado em até 200% e preservação das funções
+9,Reflow,https://www.w3.org/WAI/WCAG22/Understanding/reflow.html,2026-12-27,WCAG 2.2 · 1.4.10 AA,verificado,Fluxo em largura equivalente a 320 px CSS para a leitura vertical
 14,Get to know the new design system,https://developer.apple.com/videos/play/wwdc2025/356/,2026-12-25,WWDC25 · sessão 356,verificado,Design Language · raio fixo · cápsulas · ajuste ao contêiner
 14,RoundedCornerStyle,https://developer.apple.com/documentation/swiftui/roundedcornerstyle,2026-12-25,SwiftUI,verificado,Getting corner styles · circular e continuous
 14,concentric,https://developer.apple.com/documentation/swiftui/edge/corner/style/concentric,2026-12-25,SwiftUI · Edge.Corner.Style,verificado,Discussion · centro comum e distância entre os cantos
