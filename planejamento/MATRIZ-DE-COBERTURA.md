@@ -164,6 +164,19 @@ As distâncias em pixels CSS são parâmetros da demonstração. Os desenhos em 
 | Limite técnico | SwiftUI, interactiveDismissDisabled e UIKit, Disabling the pull-down gesture for a sheet | Testar a tentativa por gesto separadamente do fechamento iniciado pelo código. |
 | Rastreabilidade | Fontes acima, W3C APG e WHATWG HTML | Registrar decisão, condição, contraexemplo e teste. A simulação web não certifica o comportamento nativo. |
 
+## Capítulo 11 · Privacidade, ética e confiança
+
+Fontes conferidas em 27 de dezembro de 2026. O [registro](../referencias/fontes.csv) distingue orientações de design, requisitos de distribuição, documentação técnica e legislação. O estudo trata de um encontro fictício. A avaliação de um produto real depende do fluxo de dados efetivamente implementado.
+
+| Subtema | Fontes verificadas | Aplicação e limite |
+|---|---|---|
+| Consentimento e contexto | HIG Privacy, Core Location, WWDC20 10162 e WWDC21 10102 | Separar autorização e precisão. Permitir a escolha manual de um portão. O modelo de distância é didático. |
+| Controle sobre dados | LGPD, arts. 5º a 8º, App Privacy Details e App Review 5.1.5 | Distinguir finalidade, acesso, transmissão e retenção. Uma tela isolada não atesta conformidade. |
+| Padrões manipulativos | FTC, 2022 e App Review 5.1.1(iv) | Comparar a mesma decisão com e sem compartilhamento pré-marcado. |
+| Ações destrutivas | HIG Undo and redo e Alerts, App Review 5.1.1(v) e guia de exclusão | Delimitar o efeito de desfazer. Separar o pedido da conclusão da exclusão de conta. |
+| IA responsável | HIG Generative AI e App Review 5.1.2(i) | Proteger o envio de dados pessoais a terceiros e conferir a sugestão antes de avisar o grupo. O erro é um contraexemplo escrito para a aula. |
+| Demonstração | W3C, WCAG 2.2, 1.4.3 e 4.1.3 | Conferir contraste e mensagens de estado. Permanecem pendentes testes com tecnologia assistiva e permissões em aparelho físico. |
+
 ## Capítulo 14 · Curvas, arredondamentos e concentricidade
 
 Fontes conferidas em 25 e 26 de dezembro de 2026. O [registro](../referencias/fontes.csv) identifica seções, plataformas e datas por fonte. A revisão do capítulo é independente da verificação documental.
