@@ -1,6 +1,319 @@
-% Capítulo 08: Pesquisa e experiência do usuário
-% Estado: planejado. Consulte planejamento/SUMARIO.md.
-% Produzir a partir do modelo em templates/capitulo.tex.
+% Estado: rascunho. Exemplos, relatos e contagens fictícios, sem sessões reais.
 \chapter{Pesquisa e experiência do usuário}
 \label{cap:pesquisa-e-experiencia-do-usuario}
-\emph{Capítulo planejado. Conteúdo e referências ainda serão desenvolvidos e validados.}
+\begingroup
+\input{figuras/cap08.tex}
+\newcommand{\paginaOito}[3]{%
+  \clearpage\pdfbookmark[1]{#3}{pesquisa-#1}%
+  \rotulo{#2}\par\vspace{2mm}\tituloPagina{#3}\vspace{3mm}}
+\newcommand{\relerOito}[2]{\hyperlink{pesquisa-#1.1}{\textcolor{Azul}{#2}}}
+\newcommand{\capOito}[2]{\hyperref[cap:#1]{\textcolor{Azul}{#2}}}
+\abertura{Você chega à estação às 16h50. Tem uma captura de tela e uma mensagem do grupo. Os horários de encontro são iguais. Para qual saída você iria?}
+
+\comparacao{fig:08-convite}
+  {Os horários acima dos nomes indicam quando cada mensagem chegou. O encontro está marcado para as 17h.}
+  {\variante{\conviteVIII{1}}{Na captura de tela}{Às 16h10, o grupo combinou esperar junto ao relógio, na Saída Norte.}}
+  {\variante{\conviteVIII{2}}{Na mensagem seguinte}{Às 16h40, o grupo transferiu o encontro para o jardim, na Saída Sul.}}
+
+\intertitulo{Antes de aumentar o mapa}
+No \capOito{filosofia-de-design-da-apple}{capítulo 2}, o nome da praça ajudava a localizar o grupo. Agora há dois lugares com nomes claros. Um mapa maior pode mostrar melhor cada saída e ainda deixar em aberto qual convite vale.
+
+O princípio de propósito da Apple orienta a começar pelo que a pessoa precisa realizar. Aqui, o objetivo é chegar ao mesmo lugar que o grupo. A pergunta de pesquisa é \textbf{como a pessoa decide em qual indicação confiar quando encontra duas versões?}
+
+\intertitulo{Uma decisão para o Dérive}
+Você vai investigar se vale a pena destacar a mudança de local no convite. Primeiro, descubra se a pessoa chegou a ver a atualização.
+
+\vfill\nota{\fonteEstudo{https://developer.apple.com/design/human-interface-guidelines/design-principles}{Apple HIG · Design principles}\quad / \quad
+\fonteEstudo{https://developer.apple.com/design/human-interface-guidelines/maps}{Maps}\par
+A estação, as situações e os registros deste capítulo são fictícios. Não houve pesquisa com participantes.}
+
+\paginaOito{metodo}{PLANEJAMENTO\quad / \quad MÉTODOS}{Por que abrir a captura antiga?}
+\abertura{Às 16h50, duas pessoas fazem exatamente a mesma coisa. Voltam à imagem da praça. Compare o que aconteceu dez minutos antes.}
+
+\comparacao{fig:08-metodo}
+  {Cenários hipotéticos com a mesma ação final. Em uma sessão, seria preciso verificar quais informações estavam disponíveis.}
+  {\variante{\metodoVIII{1}}{A notícia não chegou}{Investigue como o grupo compartilhou a mudança e o que ficou disponível.}}
+  {\variante{\metodoVIII{2}}{A notícia foi lida}{Pergunte o que a pessoa buscou na imagem anterior ao voltar a ela.}}
+
+\intertitulo{Escolha o método pela dúvida}
+Uma \textbf{entrevista} ajuda a reconstruir um episódio. A \textbf{observação} mostra ações, documentos e interrupções que talvez fiquem de fora do relato. Um \textbf{teste de usabilidade} revela como alguém realiza uma tarefa com uma proposta concreta.
+
+Em A, mudar o texto de uma mensagem que ninguém recebeu pouco ajuda. Em B, mostrar um protótipo pode esclarecer se a pessoa reconhece a mudança de lugar. Para saber se houve uma falha de entrega, a equipe precisaria de outra verificação.
+
+\intertitulo{Quem deveria participar?}
+Procure quem já combinou encontros em grupo. Inclua quem recebe convites, quem organiza e quem consulta cópias sem conexão. Pergunte sobre recursos de acesso e ofereça condições para usar os dispositivos habituais. Anote quais situações ficaram de fora.
+
+\vfill\nota{\fonteEstudo{https://www.gov.uk/service-manual/user-research/plan-user-research-for-your-service}{GOV.UK · Planejar a pesquisa}\quad / \quad
+\fonteEstudo{https://www.gov.uk/service-manual/user-research/find-user-research-participants}{Encontrar participantes}\par
+\fonteEstudo{https://www.w3.org/WAI/test-evaluate/involving-users/}{W3C · Participação de pessoas com deficiência}}
+
+\paginaOito{dados}{PREPARAÇÃO\quad / \quad CONSENTIMENTO}{O que entra na ficha?}
+\abertura{A tarefa é descobrir se a pessoa identifica o encontro vigente. Que campos ajudam a tomar essa decisão? Quais expõem outras pessoas sem necessidade?}
+
+\comparacao{fig:08-dados}
+  {Listas propostas para uma sessão de teste. Até uma ficha com código pode permitir identificar alguém pelo contexto.}
+  {\variante{\dadosVIII{1}}{Dados da viagem real}{Uma conversa pode expor nomes e trajetos de pessoas que nem participam.}}
+  {\variante{\dadosVIII{2}}{Dados da tarefa}{O código liga as anotações de uma sessão. A ajuda muda a leitura do resultado.}}
+
+\intertitulo{Explique antes de começar}
+Diga o que será estudado, o que você pretende registrar, quem terá acesso e quando o material será descartado. Explique como interromper a participação e como pedir a retirada dos dados. Dê tempo para perguntas e registre a concordância antes da atividade.
+
+Se precisar gravar, peça autorização específica. Se a pessoa preferir participar sem gravação, ofereça anotações quando possível. Use cartões fictícios. Para esta tarefa, bastam uma descrição da ação e o tipo de ajuda.
+
+\intertitulo{Duas decisões de privacidade}
+O consentimento para a sessão é uma decisão sobre a pesquisa. A permissão de localização no iPhone é uma escolha sobre o aplicativo. O Dérive pode mostrar os nomes das saídas sem consultar a posição atual da pessoa.
+
+Mantenha notas de sessões reais fora do repositório público.
+
+\vfill\nota{\fonteEstudo{https://www.gov.uk/service-manual/user-research/getting-users-consent-for-research}{GOV.UK · Consentimento}\quad / \quad
+\fonteEstudo{https://www.gov.uk/service-manual/user-research/managing-user-research-data-participant-privacy}{Dados da pesquisa}\quad / \quad
+\fonteEstudo{https://developer.apple.com/design/human-interface-guidelines/privacy}{Apple HIG · Privacy}}
+
+\paginaOito{pergunta}{ENTREVISTA\quad / \quad RECONSTRUIR UM EPISÓDIO}{Qual pergunta abre a conversa?}
+\abertura{Leia as duas perguntas como se alguém as fizesse a você. Em qual delas é possível contar o que aconteceu sem avaliar primeiro uma ideia do entrevistador?}
+
+\comparacao{fig:08-pergunta}
+  {Mesmo tema e mesmo momento da entrevista. Em A, o entrevistador oferece uma explicação antes de ouvir o relato.}
+  {\variante{\perguntaVIII{1}}{A solução vem primeiro}{A pergunta supõe que o problema era o tamanho do aviso.}}
+  {\variante{\perguntaVIII{2}}{O episódio vem primeiro}{A pessoa pode falar sobre o que recebeu e como tomou a decisão.}}
+
+\intertitulo{Acompanhe a ordem dos acontecimentos}
+Depois de confirmar que a pessoa viveu uma mudança de local, use a pergunta B. Se ela disser que guardou uma imagem, procure detalhes com uma pergunta de cada vez.
+
+\textbf{Antes.} “O que você recebeu quando combinaram o encontro?”
+
+\textbf{Durante.} “O que você consultou ao chegar?” Espere a resposta. Se aparecer uma segunda mensagem, pergunte quando ela foi aberta.
+
+\textbf{Depois.} “Como descobriu onde o grupo estava?” Peça que reconstrua o episódio com cartões em branco, sem expor a conversa pessoal.
+
+\intertitulo{Quando o relato segue outro caminho}
+Se o encontro nunca mudou, peça um exemplo de como a pessoa confirmou o local. Registre a diferença entre os casos. Forçar uma história de mudança pode criar o problema que se queria investigar.
+
+\vfill\nota{\fonteEstudo{https://www.gov.uk/service-manual/user-research/using-in-depth-interviews}{GOV.UK · Entrevistas em profundidade}\quad / \quad
+\fonteEstudo{https://www.gov.uk/service-manual/user-research/contextual-research-and-observation}{Observação contextual}}
+
+\paginaOito{nota}{OBSERVAÇÃO\quad / \quad REGISTRO E INTERPRETAÇÃO}{O que você viu de fato?}
+\abertura{Imagine que você acompanhou a tela em silêncio. A pessoa abriu uma imagem e voltou à mensagem. Qual anotação outra pessoa conseguiria conferir olhando a mesma sequência?}
+
+\comparacao{fig:08-nota}
+  {Duas notas sobre um único episódio inventado. A segunda propõe uma explicação que ainda precisa ser investigada.}
+  {\variante{\notaVIII{1}}{Observação}{Registra a sequência das ações e identifica as duas versões.}}
+  {\variante{\notaVIII{2}}{Interpretação}{Atribui uma intenção. A pessoa também poderia estar conferindo o horário.}}
+
+\intertitulo{Monte um conjunto de registros}
+Use as três fichas fictícias a seguir para as próximas páginas. Preserve o código ao resumir cada uma. Assim é possível voltar ao que originou a interpretação.
+
+\textbf{R1 · Ação.} Abriu a captura das 16h10 e voltou à mensagem das 16h40.
+
+\textbf{R2 · Relato.} “Guardei a imagem para usar sem internet. Na estação, abri a imagem e perguntei no grupo se a praça ainda valia.”
+
+\textbf{R3 · Contraponto.} “Eu sabia que era no jardim. Não achei a placa da Saída Sul.”
+
+\intertitulo{Uma pergunta que separa as hipóteses}
+Para R1, pergunte “O que você estava procurando na imagem?”. Para R3, investigue a orientação na estação. Uma pessoa pode entender o convite e ainda assim não conseguir chegar ao lugar.
+
+\vfill\nota{\fonteEstudo{https://www.gov.uk/service-manual/user-research/taking-notes-and-recording-user-research-sessions}{GOV.UK · Notas da sessão}\quad / \quad
+\fonteEstudo{https://www.gov.uk/service-manual/user-research/analyse-a-research-session}{Análise}\quad / \quad
+\fonteEstudo{\urlProjeto/tree/main/laboratorio}{Classificar uma nota}}
+
+\paginaOito{alternativa}{NECESSIDADES\quad / \quad JOBS TO BE DONE}{O que as duas opções resolvem?}
+\abertura{Se ninguém responder no grupo, o que a pessoa ainda precisa descobrir? Procure uma maneira de descrever a necessidade sem incluir o nome de um recurso.}
+
+\comparacao{fig:08-alternativa}
+  {Duas estratégias possíveis para a mesma necessidade de R2. A conversa é uma ilustração criada para o exercício.}
+  {\variante{\alternativaVIII{1}}{Perguntar a alguém}{Uma resposta direta resolve a dúvida se alguém estiver disponível.}}
+  {\variante{\alternativaVIII{2}}{Conferir o convite}{Uma versão atual identificada pode dispensar a espera pela resposta.}}
+
+\intertitulo{De uma ação a uma necessidade}
+“Preciso de um botão para atualizar” já escolhe parte da solução. A partir de R2, tente uma formulação mais aberta. “Preciso saber se o local que guardei ainda vale antes de sair da estação.”
+
+\intertitulo{O progresso que a pessoa procura}
+A teoria \textit{Jobs to Be Done} propõe investigar o progresso desejado em uma circunstância. Para o Dérive, podemos escrever “Quando chego com uma cópia antiga, quero confirmar o combinado para encontrar o grupo sem esperar por uma resposta”.
+
+A dimensão \textbf{funcional} é escolher a saída correta. Uma dimensão \textbf{social} poderia ser evitar atrasar o grupo. Uma dimensão \textbf{emocional} poderia ser sentir segurança na escolha. Estas duas últimas são hipóteses. Pergunte o que estava em jogo antes de incorporá-las ao projeto.
+
+\vfill\nota{\fonteEstudo{https://www.gov.uk/service-manual/user-research/start-by-learning-user-needs}{GOV.UK · Necessidades}\quad / \quad
+\fonteEstudo{https://www.christenseninstitute.org/theory/jobs-to-be-done/}{Christensen Institute · Jobs to Be Done}\par
+\relerOito{nota}{Rever as fichas R1 a R3}}
+
+\paginaOito{perfil}{SÍNTESE\quad / \quad PERSONAS}{Que perfil muda uma decisão?}
+\abertura{Você precisa decidir se vale mostrar o estado da atualização. Qual descrição ajuda a escolher o que observar em uma próxima sessão? Qual parte ainda é uma suposição?}
+
+\comparacao{fig:08-perfil}
+  {Ambos os perfis são provisórios. O segundo identifica os registros a consultar e explicita uma situação de uso.}
+  {\variante{\perfilVIII{1}}{Detalhe sem justificativa}{A idade foi inventada. A preferência por simplicidade não indica qual problema resolver.}}
+  {\variante{\perfilVIII{2}}{Comportamento a investigar}{A cópia aparece em R1 e R2. A dúvida sobre sua validade só foi declarada em R2.}}
+
+\intertitulo{Uma persona precisa de sustentação}
+Uma \textbf{persona} sintetiza padrões de objetivos, comportamentos e dificuldades encontrados em pesquisa. Antes de ter essa base, uma \textbf{proto-persona} registra as suposições da equipe para orientar perguntas.
+
+A ficha B é uma proto-persona. R1 ajuda a investigar o uso de capturas, mas não explica a motivação. Mesmo que esses registros fossem reais, seria preciso procurar recorrência e diferenças em outras situações.
+
+\intertitulo{Procure algo que possa mudar o perfil}
+Inclua pessoas que guardam uma imagem, mas confirmam o encontro diretamente com alguém. Investigue também quem não guarda cópia alguma. Se a dificuldade aparecer só depois de entender o convite, como em R3, separe a orientação no espaço da conferência de versões.
+
+\vfill\nota{\fonteEstudo{https://www.nngroup.com/articles/persona-types/}{NN/g · Tipos de persona}\quad / \quad
+\fonteEstudo{https://www.gov.uk/service-manual/user-research/analyse-a-research-session}{GOV.UK · Agrupar observações}\par
+\relerOito{nota}{Conferir os limites dos registros}}
+
+\paginaOito{jornada}{JORNADA\quad / \quad PONTOS DE CONTATO}{Onde começa o desencontro?}
+\abertura{Uma lista de telas mostra o caminho que o produto oferece. Amplie o olhar para antes de abrir o Dérive e para depois de guardar o celular. Em que ponto a captura passa a importar?}
+
+\comparacao{fig:08-jornada}
+  {Dois recortes possíveis da mesma viagem. A sequência é uma hipótese de trabalho. Nenhuma das três fichas descreve o percurso completo.}
+  {\variante{\jornadaVIII{1}}{Fluxo previsto}{A equipe descreve como alguém chegaria ao mapa pelo aplicativo.}}
+  {\variante{\jornadaVIII{2}}{Jornada provisória}{A galeria de fotos e a conversa do grupo entram na análise.}}
+
+\intertitulo{Preencha uma etapa de cada vez}
+Um mapa da jornada organiza o que a pessoa tenta fazer ao longo do tempo. Em cada etapa, registre a ação, o meio usado, o que se sabe e a pergunta que falta responder.
+
+\textbf{Antes · galeria.} R2 relata que guardou uma cópia. Como escolheu o que incluir na captura?
+
+\textbf{Trajeto · mensagem.} Não sabemos quando R2 recebeu a alteração. A etapa “Lê a atualização” precisa ser verificada.
+
+\textbf{Estação · sinalização.} R3 relata dificuldade para localizar a saída. Em que ponto a indicação se perdeu?
+
+\intertitulo{Preserve as diferenças}
+Não una as três fichas como se pertencessem a uma única pessoa. Se os percursos divergirem, desenhe caminhos separados. Deixe em branco uma emoção que ninguém expressou.
+
+\vfill\nota{\fonteEstudo{https://www.gov.uk/service-manual/user-research/creating-an-experience-map}{GOV.UK · Mapa da experiência}\quad / \quad
+\fonteEstudo{https://www.gov.uk/service-manual/user-research/contextual-research-and-observation}{Observação em contexto}}
+
+\paginaOito{hipotese}{HIPÓTESES\quad / \quad CRITÉRIOS DE DECISÃO}{O que faria você mudar de ideia?}
+\abertura{A equipe quer escrever “Novo local do encontro” no convite. Antes de desenhar a tela, registre uma previsão e defina o que contaria contra ela.}
+
+\intertitulo{01\quad Delimite a situação}
+A pessoa tem uma captura da praça e conseguiu abrir o convite atualizado. O encontro continua às 17h. Para esta comparação, mantenha o mesmo jardim, a mesma ilustração, a mesma posição do texto e os mesmos controles.
+
+\intertitulo{02\quad Escreva uma previsão verificável}
+\textbf{Hipótese.} Entre pessoas com as duas versões, destacar a mudança no título deve ajudar mais gente a escolher o Jardim do Lago logo na primeira resposta, sem receber uma pista.
+
+\textbf{Explicação concorrente.} Talvez o nome do jardim já seja suficiente. Outra possibilidade é que “novo local” seja interpretado como um segundo encontro. Peça que a pessoa explique a escolha com as próprias palavras.
+
+\intertitulo{03\quad Defina o que vai registrar}
+Registre o primeiro destino indicado, se houve ajuda antes da resposta e qual detalhe orientou a escolha. Separe quem disse que não sabia. Para o objetivo principal, conte apenas escolhas corretas de primeira e sem ajuda.
+
+\intertitulo{04\quad Combine a próxima decisão}
+Se a pessoa ainda escolher a praça por falta de clareza, revise o título. Se souber o destino e não encontrar a saída, investigue a sinalização. Se o convite não abrir, teste a recuperação em outra rodada.
+
+\nota{\relerOito{jornada}{Localizar o problema na jornada}\quad / \quad \relerOito{contagem}{Conferir o cálculo do exemplo}}
+
+\vfill\nota{\fonteEstudo{https://developer.apple.com/design/human-interface-guidelines/writing}{Apple HIG · Writing}\quad / \quad
+\fonteEstudo{https://www.gov.uk/service-manual/user-research/plan-user-research-for-your-service}{GOV.UK · Objetivos}\quad / \quad
+\fonteEstudo{https://www.nngroup.com/articles/quant-vs-qual/}{NN/g · Métodos}}
+
+\paginaOito{fluxo}{FLUXO\quad / \quad SUCESSO E FALHA}{E se a atualização não chegar?}
+\abertura{Às 16h50, a pessoa abre o convite. Na primeira versão da tarefa, a consulta funciona. Na segunda, falha. O que a interface pode afirmar em cada condição?}
+
+\comparacao{fig:08-fluxo}
+  {O ponto de partida é o mesmo. O resultado da consulta determina o próximo estado da interface.}
+  {\variante{\fluxoVIII{1}}{Consulta concluída}{O convite recebido mostra o jardim, a saída e o horário do encontro.}}
+  {\variante{\fluxoVIII{2}}{Consulta sem resposta}{A cópia antiga continua disponível. Falta confirmar o que vale agora.}}
+
+\intertitulo{Modele o que o produto sabe}
+Um \textbf{fluxo} liga ações, condições e resultados. Para o Dérive, desenhe o caminho de sucesso e volte à etapa em que algo pode falhar. Indique o estado que fica visível e como sair dele.
+
+Se a consulta falhar, mantenha a identificação “Captura das 16h10” e explique “Não foi possível conferir o local atual”. Ofereça \textbf{Tentar novamente}. Se a nova tentativa der certo, substitua a mensagem de erro pelo convite atualizado.
+
+\intertitulo{Mude o critério junto com a situação}
+Com a atualização disponível, esperamos que a pessoa indique o jardim. Diante de uma consulta que falhou, reconhecer que ainda não dá para confirmar o local é uma resposta adequada. Misturar essas tentativas na mesma conta esconderia duas dificuldades diferentes.
+
+\vfill\nota{\fonteEstudo{https://developer.apple.com/design/human-interface-guidelines/feedback}{Apple HIG · Feedback}\quad / \quad
+\fonteEstudo{https://developer.apple.com/design/human-interface-guidelines/privacy}{Privacy}\par
+\capOito{principios-de-usabilidade}{Capítulo 6 · O que sobrevive à falha?}}
+
+\paginaOito{prototipo}{PROTÓTIPOS\quad / \quad COMPARAÇÃO CONTROLADA}{Qual linha merece um teste?}
+\abertura{O convite antigo está na galeria. Agora o aplicativo mostra uma destas versões. Cubra a primeira linha de cada cartão. O que ainda diferencia os dois?}
+
+\comparacao{fig:08-prototipo}
+  {Só muda o texto acima do nome. A paisagem, o corpo tipográfico, o destino, a saída e o horário são idênticos.}
+  {\variante{\prototipoVIII{1}}{Encontro do grupo}{Identifica o assunto. A pessoa precisa relacionar o cartão ao convite anterior.}}
+  {\variante{\prototipoVIII{2}}{Novo local do encontro}{Indica que houve mudança. Observe se a pessoa entende que a praça foi substituída.}}
+
+\intertitulo{Escolha o protótipo pela pergunta}
+Na sessão \textit{60-Second Prototyping}, a Apple demonstra como explorar uma ideia antes de construir o aplicativo. Para estudar a interpretação da frase, duas cópias em papel já permitem começar. Para verificar o foco depois de uma falha, use um protótipo interativo.
+
+No laboratório, mostre primeiro a captura da praça e abra o convite. Alterne A e B para conferir a diferença. Quem viu as duas versões já conhece o contraste. Reserve a primeira exposição para observar a compreensão espontânea.
+
+\intertitulo{Preserve o contexto}
+Dê o mesmo ponto de partida a todos. Evite apontar a linha que mudou. Ao ampliar o texto, confira se o destino continua legível e se a indicação de mudança ainda aparece por inteiro.
+
+\vfill\nota{\fonteEstudo{https://developer.apple.com/videos/play/wwdc2017/818/}{Apple · WWDC17 · Sessão 818}\quad / \quad
+\fonteEstudo{https://www.gov.uk/service-manual/design/making-prototypes}{GOV.UK · Protótipos}\par
+\fonteEstudo{https://developer.apple.com/design/human-interface-guidelines/accessibility}{Apple HIG · Accessibility}\quad / \quad
+\fonteEstudo{\urlProjeto/tree/main/laboratorio}{Laboratório do encontro}}
+
+\paginaOito{roteiro}{VALIDAÇÃO INICIAL\quad / \quad TESTE MODERADO}{Como conduzir a primeira sessão?}
+\abertura{Use o roteiro abaixo para ensaiar a moderação. O objetivo é descobrir o que orienta a primeira decisão. Uma pessoa pode acertar o lugar por uma razão que você não previu.}
+
+\intertitulo{Prepare o material}
+Ensaie com um colega. No papel, mostre a captura antiga e uma versão do convite na mesma escala. No laboratório, o modo de ensaio oculta as opções de configuração.
+
+Alterne A e B entre sessões. Anote qual versão cada pessoa viu. Mostre uma só por pessoa e deixe a simulação de falha para outro exercício.
+
+\intertitulo{Apresente a tarefa sem revelar a saída}
+Depois da concordância, explique “Estamos avaliando o convite. Você pode parar quando quiser”. Em seguida, apresente o cartão antigo.
+
+\textbf{Tarefa.} “Você chegou à estação às 16h50 e vai encontrar seu grupo às 17h. Consulte o convite e me diga para onde você iria.”
+
+Dê tempo para a pessoa agir. Se ela pedir ajuda, registre em que ponto isso ocorreu e a orientação que você deu. Não transforme uma resposta com pista em sucesso independente.
+
+\intertitulo{Investigue o raciocínio}
+Depois da decisão, pergunte “O que fez você escolher esse lugar?” e “Como os dois cartões se relacionam?”. Anote a primeira resposta antes de explorar outras possibilidades. Se a pessoa indicar a praça e depois se corrigir, registre as duas ações na ordem.
+
+\intertitulo{Feche a sessão}
+Pergunte o que gerou dúvida. Agradeça e explique o destino dos registros. Revise as notas logo após a sessão, separando observações de interpretações.
+
+\vfill\nota{\fonteEstudo{https://www.gov.uk/service-manual/user-research/using-moderated-usability-testing}{GOV.UK · Teste moderado}\quad / \quad
+\fonteEstudo{https://www.gov.uk/service-manual/user-research/getting-users-consent-for-research}{Consentimento}\quad / \quad
+\fonteEstudo{https://www.w3.org/WAI/test-evaluate/involving-users/}{W3C · Inclusão}}
+
+\paginaOito{contagem}{EXEMPLO RESOLVIDO\quad / \quad LEITURA DE RESULTADOS}{Quantos acertaram sem ajuda?}
+\abertura{As oito fichas abaixo são inventadas para praticar a conta. S indica jardim sem ajuda, A indica jardim com ajuda e P indica praça. Conte primeiro apenas as letras S.}
+
+\comparacao{fig:08-contagem}
+  {Quatro fichas distintas por versão. A numeração recomeça em cada grupo. Este exemplo não representa sessões realizadas.}
+  {\variante{\contagemVIII{1}}{Encontro do grupo}{Duas escolhas sem ajuda, uma com ajuda e uma pela praça.}}
+  {\variante{\contagemVIII{2}}{Novo local do encontro}{Três escolhas sem ajuda e uma com ajuda.}}
+
+\intertitulo{Mantenha o denominador}
+A pergunta é quantas pessoas, entre todas as que viram cada versão, indicaram o jardim de primeira e sem ajuda. Em A, \(2/4=50\%\). Em B, \(3/4=75\%\). A diferença é de \textbf{25 pontos percentuais}. Uma única ficha muda o resultado de um grupo nessa mesma quantidade.
+
+Se a pergunta fosse quantas chegaram ao jardim com ou sem ajuda, teríamos \(3/4\) e \(4/4\). Retirar do denominador quem precisou de uma pista esconderia parte do problema.
+
+\intertitulo{O que escrever para a equipe}
+“Neste exercício, B teve uma escolha independente a mais. Vamos investigar como a pessoa interpretou a mudança e em que momento pediu ajuda.” As contagens pequenas e fictícias não sustentam uma previsão de ganho para o aplicativo.
+
+Uma nova rodada pode investigar por que alguém ainda pediu ajuda em B.
+
+\vfill\nota{\fonteEstudo{https://www.nngroup.com/articles/quant-vs-qual/}{NN/g · Testes qualitativos e quantitativos}\quad / \quad
+\fonteEstudo{https://www.gov.uk/service-manual/user-research/sharing-user-research-findings}{GOV.UK · Comunicar resultados}\par
+\fonteEstudo{\urlProjeto/tree/main/laboratorio}{Laboratório · Recontar as fichas}}
+
+\paginaOito{revisao}{REVISÃO\quad / \quad PESQUISA E EXPERIÊNCIA}{O que ainda falta descobrir?}
+\abertura{O grupo chegou ao jardim, mas precisou telefonar. Alguém sugere adicionar um mapa maior. Reconstrua o problema antes de escolher a mudança.}
+
+\intertitulo{01\quad Escolha uma pergunta}
+Como distinguir quem não recebeu a atualização de quem não encontrou a placa? Escreva uma pergunta de entrevista e uma ação que você observaria. Que informação pessoal pode ficar de fora da ficha?
+
+\nota{\relerOito{metodo}{Métodos}\quad / \quad \relerOito{dados}{Consentimento}\quad / \quad \relerOito{pergunta}{Entrevista}\quad / \quad \relerOito{nota}{Registros}}
+
+\intertitulo{02\quad Volte aos registros}
+Que parte do perfil provisório R2 sustenta? O que R1 deixa em aberto? Onde o percurso de R3 se separa dos demais? Formule o progresso desejado em uma frase que permita pelo menos duas soluções.
+
+\nota{\relerOito{alternativa}{Jobs to Be Done}\quad / \quad \relerOito{perfil}{Personas}\quad / \quad \relerOito{jornada}{Jornada}}
+
+\intertitulo{03\quad Planeje o teste}
+Escolha uma linha do convite e escreva uma previsão que possa ser contrariada. Desenhe o que aparece quando o convite abre e quando a consulta falha. O que conta como uma boa resposta em cada caso?
+
+\nota{\relerOito{hipotese}{Hipótese}\quad / \quad \relerOito{fluxo}{Fluxo}\quad / \quad \relerOito{prototipo}{Protótipos}}
+
+\intertitulo{04\quad Aplique à volta para casa}
+Uma viagem de ônibus mudou de plataforma. A passagem impressa ainda mostra a antiga. Escreva uma tarefa sem revelar a nova plataforma e explique como registraria um acerto após uma pista. Qual conclusão pode esperar até uma próxima rodada?
+
+\nota{\relerOito{roteiro}{Roteiro de sessão}\quad / \quad \relerOito{contagem}{Contagens e limites}}
+
+\vfill\nota{\fonteEstudo{\urlProjeto/tree/main/volume-3}{Volume III · Atividades e gabaritos}\quad / \quad
+\fonteEstudo{\urlProjeto/tree/main/laboratorio}{Laboratório do encontro}}
+\voltarAoPlano
+\endgroup
