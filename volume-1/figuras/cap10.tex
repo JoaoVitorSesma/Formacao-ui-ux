@@ -1,0 +1,224 @@
+% Ilustrações autorais. Evento, rascunhos e resultados são fictícios.
+\definecolor{MarProfundoDez}{HTML}{373B78}
+\definecolor{CeuDez}{HTML}{1C2659}
+\definecolor{RoxoDez}{HTML}{55539A}
+\definecolor{LuzDez}{HTML}{FFE6A1}
+\definecolor{AcoDez}{HTML}{A8CAEC}
+\definecolor{VerdeDez}{HTML}{09615D}
+\definecolor{VinhoDez}{HTML}{9F3226}
+\tikzset{pranchaDez/.style={x=1mm,y=1mm,inner sep=0pt,line cap=round,line join=round,
+  font=\tipo{11}{13},text=Tinta},
+  rotDez/.style={text=Secundaria,font=\tipo{10.5}{12}},
+  forteDez/.style={font=\bfseries\tipo{12.1}{14}},
+  horaDez/.style={font=\bfseries\tipo{17}{20}},
+  acaoDez/.style={font=\bfseries\tipo{10.5}{13},text=Azul}}
+\newcommand{\quadroDez}[1]{%
+  \fill[Nevoa,rounded corners=3mm] (0,0) rectangle (79,#1);}
+\newcommand{\folhaDez}[2]{%
+  \fill[white,rounded corners=2mm] (4,#1) rectangle (75,#2);}
+\newcommand{\noiteDez}[1]{%
+  \begin{scope}[shift={(4,#1)}]
+    \clip[rounded corners=2mm] (0,0) rectangle (71,24);
+    \fill[CeuDez] (0,0) rectangle (71,24);
+    \fill[RoxoDez] (0,10) .. controls (24,15) and (40,0) .. (71,14)--(71,0)--(0,0)--cycle;
+    \fill[LuzDez] (56,17) circle (3.6);
+    \fill[CeuDez] (57.6,18.1) circle (3.3);
+    \foreach \x/\y in {4/16,10/21,15/15,22/22,34/16,44/18,51/12,63/19,68/14,48/22,38/11,7/12,54/21,39/20}
+      {\fill[white] (\x,\y) circle (.24);}
+    \foreach \x/\y in {6/19,30/21,46/14,65/15}{
+      \draw[LuzDez,line width=.6pt] (\x-1,\y)--(\x+1,\y) (\x,\y-1)--(\x,\y+1);}
+    \fill[MarProfundoDez] (0,4)--(10,10)--(22,3)--(36,6)--(42,3)--(58,10)--(71,7)--(71,0)--(0,0)--cycle;
+    \fill[AcoDez] (13,8) arc[start angle=180,end angle=0,radius=9]--cycle;
+    \fill[white] (13,8) rectangle (31,1);
+    \fill[CeuDez] (19,8)--(19,16.5)--(22,17)--(22,8)--cycle;
+    \draw[white,line width=1.6pt] (20.5,10)--(15.7,19.6);
+    \draw[AcoDez,line width=3pt] (18.5,14)--(15.7,19.6);
+    \draw[CeuDez,line width=1.2pt] (12,8)--(32,8);
+    \foreach \x in {15,19,23,27}{\fill[CeuDez] (\x,3) rectangle ++(2,3);}
+    \fill[Tinta] (0,4) .. controls (10,3) and (20,0) .. (34,3)
+      .. controls (48,7) and (55,3) .. (71,6)--(71,0)--(0,0)--cycle;
+    \foreach \x/\y in {5/3,8/2,36/3,62/4,66/4}{
+      \fill[Tinta] (\x-1.9,\y)--(\x,\y+6)--(\x+1.9,\y)--cycle;}
+  \end{scope}}
+\newcommand{\passoDez}[3]{%
+  \fill[Azul] (11,#1) circle (3.3);
+  \node[acaoDez,text=white] at (11,#1) {#2};
+  \node[anchor=west] at (18,#1) {#3};}
+\newcommand{\linhaDez}[3]{%
+  \node[rotDez,anchor=west] at (8,#1) {#2};
+  \node[forteDez,anchor=east] at (71,#1) {#3};}
+\newcommand{\editarDez}[1]{%
+  \node[acaoDez,anchor=west] at (8,#1) {Cancelar};
+  \node[forteDez] at (40,#1) {Editar evento};
+  \node[acaoDez,anchor=east] at (71,#1) {Salvar};}
+\newcommand{\eventoDez}[1]{%
+  \begin{tikzpicture}[pranchaDez]
+    \quadroDez{70}
+    \noiteDez{42}
+    \folhaDez{4}{39}
+    \editarDez{32}
+    \draw[Linha] (8,26)--(71,26);
+    \node[rotDez,anchor=west] at (8,20) {Visita à cúpula};
+    \node[rotDez,anchor=west] at (8,11.5) {Início};
+    \ifnum#1=1\def\inicioDez{19h00}\else\def\inicioDez{19h30}\fi
+    \node[horaDez,anchor=east] at (71,12) {\inicioDez};
+  \end{tikzpicture}}
+\newcommand{\consultaDez}[1]{%
+  \begin{tikzpicture}[pranchaDez]
+    \quadroDez{51}
+    \folhaDez{4}{47}
+    \ifnum#1=1
+      \passoDez{39}{1}{Como escolher a cor?}
+      \passoDez{25.5}{2}{Foundations}
+      \passoDez{12}{3}{Color}
+    \else
+      \passoDez{39}{1}{O que se perde ao sair?}
+      \passoDez{25.5}{2}{Patterns}
+      \passoDez{12}{3}{Modality}
+    \fi
+  \end{tikzpicture}}
+\newcommand{\fontesDez}[1]{%
+  \begin{tikzpicture}[pranchaDez]
+    \quadroDez{52}
+    \folhaDez{4}{48}
+    \node[rotDez,anchor=west] at (8,40) {A mesma pergunta};
+    \node[forteDez,anchor=west] at (8,31) {Posso fechar por código?};
+    \draw[Linha] (8,25)--(71,25);
+    \ifnum#1=1
+      \node[acaoDez,anchor=west] at (8,18) {Human Interface Guidelines};
+      \node[anchor=west] at (8,11) {Risco para a pessoa};
+    \else
+      \node[acaoDez,anchor=west] at (8,18) {SwiftUI};
+      \node[anchor=west] at (8,11) {Alcance do bloqueio};
+    \fi
+  \end{tikzpicture}}
+\newcommand{\modalDez}[1]{%
+  \begin{tikzpicture}[pranchaDez]
+    \quadroDez{63}
+    \noiteDez{35}
+    \ifnum#1=1
+      \fill[CeuDez,opacity=.48,rounded corners=2mm] (4,35) rectangle (75,59);
+      \folhaDez{4}{41}
+      \editarDez{34}
+      \draw[Linha] (8,28)--(71,28);
+      \linhaDez{20}{Início}{19h30}
+      \node[rotDez,anchor=west] at (8,11) {Visita à cúpula};
+    \else
+      \folhaDez{4}{32}
+      \linhaDez{25}{Início}{19h30}
+      \node[rotDez,anchor=west] at (8,17) {Visita à cúpula};
+      \node[acaoDez,anchor=west] at (8,10) {Cancelar};
+      \node[acaoDez,anchor=east] at (71,10) {Salvar};
+    \fi
+  \end{tikzpicture}}
+\newcommand{\escolhaDez}[1]{%
+  \begin{tikzpicture}[pranchaDez]
+    \quadroDez{52}
+    \folhaDez{4}{48}
+    \node[forteDez] at (39.5,40) {Descartar alterações?};
+    \draw[Linha] (8,32)--(71,32) (8,18)--(71,18);
+    \ifnum#1=1
+      \node[acaoDez,text=VinhoDez] at (39.5,25) {Sim};
+      \node[acaoDez] at (39.5,11) {Não};
+    \else
+      \node[acaoDez,text=VinhoDez] at (39.5,25) {Descartar alterações};
+      \node[acaoDez] at (39.5,11) {Continuar editando};
+    \fi
+  \end{tikzpicture}}
+\newcommand{\plataformaDez}[1]{%
+  \begin{tikzpicture}[pranchaDez]
+    \quadroDez{58}
+    \folhaDez{4}{54}
+    \ifnum#1=1
+      \editarDez{46}
+      \draw[Linha] (8,39)--(71,39);
+      \node[anchor=west] at (8,30) {Visita à cúpula};
+      \linhaDez{18}{Início}{19h30}
+    \else
+      \node[forteDez,anchor=west] at (8,46) {Editar evento};
+      \node[anchor=west] at (8,36) {Visita à cúpula};
+      \linhaDez{25}{Início}{19h30}
+      \draw[Linha] (8,18)--(71,18);
+      \node[acaoDez,anchor=east] at (51,11) {Cancelar};
+      \node[acaoDez,anchor=east] at (71,11) {Salvar};
+    \fi
+  \end{tikzpicture}}
+\newcommand{\origemDez}[1]{%
+  \begin{tikzpicture}[pranchaDez]
+    \quadroDez{62}
+    \folhaDez{4}{58}
+    \node[acaoDez,anchor=west] at (8,51) {Cancelar};
+    \node[acaoDez,anchor=east] at (71,51) {Salvar};
+    \draw[Linha] (8,45)--(71,45);
+    \foreach \y in {34,20}{
+      \fill[Linha,rounded corners=1mm] (8,\y) rectangle ++(26,2.5) (56,\y) rectangle ++(15,2.5);}
+    \ifnum#1=1
+      \filldraw[fill=Nevoa,draw=Secundaria,rounded corners=3mm] (6,39) rectangle (56,56);
+      \node[acaoDez,text=VinhoDez] at (31,47.5) {Descartar alterações};
+    \else
+      \filldraw[fill=Nevoa,draw=Secundaria,rounded corners=3mm] (13,15) rectangle (66,41);
+      \node[acaoDez,text=VinhoDez] at (39.5,34) {Descartar alterações};
+      \draw[Linha] (16,28)--(63,28);
+      \node[acaoDez] at (39.5,22) {Cancelar};
+    \fi
+  \end{tikzpicture}}
+\newcommand{\limiteDez}[1]{%
+  \begin{tikzpicture}[pranchaDez]
+    \quadroDez{56}
+    \folhaDez{4}{52}
+    \node[rotDez,anchor=west] at (8,45) {Bloqueio interativo ativo};
+    \ifnum#1=1
+      \passoDez{33}{1}{Arrastar para baixo}
+      \passoDez{21}{2}{Gesto bloqueado}
+      \node[forteDez,text=VerdeDez,anchor=west] at (8,10.5) {Editor aberto};
+    \else
+      \passoDez{33}{1}{Tocar em Cancelar}
+      \passoDez{21}{2}{Código chama dismiss}
+      \node[forteDez,text=VinhoDez,anchor=west] at (8,10.5) {Editor fechado};
+    \fi
+  \end{tikzpicture}}
+\newcommand{\voltaDez}[1]{%
+  \begin{tikzpicture}[pranchaDez]
+    \quadroDez{54}
+    \folhaDez{4}{50}
+    \linhaDez{42}{Salvo}{19h00}
+    \linhaDez{32}{Após editar}{19h30}
+    \ifnum#1=1
+      \linhaDez{22}{Ao sair}{19h30}
+      \node[acaoDez] at (39.5,11) {Conferir antes de sair};
+    \else
+      \linhaDez{22}{Ao sair}{19h00}
+      \node[acaoDez] at (39.5,11) {Fechar diretamente};
+    \fi
+  \end{tikzpicture}}
+\newcommand{\falhaDez}[1]{%
+  \begin{tikzpicture}[pranchaDez]
+    \quadroDez{59}
+    \folhaDez{4}{55}
+    \linhaDez{47}{No roteiro}{19h00}
+    \linhaDez{36}{No editor}{19h30}
+    \draw[Linha] (8,29)--(71,29);
+    \ifnum#1=1
+      \node[forteDez,text=VinhoDez] at (39.5,21) {Erro};
+      \node[acaoDez] at (39.5,11) {OK};
+    \else
+      \node[forteDez,text=VinhoDez] at (39.5,21) {Horário não salvo};
+      \node[acaoDez] at (39.5,11) {Tentar novamente};
+    \fi
+  \end{tikzpicture}}
+\newcommand{\fichaDez}[1]{%
+  \begin{tikzpicture}[pranchaDez]
+    \quadroDez{54}
+    \folhaDez{4}{50}
+    \node[rotDez,anchor=west] at (8,42) {Revisão do editor};
+    \draw[Linha] (8,36)--(71,36);
+    \ifnum#1=1
+      \node[forteDez,anchor=west] at (8,29) {Segue o padrão Apple};
+      \node[anchor=west] at (8,20) {Tem um aviso ao sair.};
+      \node[rotDez,anchor=west] at (8,11) {Referência geral};
+    \else
+      \node[forteDez,anchor=west] at (8,29) {Ao arrastar com edição};
+      \node[anchor=west] at (8,20) {Conferir antes de fechar.};
+      \node[rotDez,anchor=west] at (8,11) {Sheets · iOS e iPadOS};
+    \fi
+  \end{tikzpicture}}
