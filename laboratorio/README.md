@@ -128,6 +128,21 @@ Baixe [09-travessia.html](09-travessia.html) e abra no navegador. O bilhete é f
 
 Copie a figura 9.3 em duas folhas. Mantenha o tamanho da página e mude só a escala de 14h20. Depois use a figura 9.9 para testar os botões. Desenhe o esquema da figura 9.8 com uma quadrícula a cada 8 px e confira a [atividade 02](../volume-3/exercicios/cap09-q02.md) com outras medidas. Há instruções no HTML para leitura sem JavaScript.
 
+## 10 · Editar evento
+
+Baixe [10-editar-evento.html](10-editar-evento.html) e abra no navegador. O ensaio compara a saída com e sem alteração em uma visita fictícia. Nenhuma ação altera uma reserva real. A ficha mostra até 12 passos em memória.
+
+1. Abra **Editar evento**, escolha **19h30** e use **Simular gesto de fechar**. Selecione **Continuar editando**. O horário salvo ainda é 19h00. Acione **Cancelar** e **Descartar alterações**. Confira o roteiro e a ficha.
+2. Reabra a visita. Mude para 19h30, volte a 19h00 e saia. A função `pedirSaida` compara o valor atual com o salvo. Apenas uma diferença pendente exige confirmação.
+3. Ative **Simular falha na próxima gravação**. Edite o horário e salve. A falha confirmada conserva o rascunho e o dado anterior. Escolha **Tentar novamente** e reabra o evento. Salvar sem mudanças preserva a falha para a próxima gravação efetiva.
+4. Percorra os controles com Tab e Shift + Tab, selecione o horário com as setas e use espaço ou Enter nos botões. Escape no editor pede a saída. Escape na confirmação mantém a edição. Ao voltar ao roteiro, use **Restaurar valores** para limpar a ficha e recomeçar.
+
+O botão de simulação dispara um pedido de saída. O teste no navegador cobre a lógica do exemplo e os diálogos HTML. Gesto, VoiceOver e apresentação nativa devem ser avaliados no dispositivo.
+
+### Alternativa no papel
+
+Use um cartão para o roteiro e outro para o editor. Anote 19h00 no primeiro e 19h30 no segundo. Faça as quatro rodadas da [atividade 03](../volume-3/exercicios/cap10-q03.md). Na falha, conserve os dois cartões. Copie o novo horário para o roteiro apenas após o sucesso. Há instruções no HTML para leitura sem JavaScript.
+
 ## 14 · Quanto mede a faixa no canto?
 
 Baixe [14-concentricidade.html](14-concentricidade.html) pelo botão de download do arquivo no GitHub ou abra a cópia da pasta clonada em um navegador. Tudo funciona localmente. O exercício acompanha as figuras 14.1 e 14.2 do [Volume I](../publicacao/Formacao_UI_UX_Volume_I.pdf) e a [atividade 02](../volume-3/exercicios/cap14-q02.md).
