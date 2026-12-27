@@ -1,6 +1,13 @@
 # Histórico de alterações
 
-## Em preparação · Capítulo 7 · Ergonomia e interação humano-computador
+## Em preparação · Capítulo 8 · Pesquisa e experiência do usuário
+
+- A edição de leitura do Volume I chega a 106 páginas. O capítulo 8 ocupa as páginas 84 a 97 e o capítulo 14 passa para as páginas 98 a 106.
+- Onze figuras retomam o encontro do capítulo 2. O leitor investiga o uso de uma captura antiga, distingue observações de interpretações e prepara uma comparação entre dois convites do Dérive.
+- O laboratório offline permite ensaiar uma sessão, recuperar uma consulta, classificar notas e recontar as oito fichas fictícias da página 96 com dois critérios.
+- O Volume III chega a 36 atividades com gabaritos. As quatro novas questões abordam entrevista, perfil provisório, contagem de escolhas e mudança da plataforma de um ônibus.
+
+## Capítulo 7 · Ergonomia e interação humano-computador · Integrado em 27 de dezembro de 2026
 
 - A edição de leitura do Volume I chega a 92 páginas. O capítulo 7 ocupa as páginas 72 a 83 e o capítulo 14 passa para as páginas 84 a 92.
 - Onze figuras comparam a posição do botão, a área acionável, o espaçamento, a oclusão, a distância de leitura e a interação por toque, ponteiro e teclado. A página 82 resolve a distribuição de uma grade em 240 px CSS.
