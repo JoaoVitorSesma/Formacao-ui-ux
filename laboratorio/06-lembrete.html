@@ -1,0 +1,292 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lembrete da balsa · Laboratório 6 · Formação em UI/UX</title>
+<style>
+:root {
+  font:100%/1.5 system-ui,sans-serif; color-scheme:light;
+  --tinta:#101b31; --texto:#41516b; --azul:#1946bd; --linha:#c7d3e2;
+  --gelo:#eff4fc; --erro:#962a16; --verde:#075e65;
+  color:var(--tinta); background:white
+}
+* { box-sizing:border-box }
+[hidden] { display:none !important }
+body { margin:0 auto; max-width:74rem; padding:0 5%; overflow-wrap:anywhere }
+header,.linha { display:flex; align-items:center; justify-content:space-between; gap:.4rem 1rem; flex-wrap:wrap }
+header { padding:1.1rem 0; color:var(--azul); border-bottom:1px solid var(--linha) }
+h1,h2,h3,p,fieldset,figure { margin:0 }
+h1,h2,h3 { line-height:1.16; letter-spacing:-.035em }
+h1 { font-size:clamp(2rem,4.7vw,3.2rem); margin:1.65rem 0 .7rem }
+h2 { font-size:1.48rem; margin:.4rem 0 .8rem }
+h3 { font-size:1.24rem }
+p,ol,footer,figcaption { color:var(--texto) }
+.intro { font-size:1.1rem; max-width:65ch }
+section { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.04fr); gap:1.5rem 6%;
+  align-items:start; padding:2rem 0 }
+section + section,footer { border-top:1px solid var(--linha) }
+ol { padding-left:1.5rem }
+li + li { margin-top:.6rem }
+li::marker,.passo { color:var(--azul); font-weight:700 }
+.passo { font-size:.9rem }
+button,select,input,label { cursor:pointer; accent-color:var(--azul) }
+label,button,select { min-height:44px }
+button,select { font:inherit; border-radius:2rem; padding:.55rem .95rem; max-width:100%;
+  border:1px solid currentColor; background:white; color:var(--azul); font-weight:650; overflow-wrap:anywhere }
+button:hover { text-decoration:underline; text-underline-offset:.18em }
+:focus-visible { outline:3px solid var(--tinta); outline-offset:3px }
+input { margin:0; width:1.2rem; height:1.2rem; flex:none }
+label { display:flex; align-items:center; gap:.6rem }
+fieldset,legend { min-inline-size:0; padding:0; border:0; max-width:100% }
+legend { font-weight:700; margin-bottom:.5rem }
+.painel { background:var(--gelo); padding:clamp(.8rem,2vw,1.35rem); border-radius:1.6rem;
+  font-variant-numeric:tabular-nums }
+svg { display:block; width:100%; height:auto }
+#paisagem { border-radius:.9rem; margin-bottom:1rem }
+#bilhete .linha { margin:.5rem 0 }
+#bilhete button { width:100%; margin-top:.65rem }
+#editar,#gravar { background:var(--azul); border-color:var(--azul); color:white }
+#salvo,#indice { color:var(--verde); font-size:1.24rem; font-weight:750 }
+#editor { border-top:1px solid var(--linha); padding-top:.8rem }
+.opcao { background:white; padding:.5rem .75rem; min-height:48px }
+.opcao:first-of-type { border-radius:.85rem .85rem 0 0 }
+.opcao:last-of-type { border-radius:0 0 .85rem .85rem }
+.opcao + .opcao { border-top:1px solid var(--linha) }
+.opcao:has(:checked) { color:var(--azul); font-weight:700 }
+.dados { display:flex; flex:1; flex-wrap:wrap; justify-content:space-between; gap:.2rem .65rem }
+.sem-hora .hora { display:none }
+.simular { font-size:.94rem; margin-top:.4rem; color:var(--texto) }
+#aviso:not(:empty) { background:white; border-left:.28rem solid; border-radius:.2rem .6rem .6rem .2rem;
+  padding:.7rem .85rem; color:var(--verde); margin:.75rem 0; font-weight:600 }
+#aviso.erro:not(:empty) { color:var(--erro) }
+.medidas { margin-top:1rem; display:flex; gap:.75rem; flex-wrap:wrap }
+.medidas label { align-items:flex-start; flex-direction:column; gap:.25rem; max-width:100% }
+select { width:100%; min-width:5rem }
+figcaption { margin-top:.4rem }
+footer { padding:1.25rem 0 2rem }
+#restaurar { margin-top:1rem }
+@media (max-width:48rem) {
+  section { grid-template-columns:minmax(0,1fr) }
+  .opcao { padding:.55rem }
+}
+@media (forced-colors:active) {
+  .opcao { border:1px solid CanvasText }
+  #aviso:not(:empty) { border-color:CanvasText }
+}
+</style>
+</head>
+<body>
+<header><strong>Formação em UI/UX</strong><span>Laboratório 6 · Usabilidade</span></header>
+<main>
+<h1>O lembrete da balsa</h1>
+<p class="intro">São 15h20. A balsa parte às 16h e você quer o aviso meia hora antes.
+Ajuste o lembrete e confira o que acontece se a gravação falhar.</p>
+<noscript>
+<h2>Teste em papel</h2>
+<p>Escreva 15h45 na ficha “Salvo”. Deixe “Rascunho” e “Anterior” vazias.
+Calcule as horas para 15, 30, 45 e 60 minutos antes da partida. Risque as que já passaram.
+Escreva 15h30 no rascunho e simule uma falha mantendo as fichas. Ao tentar de novo com sucesso,
+copie o salvo para a ficha anterior, substitua o salvo pelo rascunho e limpe o rascunho.
+Cancele outra tentativa descartando só o rascunho. Para desfazer, devolva o valor anterior
+à ficha “Salvo” e limpe “Anterior”. O que mudou?</p>
+<h2>Alvos no papel</h2>
+<p>Marque o início e, 144 mm à direita, o centro de um alvo de 24 mm de largura.
+Dobre a largura sem mudar o centro. Calcule log₂(1 + distância/largura) nas duas situações.</p>
+</noscript>
+<div id="laboratorio" hidden>
+<section aria-labelledby="roteiro">
+  <div>
+    <span class="passo">01 · Edição e recuperação</span>
+    <h2 id="roteiro">Qual horário ficou salvo?</h2>
+    <ol>
+      <li>Abra <strong>Editar lembrete</strong> e escolha 45 min. Confira a hora e use <strong>Rever horários</strong>.</li>
+      <li>Selecione 30 min. Marque a simulação de falha e salve. Compare a escolha com o horário salvo. Tente novamente.</li>
+      <li>Edite outra vez. Escolha 15 min e cancele. Depois desfaça a alteração. Em qual etapa o valor salvo mudou?</li>
+    </ol>
+    <label><input id="mostrar" type="checkbox" checked>Mostrar a hora calculada</label>
+    <p>Repita sem a coluna de horas. Mantenha o mesmo objetivo e observe quando precisa calcular o horário de cabeça.</p>
+    <button id="restaurar" type="button">Restaurar valores</button>
+  </div>
+  <div id="bilhete" class="painel" role="group" aria-labelledby="viagem">
+    <svg id="paisagem" aria-hidden="true" viewBox="0 0 420 126">
+      <rect width="420" height="126" fill="#d9ebfe"/>
+      <circle cx="305" cy="38" r="23" fill="#ffcf70"/>
+      <path d="M130 94 Q215 23 295 62 C335 84 366 28 420 31 V100 H130Z" fill="#85c4ca"/>
+      <path d="M285 90 Q345 73 420 50 V100 H285Z" fill="#075e65"/>
+      <path d="M0 86H420V126H0Z" fill="#b3e5e7"/>
+      <path d="M0 100C90 89 168 118 274 102S386 95 420 101V126H0Z" fill="#268c99"/>
+      <path d="M40 85H239L208 105H57Z" fill="#101b31"/>
+      <path d="M65 54H214V85H65Z M91 32H182V54H91Z" fill="white"/>
+      <path d="M116 21H135V33H116Z" fill="#b74725"/>
+      <path d="M84 32H190M55 54H222" stroke="#1946bd" stroke-width="5" stroke-linecap="round"/>
+      <path d="M100 43H174M76 70H206" stroke="#101b31" stroke-width="10" stroke-dasharray=".2 21" stroke-linecap="round"/>
+      <path d="M19 111H95M119 114H147M239 108H295" stroke="#b3e5e7" stroke-width="3" stroke-linecap="round"/>
+    </svg>
+    <div class="linha"><h3 id="viagem">Balsa para a Ilha</h3><strong>Partida às 16h</strong></div>
+    <div class="linha"><span>Lembrete salvo</span><strong id="salvo">15h45</strong></div>
+    <div id="editor" hidden>
+      <fieldset id="opcoes">
+        <legend>Antecedência · agora são 15h20</legend>
+        <label class="opcao"><input type="radio" name="minutos" value="15"><span class="dados">15 min antes <span class="hora"></span></span></label>
+        <label class="opcao"><input type="radio" name="minutos" value="30"><span class="dados">30 min antes <span class="hora"></span></span></label>
+        <label class="opcao"><input type="radio" name="minutos" value="45"><span class="dados">45 min antes <span class="hora"></span></span></label>
+        <label class="opcao"><input type="radio" name="minutos" value="60"><span class="dados">60 min antes <span class="hora"></span></span></label>
+      </fieldset>
+      <label class="simular"><input type="checkbox" id="falha">Simular falha na próxima gravação</label>
+    </div>
+    <p id="aviso" role="status" aria-atomic="true"></p>
+    <div id="acoes" hidden>
+      <button id="gravar" type="button">Salvar lembrete</button>
+      <button id="cancelar" type="button">Cancelar edição</button>
+    </div>
+    <div id="resultado">
+      <button id="editar" type="button">Editar lembrete</button>
+      <button id="desfazer" type="button" hidden>Desfazer alteração</button>
+    </div>
+  </div>
+</section>
+<section aria-labelledby="fitts">
+  <div>
+    <span class="passo">02 · Lei de Fitts</span>
+    <h2 id="fitts">Quanto espaço há para acertar?</h2>
+    <p>Parta do ponto escuro e mire no centro da faixa azul. Dobre a largura.
+    Depois reduza a distância pela metade e volte à largura inicial. Compare os dois resultados.</p>
+    <div class="medidas">
+      <label>Distância (D)<select id="distancia"><option>72</option><option selected>144</option></select></label>
+      <label>Largura (W)<select id="largura"><option selected>24</option><option>48</option></select></label>
+    </div>
+  </div>
+  <figure class="painel">
+    <svg viewBox="0 0 204 68" aria-hidden="true">
+      <path id="eixo" stroke="#41516b" stroke-dasharray="2 2" fill="none"/>
+      <circle cx="24" cy="34" r="4" fill="#101b31"/>
+      <rect id="alvo" y="9" height="50" rx="4" fill="#1946bd"/>
+      <path id="centro" d="M-5 34H5M0 29V39" stroke="white"/>
+    </svg>
+    <output id="indice" for="distancia largura" aria-atomic="true"></output>
+    <figcaption>Distância e largura usam a mesma unidade de desenho.
+    O índice descreve a dificuldade do movimento. Para prever um tempo, seriam necessárias medições.</figcaption>
+  </figure>
+</section>
+</div>
+</main>
+<footer>Viagem fictícia · O relógio fica em 15h20. O exercício funciona offline, guarda dados só nesta página
+e não agenda notificações.</footer>
+<script>
+"use strict";
+const el = id => document.getElementById(id);
+const partida = 16 * 60, agora = 15 * 60 + 20;
+const radios = Array.from(document.querySelectorAll('[name="minutos"]'));
+let salvo = 15, anterior = null; // Antecedências em minutos. A opção marcada é o rascunho.
+const escolhido = () => radios.find(r => r.checked);
+const passou = minutos => partida - minutos <= agora;
+
+function hora(minutos) {
+  const instante = partida - minutos;
+  return Math.floor(instante / 60) + "h" + String(instante % 60).padStart(2, "0");
+}
+
+function mensagem(texto, erro = false) {
+  el("aviso").classList.toggle("erro", erro);
+  el("aviso").textContent = texto;
+}
+
+function revisar() {
+  const minutos = Number(escolhido().value);
+  el("gravar").textContent = passou(minutos) ? "Rever horários" : "Salvar lembrete";
+  if (passou(minutos)) {
+    mensagem(hora(minutos) + " já passou. Escolha 15h30 ou 15h45.", true);
+  } else {
+    mensagem("");
+  }
+}
+
+function exibirEditor(aberto) {
+  el("editor").hidden = el("acoes").hidden = !aberto;
+  el("resultado").hidden = el("paisagem").hidden = aberto;
+  el("desfazer").hidden = anterior === null;
+  el("salvo").textContent = hora(salvo);
+  for (const radio of radios) radio.checked = aberto && Number(radio.value) === salvo;
+}
+
+function concluir(texto) {
+  exibirEditor(false);
+  el("editar").focus();
+  mensagem(texto);
+}
+
+for (const radio of radios) {
+  radio.parentElement.querySelector(".hora").textContent = hora(Number(radio.value));
+  radio.addEventListener("change", revisar);
+}
+el("mostrar").onchange = () => el("opcoes").classList.toggle("sem-hora", !el("mostrar").checked);
+el("editar").onclick = () => {
+  exibirEditor(true);
+  revisar();
+  escolhido().focus();
+};
+
+el("gravar").onclick = () => {
+  const minutos = Number(escolhido().value);
+  if (passou(minutos)) {
+    // Só move o foco. Quem escolhe o horário substituto é a pessoa.
+    radios.find(r => !passou(Number(r.value))).focus();
+    return;
+  }
+  if (minutos === salvo) {
+    concluir("Sem alteração. O aviso continua às " + hora(salvo) + ".");
+    return;
+  }
+  if (el("falha").checked) {
+    el("falha").checked = false;
+    el("gravar").textContent = "Tentar novamente";
+    mensagem("Não foi possível salvar. O aviso continua às " + hora(salvo) +
+      ". A escolha das " + hora(minutos) + " foi mantida. Tente novamente.", true);
+    return;
+  }
+  anterior = salvo;
+  salvo = minutos;
+  concluir("Lembrete salvo para " + hora(salvo) + ".");
+};
+el("cancelar").onclick = () => concluir("Edição cancelada. O aviso continua às " + hora(salvo) + ".");
+el("desfazer").onclick = () => {
+  if (anterior === null) return;
+  salvo = anterior;
+  anterior = null;
+  concluir("Alteração desfeita. O aviso voltou para " + hora(salvo) + ".");
+};
+
+function medir() {
+  const d = Number(el("distancia").value), w = Number(el("largura").value);
+  const centro = 24 + d;
+  el("eixo").setAttribute("d", "M24 34H" + centro);
+  el("alvo").setAttribute("x", centro - w / 2);
+  el("alvo").setAttribute("width", w);
+  el("centro").setAttribute("transform", "translate(" + centro + " 0)");
+  const id = Math.log2(1 + d / w).toLocaleString("pt-BR", {minimumFractionDigits:2, maximumFractionDigits:2});
+  el("indice").textContent = "ID = log₂(1 + " + d + "/" + w + ") = " + id + " bits";
+}
+el("distancia").onchange = el("largura").onchange = medir;
+
+function restaurar() {
+  salvo = 15;
+  anterior = null;
+  el("falha").checked = false;
+  el("mostrar").checked = true;
+  el("opcoes").classList.remove("sem-hora");
+  el("distancia").value = "144";
+  el("largura").value = "24";
+  medir();
+  exibirEditor(false);
+}
+el("restaurar").onclick = () => {
+  restaurar();
+  el("mostrar").focus();
+  mensagem("Valores restaurados. O aviso voltou para 15h45.");
+};
+restaurar();
+el("laboratorio").hidden = false;
+</script>
+</body>
+</html>
