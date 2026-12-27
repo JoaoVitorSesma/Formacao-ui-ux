@@ -1,0 +1,201 @@
+% Pranchas autorais. Cais, horários e itinerário fictícios.
+\definecolor{MarIX}{HTML}{164562}
+\definecolor{CaisIX}{HTML}{0C6468}
+\definecolor{CoralIX}{HTML}{BB4728}
+\definecolor{BrumaIX}{HTML}{C8EAE8}
+\definecolor{FalhaIX}{HTML}{808080}
+\tikzset{bilheteIX/.style={x=1mm,y=1mm,inner sep=0pt,line cap=round,line join=round,
+  font=\tipo{11}{13},text=Tinta},
+  rotIX/.style={text=Secundaria,font=\tipo{10.5}{13}},
+  dadoIX/.style={font=\bfseries\tipo{13}{15}},
+  horaIX/.style={font=\bfseries\tipo{19}{22}},
+  placaIX/.style={font=\bfseries\tipo{10.5}{13}}}
+\newcommand{\fundoIX}[1]{%
+  \fill[Nevoa,rounded corners=3mm] (0,0) rectangle (79,#1);
+  \fill[white,rounded corners=2mm] (3,3) rectangle (76,{#1-3});}
+\newcommand{\portoIX}[1]{%
+  \begin{scope}[shift={(4,#1)}]
+    \clip[rounded corners=1.8mm] (0,0) rectangle (71,22);
+    \fill[BrumaIX] (0,0) rectangle (71,22);
+    \fill[orange!52!yellow!72!white] (49,15) circle (4.6);
+    \fill[CaisIX!45!BrumaIX] (0,11)--(9,17)--(22,9)--(36,13)--(52,6)--(71,12)--(71,0)--(0,0)--cycle;
+    \fill[CaisIX] (0,12)--(13,8)--(22,7)--(53,7)--(62,11)--(71,12)--(71,0)--(0,0)--cycle;
+    \fill[MarIX] (0,8)--(16,6)--(33,7)--(71,7)--(71,0)--(0,0)--cycle;
+    \fill[white] (56,8)--(57,17)--(59,17)--(60,8)--cycle;
+    \fill[CoralIX] (56.55,12.8)--(59.45,12.8)--(59.65,11)--(56.35,11)--cycle;
+    \fill[Tinta] (56.4,16) rectangle (59.6,16.7) (56.7,18.4)--(58,19.8)--(59.3,18.4)--cycle;
+    \fill[white] (57,16.7) rectangle (59,18.4);
+    \draw[Tinta,line width=.65pt] (57,16.7)--(57,18.4) (59,16.7)--(59,18.4);
+    \fill[CoralIX] (24,14) rectangle (26,17) (28,14) rectangle (30,17);
+    \fill[white] (16,8) rectangle (38,12) (21,12) rectangle (35,15);
+    \fill[Tinta] (13,9)--(43,9)--(39,5)--(16,5)--cycle;
+    \fill[CoralIX] (15.25,6)--(40,6)--(39,5)--(16,5)--cycle;
+    \foreach \p in {18,21,...,36}{\fill[MarIX] (\p,10) rectangle ++(1.7,1.1);}
+    \foreach \p in {22,25,...,31}{\fill[MarIX] (\p,12.7) rectangle ++(2,1.5);}
+    \draw[white,line width=.7pt] (5,3.4)--(22,3.4) (19,2)--(33,2) (44,4.8)--(54,4.8) (49,3.3)--(57,3.3) (62,5.1)--(66,5.1);
+    \draw[MarIX,line width=.7pt] (38,17) .. controls (39,17) and (39.5,16.5) .. (40,16) .. controls (40.5,16.5) and (41,17) .. (42,17);
+  \end{scope}}
+\newcommand{\botaoIX}[4]{%
+  \ifnum#3=1 \fill[Azul,rounded corners=5mm] (#1,#2) rectangle ++(31,10);
+    \node[placaIX,text=white] at ({#1+15.5},{#2+5}) {#4};
+  \else \draw[Azul,rounded corners=5mm,line width=.9pt] (#1,#2) rectangle ++(31,10);
+    \node[placaIX,text=Azul] at ({#1+15.5},{#2+5}) {#4};\fi}
+\newcommand{\caisIX}[1]{%
+  \begin{tikzpicture}[bilheteIX]
+    \fundoIX{72}
+    \portoIX{46}
+    \node[dadoIX,anchor=west] at (7,40) {Ilha do Farol};
+    \node[placaIX,text=CaisIX,anchor=east] at (72,40) {Cais 3};
+    \draw[Linha] (7,35)--(72,35);
+    \node[rotIX,anchor=west] at (7,27) {Fim do embarque};
+    \node[rotIX,anchor=west] at (7,13) {Partida};
+    \ifnum#1=1
+      \node[dadoIX,anchor=east] at (72,27) {14h20};
+      \node[horaIX,anchor=east] at (72,13) {14h40};
+    \else
+      \node[horaIX,anchor=east] at (72,27) {14h20};
+      \node[dadoIX,anchor=east] at (72,13) {14h40};
+    \fi
+  \end{tikzpicture}}
+\newcommand{\ordemIX}[1]{%
+  \begin{tikzpicture}[bilheteIX]
+    \fundoIX{55}
+    \foreach \n/\y in {1/45,2/33,3/21,4/9}{
+      \fill[Azul] (11,\y) circle (3.4);
+      \node[placaIX,text=white] at (11,\y) {\n};}
+    \node[anchor=west] at (19,45) {Fim do embarque};
+    \ifnum#1=1
+      \node[anchor=west] at (19,33) {Partida};
+      \node[dadoIX,anchor=west] at (19,21) {14h20};
+    \else
+      \node[dadoIX,anchor=west] at (19,33) {14h20};
+      \node[anchor=west] at (19,21) {Partida};
+    \fi
+    \node[dadoIX,anchor=west] at (19,9) {14h40};
+  \end{tikzpicture}}
+\newcommand{\escalaIX}[1]{%
+  \begin{tikzpicture}[bilheteIX]
+    \fundoIX{53}
+    \node[rotIX,anchor=west] at (8,43) {Fim do embarque};
+    \ifnum#1=1
+      \node[dadoIX,anchor=base west] at (8,30) {14h20};
+    \else
+      \node[horaIX,anchor=base west] at (8,30) {14h20};
+    \fi
+    \node[rotIX,anchor=west] at (8,20) {Partida};
+    \node[dadoIX,anchor=base west] at (8,9) {14h40};
+  \end{tikzpicture}}
+\newcommand{\contrasteIX}[1]{%
+  \begin{tikzpicture}[bilheteIX]
+    \fundoIX{46}
+    \ifnum#1=1\def\corTextoIX{FalhaIX}\else\def\corTextoIX{Secundaria}\fi
+    \node[rotIX,text=\corTextoIX,anchor=west] at (8,36) {Fim do embarque};
+    \node[horaIX,anchor=west] at (8,25.5) {14h20};
+    \draw[Linha] (8,17)--(71,17);
+    \node[rotIX,text=\corTextoIX,anchor=west] at (8,10) {Partida};
+    \node[dadoIX,anchor=east] at (71,10) {14h40};
+  \end{tikzpicture}}
+\newcommand{\eixoIX}[1]{%
+  \begin{tikzpicture}[bilheteIX]
+    \fundoIX{53}
+    \node[placaIX,anchor=west] at (8,43) {Ilha do Farol};
+    \node[rotIX,anchor=west] at (8,31) {Cais};
+    \node[rotIX,anchor=west] at (8,21) {Fim do embarque};
+    \node[rotIX,anchor=west] at (8,11) {Partida};
+    \ifnum#1=1
+      \node[dadoIX,anchor=east] at (24,31) {3};
+      \node[dadoIX,anchor=east] at (71,21) {14h20};
+      \node[dadoIX,anchor=east] at (43,11) {14h40};
+    \else
+      \node[dadoIX,anchor=east] at (71,31) {3};
+      \node[dadoIX,anchor=east] at (71,21) {14h20};
+      \node[dadoIX,anchor=east] at (71,11) {14h40};
+    \fi
+  \end{tikzpicture}}
+\newcommand{\paresIX}[1]{%
+  \begin{tikzpicture}[bilheteIX]
+    \fundoIX{59}
+    \node[rotIX,anchor=west] at (9,50) {Fim do embarque};
+    \node[dadoIX,anchor=west] at (9,9) {14h40};
+    \ifnum#1=1\def\horaYIX{34}\def\rotYIX{25}\else\def\horaYIX{41}\def\rotYIX{18}\fi
+    \node[dadoIX,anchor=west] at (9,\horaYIX) {14h20};
+    \node[rotIX,anchor=west] at (9,\rotYIX) {Partida};
+    \draw[CaisIX,line width=.9pt] (57,50)--(60,50)--(60,\horaYIX)--(57,\horaYIX)
+     (57,\rotYIX)--(60,\rotYIX)--(60,9)--(57,9);
+    \draw[CoralIX,line width=1pt] (64,\horaYIX)--(67,\horaYIX)--(67,\rotYIX)--(64,\rotYIX);
+  \end{tikzpicture}}
+\newcommand{\ritmoIX}[1]{%
+  \begin{tikzpicture}[bilheteIX]
+    \fundoIX{54}
+    \draw[Linha] (7,36)--(72,36) (7,18)--(72,18);
+    \node[rotIX,anchor=west] at (8,44) {Cais 1};
+    \node[dadoIX,anchor=east] at (71,44) {13h20};
+    \ifnum#1=1
+      \node[dadoIX,anchor=west] at (8,27) {14h20};
+      \node[rotIX,anchor=east] at (71,27) {Cais 3};
+    \else
+      \node[rotIX,anchor=west] at (8,27) {Cais 3};
+      \node[dadoIX,anchor=east] at (71,27) {14h20};
+    \fi
+    \node[rotIX,anchor=west] at (8,10) {Cais 2};
+    \node[dadoIX,anchor=east] at (71,10) {15h20};
+  \end{tikzpicture}}
+\newcommand{\larguraIX}[1]{%
+  \begin{tikzpicture}[bilheteIX]
+    \path (0,0) rectangle (79,51);
+    \ifnum#1=1\def\colIX{136}\def\largIX{320}\else\def\colIX{144}\def\largIX{336}\fi
+    \begin{scope}[shift={({39.5-.1*\largIX},0)},x=.2mm]
+      \fill[Nevoa,rounded corners=2mm] (0,1) rectangle (\largIX,50);
+      \node[placaIX] at ({.5*\largIX},43) {\largIX\ px CSS};
+      \foreach \x in {16,{32+\colIX}}{
+        \fill[white,rounded corners=1.6mm] (\x,14) rectangle ++(\colIX,21);
+        \node[dadoIX] at ({\x+.5*\colIX},24) {\colIX};
+        \draw[Azul,line width=.85pt] (\x,32)--++(0,2)--++(\colIX,0)--++(0,-2);}
+      \foreach \x in {8,{.5*\largIX},{\largIX-8}}{
+        \draw[Tinta] (\x,14)--(\x,11)--({.91*\x+.045*\largIX},9);
+        }
+      \foreach \x in {22,{.5*\largIX},{\largIX-22}}{\node[rotIX] at (\x,6) {16};}
+    \end{scope}
+  \end{tikzpicture}}
+\newcommand{\acoesIX}[1]{%
+  \begin{tikzpicture}[bilheteIX]
+    \fundoIX{47}
+    \node[dadoIX,anchor=west] at (7,37) {Ilha do Farol};
+    \node[rotIX,anchor=west] at (7,27) {Cais 3 \quad · \quad Embarque até 14h20};
+    \botaoIX{7}{8}{1}{Abrir bilhete}
+    \botaoIX{41}{8}{#1}{Ver trajeto}
+  \end{tikzpicture}}
+\newcommand{\quebraIX}[1]{%
+  \begin{tikzpicture}[bilheteIX]
+    \fundoIX{60}
+    \ifnum#1=1
+      \node[anchor=west,font=\tipo{15}{17}] at (7,40) {Fim do};
+      \node[anchor=west,font=\tipo{15}{17}] at (7,33) {embarque};
+      \node[anchor=west,font=\tipo{15}{17}] at (45,40) {Partida};
+      \node[horaIX,anchor=west] at (7,20) {14h20};
+      \node[horaIX,anchor=west] at (45,20) {14h40};
+    \else
+      \node[anchor=west,font=\tipo{15}{17}] at (7,49) {Fim do embarque};
+      \node[horaIX,anchor=west] at (7,39) {14h20};
+      \node[anchor=west,font=\tipo{15}{17}] at (7,22) {Partida};
+      \node[horaIX,anchor=west] at (7,12) {14h40};
+    \fi
+  \end{tikzpicture}}
+\newcommand{\sinteseIX}[1]{%
+  \begin{tikzpicture}[bilheteIX]
+    \fundoIX{81}
+    \portoIX{55}
+    \node[dadoIX,anchor=west] at (7,48.5) {Ilha do Farol};
+    \node[placaIX,text=CaisIX,anchor=east] at (72,48.5) {Cais 3};
+    \node[rotIX,anchor=west] at (7,36.5) {Fim do embarque};
+    \node[rotIX,anchor=west] at (7,25.5) {Partida};
+    \ifnum#1=1
+      \node[dadoIX,anchor=east] at (72,36.5) {14h20};
+      \node[horaIX,anchor=east] at (50,25.5) {14h40};
+    \else
+      \node[horaIX,anchor=east] at (72,36.5) {14h20};
+      \node[dadoIX,anchor=east] at (72,25.5) {14h40};
+    \fi
+    \botaoIX{7}{7}{1}{Abrir bilhete}
+    \botaoIX{41}{7}{#1}{Ver trajeto}
+  \end{tikzpicture}}
