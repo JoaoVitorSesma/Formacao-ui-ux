@@ -123,6 +123,20 @@ As distâncias em pixels CSS são parâmetros da demonstração. Os desenhos em 
 | Interação na web | WCAG 2.2, critérios 2.1.1, 2.4.7, 2.4.11, 2.5.2 e 2.5.7 | Conferir teclado, visibilidade, cancelamento e alternativa ao arraste. A inspeção é parcial. |
 | Mobilidade | Ng, Brewster e Williamson | Discutir movimento e carga nas mãos. A interrupção simulada com a pessoa parada não mede marcha. |
 
+## Capítulo 8 · Pesquisa e experiência do usuário
+
+[Fontes consultadas em 27 de dezembro de 2026](../referencias/fontes.csv). O capítulo retoma o convite do capítulo 2 pelo olhar de quem chega à estação. O roteiro, os registros e as contagens são exercícios fictícios. Não houve recrutamento nem coleta de dados de participantes.
+
+| Tema | Referência verificada | Aplicação e limite |
+|---|---|---|
+| Propósito e contexto | Apple HIG, Design principles e Maps | Distinguir identificar o local de saber se a mensagem ainda vale. |
+| Planejamento | GOV.UK Service Manual e W3C WAI | Definir a decisão, escolher o método e incluir diferentes formas de acesso. |
+| Consentimento e dados | GOV.UK Service Manual e Apple HIG, Privacy | Separar o acordo para participar das permissões do app. Trabalhar com convites fictícios e dados mínimos. |
+| Entrevista e observação | GOV.UK, entrevistas, contexto, notas e análise | Registrar relatos e ações, explicitar interpretações e buscar casos que as contradigam. |
+| Síntese | GOV.UK, necessidades e mapa da experiência, NN/g e Christensen Institute | Construir uma hipótese de perfil e uma jornada provisória. Explorar o progresso desejado e as alternativas. |
+| Fluxo e protótipo | Apple HIG, Writing e Feedback, WWDC17 sessão 818 e GOV.UK | Isolar uma linha de texto no convite e tratar separadamente a falha de atualização. |
+| Validação inicial | GOV.UK, teste moderado e comunicação, NN/g e Apple HIG, Accessibility | Registrar ajuda, primeira escolha e incerteza. Os exemplos numéricos não medem desempenho do Dérive. |
+
 ## Capítulo 14 · Curvas, arredondamentos e concentricidade
 
 Fontes conferidas em 25 e 26 de dezembro de 2026. O [registro](../referencias/fontes.csv) identifica seções, plataformas e datas por fonte. A revisão do capítulo é independente da verificação documental.
