@@ -6,7 +6,7 @@
 
 <a href="publicacao/Formacao_UI_UX_Volume_I.pdf"><img src="volume-1/editorial/do-esboco-ao-icone.png" width="300" alt="Abrir o Volume I em PDF — Do esboço ao ícone"></a>
 
-**Novidade no Volume I · Sistemas de design de referência, páginas 33 a 44.** Nas páginas 35 a 38, compare a proposta do Dérive para iPhone com Material 3 Expressive, Fluent 2, IBM Carbon e GOV.UK. Na página 39, veja como uma resposta pré-selecionada pode mudar o local de embarque. A página 44 reúne a revisão do primeiro módulo.
+**Novidade no Volume I · Psicologia e percepção visual, páginas 45 a 57.** Faça a baldeação em Vila Nova. Identifique a plataforma de partida, siga a rota no mapa e compare duas ilusões nas páginas 51 e 52. Na página 55, experimente mudar a leitura dos horários sem aumentar a altura da tela.
 
 | Capítulo | Páginas | O que você vai praticar |
 |---|---|---|
@@ -14,9 +14,10 @@
 | 2 · Filosofia de design da Apple | 13 a 21 | Escolher uma saída da estação, conferir o convite e desfazer a mudança. A página 14 leva aos trechos da WWDC26. |
 | 3 · História e evolução do design | 22 a 32 | Localizar a plataforma, abrir o bilhete e testar a leitura em diferentes fundos. |
 | 4 · Sistemas de design de referência | 33 a 44 | Comparar cinco propostas para a escolha de um ponto de embarque e corrigir a resposta antes de salvar. |
-| 14 · Curvas, arredondamentos e concentricidade | 45 a 53 | Comparar a geometria de cartões e botões com texto ampliado. |
+| 5 · Psicologia e percepção visual | 45 a 57 | Agrupar horários e plataformas, interpretar um mapa e conferir duas ilusões visuais. |
+| 14 · Curvas, arredondamentos e concentricidade | 58 a 66 | Comparar a geometria de cartões e botões com texto ampliado. |
 
-[Experimentar os cinco laboratórios](laboratorio/) · [Resolver as 20 atividades](volume-3/)
+[Experimentar os seis laboratórios](laboratorio/) · [Resolver as 24 atividades](volume-3/)
 
 Formação independente em UI/UX, em português, com as *Human Interface Guidelines* da Apple como referência principal. O projeto acompanha a criação do **Dérive**, um aplicativo de viagens, para estudar como decisões de interface afetam tarefas como editar um evento, consultar um roteiro ou navegar por um mapa.
 

@@ -1,6 +1,13 @@
 # Histórico de alterações
 
-## Em preparação · Capítulo 4 · Sistemas de design de referência
+## Em preparação · Capítulo 5 · Psicologia e percepção visual
+
+- O Volume I chega a 66 páginas. O capítulo 5 abre o módulo 2 nas páginas 45 a 57. O capítulo 14 ocupa as páginas 58 a 66.
+- Doze figuras apresentam a baldeação em Vila Nova, a organização dos horários, a troca de linha no mapa e a mudança de plataforma. As páginas 51 e 52 comparam o contraste simultâneo e o tamanho aparente.
+- O laboratório offline permite redistribuir três espaços, ampliar o texto, alterar a plataforma e ocultar o entorno das figuras. O teste no navegador mede os vãos, as cores e os diâmetros.
+- O Volume III chega a 24 atividades com gabaritos. A última atividade do capítulo adapta o caso da baldeação ao calendário do Dérive.
+
+## Capítulo 4 · Sistemas de design de referência · Integrado em 26 de dezembro de 2026
 
 - A edição de leitura chega a 53 páginas. O capítulo 4 ocupa as páginas 33 a 44 e encerra o módulo 1. O capítulo 14 passa para as páginas 45 a 53.
 - Dez figuras mostram o ponto de embarque do Dérive. As comparações partem da proposta para iPhone e exploram Material 3 Expressive, Fluent 2, IBM Carbon e GOV.UK.
