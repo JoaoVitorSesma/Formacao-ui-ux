@@ -1,6 +1,298 @@
-% Capítulo 09: Composição e hierarquia visual
-% Estado: planejado. Consulte planejamento/SUMARIO.md.
-% Produzir a partir do modelo em templates/capitulo.tex.
+% Estado: rascunho. Bilhetes e hipóteses de projeto fictícios.
 \chapter{Composição e hierarquia visual}
 \label{cap:composicao-e-hierarquia-visual}
-\emph{Capítulo planejado. Conteúdo e referências ainda serão desenvolvidos e validados.}
+\begingroup
+\input{figuras/cap09.tex}
+\newcommand{\paginaNove}[3]{%
+  \clearpage\pdfbookmark[1]{#3}{composicao-#1}%
+  \rotulo{#2}\par\vspace{2mm}\tituloPagina{#3}\vspace{3mm}}
+\newcommand{\relerNove}[2]{\hyperlink{composicao-#1.1}{\textcolor{Azul}{#2}}}
+\newcommand{\capNove}[2]{\hyperref[cap:#1]{\textcolor{Azul}{#2}}}
+\abertura{São 14h10. Uma amiga vai chegar ao cais às 14h25 e pergunta se ainda consegue embarcar. Veja o bilhete e responda antes de ler as legendas.}
+
+\comparacao{fig:09-cais}
+  {Travessia fictícia. Só muda a escala dos horários. As posições e os dados permanecem iguais.}
+  {\variante{\caisIX{1}}{Partida em destaque}{O barco parte às 14h40. Esse horário ajuda a prever o início da travessia.}}
+  {\variante{\caisIX{2}}{Prazo em destaque}{O embarque termina às 14h20. Esse é o limite para a decisão de agora.}}
+
+\intertitulo{O barco ainda estará ali}
+Às 14h25, ainda faltarão quinze minutos para a partida. Mesmo assim, o embarque terá terminado há cinco. Qual horário o desenho convida você a usar?
+
+\textbf{Composição} é a maneira de distribuir os elementos no espaço. \textbf{Hierarquia visual} é a prioridade que percebemos pelas relações entre eles. Aumentar um número pode dar destaque à resposta de outra pergunta.
+
+\intertitulo{A tarefa deste capítulo}
+Organize o bilhete do Dérive para identificar o cais, conferir o prazo e apresentar a passagem. Depois teste a leitura com texto maior e sem olhar a tela.
+
+\vfill\nota{\fonteEstudo{https://developer.apple.com/design/human-interface-guidelines/layout}{Apple HIG · Layout}\quad / \quad
+\fonteEstudo{https://developer.apple.com/design/human-interface-guidelines/typography}{Typography}\quad / \quad
+\fonteEstudo{\urlProjeto/tree/main/laboratorio}{Laboratório da travessia}}
+
+\paginaNove{ordem}{ORDEM DE LEITURA\quad / \quad ACESSIBILIDADE}{O que se ouve sem as colunas?}
+\abertura{Leia as quatro partes em voz alta, na ordem indicada. Em qual sequência você precisa guardar um rótulo na memória até ouvir o horário correspondente?}
+
+\comparacao{fig:09-ordem}
+  {Duas formas de percorrer a mesma grade. A numeração representa uma sequência proposta para leitura linear.}
+  {\variante{\ordemIX{1}}{Linha por linha}{Dois rótulos seguidos de dois horários exigem reconstruir os pares.}}
+  {\variante{\ordemIX{2}}{Um par por vez}{Cada horário vem logo depois do rótulo que explica seu significado.}}
+
+\intertitulo{Três ordens para conferir}
+\textbf{Visual.} O tamanho de 14h20 sugere prioridade. Quem procura o número do cais pode começar em outro ponto.
+
+\textbf{De leitura.} Na web, associe cada termo ao seu valor. Uma lista de descrições com \texttt{dt} e \texttt{dd} é uma opção. Use títulos para organizar as seções. No app, ouça os pares com VoiceOver e confira se cada um faz sentido mesmo fora da sequência.
+
+\textbf{De foco.} Ao usar Tab no laboratório, percorra os controles. É esperado que o teclado passe de um botão ao outro sem parar em cada horário estático.
+
+\intertitulo{Quando a ordem importa}
+As WCAG pedem uma sequência determinável quando a ordem afeta o sentido e um percurso de foco que preserve a compreensão e a operação. Pode haver mais de uma ordem válida.
+
+\vfill\nota{\fonteEstudo{https://www.w3.org/WAI/WCAG22/Understanding/meaningful-sequence.html}{WCAG · Sequência}\quad / \quad
+\fonteEstudo{https://www.w3.org/WAI/WCAG22/Understanding/info-and-relationships.html}{Relações}\quad / \quad
+\fonteEstudo{https://www.w3.org/WAI/WCAG22/Understanding/focus-order.html}{Ordem de foco}\quad / \quad
+\fonteEstudo{https://www.w3.org/WAI/WCAG22/Understanding/focus-visible.html}{Foco visível}\par
+\fonteEstudo{https://www.w3.org/WAI/tutorials/page-structure/headings/}{W3C · Títulos}\quad / \quad
+\fonteEstudo{https://developer.apple.com/help/app-store-connect/manage-app-accessibility/voiceover-evaluation-criteria}{Apple · VoiceOver}}
+
+\paginaNove{escala}{ESCALA\quad / \quad TIPOGRAFIA}{Qual número ganha prioridade?}
+\abertura{Tape os textos menores e observe os números. Agora descubra os rótulos. Você conseguiria explicar o que muda na decisão se uma pessoa confundir os horários?}
+
+\comparacao{fig:09-escala}
+  {Em B, só aumenta o tamanho de 14h20. A família, o peso, a cor e a linha de base de cada horário são mantidos.}
+  {\variante{\escalaIX{1}}{Escala uniforme}{Os números têm o mesmo tamanho. A posição ainda distingue as linhas.}}
+  {\variante{\escalaIX{2}}{Um horário maior}{O prazo ganha destaque. A partida continua disponível para consulta.}}
+
+\intertitulo{Atribua um papel a cada texto}
+A Apple organiza os estilos tipográficos por função. Um título apresenta a tela. Um cabeçalho nomeia o grupo. O corpo sustenta a leitura. Essa separação permite repetir o mesmo papel em telas diferentes e adaptar o tamanho com Dynamic Type.
+
+No bilhete, o prazo é um dado decisivo. O rótulo “Fim do embarque” explica o número e deve continuar legível. A partida é uma referência para outra tarefa, como combinar a hora de saída com quem já embarcou.
+
+\intertitulo{Compare antes de definir uma escala}
+Para comparar várias partidas, experimente horários do mesmo tamanho. Para destacar um prazo, tente B. Peça que a pessoa explique o que acontece às 14h20. Repetir o número sem saber o que ele significa ainda deixa a tarefa em aberto.
+
+\nota{Os dois tamanhos da figura são escolhas gráficas para impressão. No app, avalie os estilos do sistema nos tamanhos de texto que a pessoa usa.}
+
+\vfill\nota{\fonteEstudo{https://developer.apple.com/design/human-interface-guidelines/typography}{Apple HIG · Typography}\quad / \quad
+\fonteEstudo{https://developer.apple.com/videos/play/wwdc2024/10074/?time=191}{WWDC24 · Texto ajustável aos 3min11s}}
+
+\paginaNove{contraste}{CONTRASTE\quad / \quad LEGIBILIDADE}{Quanto pode clarear o rótulo?}
+\abertura{Um número grande e escuro pode continuar legível mesmo quando as palavras ao redor desaparecem. Leia a hora e verifique se ainda dá para explicar o que ela indica.}
+
+\comparacao{fig:09-contraste}
+  {Somente o cinza dos rótulos muda. As razões abaixo descrevem as cores digitais sobre branco, antes da impressão.}
+  {\variante{\contrasteIX{1}}{Cinza mais claro}{\texttt{\#808080} sobre branco resulta em aproximadamente 3,95 para 1.}}
+  {\variante{\contrasteIX{2}}{Cinza mais escuro}{\texttt{\#47566D} sobre branco resulta em aproximadamente 7,45 para 1.}}
+
+\intertitulo{Verifique o texto que explica o número}
+Para um rótulo comum na web, sem as exceções do critério 1.4.3, o nível AA requer pelo menos 4,5 para 1. Com fundo branco opaco, a luminância do fundo é 1. Use a conta do \capNove{historia-e-evolucao-do-design}{capítulo 3}.
+
+Para o cinza de A, a luminância é aproximadamente \(0{,}21586\). A razão é \(1{,}05/(0{,}21586+0{,}05)\approx 3{,}95\). Para B, substitua a luminância por \(0{,}09099\). O resultado é cerca de \(7{,}45\). Apenas B atende ao mínimo desse exemplo. Use o valor sem arredondar para decidir.
+
+\intertitulo{O que a cor consegue explicar?}
+Mantenha as palavras “Fim do embarque” e “Partida” mesmo que escolha cores diferentes para os horários. No Dérive, experimente a apresentação clara e a escura com suas próprias cores de fundo. A conta sobre branco vale apenas para esse par de cores.
+
+\vfill\nota{\fonteEstudo{https://developer.apple.com/design/human-interface-guidelines/color}{Apple HIG · Color}\quad / \quad
+\fonteEstudo{https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html}{WCAG · Contraste de texto}\quad / \quad
+\fonteEstudo{https://www.w3.org/WAI/WCAG22/Understanding/use-of-color.html}{Uso da cor}}
+
+\paginaNove{eixo}{ALINHAMENTO\quad / \quad EIXOS}{Onde procurar o próximo valor?}
+\abertura{Imagine que o terminal acaba de trocar o cais. Procure o número, depois o prazo e, por fim, a partida. Tente repetir o percurso cobrindo a metade esquerda dos bilhetes.}
+
+\comparacao{fig:09-eixo}
+  {Os rótulos partem do mesmo eixo. A única mudança é a posição horizontal dos valores.}
+  {\variante{\eixoIX{1}}{Logo após o texto}{O início de cada valor acompanha o comprimento do rótulo.}}
+  {\variante{\eixoIX{2}}{Uma borda comum}{Os valores terminam na mesma linha vertical, à direita.}}
+
+\intertitulo{O que uma borda em comum faz}
+A orientação de layout da Apple recomenda alinhar itens para facilitar a busca visual. Em B, depois de encontrar o prazo, você pode descer pelo mesmo eixo até a partida. Uma guia traçada na borda dos valores permite conferir a decisão.
+
+A tem uma vantagem em algumas situações. O número 3 está perto da palavra “Cais”. Em B, a distância entre os dois aumenta. Se houver muitas linhas em uma tela larga, o olhar pode chegar ao valor da linha vizinha.
+
+\intertitulo{Quando abandonar a coluna}
+Experimente “Terminal de embarque” no lugar de “Cais”. Se o rótulo e o valor passarem a disputar o mesmo espaço, coloque o valor embaixo. Mantenha o par unido e abra uma distância maior antes do item seguinte.
+
+No Dérive, alinhe os horários enquanto for fácil reconhecer cada par. Confira o resultado com o texto maior antes de fixar as colunas.
+
+\vfill\nota{\fonteEstudo{https://developer.apple.com/design/human-interface-guidelines/layout}{Apple HIG · Layout}\quad / \quad
+\fonteEstudo{https://www.w3.org/WAI/WCAG22/Understanding/info-and-relationships.html}{WCAG · Relações entre elementos}}
+
+\paginaNove{pares}{PROXIMIDADE\quad / \quad AGRUPAMENTO}{De quem é o horário das 14h20?}
+\abertura{O horário das 14h20 está entre duas expressões. Observe qual delas está mais próxima. Depois, leia a coluna inteira seguindo os colchetes internos.}
+
+\comparacao{fig:09-pares}
+  {Os colchetes internos ligam os pares pretendidos. O externo marca a separação entre eles. São guias de análise.}
+  {\variante{\paresIX{1}}{Intervalo menor no meio}{14h20 está mais perto de “Partida” do que de seu rótulo.}}
+  {\variante{\paresIX{2}}{Intervalo maior no meio}{Cada horário fica mais perto do próprio rótulo. O conjunto ocupa a mesma altura.}}
+
+\intertitulo{Redistribua o espaço}
+O \capNove{psicologia-e-percepcao-visual}{capítulo 5} mostrou como a proximidade ajuda a formar grupos. Aqui a decisão é onde colocar os intervalos. Em A, a ordem das palavras sugere um par e a distância sugere outro. Em B, as duas pistas concordam.
+
+No papel, desenhe quatro linhas de conteúdo e distribua 40 unidades de espaço livre entre elas. Tente primeiro 16, 8 e 16. Depois use 8, 24 e 8. Você moveu as linhas internas sem alterar a soma dos vãos. Meça os espaços entre as bordas das caixas de texto.
+
+\intertitulo{Como conferir}
+Retire os colchetes e peça que alguém leia em voz alta o prazo e a partida. Se ainda houver dúvida, experimente deixar cada descrição na mesma linha do horário. Essa é uma segunda mudança a testar separadamente.
+
+\vfill\nota{\fonteEstudo{https://pmc.ncbi.nlm.nih.gov/articles/PMC8858281/}{Fundamento · Distância e agrupamento}\quad / \quad
+\fonteEstudo{https://carbondesignsystem.com/elements/spacing/overview/}{Carbon · Spacing}\par
+\relerNove{ordem}{Rever a sequência de leitura}}
+
+\paginaNove{ritmo}{REPETIÇÃO\quad / \quad LISTAS}{O que muda na segunda linha?}
+\abertura{O painel mostra o fim do embarque de três travessias. Localize o horário do Cais 3. Agora procure o cais cujo embarque termina às 15h20.}
+
+\comparacao{fig:09-ritmo}
+  {A lista contém os mesmos pares. Só a linha central de A troca a posição dos dois campos.}
+  {\variante{\ritmoIX{1}}{A ordem se inverte}{Para ler o segundo horário, é preciso mudar de coluna.}}
+  {\variante{\ritmoIX{2}}{A ordem se repete}{Cada posição continua a representar o mesmo tipo de informação.}}
+
+\intertitulo{Escolha o que repetir}
+Uma linha ensina a ler a próxima. Repetir o lado do cais e o lado do horário permite percorrer a lista em dois sentidos. Pode-se começar pelo local conhecido ou procurar o horário mais conveniente.
+
+Suponha que a travessia do Cais 3 seja cancelada. Inverter as colunas para chamar atenção criaria uma exceção silenciosa. Mantenha o cais em seu lugar e inclua a palavra “Cancelada” junto ao serviço afetado. Confira se o estado também aparece na leitura linear.
+
+\intertitulo{Use o ritmo de acordo com a tarefa}
+No Carbon, a repetição de intervalos ajuda a sugerir relações de mesmo nível. Aqui cada linha representa uma travessia. No detalhe de um único bilhete, o prazo pode ter mais destaque que a partida. A lista e o detalhe atendem a perguntas diferentes.
+
+\vfill\nota{\fonteEstudo{https://carbondesignsystem.com/elements/spacing/overview/}{Carbon · Relações e intervalos}\quad / \quad
+\fonteEstudo{https://developer.apple.com/design/human-interface-guidelines/color}{Apple HIG · Color}\quad / \quad
+\fonteEstudo{https://developer.apple.com/design/human-interface-guidelines/layout}{Layout}}
+
+\paginaNove{largura}{ESPAÇO NEGATIVO\quad / \quad EXEMPLO RESOLVIDO}{Quando cabem duas colunas?}
+\abertura{O bilhete reserva 16 px CSS em cada lateral e entre as duas colunas. A equipe propôs 144 px CSS como largura mínima de cada coluna neste teste. Qual é a menor largura total possível?}
+
+\comparacao{fig:09-largura}
+  {Esquema horizontal em px CSS. Os números inferiores indicam as duas margens e o vão central. O desenho usa a mesma escala nos dois lados.}
+  {\variante{\larguraIX{1}}{Faltam 8 px por coluna}{Com 320 px no total, sobram 272 px para o conteúdo. Cada coluna recebe 136 px.}}
+  {\variante{\larguraIX{2}}{Duas colunas no limite}{Com 336 px no total, sobram 288 px. Cada coluna recebe os 144 px previstos.}}
+
+\intertitulo{Desconte cada intervalo uma vez}
+O \textbf{espaço negativo} é a área livre em torno do conteúdo e entre os elementos. As margens afastam o texto da borda. O vão separa os pares. A cor do fundo pode variar sem mudar essa função.
+
+Chame de \(L\) a largura do bilhete. Sem bordas ou recuos adicionais, sobram \(L-2\times16-16=L-48\) pixels. Para duas colunas iguais, cada largura é \((L-48)/2\). Faça a conta inversa para achar o limite.
+
+\begin{center}
+\(\displaystyle L_{\mathrm{min}}=2\times144+2\times16+16=\mathbf{336}\ \mathrm{px\ CSS}\)
+\end{center}
+
+Em 320 px, empilhar os pares elimina o vão horizontal central. Cada linha passa a ter \(320-32=288\) px. A altura pode crescer. Se um rótulo maior exigir mais espaço, reveja a meta de 144 px.
+
+\nota{O valor de 336 px deriva destas escolhas de projeto. Os 320 px do critério de refluxo da web têm outra finalidade, discutida adiante.}
+
+\vfill\nota{\fonteEstudo{https://carbondesignsystem.com/elements/spacing/overview/}{Carbon · Espaçamento}\quad / \quad
+\fonteEstudo{https://www.w3.org/WAI/WCAG22/Understanding/reflow.html}{WCAG · Reflow}\quad / \quad
+\fonteEstudo{\urlProjeto/tree/main/laboratorio}{Conferir a conta}}
+
+\paginaNove{acoes}{AÇÕES\quad / \quad PRIORIDADE}{Qual botão usar na catraca?}
+\abertura{Você já chegou ao Cais 3. É hora de apresentar o bilhete. Compare os dois pares de botões. Agora refaça a escolha imaginando que ainda está na entrada do terminal.}
+
+\comparacao{fig:09-acoes}
+  {A posição, o tamanho e os rótulos dos botões são constantes. Em B, apenas “Ver trajeto” troca o preenchimento pelo contorno.}
+  {\variante{\acoesIX{1}}{Duas ações preenchidas}{O tratamento visual concede o mesmo destaque às duas ações.}}
+  {\variante{\acoesIX{2}}{Uma ação em destaque}{“Abrir bilhete” se destaca. “Ver trajeto” mantém a área de interação.}}
+
+\intertitulo{Uma escolha de produto}
+A Apple recomenda usar o estilo para salientar a ação mais provável entre opções relacionadas e limitar os destaques. No Dérive, escolhemos B para o momento de apresentar a passagem. Fazer o botão secundário menor dificultaria a consulta do caminho.
+
+Na entrada do terminal, “Ver trajeto” pode ser a escolha mais útil. Antes de inverter a prioridade, descubra em qual situação a tela costuma ser aberta. Trocar os botões de lugar durante o uso pode interromper um toque já iniciado.
+
+\intertitulo{Como outro sistema resolve a questão}
+O GOV.UK Design System também reserva o destaque principal e oferece um estilo secundário. Compare a função de cada botão nos dois sistemas. O contorno azul desta figura é uma solução ilustrativa do Dérive. Ao implementar em iOS, escolha o estilo de sistema adequado à superfície.
+
+\nota{Teste as duas ações com teclado e toque. O foco precisa continuar visível também na opção secundária.}
+
+\vfill\nota{\fonteEstudo{https://developer.apple.com/design/human-interface-guidelines/buttons}{Apple HIG · Buttons}\quad / \quad
+\fonteEstudo{https://design-system.service.gov.uk/components/button/}{GOV.UK · Button}\quad / \quad
+\fonteEstudo{https://www.w3.org/WAI/WCAG22/Understanding/focus-visible.html}{WCAG · Foco visível}}
+
+\paginaNove{quebra}{ADAPTAÇÃO\quad / \quad TEXTO AMPLIADO}{E quando o texto cresce?}
+\abertura{Compare a distância entre “Partida” e seu horário. Quando vale ler lado a lado e quando é melhor ler um par de cada vez?}
+
+\comparacao{fig:09-quebra}
+  {Mesmos textos e tamanhos. Em A, um rótulo quebra em duas linhas. Em B, a disposição muda para uma coluna.}
+  {\variante{\quebraIX{1}}{Lado a lado}{A comparação horizontal é direta. O rótulo mais longo ocupa duas linhas.}}
+  {\variante{\quebraIX{2}}{Um par abaixo do outro}{Cada rótulo pode usar a largura disponível. A leitura segue de cima para baixo.}}
+
+\intertitulo{No iPhone}
+Dynamic Type permite ajustar o tamanho de texto do sistema. Para acomodar o conteúdo, as HIG descrevem como empilhar elementos vizinhos e aumentar a altura das linhas.
+
+Deixe os rótulos crescerem e verifique se as ações continuam acessíveis. Cortes e sobreposições podem ocultar a diferença entre embarque e partida.
+
+\intertitulo{Na web}
+Faça duas verificações distintas. Amplie o texto até 200\% e confira se preserva conteúdo e funções. Depois, para esta página de leitura vertical, experimente uma largura equivalente a 320 px CSS. Deve ser possível ler e operar o bilhete sem alternar entre rolagem horizontal e vertical.
+
+O laboratório usa HTML. Para avaliar Dynamic Type, repita a tarefa no aplicativo nativo.
+
+\vfill\nota{\fonteEstudo{https://developer.apple.com/design/human-interface-guidelines/layout}{Apple HIG · Layout}\quad / \quad
+\fonteEstudo{https://developer.apple.com/videos/play/wwdc2024/10074/?time=360}{WWDC24 · Layouts dinâmicos aos 6min}\par
+\fonteEstudo{https://www.w3.org/WAI/WCAG22/Understanding/resize-text.html}{WCAG · Redimensionar texto}\quad / \quad
+\fonteEstudo{https://www.w3.org/WAI/WCAG22/Understanding/reflow.html}{Reflow}}
+
+\paginaNove{teste}{ANÁLISE COMPARATIVA\quad / \quad LABORATÓRIO}{O que fez a escolha mudar?}
+\abertura{Você quer descobrir se aumentar o prazo ajuda a interpretar o bilhete. Como evitar que uma mudança no texto, na cor ou na posição explique a diferença?}
+
+\intertitulo{01\quad Declare uma previsão}
+“Se apenas 14h20 ganhar destaque, mais pessoas vão identificar o limite do embarque sem uma pista.” Uma resposta que merece atenção é “Vi 14h20, achei que era a partida”. O número chamou atenção e o sentido se perdeu.
+
+\intertitulo{02\quad Escolha uma variável}
+No laboratório, use \textbf{Escala} e compare A e B. Confira os rótulos, os horários e as posições. Depois use \textbf{Botões} e observe somente o tratamento de “Ver trajeto”. Em \textbf{Largura}, faça uma previsão antes de trocar 320 por 336.
+
+Sem computador, copie os bilhetes da figura~\ref{fig:09-escala} em duas folhas. No verso, escreva a versão. Mantenha o desenho na mesma escala de impressão.
+
+\intertitulo{03\quad Observe a primeira resposta}
+Apresente uma versão por pessoa. Pergunte “Sua amiga chega ao cais às 14h25. O que você diria a ela?”. Só depois peça uma explicação. Registre a primeira resposta, o horário citado, o motivo e qualquer ajuda oferecida.
+
+\textbf{Critério.} A resposta precisa reconhecer que o embarque terminou às 14h20, embora o barco só saia às 14h40. Uma pessoa que diz apenas “Não dá” pode ter acertado por outro motivo. Esclareça antes de classificar.
+
+\intertitulo{04\quad Escolha o próximo teste}
+Se o problema for associar o rótulo ao horário, experimente os intervalos da figura~\ref{fig:09-pares}. Se for encontrar a passagem, teste as ações. Guarde os casos que contrariaram sua previsão.
+
+\vfill\nota{\fonteEstudo{\urlProjeto/tree/main/laboratorio}{Laboratório · Travessia}\quad / \quad
+\capNove{pesquisa-e-experiencia-do-usuario}{Capítulo 8 · Roteiro e interpretação}}
+
+\paginaNove{sintese}{DÉRIVE\quad / \quad CRÍTICA VISUAL}{Que bilhete levar à catraca?}
+\abertura{Escolha três coisas para conferir no terminal. Quais mudanças ajudam a responder às suas perguntas?}
+
+\comparacao{fig:09-sintese}
+  {Comparação do conjunto. A escala dos horários, o alinhamento e a ênfase dos botões mudam ao mesmo tempo.}
+  {\variante{\sinteseIX{1}}{A partida domina}{Os horários terminam em posições distintas e as duas ações têm fundo azul.}}
+  {\variante{\sinteseIX{2}}{O prazo domina}{Os horários compartilham um eixo e a ação de apresentar a passagem recebe destaque.}}
+
+\intertitulo{Uma revisão em três perguntas}
+\textbf{Onde devo estar?} As duas versões indicam Cais 3 ao lado do destino. Se for difícil encontrá-lo, essa questão permanece em aberto.
+
+\textbf{Até quando posso embarcar?} B destaca 14h20 e alinha os horários à direita.
+
+\textbf{Como apresento a passagem?} Em B, “Abrir bilhete” tem prioridade. Confira se quem ainda procura o cais encontra “Ver trajeto”.
+
+\intertitulo{O limite desta comparação}
+A preferência por B não revela qual mudança ajudou. Retome os pares isolados antes de atribuir o resultado a uma única escolha.
+
+\vfill\nota{\relerNove{escala}{Escala}\quad / \quad
+\relerNove{eixo}{Alinhamento}\quad / \quad
+\relerNove{acoes}{Ações}\quad / \quad
+\relerNove{teste}{Plano de comparação}}
+
+\paginaNove{revisao}{REVISÃO\quad / \quad FECHAMENTO DO MÓDULO 2}{E se o destino fosse um teatro?}
+\abertura{A entrada na sala termina às 19h50. O espetáculo começa às 20h. A pessoa está na rua, o ingresso está no celular e há duas portas. Desenhe uma tela que resolva essa chegada.}
+
+\intertitulo{01\quad Dê uma função a cada elemento}
+Qual dado deve orientar quem chega às 19h55? Faça duas versões alterando só a escala. Mantenha a hora do espetáculo e explique por que o rótulo do horário menor ainda precisa de contraste.
+
+\nota{\relerNove{escala}{Escala}\quad / \quad \relerNove{contraste}{Contraste}}
+
+\intertitulo{02\quad Organize o ingresso}
+Escolha uma porta e faça o ingresso caber em 320 px CSS. Com 16 px de cada lado e um vão central de 16 px, quanto cabe em cada coluna? O que mudaria se o nome da sala ocupasse duas linhas?
+
+\nota{\relerNove{eixo}{Alinhamento}\quad / \quad \relerNove{pares}{Proximidade}\quad / \quad \relerNove{ritmo}{Repetição}\quad / \quad \relerNove{largura}{Espaço negativo}}
+
+\intertitulo{03\quad Percorra sem olhar}
+Leia a sequência em voz alta. Que informação precisa acompanhar cada hora? Em que ordem o teclado percorre “Mostrar ingresso” e “Ver entrada”? Confira se a prioridade muda ao chegar à porta.
+
+\nota{\relerNove{ordem}{Sequência}\quad / \quad \relerNove{acoes}{Ações}\quad / \quad \relerNove{quebra}{Texto ampliado}}
+
+\intertitulo{04\quad Feche o módulo com uma hipótese}
+No capítulo 5 você observou como a forma sugere grupos. No 6, investigou erros. No 7, conferiu o alcance dos controles. No 8, preparou uma sessão. Agora escolha uma mudança no ingresso e escreva o que faria você rever essa escolha.
+
+\nota{\relerNove{teste}{Teste comparativo}\quad / \quad \relerNove{sintese}{Crítica do bilhete}}
+
+\vfill\nota{\fonteEstudo{\urlProjeto/tree/main/volume-3}{Volume III · Atividades e gabaritos}\quad / \quad
+\fonteEstudo{\urlProjeto/tree/main/laboratorio}{Laboratório da travessia}}
+\voltarAoPlano
+\endgroup
