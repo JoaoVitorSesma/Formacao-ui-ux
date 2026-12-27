@@ -1,6 +1,13 @@
 # Histórico de alterações
 
-## Em preparação · Capítulo 5 · Psicologia e percepção visual
+## Em preparação · Capítulo 6 · Princípios de usabilidade
+
+- O Volume I chega a 80 páginas. O capítulo 6 ocupa as páginas 58 a 71. O capítulo 14 passa às páginas 72 a 80.
+- Onze figuras mostram como escolher e corrigir o lembrete da balsa. O capítulo compara apontamento e decisão, explora modelos mentais e memória de trabalho e aplica as dez heurísticas de Nielsen ao Dérive.
+- O laboratório offline simula a edição, uma falha de gravação e a recuperação do aviso anterior. O leitor também pode variar a distância e a largura de um alvo e conferir o índice de dificuldade de Fitts.
+- Quatro exercícios com gabaritos comentados completam 28 atividades no Volume III. O teste do navegador verifica os estados do lembrete e a geometria dos alvos.
+
+## Capítulo 5 · Psicologia e percepção visual · Integrado em 26 de dezembro de 2026
 
 - O Volume I chega a 66 páginas. O capítulo 5 abre o módulo 2 nas páginas 45 a 57. O capítulo 14 ocupa as páginas 58 a 66.
 - Doze figuras apresentam a baldeação em Vila Nova, a organização dos horários, a troca de linha no mapa e a mudança de plataforma. As páginas 51 e 52 comparam o contraste simultâneo e o tamanho aparente.
