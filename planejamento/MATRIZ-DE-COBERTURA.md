@@ -109,6 +109,20 @@ As distâncias em pixels CSS são parâmetros da demonstração. Os desenhos em 
 | Inspeção | Dez heurísticas de Nielsen | Relacionar cada princípio a uma hipótese verificável, sem simular depoimentos. |
 | Web | WCAG 2.2, critérios 3.3.1, 3.3.3 e 4.1.3 | Identificar erros, sugerir opções futuras e expor o resultado da ação. |
 
+## Capítulo 7 · Ergonomia e interação humano-computador
+
+[Fontes consultadas em 26 de dezembro de 2026](../referencias/fontes.csv). A pessoa anota no Dérive o número de um armário já utilizado no terminal. O exercício envolve apenas a anotação. A interface não abre, reserva nem controla um armário.
+
+| Tema | Referência verificada | Aplicação e limite |
+|---|---|---|
+| Alcance | Designing for iOS, Layout, manual do iPhone, Lehmann e Kipp, Larsen et al. | Comparar posturas e posições da ação. A área segura não define o alcance de uma mão. |
+| Tamanho | Accessibility, Buttons e Images | Separar medida do controle, região acionável e desenho. Preservar o contexto de cada orientação da Apple. |
+| Web | CSS Values and Units 4 e WCAG 2.2, critérios 2.5.8 e 2.5.5 | Calcular a distância entre centros e testar a exceção por espaçamento. Não converter pt de interface em px CSS. |
+| Oclusão e leitura | Shift, Typography, CSS Values and Units e WCAG 1.4.10 | Distinguir cobertura pelo dedo, precisão e tamanho aparente. O esquema de visão é geométrico. |
+| Métodos de entrada | Pointing devices, Focus and selection, Keyboards, Gestures e APG | Comparar seleção, passagem do ponteiro, foco e confirmação. O comportamento do HTML é verificado no navegador. |
+| Interação na web | WCAG 2.2, critérios 2.1.1, 2.4.7, 2.4.11, 2.5.2 e 2.5.7 | Conferir teclado, visibilidade, cancelamento e alternativa ao arraste. A inspeção é parcial. |
+| Mobilidade | Ng, Brewster e Williamson | Discutir movimento e carga nas mãos. A interrupção simulada com a pessoa parada não mede marcha. |
+
 ## Capítulo 14 · Curvas, arredondamentos e concentricidade
 
 Fontes conferidas em 25 e 26 de dezembro de 2026. O [registro](../referencias/fontes.csv) identifica seções, plataformas e datas por fonte. A revisão do capítulo é independente da verificação documental.

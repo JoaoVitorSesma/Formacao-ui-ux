@@ -107,6 +107,31 @@ capitulo,titulo,url,data_consulta,versao,status,observacoes
 6,Understanding SC 3.3.1 Error Identification,https://www.w3.org/WAI/WCAG22/Understanding/error-identification.html,2026-12-26,W3C · WCAG 2.2 nível A,verificado,Identificar o campo e descrever em texto o erro detectado
 6,Understanding SC 3.3.3 Error Suggestion,https://www.w3.org/WAI/WCAG22/Understanding/error-suggestion.html,2026-12-26,W3C · WCAG 2.2 nível AA,verificado,Sugerir correção conhecida quando apropriado
 6,Understanding SC 4.1.3 Status Messages,https://www.w3.org/WAI/WCAG22/Understanding/status-messages.html,2026-12-26,W3C · WCAG 2.2 nível AA,verificado,Expor resultados sem depender de mudança de foco
+7,Designing for iOS,https://developer.apple.com/design/human-interface-guidelines/designing-for-ios,2026-12-26,Apple HIG · iOS,verificado,Uma ou duas mãos e distância habitual de visualização
+7,Layout,https://developer.apple.com/design/human-interface-guidelines/layout,2026-12-26,Apple HIG,verificado,Áreas seguras e adaptação à janela
+7,Reach the top of the iPhone screen with one hand,https://support.apple.com/guide/iphone/use-reachability-iph145eba8e9/ios,2026-12-26,Manual do iPhone,verificado,Acesso fácil em orientação vertical
+7,How to Hold Your Phone When Tapping,https://michaelkipp.de/publication/LehmannKipp18.pdf,2026-12-26,Lehmann e Kipp · 2018,verificado,Precisão e desempenho em três formas de segurar o aparelho
+7,The Influence of Hand Size on Touch Accuracy,https://curis.ku.dk/ws/portalfiles/portal/228455309/FingerSize.pdf,2026-12-26,Larsen et al. · 2019,verificado,Associação entre características da mão e erro de toque
+7,Accessibility,https://developer.apple.com/design/human-interface-guidelines/accessibility,2026-12-26,Apple HIG · iOS e iPadOS,verificado,Tamanhos padrão e mínimo de controles na seção de mobilidade e espaçamento
+7,Buttons,https://developer.apple.com/design/human-interface-guidelines/buttons,2026-12-26,Apple HIG · iOS,verificado,Regra geral para a região acionável dos botões
+7,Images,https://developer.apple.com/design/human-interface-guidelines/images,2026-12-26,Apple HIG,verificado,Relação entre pontos e pixels da tela
+7,CSS Values and Units Module Level 4,https://www.w3.org/TR/css-values-4/,2026-12-26,W3C · seção 6.2,verificado,Pixel de referência e ângulo visual
+7,Target Size (Minimum),https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html,2026-12-26,WCAG 2.2 · 2.5.8 AA,verificado,Alvos de 24 pixels CSS e condições da exceção por espaçamento
+7,Target Size (Enhanced),https://www.w3.org/WAI/WCAG22/Understanding/target-size-enhanced.html,2026-12-26,WCAG 2.2 · 2.5.5 AAA,verificado,Alvos de 44 pixels CSS e exceções próprias
+7,Shift: A Technique for Operating Pen-Based Interfaces Using Touch,https://www.patrickbaudisch.com/publications/2007-Vogel-CHI07-Shift.pdf,2026-12-26,Vogel e Baudisch · CHI 2007,verificado,Oclusão e ambiguidade do ponto de seleção
+7,Typography,https://developer.apple.com/design/human-interface-guidelines/typography,2026-12-26,Apple HIG,verificado,Legibilidade em distâncias diferentes e ajuste de texto
+7,Reflow,https://www.w3.org/WAI/WCAG22/Understanding/reflow.html,2026-12-26,WCAG 2.2 · 1.4.10 AA,verificado,Redistribuição de conteúdo em janelas estreitas
+7,Pointing devices,https://developer.apple.com/design/human-interface-guidelines/pointing-devices,2026-12-26,Apple HIG · iPadOS e macOS,verificado,Alternância entre ponteiro e toque
+7,Pointer Cancellation,https://www.w3.org/WAI/WCAG22/Understanding/pointer-cancellation.html,2026-12-26,WCAG 2.2 · 2.5.2 A,verificado,Evitar execução no início do contato e permitir cancelamento
+7,Focus and selection,https://developer.apple.com/design/human-interface-guidelines/focus-and-selection,2026-12-26,Apple HIG,verificado,Indicação de foco e manutenção da posição
+7,Keyboards,https://developer.apple.com/design/human-interface-guidelines/keyboards,2026-12-26,Apple HIG,verificado,Navegação e diferenças entre plataformas
+7,Keyboard,https://www.w3.org/WAI/WCAG22/Understanding/keyboard.html,2026-12-26,WCAG 2.2 · 2.1.1 A,verificado,Operação por teclado e exceção de trajetória
+7,Focus Visible,https://www.w3.org/WAI/WCAG22/Understanding/focus-visible.html,2026-12-26,WCAG 2.2 · 2.4.7 AA,verificado,Visibilidade do foco do teclado
+7,Focus Not Obscured (Minimum),https://www.w3.org/WAI/WCAG22/Understanding/focus-not-obscured-minimum.html,2026-12-26,WCAG 2.2 · 2.4.11 AA,verificado,Controle focado e sobreposições de autoria da página
+7,Radio Group Pattern,https://www.w3.org/WAI/ARIA/apg/patterns/radio/,2026-12-26,W3C · ARIA APG,verificado,Interação no grupo de escolha única fora da barra de ferramentas
+7,Gestures,https://developer.apple.com/design/human-interface-guidelines/gestures,2026-12-26,Apple HIG,verificado,Gestos em diferentes dispositivos e alternativas de entrada
+7,Dragging Movements,https://www.w3.org/WAI/WCAG22/Understanding/dragging-movements.html,2026-12-26,WCAG 2.2 · 2.5.7 AA,verificado,Alternativa de ponteiro único ao arraste e limites de aplicação
+7,Investigating the Effects of Encumbrance on One- and Two-Handed Interactions with Mobile Devices,https://eprints.gla.ac.uk/117068/1/117068.pdf,2026-12-26,Ng et al. · Universidade de Glasgow,verificado,Aquisição de alvos ao caminhar com e sem sacolas
 14,Get to know the new design system,https://developer.apple.com/videos/play/wwdc2025/356/,2026-12-25,WWDC25 · sessão 356,verificado,Design Language · raio fixo · cápsulas · ajuste ao contêiner
 14,RoundedCornerStyle,https://developer.apple.com/documentation/swiftui/roundedcornerstyle,2026-12-25,SwiftUI,verificado,Getting corner styles · circular e continuous
 14,concentric,https://developer.apple.com/documentation/swiftui/edge/corner/style/concentric,2026-12-25,SwiftUI · Edge.Corner.Style,verificado,Discussion · centro comum e distância entre os cantos

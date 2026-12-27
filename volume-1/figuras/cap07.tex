@@ -1,0 +1,186 @@
+% Comparações autorais do terminal. Coordenadas em mm no papel, sem escala física de aparelho.
+\definecolor{VerdeVII}{HTML}{075E65}
+\definecolor{VidroVII}{HTML}{A4DCD9}
+\definecolor{CeuVII}{HTML}{D9E9FE}
+\definecolor{SolVII}{HTML}{FFCE6A}
+\definecolor{TijoloVII}{HTML}{9A381B}
+\tikzset{painelVII/.style={x=1mm,y=1mm,inner sep=0pt,line cap=round,line join=round,
+  text=Tinta,font=\tipo{10.7}{13}},
+  forteVII/.style={font=\bfseries\tipo{11.6}{14}},
+  notaVII/.style={text=Secundaria,font=\tipo{9.6}{11.5}}}
+\newcommand{\fundoVII}[1]{\fill[Nevoa,rounded corners=3mm] (0,0) rectangle (79,#1);}
+\newcommand{\salvarVII}[1]{%
+  \fill[Azul,rounded corners=5mm] (5,{#1-5}) rectangle (74,{#1+5});
+  \node[forteVII,text=white] at (39.5,#1) {Salvar anotação};}
+\newcommand{\malasVII}{%
+  \begin{scope}
+    \clip[rounded corners=2mm] (5,29) rectangle (35,51);
+    \fill[CeuVII] (5,29) rectangle (35,51);
+    \fill[SolVII] (10,46) circle (3.2);
+    \fill[VidroVII] (5,29)--(5,39)--(11,41)--(20,37)--(35,43)--(35,29)--cycle;
+    \foreach \x in {19,26,33}{
+      \fill[VerdeVII] (\x,32) rectangle ++(6.6,16);
+      \draw[white] (\x,40)--++(6.6,0);
+      \foreach \y in {35,43}{
+        \fill[SolVII] (\x+.7,\y) rectangle ++(1,1.6);
+        \draw[VidroVII,line width=.5pt] (\x+2,\y+2.8)--++(2.6,0) (\x+2,\y+3.6)--++(2.6,0);}}
+    \fill[Tinta] (4,29) rectangle (36,32);
+    \draw[Tinta,line width=1.3pt] (11,41)--(11,44)--(14,44)--(14,41);
+    \fill[SolVII,rounded corners=1mm] (8,32.6) rectangle (17,41);
+    \foreach \x in {10,12.5,15}\draw[TijoloVII,line width=.7pt] (\x,34)--(\x,39.5);
+    \foreach \x in {10,15}\fill[Tinta] (\x,32.5) circle (.8);
+  \end{scope}}
+\newcommand{\entradaVII}[1]{%
+  \begin{tikzpicture}[painelVII]
+    \fundoVII{67}
+    \ifnum#1=1 \salvarVII{58}\else \salvarVII{9}\fi
+    \malasVII
+    \node[notaVII,anchor=west] at (39,46) {Terminal da Ilha};
+    \node[forteVII,anchor=west] at (39,39) {Armário B15};
+    \node[notaVII,anchor=west] at (39,32) {Em edição};
+    \fill[white,rounded corners=2mm] (5,17) rectangle (74,26);
+    \node[anchor=west] at (9,21.5) {Anotação atual};
+    \node[anchor=east,forteVII] at (70,21.5) {B12};
+  \end{tikzpicture}}
+\newcommand{\alcanceVII}[1]{%
+  \begin{tikzpicture}[painelVII]
+    \fundoVII{59}
+    \filldraw[fill=white,draw=Tinta,rounded corners=4mm,line width=.9pt] (25,4) rectangle (54,55);
+    \fill[Tinta,rounded corners=.75mm] (35,51.4) rectangle (44,53);
+    \draw[Secundaria,dashed] (28,9) rectangle (51,49);
+    \foreach \x in {32,39.5,47} \foreach \y in {14,24,34,44} \fill[Linha] (\x,\y) circle (1.8);
+    \draw[Azul,line width=1pt] (32,44) circle (2.7);
+    \node[forteVII,text=Azul] at (12,44) {Alvo};
+    \draw[Azul] (18,44)--(29.3,44);
+    \ifnum#1=1 \def\partida{47}\def\lado{65}\else \def\partida{32}\def\lado{14}\fi
+    \fill[VerdeVII] (\partida,14) circle (2.2);
+    \draw[VerdeVII,line width=.9pt] (\partida,14)--(\lado,14);
+    \node[notaVII,text=VerdeVII] at (\lado,9) {Início};
+  \end{tikzpicture}}
+% Escala exclusiva da figura de áreas de toque, 0,70 mm por unidade de desenho.
+\newcommand{\toqueVII}[1]{%
+  \begin{tikzpicture}[painelVII]
+    \fundoVII{55}
+    \ifnum#1=1 \def\m{8.4}\def\larg{24}\else \def\m{15.4}\def\larg{44}\fi
+    \filldraw[fill=white,draw=Azul,dashed,line width=.85pt]
+      (39.5-\m,31-\m) rectangle (39.5+\m,31+\m);
+    \draw[VerdeVII,line width=1.7pt] (34.5,24)--(34.5,38)--(44.5,38)--(44.5,24)--(39.5,28)--cycle;
+    \draw[Tinta] (48.5,38)--(61,38) (48.5,24)--(61,24) (59,24)--(59,38);
+    \node[anchor=west,forteVII] at (61,31) {20};
+    \draw[Azul] (39.5-\m,11)--(39.5+\m,11) (39.5-\m,9.5)--++(0,3) (39.5+\m,9.5)--++(0,3);
+    \node[forteVII,text=Azul] at (39.5,5.3) {Área de \larg\(\,\times\,\)\larg\ pt};
+  \end{tikzpicture}}
+% A escala do esquema web é 1 mm por px CSS apenas para visualizar a conta.
+\newcommand{\espacoVII}[1]{%
+  \begin{tikzpicture}[painelVII]
+    \fundoVII{53}
+    \ifnum#1=1 \def\meia{11}\def\vazio{2}\def\dist{22}\else \def\meia{14}\def\vazio{8}\def\dist{28}\fi
+    \foreach \s/\numero in {-1/14,1/15}{
+      \filldraw[fill=white,draw=Tinta] (39.5+\s*\meia-10,17) rectangle ++(20,20);
+      \node[forteVII] at (39.5+\s*\meia,27) {B\numero};
+      \draw[Azul,dashed,line width=1pt] (39.5+\s*\meia,27) circle (12);}
+    \draw[Secundaria] (39.5-\meia,10)--(39.5+\meia,10) (39.5-\meia,8.7)--++(0,2.6) (39.5+\meia,8.7)--++(0,2.6);
+    \node[forteVII] at (39.5,5) {Centros a \dist\ px};
+    \node[notaVII] at (39.5,46) {Vão de \vazio\ px CSS};
+  \end{tikzpicture}}
+% A marca indica a opção escolhida. O traço externo indica foco de teclado.
+\newcommand{\filaVII}[2]{%
+  \foreach \x/\n in {16.5/14,39.5/15,62.5/16}{
+    \filldraw[fill=white,draw=Secundaria,rounded corners=2.2mm] (\x-10,#1-7) rectangle ++(20,14);
+    \ifnum\n=#2
+      \fill[Azul,rounded corners=2.2mm] (\x-10,#1-7) rectangle ++(20,14);
+      \node[forteVII,text=white] at (\x+2.1,#1) {B\n};
+      \draw[white,line width=1.2pt] (\x-7,#1)--++(1.4,-1.5)--++(2.8,3.4);
+    \else \node[forteVII] at (\x,#1) {B\n};\fi}}
+\newcommand{\oclusaoVII}[1]{%
+  \begin{tikzpicture}[painelVII]
+    \fundoVII{54}
+    \node[notaVII,anchor=west] at (6,47) {Ala B \(\cdot\) Armários};
+    \ifnum#1=2\node[forteVII,text=VerdeVII,anchor=west] at (6,39) {Escolha atual \(\cdot\) B15};\fi
+    \filaVII{23}{15}
+    \begin{scope}
+      \clip[rounded corners=3mm] (0,0) rectangle (79,54);
+      \filldraw[fill=SolVII!62!white,draw=TijoloVII,line width=.7pt]
+        (35,-3)--(31.8,20) .. controls (30,34) and (46,36) .. (48.5,23)
+        --(54,-3)--cycle;
+      \filldraw[fill=white!64!SolVII,draw=TijoloVII,line width=.5pt]
+        (35,20) .. controls (34,28) and (44,29) .. (45,21)
+        --(45.5,17) .. controls (44,15) and (38,15) .. (35.5,16.5)--cycle;
+    \end{scope}
+  \end{tikzpicture}}
+\newcommand{\distanciaVII}[1]{%
+  \begin{tikzpicture}[painelVII]
+    \fundoVII{49}
+    \ifnum#1=1 \def\fim{41}\def\medida{30}\else \def\fim{68}\def\medida{60}\fi
+    \fill[CeuVII] (14,26)--(\fim,35)--(\fim,17)--cycle;
+    \draw[Azul,line width=.9pt] (\fim,35)--(14,26)--(\fim,17);
+    \draw[Tinta,line width=1.6pt] (\fim,35)--(\fim,17);
+    \draw[Tinta,fill=white,line width=.75pt] (3,26) .. controls (6,31) and (11,31) .. (14,26)
+       .. controls (11,21) and (6,21) .. (3,26)--cycle;
+    \fill[VerdeVII] (9,26) circle (2.5);\fill[white] (9.8,26.8) circle (.75);
+    \node[forteVII] at (\fim,41) {3 mm};
+    \draw[Secundaria] (14,12)--(\fim,12) (14,10.5)--++(0,3) (\fim,10.5)--++(0,3);
+    \node[forteVII] at ({(14+\fim)/2},6) {\medida\ cm};
+  \end{tikzpicture}}
+\newcommand{\ponteiroVII}[1]{%
+  \begin{tikzpicture}[painelVII]
+    \fundoVII{47}
+    \ifnum#1=1 \def\escolha{15}\else \def\escolha{16}\fi
+    \node[forteVII,anchor=west] at (6,39) {Em edição \(\cdot\) B\escolha};
+    \filaVII{23}{\escolha}
+    \ifnum#1=1\draw[Tinta,line width=1pt] (57,18.5)--(68,18.5);
+    \else\draw[white,line width=1pt] (57,18.5)--(68,18.5);\fi
+    \filldraw[fill=Tinta,draw=white,line width=1pt]
+      (66,20)--(66.5,7)--(69.5,10)--(72,5)--(74.6,6.5)--(72,11)--(76,11.5)--cycle;
+    \node[notaVII,anchor=west] at (6,7.5) {Anotação atual \(\cdot\) B12};
+  \end{tikzpicture}}
+\newcommand{\focoVII}[1]{%
+  \begin{tikzpicture}[painelVII]
+    \fundoVII{52}
+    \node[forteVII,anchor=west] at (6,45) {Em edição \(\cdot\) B15};
+    \filaVII{30}{15}\salvarVII{10}
+    \ifnum#1=1
+      \draw[Tinta,rounded corners=3.4mm,line width=1.35pt] (28,21.5) rectangle (51,38.5);
+    \else
+      \draw[Tinta,rounded corners=6.5mm,line width=1.35pt] (3.5,3.5) rectangle (75.5,16.5);
+    \fi
+  \end{tikzpicture}}
+\newcommand{\gestoVII}[1]{%
+  \begin{tikzpicture}[painelVII]
+    \fundoVII{54}
+    \filaVII{41}{15}
+    \ifnum#1=1
+      \draw[VerdeVII,dashed,line width=1pt] (39.5,32)--(39.5,20);
+      \draw[VerdeVII,line width=1pt] (37,23)--(39.5,20)--(42,23);
+      \draw[Secundaria,rounded corners=2mm,dashed,line width=.8pt] (5,5) rectangle (74,17);
+      \node[forteVII] at (39.5,11) {Solte aqui para salvar};
+    \else
+      \node[notaVII] at (39.5,25) {Escolha atual \(\cdot\) B15};\salvarVII{11}
+    \fi
+  \end{tikzpicture}}
+\newcommand{\voltaVII}[1]{%
+  \begin{tikzpicture}[painelVII]
+    \fundoVII{57}
+    \node[forteVII,anchor=west] at (6,50) {Terminal da Ilha};
+    \ifnum#1=2
+      \node[anchor=west] at (6,41.5) {Salvo \textbf{B12}};
+      \node[anchor=east,text=VerdeVII] at (73,41.5) {Em edição \textbf{B15}};
+    \fi
+    \filaVII{29}{15}\salvarVII{10}
+  \end{tikzpicture}}
+% 0,28 mm no papel para cada unidade do exemplo de grade. Vão de 12 px CSS.
+\newcommand{\gradeVII}[1]{%
+  \begin{tikzpicture}[painelVII]
+    \fundoVII{56}
+    \draw[Secundaria] (5.9,48)--(73.1,48) (5.9,46.8)--++(0,2.4) (73.1,46.8)--++(0,2.4);
+    \node[notaVII] at (39.5,52) {240 px CSS};
+    \ifnum#1=1 \def\colunas{6}\def\larg{30}\else \def\colunas{3}\def\larg{72}\fi
+    \foreach \i in {0,...,5}{
+      \pgfmathsetmacro{\cx}{5.9+.28*(mod(\i,\colunas)*(\larg+12)+\larg/2)}
+      \pgfmathsetmacro{\cy}{37-.28*60*floor(\i/\colunas)}
+      \pgfmathtruncatemacro{\num}{11+\i}
+      \filldraw[draw=Secundaria,fill=white,rounded corners=1mm]
+        (\cx-.14*\larg,\cy-6.72) rectangle (\cx+.14*\larg,\cy+6.72);
+      \node at (\cx,\cy) {\num};}
+    \node[forteVII,text=Azul] at (39.5,6.5) {\larg\(\,\times\,48\) px CSS por alvo};
+  \end{tikzpicture}}

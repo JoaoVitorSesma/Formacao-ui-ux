@@ -86,6 +86,20 @@ Baixe [06-lembrete.html](06-lembrete.html) e abra no navegador. O relógio fica 
 
 Use as três fichas da [atividade 3](../volume-3/exercicios/cap06-q03.md) e confira o momento em que o horário anterior é registrado. Para comparar alvos, marque o início e um centro a 144 mm dele. Desenhe primeiro 24 mm de largura e depois 48 mm em torno do mesmo centro. Calcule log₂(1 + D/W). Os valores são índices de dificuldade, sem unidade de tempo.
 
+## 7 · O armário do terminal
+
+Baixe [07-armario.html](07-armario.html) e abra no navegador. O Dérive começa com o armário B12 anotado. Use os códigos fictícios do exercício. A página não controla portas nem armazena dados fora da aba.
+
+1. Use Tab para entrar na grade. A partir de B12, pressione a seta direita três vezes. Veja B15 na escolha e B12 no registro salvo. Se preferir, toque em B15.
+2. Cubra a opção com o dedo e leia a linha acima. Use **Fazer uma pausa** e **Retomar edição**. O foco volta à opção marcada. A pausa simula uma interrupção com a pessoa parada.
+3. Passe o mouse sobre B16 sem clicar e confira se a escolha continua em B15. Pressione o botão de salvar e solte sobre a margem. Confira o número salvo. Volte ao botão e conclua o clique. Repita por teclado com Tab e Espaço.
+4. Altere **Largura da grade**. Com texto padrão e espaço disponível, 240 px CSS comportam três colunas de 72 px, 216 px comportam três de 64 px e 156 px comportam duas de 72 px. Amplie o texto e observe a largura efetiva e a redistribuição dos itens. O espaço de 12 px permanece.
+5. Na segunda experiência, alterne o vão de 2 para 8 px. Os alvos ilustrativos de 20 px ficam com os centros a 22 e 28 px, respectivamente. O desenho não altera a grade acionável. **Restaurar valores** reinicia os dois ensaios e retorna a B12.
+
+### Alternativa no papel
+
+Desenhe uma grade de seis portas e mantenha duas fichas, uma para o número escolhido e outra para o salvo. Faça a [atividade 3](../volume-3/exercicios/cap07-q03.md) e mova um clipe para indicar o foco. Para comparar o espaçamento, desenhe dois quadrados de 20 mm com cada vão e círculos de 12 mm de raio nos centros. A escala no papel é apenas didática.
+
 ## 14 · Quanto mede a faixa no canto?
 
 Baixe [14-concentricidade.html](14-concentricidade.html) pelo botão de download do arquivo no GitHub ou abra a cópia da pasta clonada em um navegador. Tudo funciona localmente. O exercício acompanha as figuras 14.1 e 14.2 do [Volume I](../publicacao/Formacao_UI_UX_Volume_I.pdf) e a [atividade 02](../volume-3/exercicios/cap14-q02.md).
@@ -117,7 +131,7 @@ O código original segue a licença [MIT](../LICENSES/MIT.txt). Os exemplos func
 
 ### Testes dos laboratórios
 
-A verificação dos pull requests usa Chrome no Ubuntu 24.04 e registra a versão no log. Para reproduzir com Chrome instalado, instale `playwright==1.56.0` em um ambiente Python separado. Na raiz, execute `python3 scripts/testar_cap01.py`, `python3 scripts/testar_cap02.py`, `python3 scripts/testar_cap03.py`, `python3 scripts/testar_cap04.py`, `python3 scripts/testar_cap05.py`, `python3 scripts/testar_cap06.py` e `python3 scripts/testar_cap14.py`.
+A verificação dos pull requests usa Chrome no Ubuntu 24.04 e registra a versão no log. Para reproduzir com Chrome instalado, instale `playwright==1.56.0` em um ambiente Python separado. Na raiz, execute `python3 scripts/testar_cap01.py`, `python3 scripts/testar_cap02.py`, `python3 scripts/testar_cap03.py`, `python3 scripts/testar_cap04.py`, `python3 scripts/testar_cap05.py`, `python3 scripts/testar_cap06.py`, `python3 scripts/testar_cap07.py` e `python3 scripts/testar_cap14.py`.
 
 - [Capítulo 1](../scripts/testar_cap01.py) — gravação, segundo acionamento, retorno ao roteiro, conservação do rascunho, nova tentativa e restauração durante a espera.
 - [Capítulo 2](../scripts/testar_cap02.py) — seleção, foco, marcador, convite, histórico, mapa oculto, retorno à edição e restauração com redução de movimento. Também verifica o estado final após a animação.
@@ -125,6 +139,7 @@ A verificação dos pull requests usa Chrome no Ubuntu 24.04 e registra a versã
 - [Capítulo 4](../scripts/testar_cap04.py) — cinco referências, estado inicial, erro, retorno pelo teclado, rótulo longo, revisão e edição de um ponto salvo.
 - [Capítulo 5](../scripts/testar_cap05.py) — medida dos três vãos, mudança de plataforma, cores dos quadrados e diâmetros dos círculos antes e depois de ocultar os vizinhos.
 - [Capítulo 6](../scripts/testar_cap06.py) — hora passada, correção pelo teclado, falha e nova tentativa, cancelamento, histórico, restauração e geometria dos quatro alvos.
+- [Capítulo 7](../scripts/testar_cap07.py) — escolha por setas, foco, passagem do ponteiro, cancelamento com mouse, pausa e retomada, medidas da grade e dos círculos.
 - [Capítulo 14](../scripts/testar_cap14.py) — controles de raio e recuo, exibição dos centros e restauração.
 
 Os testes verificam funcionamento offline, teclado e foco em 1280 px, toque simulado em 320 e 390 px, ampliação de texto em 320 px e alternativa sem JavaScript. A preferência por movimento reduzido fica ativa durante os testes de interação. A simulação não substitui a leitura com VoiceOver nem o uso em telefone físico.
