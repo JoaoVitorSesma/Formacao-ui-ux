@@ -1,6 +1,13 @@
 # Histórico de alterações
 
-## Em preparação · Capítulo 8 · Pesquisa e experiência do usuário
+## Em preparação · Capítulo 9 · Composição e hierarquia visual
+
+- O Volume I chega a 119 páginas. O capítulo 9 encerra o módulo 2 nas páginas 98 a 110. O capítulo 14 passa às páginas 111 a 119.
+- Onze comparações mostram como a escala dos horários, o contraste dos rótulos, o alinhamento, a proximidade, a repetição e o estilo das ações afetam a leitura de um bilhete. A página 105 resolve o cálculo das colunas.
+- O laboratório da travessia permite alternar duas versões do bilhete, abrir a passagem, consultar o trajeto e simular larguras de 288 a 416 px CSS.
+- O Volume III chega a 40 atividades com gabaritos. Os novos exercícios incluem a revisão de um ingresso de teatro e um exemplo de contraste próximo ao mínimo para texto comum.
+
+## Capítulo 8 · Pesquisa e experiência do usuário · Integrado em 27 de dezembro de 2026
 
 - A edição de leitura do Volume I chega a 106 páginas. O capítulo 8 ocupa as páginas 84 a 97 e o capítulo 14 passa para as páginas 98 a 106.
 - Onze figuras retomam o encontro do capítulo 2. O leitor investiga o uso de uma captura antiga, distingue observações de interpretações e prepara uma comparação entre dois convites do Dérive.

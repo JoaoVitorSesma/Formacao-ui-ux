@@ -137,6 +137,19 @@ As distâncias em pixels CSS são parâmetros da demonstração. Os desenhos em 
 | Fluxo e protótipo | Apple HIG, Writing e Feedback, WWDC17 sessão 818 e GOV.UK | Isolar uma linha de texto no convite e tratar separadamente a falha de atualização. |
 | Validação inicial | GOV.UK, teste moderado e comunicação, NN/g e Apple HIG, Accessibility | Registrar ajuda, primeira escolha e incerteza. Os exemplos numéricos não medem desempenho do Dérive. |
 
+## Capítulo 9 · Composição e hierarquia visual
+
+[Fontes consultadas em 27 de dezembro de 2026](../referencias/fontes.csv). Um bilhete fictício do Dérive separa o fim do embarque da partida. A meta de largura, os vãos e os horários pertencem ao exemplo. A eficácia das alternativas depende de observação com leitores.
+
+| Tema | Referência verificada | Aplicação e limite |
+|---|---|---|
+| Sequência | Apple HIG, Layout e critérios da Apple para VoiceOver, W3C WAI e WCAG 1.3.1, 1.3.2, 2.4.3 e 2.4.7 | Distinguir ênfase visual, leitura dos pares e foco dos controles. |
+| Escala e contraste | Apple HIG, Typography e Color, WCAG 1.4.1 e 1.4.3 | Separar o tamanho dos horários da legibilidade dos rótulos. Calcular o contraste em fundo branco na web. |
+| Composição | Apple HIG, Layout, artigo sobre distância espacial e Carbon, Spacing | Comparar alinhamento, proximidade, repetição e espaço negativo mantendo os dados. |
+| Ações | Apple HIG, Buttons e GOV.UK Design System, Button | Contrastar estilos de ênfase com as mesmas duas ações. |
+| Adaptação | Apple, WWDC24 sessão 10074, WCAG 1.4.4 e 1.4.10 | Dimensionar colunas e passar a uma pilha. Distinguir Dynamic Type do teste em HTML. |
+| Análise comparativa | Protocolo do capítulo 8 e protótipo do Dérive | Isolar uma variável por rodada e avaliar o conjunto na situação de uso. |
+
 ## Capítulo 14 · Curvas, arredondamentos e concentricidade
 
 Fontes conferidas em 25 e 26 de dezembro de 2026. O [registro](../referencias/fontes.csv) identifica seções, plataformas e datas por fonte. A revisão do capítulo é independente da verificação documental.

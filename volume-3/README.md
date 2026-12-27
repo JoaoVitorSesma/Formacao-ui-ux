@@ -74,6 +74,15 @@ Use o [Volume I](../publicacao/Formacao_UI_UX_Volume_I.pdf) como referência. Ab
 | [03 · A pista que muda a conta](exercicios/cap08-q03.md) | Medir escolhas autônomas e identificar um denominador enganoso. | [Gabarito 03](gabaritos/cap08-q03.md) |
 | [04 · Um ônibus, duas plataformas](exercicios/cap08-q04.md) | Planejar um teste de compreensão e uma tentativa de recuperação. | [Gabarito 04](gabaritos/cap08-q04.md) |
 
+## Capítulo 9 · Composição e hierarquia visual
+
+| Atividade | O que você vai praticar | Depois de resolver |
+|---|---|---|
+| [01 · A última chamada](exercicios/cap09-q01.md) | Separar destaque visual, sequência de leitura e ordem de foco. | [Gabarito 01](gabaritos/cap09-q01.md) |
+| [02 · A coluna que deixou de caber](exercicios/cap09-q02.md) | Calcular o espaço disponível e decidir quando empilhar dois pares. | [Gabarito 02](gabaritos/cap09-q02.md) |
+| [03 · O rótulo que quase passa](exercicios/cap09-q03.md) | Avaliar contraste sem arredondar o resultado para aprovação. | [Gabarito 03](gabaritos/cap09-q03.md) |
+| [04 · A porta do teatro](exercicios/cap09-q04.md) | Comparar duas propostas sem misturar as variáveis do teste. | [Gabarito 04](gabaritos/cap09-q04.md) |
+
 ## Capítulo 14 · Curvas, arredondamentos e concentricidade
 
 | Atividade | O que você vai praticar | Depois de resolver |

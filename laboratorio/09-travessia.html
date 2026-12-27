@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Travessia da Ilha do Farol · Laboratório 9 · Formação em UI/UX</title>
+<style>
+:root {
+  font:100%/1.5 system-ui,sans-serif; color-scheme:light;
+  --tinta:#101b31; --texto:#41516b; --azul:#1946bd; --linha:#c7d3e2;
+  --gelo:#eff4fc; --verde:#075e65;
+  color:var(--tinta); background:white
+}
+* { box-sizing:border-box }
+[hidden] { display:none !important }
+body { margin:0 auto; max-width:74rem; padding:0 5%; overflow-wrap:anywhere }
+header,.linha { display:flex; align-items:center; justify-content:space-between; gap:.4rem 1rem; flex-wrap:wrap }
+header { padding:1.1rem 0; color:var(--azul); border-bottom:1px solid var(--linha) }
+h1,h2,h3,p,fieldset,figure { margin:0 }
+h1,h2,h3 { line-height:1.16; letter-spacing:-.035em }
+h1 { font-size:clamp(2rem,4.7vw,3.2rem); margin:1.65rem 0 .7rem }
+h2 { font-size:1.48rem; margin:.4rem 0 .8rem }
+h3 { font-size:1.24rem }
+p,ol,footer,figcaption { color:var(--texto) }
+.intro { font-size:1.1rem; max-width:65ch }
+section { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.04fr); gap:1.5rem 6%;
+  align-items:start; padding:2rem 0 }
+section + section,footer { border-top:1px solid var(--linha) }
+ol { padding-left:1.5rem }
+li + li { margin-top:.6rem }
+li::marker,.passo { color:var(--azul); font-weight:700 }
+.passo { font-size:.9rem }
+button,label,input { cursor:pointer; accent-color:var(--azul) }
+button,label { min-height:48px; max-width:100%; font:inherit; font-weight:600 }
+button { background:var(--azul); color:white; border:2px solid var(--azul);
+  border-radius:1.6rem; padding:.55rem 1rem; line-height:1.3; overflow-wrap:anywhere }
+.secundario { color:var(--azul); background:white }
+label { display:flex; gap:.55rem; align-items:center }
+input { width:1.2rem; height:1.2rem; flex:none; margin:0 }
+fieldset { padding:0; border:0; min-inline-size:0 }
+legend { font-weight:bold; max-width:100%; padding:0 }
+:focus-visible { outline:3px solid var(--tinta); outline-offset:4px }
+.opcoes { display:flex; flex-wrap:wrap; gap:.2rem 1.2rem }
+.espaco { margin:1rem 0 }
+article { min-width:0; padding:1rem; background:var(--gelo); border-radius:1.6rem }
+article svg { display:block; width:100%; border-radius:.65rem; margin-bottom:1rem }
+article h2 { margin:0 }
+article .linha strong { color:var(--verde); font-size:1.15rem }
+dl { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,9rem),1fr));
+  gap:1.2rem 1rem; margin:1.3rem 0 }
+dl div { display:flex; flex-direction:column; justify-content:space-between; gap:.15rem }
+dt { color:var(--texto); font-weight:550 }
+dd { margin:0; font-weight:700; font-size:1.45rem; line-height:2.2rem; letter-spacing:-.02em }
+.destaque #prazo { font-size:2rem }
+.botoes { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,10rem),1fr)); gap:.8rem }
+.botoes button { padding:.6rem .45rem }
+#detalhe { margin-top:1.25rem; background:white; border-radius:1rem; padding:1rem }
+#detalhe p { margin:.7rem 0 1rem }
+#mudanca { color:var(--verde); font-weight:600; margin:.8rem 0 }
+#medida { background:var(--gelo); padding:1rem; border-radius:1.4rem }
+#medida svg { display:block; width:100%; margin:.65rem auto 1rem }
+#medida h3 { margin-bottom:.5rem }
+#medida p { color:var(--tinta) }
+#largura { margin:0; width:100%; height:44px; display:block }
+#medir { margin:.75rem 0 .3rem }
+#atalhos button { border-radius:1rem; margin:.3rem 0 }
+#atalhos [aria-pressed="true"] { background:var(--azul); color:white }
+#formula { font-weight:bold; color:var(--verde); margin-top:.6rem }
+summary { color:var(--azul); cursor:pointer; padding:.6rem 0; font-weight:bold; min-height:48px }
+details p { margin-bottom:.8rem }
+footer { padding:1.3rem 0 2.6rem }
+@media(max-width:48rem) {
+  section { grid-template-columns:minmax(0,1fr) }
+  h1 { font-size:1.72rem }
+  h2 { font-size:1.32rem }
+  article,#medida { padding:.7rem }
+  button { padding:.5rem .7rem }
+}
+@media(forced-colors:active) {
+  article,#medida { border:1px solid CanvasText }
+  button:not(.secundario),#atalhos [aria-pressed="true"] { border:4px double ButtonText }
+}
+</style>
+</head>
+<body>
+<header><b>Formação em UI/UX</b><span>Laboratório 9 · Dérive</span></header>
+<main>
+<h1>Travessia da Ilha do Farol</h1>
+<p class="intro">São 14h10. Sua amiga chega ao cais às 14h25. O que você diria a ela? Confira o bilhete antes de abrir a explicação.</p>
+<noscript>
+  <h2>Bilhete no papel</h2>
+  <p>Ilha do Farol · Cais 3. Fim do embarque às 14h20. Partida às 14h40. Desenhe os dois horários em tamanho igual. Em outra folha, aumente só o primeiro. Depois experimente destacar “Abrir bilhete” e manter “Ver trajeto” com contorno.</p>
+  <h2>Largura no papel</h2>
+  <p>Em 320 px CSS, desconte duas margens de 16 e um vão de 16. Sobram duas colunas de 136. Repita com 336 px. As colunas chegam a 144 cada. Veja a figura 9.8 do Volume I.</p>
+</noscript>
+<div id="laboratorio" hidden>
+  <section aria-labelledby="estudo">
+    <div>
+      <div class="passo">01 · Comparação</div>
+      <h2 id="estudo">Mude uma coisa por vez</h2>
+      <fieldset class="espaco">
+        <legend>O que comparar?</legend>
+        <div class="opcoes">
+          <label><input type="radio" name="modo" id="escala" checked> Escala</label>
+          <label><input type="radio" name="modo" id="botoes"> Botões</label>
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend>Qual desenho?</legend>
+        <div class="opcoes">
+          <label><input type="radio" name="versao" id="a" checked> Versão A</label>
+          <label><input type="radio" name="versao" id="b"> Versão B</label>
+        </div>
+      </fieldset>
+      <p id="mudanca" role="status"></p>
+      <p>Na catraca, apresente a passagem. Depois imagine que ainda está na entrada do terminal e precisa chegar ao cais. Qual ação você escolhe em cada situação?</p>
+    </div>
+    <article id="cartao" aria-labelledby="ilha">
+      <svg viewBox="0 0 710 220" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <rect width="710" height="220" fill="#c8eae8"/>
+        <circle cx="490" cy="70" r="46" fill="#ffce68"/>
+        <path fill="#78b2b2" d="M0 110L90 50L220 130L360 90L520 160L710 100V220H0Z"/>
+        <path fill="#0c6468" d="M0 100L130 140L220 150H530L620 110L710 100V220H0Z"/>
+        <path fill="#164562" d="M0 140L160 160L330 150H710V220H0Z"/>
+        <path fill="white" d="M560 140L570 50H590L600 140Z"/>
+        <path fill="#bb4728" d="M566 92H594L596 110H564Z"/>
+        <path fill="#101b31" d="M564 60V53H596V60Z M567 36L580 22L593 36Z"/>
+        <path fill="white" stroke="#101b31" stroke-width="3" d="M570 53V36H590V53Z"/>
+        <path fill="#bb4728" d="M240 80V50H260V80Z M280 80V50H300V80Z"/>
+        <path fill="white" d="M160 140V100H210V70H350V100H380V140Z"/>
+        <path fill="#101b31" d="M130 130H430L390 170H160Z"/>
+        <path fill="#bb4728" d="M152.5 160H400L390 170H160Z"/>
+        <path stroke="#164562" stroke-width="11" stroke-dasharray="17 13" d="M180 115H380M220 85H335"/>
+        <path stroke="white" stroke-width="3" stroke-linecap="round" d="M50 186H220M190 200H330M440 172H540M490 187H570M620 169H660"/>
+        <path stroke="#164562" stroke-width="3" fill="none" d="M380 50Q390 50 400 60Q410 50 420 50"/>
+      </svg>
+      <div class="linha"><h2 id="ilha">Ilha do Farol</h2><strong>Cais 3</strong></div>
+      <dl>
+        <div><dt>Fim do embarque</dt><dd id="prazo">14h20</dd></div>
+        <div><dt>Partida</dt><dd id="partida">14h40</dd></div>
+      </dl>
+      <div class="botoes">
+        <button id="abrir" aria-controls="detalhe" aria-expanded="false">Abrir bilhete</button>
+        <button id="trajeto" aria-controls="detalhe" aria-expanded="false">Ver trajeto</button>
+      </div>
+      <div id="detalhe" hidden>
+        <h3 id="titulo" tabindex="-1" aria-describedby="texto"></h3>
+        <p id="texto"></p>
+        <button class="secundario" id="voltar">Voltar</button>
+      </div>
+    </article>
+  </section>
+  <details id="resposta">
+    <summary>Conferir a resposta da travessia</summary>
+    <p>Às 14h25, o embarque já terminou há cinco minutos. Faltam quinze minutos para a partida. Aumentar a hora do prazo só ajuda se a pessoa reconhecer o significado do rótulo.</p>
+  </details>
+  <section aria-labelledby="limite">
+    <div>
+      <div class="passo">02 · Largura</div>
+      <h2 id="limite">Quando empilhar?</h2>
+      <p>Reserve 16 px CSS de cada lado, 16 de vão central e pelo menos 144 para cada coluna. Experimente 320, 335 e 336. O esquema representa a largura escolhida em escala reduzida ou ampliada.</p>
+      <label id="medir" for="largura">Largura simulada em px CSS</label>
+      <input type="range" id="largura" min="288" max="416" step="1" value="320">
+      <div id="atalhos" class="opcoes" role="group" aria-label="Larguras em px CSS">
+        <button class="secundario" data-valor="320">320</button>
+        <button class="secundario" data-valor="335">335</button>
+        <button class="secundario" data-valor="336">336</button>
+      </div>
+      <p id="formula"></p>
+    </div>
+    <div id="medida">
+      <h3>Espaço para os horários</h3>
+      <svg id="desenho" viewBox="0 0 416 150" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+        <rect id="papel" height="150" rx="12" fill="white"/>
+        <rect id="primeiro" y="16" rx="7" fill="#1946bd"/>
+        <rect id="segundo" rx="7" fill="#075e65"/>
+      </svg>
+      <p id="resultado" role="status"></p>
+    </div>
+  </section>
+  <footer class="linha">
+    <span>Dados fictícios · Nenhuma reserva real</span>
+    <button class="secundario" id="restaurar">Restaurar valores</button>
+  </footer>
+</div>
+</main>
+<script>
+"use strict";
+const obter = id => document.getElementById(id);
+const atalhos = [...document.querySelectorAll("[data-valor]")];
+const controles = [...document.querySelectorAll('input[type="radio"]')];
+const formato = new Intl.NumberFormat("pt-BR");
+let origem;
+
+function fechar() {
+  obter("detalhe").hidden = true;
+  if (origem) origem.setAttribute("aria-expanded", "false");
+}
+function apresentar(botao, titulo, texto) {
+  fechar();
+  origem = botao;
+  origem.setAttribute("aria-expanded", "true");
+  obter("titulo").textContent = titulo;
+  obter("texto").textContent = texto;
+  obter("detalhe").hidden = false;
+  obter("titulo").focus();
+}
+obter("abrir").onclick = event => apresentar(event.currentTarget, "Passagem demonstrativa",
+  "Ilha do Farol · Cais 3 · Lugar 12. Apresente na catraca até 14h20. Sem valor de embarque.");
+obter("trajeto").onclick = event => apresentar(event.currentTarget, "Da entrada ao Cais 3",
+  "Passe pelo balcão de informações. Vire à esquerda depois do café e siga até a terceira catraca.");
+obter("voltar").onclick = () => {
+  fechar();
+  origem.focus();
+};
+
+function comparar() {
+  fechar();
+  const escala = obter("escala").checked;
+  const b = obter("b").checked;
+  obter("cartao").classList.toggle("destaque", escala && b);
+  obter("trajeto").classList.toggle("secundario", !escala && b);
+  const legenda = escala
+    ? (b ? "Apenas 14h20 aumentou." : "Os dois horários têm o mesmo tamanho.")
+    : (b ? "Apenas “Abrir bilhete” tem fundo azul." : "Os dois botões têm fundo azul.");
+  obter("mudanca").textContent = (b ? "B · " : "A · ") + legenda;
+}
+controles.forEach(input => { input.onchange = comparar; });
+
+function retangulo(id, atributos) {
+  for (const [nome, valor] of Object.entries(atributos)) obter(id).setAttribute(nome, valor);
+}
+function medir() {
+  const largura = obter("largura").valueAsNumber;
+  const margem = 16, vao = 16, minimo = 144;
+  const util = largura - 2 * margem;
+  const coluna = (util - vao) / 2;
+  const cabem = coluna >= minimo;
+  const inicio = (416 - largura) / 2;
+  const width = cabem ? coluna : util;
+  const height = cabem ? 118 : 51;
+  retangulo("papel", { x:inicio, width:largura });
+  retangulo("primeiro", { x:inicio + margem, width, height });
+  retangulo("segundo", { x:inicio + margem + (cabem ? coluna + vao : 0), y:cabem ? 16 : 83, width, height });
+  obter("largura").setAttribute("aria-valuetext", largura + " pixels CSS");
+  obter("formula").textContent = "(" + largura + " − 32 − 16) ÷ 2 = " + formato.format(coluna) + " px CSS";
+  obter("resultado").textContent = "Em " + largura + " px CSS, " + (cabem
+    ? "cabem duas colunas de " + formato.format(coluna) + " px, com 16 px entre elas."
+    : "cada coluna teria " + formato.format(coluna) + " px. Empilhe os pares em uma coluna de " + util + " px.");
+  for (const botao of atalhos) {
+    botao.setAttribute("aria-pressed", String(Number(botao.dataset.valor) === largura));
+  }
+}
+obter("largura").oninput = medir;
+atalhos.forEach(botao => {
+  botao.onclick = () => {
+    obter("largura").value = botao.dataset.valor;
+    medir();
+  };
+});
+function restaurar() {
+  obter("escala").checked = true;
+  obter("a").checked = true;
+  obter("largura").value = 320;
+  obter("resposta").open = false;
+  comparar();
+  medir();
+}
+obter("restaurar").onclick = () => {
+  restaurar();
+  obter("escala").focus();
+};
+restaurar();
+obter("laboratorio").hidden = false;
+</script>
+</body>
+</html>
