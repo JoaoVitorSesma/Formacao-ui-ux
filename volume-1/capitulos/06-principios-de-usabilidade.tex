@@ -1,6 +1,322 @@
-% Capítulo 06: Princípios de usabilidade
-% Estado: pesquisa. Consulte planejamento/SUMARIO.md.
-% Produzir a partir do modelo em templates/capitulo.tex.
+% Estado: rascunho. A viagem e os horários são fictícios. Não há envio de notificações.
 \chapter{Princípios de usabilidade}
 \label{cap:principios-de-usabilidade}
-\emph{Capítulo planejado. Conteúdo e referências ainda serão desenvolvidos e validados.}
+\begingroup
+\input{figuras/cap06.tex}
+\newcommand{\paginaSeis}[3]{%
+  \clearpage\pdfbookmark[1]{#3}{uso-#1}%
+  \rotulo{#2}\par\vspace{2mm}\tituloPagina{#3}\vspace{3mm}}
+\newcommand{\fonteSeis}[1]{\vfill\nota{#1}}
+\newcommand{\relerSeis}[2]{\hyperlink{uso-#1.1}{\textcolor{Azul}{#2}}}
+\newcommand{\capSeis}[2]{\hyperref[cap:#1]{\textcolor{Azul}{#2}}}
+\newcommand{\criterioSeis}[4]{%
+  \par\addvspace{3.5mm}{\color{Linha}\hrule height .5pt}\vspace{2mm}%
+  {\bfseries\tipo{14}{17}\textcolor{Azul}{#1}\quad #2\par}%
+  #3\par\nota{\textbf{Como conferir.} #4}}
+\abertura{A balsa sai às 16h. Você quer receber um aviso às 15h30. Leia os dois botões. Em qual tela você teria mais confiança de que a partida continuará às 16h?}
+
+\comparacao{fig:06-efeito}
+  {Recortes do mesmo roteiro pessoal. Só muda a palavra que identifica o que será salvo.}
+  {\variante{\viagemVI{1}}{Salvar horário}{Há dois horários na tela. A qual deles a ação se refere?}}
+  {\variante{\viagemVI{2}}{Salvar lembrete}{O botão identifica o que a pessoa pode alterar no Dérive.}}
+
+\intertitulo{Antes de tocar, fazemos uma previsão}
+Um \textbf{modelo mental} é a ideia que formamos sobre como algo funciona. Quem costuma editar passagens pode imaginar que o Dérive também altera a reserva. Neste caso, o aplicativo só guarda um lembrete pessoal.
+
+No \capSeis{psicologia-e-percepcao-visual}{capítulo 5}, você associou o número da plataforma ao trem. Agora precisa associar uma ação à consequência certa. Mesmo um botão fácil de encontrar pode sugerir um resultado equivocado.
+
+\intertitulo{O que conta como sucesso}
+O lembrete anterior é das 15h45. Ao final da tarefa, a pessoa deve conseguir conferir que ele passou para as 15h30, que a balsa continua às 16h e que existe uma forma de voltar atrás. Vamos separar o esforço de decidir, o de tocar e o de corrigir.
+
+\fonteSeis{\fonteEstudo{https://www.nngroup.com/articles/mental-models/}{NN/g · Modelos mentais}\quad / \quad
+\fonteEstudo{https://developer.apple.com/design/human-interface-guidelines/buttons}{Apple HIG · Buttons}\par
+A viagem é fictícia. Os desenhos são autorais. O laboratório não agenda notificações reais.}
+
+\paginaSeis{jakob}{LEI DE JAKOB\quad / \quad FAMILIARIDADE}{A linha abre ou seleciona?}
+\abertura{Imagine que você acabou de abrir a lista de lembretes no iPhone. Qual linha parece levar a outra tela? Qual informa que a opção já está marcada?}
+
+\comparacao{fig:06-jakob}
+  {A posição, o horário e a área da linha se mantêm. O acessório à direita muda a expectativa.}
+  {\variante{\listaVI{1}}{Indicador de navegação}{Pode abrir, por exemplo, um editor de horário personalizado.}}
+  {\variante{\listaVI{2}}{Marca de seleção}{Identifica o intervalo escolhido. A gravação ainda pode depender de outra ação.}}
+
+\intertitulo{O que a pessoa já aprendeu fora daqui}
+A chamada \textbf{lei de Jakob} resume uma observação de Jakob Nielsen. Quem usa seu produto também passa tempo em muitos outros e traz expectativas aprendidas neles. É um princípio de projeto. Ele não fornece uma equação para prever o tempo de uso.
+
+Nas listas do iOS, a seta pode indicar outro nível de informação. Uma marca de verificação pode indicar uma escolha. No Dérive, usaria B para mostrar a seleção e reservaria A para uma linha que realmente abre um editor.
+
+\intertitulo{Como testar a convenção}
+Mostre a linha e pergunte o que vai acontecer ao tocar. Em seguida, deixe a pessoa agir. Anote a previsão e o efeito real. Se esperava abrir outra tela e só viu uma marca mudar, investigue o símbolo e o texto do grupo antes de sugerir uma explicação extra.
+
+\fonteSeis{\fonteEstudo{https://www.nngroup.com/videos/jakobs-law-internet-ux/}{Nielsen · Lei de Jakob}\quad / \quad
+\fonteEstudo{https://developer.apple.com/design/human-interface-guidelines/lists-and-tables}{Apple HIG · Lists and tables}\quad / \quad
+\fonteEstudo{https://developer.apple.com/design/human-interface-guidelines/design-principles}{Familiaridade}\par
+\capSeis{sistemas-de-design-de-referencia}{Capítulo 4 · A diferença entre navegar e selecionar}}
+
+\paginaSeis{fitts}{LEI DE FITTS\quad / \quad APONTAMENTO}{Quanto espaço há para acertar?}
+\abertura{Parta do ponto escuro e desloque um ponteiro horizontalmente até o alvo azul. Em qual desenho há mais margem para parar um pouco antes ou depois do centro?}
+
+\comparacao{fig:06-fitts}
+  {A cruz marca o centro. Distância e largura usam a mesma unidade de desenho. A altura do alvo permanece fixa.}
+  {\variante{\alvoVI{24}}{Alvo estreito}{A largura é 24. A distância até o centro equivale a seis larguras.}}
+  {\variante{\alvoVI{48}}{Alvo largo}{A largura dobra para 48. O centro permanece a 144 unidades do início.}}
+
+\intertitulo{Uma conta para comparar movimentos}
+A lei de Fitts relaciona o tempo de um movimento dirigido à distância \(D\) e à largura disponível \(W\) na direção do movimento. Na formulação de Shannon apresentada por MacKenzie, usamos o índice de dificuldade \(ID\), em bits.
+
+\[
+  ID=\log_2(1+D/W) \qquad T_{\mathrm{mov}}=a+b\,ID
+\]
+
+Em A, \(ID=\log_2(7)\approx 2{,}81\). Em B, \(ID=\log_2(4)=2\). Para o mesmo contexto e \(b>0\), o modelo prevê menor tempo em B. Os coeficientes \(a\) e \(b\) dependem de medições. A diferença de 0,81 bit não indica uma economia de 0,81 segundo.
+
+\intertitulo{Aplique ao controle inteiro}
+No Dérive, inclua o texto na área que aceita o toque. A medida relevante é a região acionável. Para botões no iOS, a Apple recomenda em geral pelo menos \(44\times44\) pontos. Os números da figura são independentes dessa orientação.
+
+\fonteSeis{\fonteEstudo{https://pubmed.ncbi.nlm.nih.gov/13174710/}{Fitts · Trabalho original}\quad / \quad
+\fonteEstudo{https://www.yorku.ca/mack/hci1992.html}{MacKenzie · Equação 10}\quad / \quad
+\fonteEstudo{https://developer.apple.com/design/human-interface-guidelines/buttons}{Apple HIG · Área de toque}}
+
+\paginaSeis{hick}{LEI DE HICK-HYMAN\quad / \quad REAÇÃO DE ESCOLHA}{O que muda com oito sinais?}
+\abertura{Imagine uma série de tentativas. A cada rodada aparece um número e você precisa acionar a tecla correspondente. Todos os números disponíveis têm a mesma chance de aparecer.}
+
+\comparacao{fig:06-hick}
+  {Uma tentativa ilustrativa por condição. Para estudar a reação, registre o início da resposta separadamente do deslocamento até a tecla.}
+  {\variante{\sinaisVI{4}}{Quatro sinais possíveis}{A incerteza é de \(\log_2(4)=2\) bits.}}
+  {\variante{\sinaisVI{8}}{Oito sinais possíveis}{A incerteza é de \(\log_2(8)=3\) bits.}}
+
+\intertitulo{Um bit a mais}
+Na versão da lei de Hick-Hyman para \(n\) alternativas equiprováveis, o modelo de tempo de reação é \(T_{\mathrm{r}}=c+d\log_2(n)\). Ajustamos \(c\) e \(d\) a medições da tarefa. Ao dobrar de quatro para oito alternativas, acrescentamos \(d\) à previsão. O tempo total pode incluir busca e movimento.
+
+\intertitulo{Por que manter uma opção visível?}
+Quem quer um aviso meia hora antes da balsa já tem um objetivo. Pode procurar diretamente “30 min” e ter prática com o menu. Esconder a opção em “Mais” reduz o primeiro conjunto, mas acrescenta outra etapa.
+
+Para decidir, compare o percurso completo até salvar. Registre quantas pessoas encontram o intervalo certo, quantas voltam e quanto tempo levam. O número de itens, sozinho, não resolve essa escolha.
+
+\fonteSeis{\fonteEstudo{https://www.yorku.ca/mack/mackenzie_chapter.html}{MacKenzie · Reação de escolha · Equação 1}\quad / \quad
+\fonteEstudo{https://pubmed.ncbi.nlm.nih.gov/28434379/}{Proctor e Schneider · Revisão}}
+
+\paginaSeis{memoria}{CARGA COGNITIVA\quad / \quad MEMÓRIA DE TRABALHO}{A que horas toca o aviso?}
+\abertura{Você vai encontrar o grupo às 15h30. Procure a opção que coincide com o encontro. Depois imagine que alguém faz uma pergunta no meio da escolha.}
+
+\comparacao{fig:06-memoria}
+  {A partida e os intervalos são iguais. B exibe também o resultado de subtrair o intervalo da hora de saída.}
+  {\variante{\horasVI{1}}{Fazer a conta}{É preciso reter a hora da balsa e descontar o intervalo.}}
+  {\variante{\horasVI{2}}{Reconhecer o resultado}{A coluna à direita permite localizar 15h30 e conferir a conta.}}
+
+\intertitulo{O custo de guardar uma etapa na cabeça}
+A \textbf{memória de trabalho} mantém e manipula informações por um período curto. Neste caso, você precisa conservar a meta, recuperar o horário de saída e fazer uma subtração. Uma interrupção pode obrigar a reconstruir o raciocínio.
+
+Chamamos de \textbf{carga cognitiva} a demanda mental da tarefa. Escolher quanto tempo reservar para o embarque exige julgamento. Exigir que a pessoa refaça a mesma conta a cada opção adiciona trabalho que a interface pode absorver.
+
+\intertitulo{Quando o segundo horário atrapalha}
+Com texto grande, duas colunas podem ficar apertadas. Passe a hora calculada para a linha seguinte, junto do intervalo. Confira se a pessoa consegue retomar a escolha depois de uma pausa sem confundir o aviso com a partida.
+
+\fonteSeis{\fonteEstudo{https://pubmed.ncbi.nlm.nih.gov/1736359/}{Baddeley · Memória de trabalho}\quad / \quad
+\fonteEstudo{https://www.nngroup.com/articles/minimize-cognitive-load/}{NN/g · Carga cognitiva}\quad / \quad
+\fonteEstudo{https://www.nngroup.com/articles/ten-usability-heuristics/}{Heurística 6}}
+
+\paginaSeis{pista}{AÇÃO E PERCEPÇÃO\quad / \quad DESIGN DE INTERAÇÃO}{O que o sino permite fazer?}
+\abertura{Você quer mudar um aviso já salvo. Ao tocar no sino, espera ligar, desligar, abrir o editor ou ver uma lista de notificações? Faça uma previsão para cada versão.}
+
+\comparacao{fig:06-pista}
+  {A área branca inteira abre o editor nos dois casos. Em B, o símbolo se desloca para acomodar o nome da ação.}
+  {\variante{\pistaVI{1}}{Símbolo isolado}{O sino sugere o assunto. Mais de uma ação é plausível.}}
+  {\variante{\pistaVI{2}}{Símbolo com texto}{“Editar lembrete” indica o que vai acontecer antes do toque.}}
+
+\intertitulo{Uma possibilidade e uma pista}
+Uma \textbf{possibilidade de ação} (\emph{affordance}) depende da relação entre as capacidades de alguém e o que o ambiente permite. Uma pessoa pode acionar esta linha por toque. Quem usa teclado precisa que ela receba foco e responda à ativação.
+
+Um \textbf{significante} (\emph{signifier}) é uma pista perceptível sobre onde ou como agir. O texto, a forma e o realce ao pressionar podem orientar a interação. Uma imagem de sino sobre uma captura de tela preserva a pista visual mesmo quando o toque não produz efeito.
+
+\intertitulo{Uma ação, um controle}
+Na web, implemente a linha como um botão com nome acessível. Se o símbolo apenas repete o texto, evite anunciá-lo como uma segunda ação. No iPhone, confira o nome e o resultado com VoiceOver. Teste também o espaço entre o ícone e a legenda.
+
+\fonteSeis{\fonteEstudo{https://jnd.org/signifiers-not-affordances/}{Don Norman · Pistas de ação}\quad / \quad
+\fonteEstudo{https://developer.apple.com/design/human-interface-guidelines/buttons}{Apple HIG · Conteúdo de botões}}
+
+\paginaSeis{erro}{PREVENÇÃO DE ERROS\quad / \quad VALIDAÇÃO}{O aviso já passou}
+\abertura{São 15h20. A balsa sai às 16h. Você escolheu 45 minutos de antecedência. O que deveria acontecer antes de salvar?}
+
+\comparacao{fig:06-erro}
+  {Nos dois casos, o cálculo resulta em 15h15. B combina uma explicação com um caminho de correção.}
+  {\variante{\invalidoVI{1}}{Avanço sem aviso}{A interface oferece salvar uma hora que ficou no passado.}}
+  {\variante{\invalidoVI{2}}{Correção no contexto}{A pessoa pode voltar à lista sem perder a escolha anterior.}}
+
+\intertitulo{O mesmo erro pode ter duas causas}
+Quem queria 30 minutos e tocou em 45 cometeu um \textbf{deslize} (\emph{slip}). Quem escolheu 45 por pensar que o aviso chegaria às 15h45 agiu de acordo com uma interpretação equivocada (\emph{mistake}). O registro do toque é idêntico. Pergunte qual era a intenção.
+
+Para o deslize, teste o espaçamento e a área de cada opção. Para o engano de interpretação, mostre o horário calculado junto ao intervalo. Verifique cada hipótese com a tarefa correspondente.
+
+\intertitulo{Uma regra para o Dérive}
+O aviso deve ficar depois de agora e antes da partida. Mostre o problema assim que houver dados suficientes. Confira novamente ao salvar, pois o tempo pode avançar durante a edição. Mantenha o lembrete anterior até uma nova gravação válida.
+
+\fonteSeis{\fonteEstudo{https://www.nngroup.com/articles/slips/}{NN/g · Deslizes e enganos}\quad / \quad
+\fonteEstudo{https://developer.apple.com/design/human-interface-guidelines/entering-data}{Apple HIG · Entering data}\quad / \quad
+\fonteEstudo{https://www.w3.org/WAI/WCAG22/Understanding/error-suggestion.html}{W3C · Sugestões}}
+
+\paginaSeis{controle}{CONTROLE\quad / \quad REVERSIBILIDADE}{Cancelar ou desfazer?}
+\abertura{Você escolheu 15h30, mas quer voltar ao aviso das 15h45. Observe o valor salvo nos dois momentos. O que cada ação precisa mudar?}
+
+\comparacao{fig:06-controle}
+  {A mostra o rascunho antes da confirmação. B mostra o resultado depois de salvar. O objetivo final é igual.}
+  {\variante{\voltarVI{1}}{Cancelar edição}{Descarta a proposta das 15h30. O valor salvo já era 15h45.}}
+  {\variante{\voltarVI{2}}{Desfazer alteração}{Grava novamente 15h45 no lugar das 15h30 e informa o resultado.}}
+
+\intertitulo{Dê nome ao que a pessoa está revertendo}
+O botão “Cancelar” pode dar a impressão de que se perde o bilhete. Use “Cancelar edição” dentro do editor e “Desfazer alteração” ao lado do resultado. Exiba o horário recuperado para que a pessoa consiga conferir a reversão.
+
+A Apple recomenda tornar perceptível o resultado de desfazer e refazer. No exercício, guardamos apenas a última mudança confirmada. Descartar um rascunho deixa esse histórico intacto. Uma nova gravação passa a ocupar o lugar da anterior no histórico.
+
+\intertitulo{O limite da reversão}
+Imagine que o horário anterior já passou. Nesse caso, explique por que ele ficou indisponível e ofereça outro horário futuro. Um aviso já entregue também não pode ser retirado da memória de quem o leu. Reavalie o risco antes de prometer uma reversão completa.
+
+\fonteSeis{\fonteEstudo{https://developer.apple.com/design/human-interface-guidelines/undo-and-redo}{Apple HIG · Undo and redo}\quad / \quad
+\fonteEstudo{https://developer.apple.com/design/human-interface-guidelines/alerts}{Alerts}\quad / \quad
+\capSeis{filosofia-de-design-da-apple}{Capítulo 2 · Controle}}
+
+\paginaSeis{permissao}{NOTIFICAÇÕES\quad / \quad LIMITES DO SISTEMA}{Salvo significa agendado?}
+\abertura{Você registrou 15h30 no Dérive. É possível afirmar que o iPhone vai emitir um som nessa hora? Compare o que cada mensagem permite concluir.}
+
+\comparacao{fig:06-permissao}
+  {A mesma preferência aparece em dois cenários hipotéticos de um app nativo. O laboratório web só simula a escolha.}
+  {\variante{\permissaoVI{1}}{Sem autorização}{O app guarda a preferência e explica que nenhum aviso foi agendado.}}
+  {\variante{\permissaoVI{2}}{Solicitação aceita}{O sistema recebeu o pedido. A apresentação depende das configurações.}}
+
+\intertitulo{Três momentos diferentes}
+\textbf{1. Preferência.} O Dérive registra que a pessoa quer ser lembrada às 15h30. Guardar esse dado no roteiro é uma operação do aplicativo.
+
+\textbf{2. Agendamento.} No iOS, consulte as configurações de notificação. Ao pedir autorização, explique a utilidade do aviso no contexto da tarefa. Só indique “agendado” depois de obter sucesso ao registrar a solicitação.
+
+\textbf{3. Apresentação.} A pessoa pode alterar as permissões e o modo de apresentação. Um som específico depende de condições que a mensagem de sucesso do aplicativo não confirma.
+
+\intertitulo{Ao substituir o horário}
+Em um app nativo, confira também os pedidos pendentes. Se o das 15h45 continuar ativo após a mudança para 15h30, a pessoa poderá receber dois avisos. Teste a substituição e a reversão no aparelho.
+
+\fonteSeis{\fonteEstudo{https://developer.apple.com/design/human-interface-guidelines/managing-notifications}{Apple HIG · Managing notifications}\quad / \quad
+\fonteEstudo{https://developer.apple.com/documentation/UserNotifications/asking-permission-to-use-notifications}{UserNotifications · Autorização}\par
+\fonteEstudo{https://developer.apple.com/documentation/UserNotifications/scheduling-a-notification-locally-from-your-app}{Apple · Solicitações locais e cancelamento de pedidos pendentes}}
+
+\paginaSeis{falha}{RECUPERAÇÃO\quad / \quad FEEDBACK E ACESSIBILIDADE}{O que sobrevive à falha?}
+\abertura{O horário é válido, mas a gravação falhou. Antes de tentar de novo, diga qual valor está salvo e qual será enviado na próxima tentativa.}
+
+\comparacao{fig:06-falha}
+  {A gravação falha de forma conhecida nas duas situações. O rascunho e a ação de recuperação ficam disponíveis.}
+  {\variante{\falhaVI{1}}{Código isolado}{A pessoa sabe que houve uma falha. O código ajuda pouco a descobrir o estado do aviso.}}
+  {\variante{\falhaVI{2}}{Consequência explícita}{O texto distingue a tentativa das 15h30 do valor salvo das 15h45.}}
+
+\intertitulo{Corrija o problema certo}
+Se a entrada for inválida, identifique o campo e indique como corrigi-lo. Se o valor for válido e a gravação falhar, pedir outro horário transfere ao usuário um problema que ele não causou. Preserve a escolha e permita uma nova tentativa.
+
+O exercício simula uma falha confirmada. Se uma conexão cair sem resposta, a gravação pode ter ocorrido. Antes de repetir, consulte o estado e evite criar dois lembretes. Retome os desfechos do \capSeis{introducao-ao-ui-ux}{capítulo 1}.
+
+\intertitulo{Como perceber a mensagem sem olhar?}
+Na web, exponha a atualização a tecnologias assistivas mesmo se o foco continuar no controle. Teste se a mensagem é anunciada uma vez, se a escolha continua marcada e se a pessoa consegue tentar de novo usando o teclado.
+
+\fonteSeis{\fonteEstudo{https://developer.apple.com/design/human-interface-guidelines/feedback}{Apple HIG · Feedback}\quad / \quad
+\fonteEstudo{https://www.w3.org/WAI/WCAG22/Understanding/error-identification.html}{W3C · Erros de entrada}\quad / \quad
+\fonteEstudo{https://www.w3.org/WAI/WCAG22/Understanding/status-messages.html}{Mensagens de estado}}
+
+\paginaSeis{ensaio}{EXEMPLO RESOLVIDO\quad / \quad DÉRIVE}{Faça a travessia completa}
+\abertura{No laboratório, comece com o aviso das 15h45. Mude para 15h30, simule uma falha e recupere o valor inicial. A partida deve continuar às 16h.}
+
+\comparacao{fig:06-ensaio}
+  {Recortes das etapas de edição e resultado. Os horários inválidos ficam fora deste recorte. A gravação é simulada.}
+  {\variante{\finalVI{1}}{Antes de salvar}{A marca identifica a escolha em edição. O aviso salvo ainda é o das 15h45.}}
+  {\variante{\finalVI{2}}{Depois de salvar}{O resultado oferece desfazer a mudança confirmada.}}
+
+\intertitulo{Um roteiro de verificação}
+\textbf{1.} Abra \textbf{Editar lembrete}. Escolha 45 minutos. O aviso seria às 15h15, cinco minutos antes do relógio do exercício. Use \textbf{Rever horários} e escolha 30 minutos.
+
+\textbf{2.} Ative a falha da próxima gravação e salve. Confira o valor anterior e o rascunho. Use \textbf{Tentar novamente}. Agora o resultado deve exibir 15h30.
+
+\textbf{3.} Edite de novo e escolha 15 minutos. Cancele a edição. O horário salvo ainda é 15h30. Desfaça a alteração anterior e confira se o resultado volta a 15h45.
+
+\intertitulo{Alternativa no papel}
+Use três fichas para o valor salvo, o rascunho e o anterior. Só copie o valor salvo para o histórico quando uma mudança for confirmada. Ao desfazer, restaure o valor anterior e esvazie essa ficha.
+
+\fonteSeis{\fonteEstudo{\urlProjeto/tree/main/laboratorio}{Laboratório da balsa}\quad / \quad
+\relerSeis{falha}{Rever a falha}\quad / \quad
+\relerSeis{controle}{Rever a reversão}}
+
+\paginaSeis{nielsenA}{INSPEÇÃO\quad / \quad HEURÍSTICAS DE NIELSEN · 1 A 5}{Onde procurar problemas?}
+\abertura{Uma heurística orienta a inspeção de uma interface. Percorra a tarefa como revisor. Para cada risco, registre a tela, a possível consequência e uma forma de verificar sua hipótese.}
+
+\criterioSeis{01}{Visibilidade do estado do sistema}
+{Na edição, a seleção pode mudar antes da gravação. Mostre qual horário continua salvo e qual está em edição.}
+{Escolha 30 minutos e pergunte o que aconteceria se a pessoa cancelasse agora.}
+
+\criterioSeis{02}{Correspondência com o mundo real}
+{Um intervalo de antecedência é relativo à partida. Mostre “30 min antes” junto de “15h30” em vez de exigir uma conversão mental.}
+{Peça a hora do aviso e a hora da balsa, nessa ordem.}
+
+\criterioSeis{03}{Controle e liberdade}
+{Ofereça uma saída para quem entrou no editor por engano e uma forma de reverter a última alteração.}
+{Cancele um rascunho e desfaça uma gravação. Confira os dois resultados.}
+
+\criterioSeis{04}{Consistência e padrões}
+{Reserve a marca de seleção para o intervalo escolhido. Se uma linha abre outra tela, use o sinal de navegação apropriado.}
+{Compare a escolha de embarque do capítulo 4 com a seleção do lembrete.}
+
+\criterioSeis{05}{Prevenção de erros}
+{Calcule a hora resultante e intercepte horários passados antes de substituir um lembrete válido.}
+{Tente gravar 15h15 quando o relógio já marca 15h20.}
+
+\fonteSeis{\fonteEstudo{https://www.nngroup.com/articles/ten-usability-heuristics/}{Nielsen Norman Group · Heurísticas 1 a 5}\quad / \quad
+\relerSeis{ensaio}{Repetir a tarefa}\par
+Títulos adaptados para o português. As situações e os testes são propostas do Dérive.}
+
+\paginaSeis{nielsenB}{INSPEÇÃO\quad / \quad HEURÍSTICAS DE NIELSEN · 6 A 10}{O que facilita a retomada?}
+\abertura{Imagine uma interrupção entre a escolha e a gravação. Ao voltar, você precisa descobrir o que falta fazer. Examine também o caminho de quem já conhece a tela.}
+
+\criterioSeis{06}{Reconhecimento em vez de memorização}
+{Mantenha a hora da balsa visível durante a edição. Mostre o horário correspondente ao intervalo escolhido.}
+{Interrompa a tarefa e peça que a pessoa retome sem consultar outra tela.}
+
+\criterioSeis{07}{Flexibilidade e eficiência}
+{Para quem edita com frequência, teste um atalho a partir do evento. Preserve o caminho visível para quem acabou de chegar.}
+{Compare as etapas e os erros até salvar pelos dois caminhos.}
+
+\criterioSeis{08}{Estética e simplicidade}
+{A paisagem identifica a viagem. Durante a correção de um erro, o aviso e a escolha precisam caber perto da ação principal.}
+{Amplie o texto e confira se a ilustração afasta a mensagem do campo.}
+
+\criterioSeis{09}{Identificação, diagnóstico e recuperação de erros}
+{Explique qual operação falhou, o que permanece salvo e como prosseguir. Evite atribuir a falha à conexão sem evidência.}
+{Simule a falha e confira se é possível recuperar a escolha sem redigitá-la.}
+
+\criterioSeis{10}{Ajuda e documentação}
+{Se a pessoa pergunta por que não ouviu o aviso, ofereça instruções curtas para conferir o horário e as permissões.}
+{Peça que localize a configuração relevante. Essa etapa exige um app nativo.}
+
+\fonteSeis{\fonteEstudo{https://www.nngroup.com/articles/ten-usability-heuristics/}{Nielsen Norman Group · Heurísticas 6 a 10}\quad / \quad
+\relerSeis{permissao}{Rever as permissões}\par
+Uma inspeção produz hipóteses. A frequência e o impacto real dependem de observação.}
+
+\paginaSeis{revisao}{REVISÃO\quad / \quad PRINCÍPIOS DE USABILIDADE}{Qual problema você testaria?}
+\abertura{Uma passageira diz que demorou para ajustar o aviso. Essa frase admite várias explicações. Escolha uma delas, descreva o que observar e proponha uma mudança por vez.}
+
+\intertitulo{01\quad Decidir ou alcançar?}
+A pessoa já sabe qual tecla acionar, mas erra o toque. O que muda no índice de Fitts se a distância e a largura dobrarem juntas? Em outra tarefa, como muda a incerteza ao passar de duas para oito respostas equiprováveis?
+
+\nota{\relerSeis{fitts}{Apontamento}\quad / \quad \relerSeis{hick}{Reação de escolha}}
+
+\intertitulo{02\quad Prever ou lembrar?}
+A pessoa abre o editor e pensa que alterou a reserva. Outra precisa sair do editor para lembrar a hora da partida. Em qual caso você começaria pelo nome do botão? Em qual manteria mais contexto na tela?
+
+\nota{\relerSeis{jakob}{Familiaridade}\quad / \quad \relerSeis{pista}{Pistas de ação}\quad / \quad \relerSeis{memoria}{Memória de trabalho}}
+
+\intertitulo{03\quad Corrigir ou recuperar?}
+Compare três relatos. “O horário já passou.” “Não consegui salvar.” “Salvei, mas não ouvi nada.” Para cada um, escreva o que o sistema sabe e qual próximo passo pode oferecer.
+
+\nota{\relerSeis{erro}{Validação}\quad / \quad \relerSeis{falha}{Falha}\quad / \quad \relerSeis{permissao}{Notificações}}
+
+\intertitulo{04\quad Aplique a outro evento}
+Uma visita muda das 14h para as 16h. O aviso deve continuar meia hora antes ou ficar no horário absoluto anterior? Desenhe as duas regras, deixe explícita a escolhida e use duas heurísticas para avaliar a tela.
+
+\nota{\relerSeis{nielsenA}{Heurísticas 1 a 5}\quad / \quad \relerSeis{nielsenB}{Heurísticas 6 a 10}\quad / \quad \relerSeis{controle}{Cancelar e desfazer}}
+
+\fonteSeis{\fonteEstudo{\urlProjeto/tree/main/volume-3}{Volume III · Atividades e gabaritos}\quad / \quad
+\fonteEstudo{\urlProjeto/tree/main/laboratorio}{Laboratório do lembrete}}
+\voltarAoPlano
+\endgroup
