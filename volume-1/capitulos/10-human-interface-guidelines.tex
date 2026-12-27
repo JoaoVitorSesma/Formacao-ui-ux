@@ -1,6 +1,315 @@
-% Capítulo 10: Human Interface Guidelines
-% Estado: planejado. Consulte planejamento/SUMARIO.md.
-% Produzir a partir do modelo em templates/capitulo.tex.
+% Estado: em revisão. Visita fictícia e esquemas autorais.
 \chapter{Human Interface Guidelines}
 \label{cap:human-interface-guidelines}
-\emph{Capítulo planejado. Conteúdo e referências ainda serão desenvolvidos e validados.}
+\begingroup
+\input{figuras/cap10.tex}
+\newcommand{\paginaDez}[3]{%
+  \clearpage\pdfbookmark[1]{#3}{hig-#1}%
+  \rotulo{#2}\par\vspace{2mm}\tituloPagina{#3}\vspace{3mm}}
+\newcommand{\relerDez}[2]{\hyperlink{hig-#1.1}{\textcolor{Azul}{#2}}}
+\newcommand{\capDez}[2]{\hyperref[cap:#1]{\textcolor{Azul}{#2}}}
+\abertura{Você marcou uma visita à cúpula do observatório para as 19h. Nos dois casos abaixo, arrasta o editor para baixo. Em qual deles há algo a perder?}
+
+\comparacao{fig:10-evento}
+  {Evento fictício no Dérive. O roteiro guarda 19h00. Apenas o horário em edição muda.}
+  {\variante{\eventoDez{1}}{Acabou de abrir}{O editor mostra o mesmo horário que está no roteiro.}}
+  {\variante{\eventoDez{2}}{Mudou o início}{A meia hora de diferença existe apenas no editor. A pessoa ainda pode desistir.}}
+
+\intertitulo{Uma pergunta para levar à Apple}
+As \textit{Human Interface Guidelines} (HIG) reúnem orientações de design para as plataformas da Apple. Ao consultar a página \textit{Sheets}, procure o que fazer quando alguém tenta fechar uma folha com alterações ainda por salvar.
+
+Em A, o Dérive pode voltar ao roteiro. Em B, sair imediatamente apagaria o novo horário. A mesma aparência e o mesmo gesto pedem respostas diferentes.
+
+\intertitulo{Como usar este capítulo}
+Localize a orientação, verifique quando ela vale e registre uma decisão que alguém possa testar. Editar o roteiro não altera a reserva do observatório.
+
+\vfill\nota{\fonteEstudo{https://developer.apple.com/design/human-interface-guidelines/}{Apple · Human Interface Guidelines}\quad / \quad
+\fonteEstudo{https://developer.apple.com/design/human-interface-guidelines/sheets}{Sheets}\quad / \quad
+\fonteEstudo{\urlProjeto/tree/main/laboratorio}{Laboratório do evento}}
+
+\paginaDez{consulta}{CONSULTA\quad / \quad MAPA DAS HIG}{Por onde começar a busca?}
+\abertura{Alguém pede um botão vermelho para avisar que há edições pendentes. Antes de definir a cor, escolha a pergunta que ajuda a decidir se um aviso é necessário.}
+
+\comparacao{fig:10-consulta}
+  {Duas entradas para o mesmo problema. Os nomes em inglês ajudam a localizar as páginas na documentação da Apple.}
+  {\variante{\consultaDez{1}}{Pela aparência}{A cor ajuda a comunicar uma diferença. Falta definir qual situação exige atenção.}}
+  {\variante{\consultaDez{2}}{Pela consequência}{A pergunta identifica o risco. Depois dela, procure o componente de apresentação.}}
+
+\intertitulo{Siga um caminho curto}
+Abra as HIG, procure \textit{Patterns} e localize \textit{Modality}. Leia o que acontece se a saída puder apagar conteúdo. Depois procure \textit{Sheets} pelo nome e vá às considerações de iOS e iPadOS. Localize os termos \textit{unsaved changes} e \textit{swiping}. Leia também a condição que os acompanha.
+
+\intertitulo{Use o índice como ferramenta}
+\textbf{Foundations} trata de fundamentos como cor e layout. \textbf{Patterns} reúne maneiras de apoiar tarefas. \textbf{Components} descreve elementos do sistema. Em \textbf{Inputs}, investigue a forma de interação. Em \textbf{Technologies}, procure orientações para integrações específicas.
+
+Os princípios de design ajudam a pesar prioridades. Neste caso, preservar uma edição importa, mas interromper toda saída também tem um custo. Qual condição separa os dois casos da abertura?
+
+\vfill\nota{\fonteEstudo{https://developer.apple.com/design/human-interface-guidelines/}{Apple · HIG}\quad / \quad
+\fonteEstudo{https://developer.apple.com/design/human-interface-guidelines/patterns}{Patterns}\quad / \quad
+\fonteEstudo{https://developer.apple.com/design/human-interface-guidelines/modality}{Modality}\quad / \quad
+\fonteEstudo{https://developer.apple.com/design/human-interface-guidelines/sheets}{Sheets}\par
+\fonteEstudo{https://developer.apple.com/design/human-interface-guidelines/design-principles}{Design principles}\quad / \quad
+\fonteEstudo{https://developer.apple.com/design/human-interface-guidelines/inputs}{Inputs}\quad / \quad
+\fonteEstudo{https://developer.apple.com/design/human-interface-guidelines/technologies}{Technologies}}
+
+\paginaDez{fontes}{FONTES\quad / \quad ESCOPO}{Que fonte responde à dúvida?}
+\abertura{A equipe bloqueou o gesto de fechar. Um botão ainda consegue encerrar o editor. Para descobrir o que aconteceu, separe a intenção do projeto do funcionamento do programa.}
+
+\comparacao{fig:10-fontes}
+  {Duas leituras da pergunta. Uma trata da experiência esperada e a outra descreve o que uma ferramenta consegue fazer.}
+  {\variante{\fontesDez{1}}{Decisão de design}{Que escolha precisa estar disponível para preservar a edição?}}
+  {\variante{\fontesDez{2}}{Comportamento técnico}{O bloqueio interativo também impede um comando de fechamento?}}
+
+\intertitulo{Três tipos de consulta}
+\textbf{Projeto.} Em \textit{Modality}, procure o risco de perder conteúdo ao sair. Em \textit{Sheets}, veja como a Apple orienta a tratar uma tentativa de fechar a folha por gesto.
+
+\textbf{Implementação.} Uma API é a interface que o código usa para pedir algo ao sistema. Na documentação de SwiftUI, verifique o que o modificador de fechamento interativo controla e qual caminho fica de fora.
+
+\textbf{Distribuição.} Para investigar um requisito da loja, abra as \textit{App Review Guidelines} e localize a regra aplicável. Uma semelhança visual com um app da Apple não garante aprovação.
+
+\intertitulo{Como registrar a resposta}
+Separe “é possível fechar por código” de “decidimos em quais condições fechar”. A primeira frase pede uma referência técnica. A segunda pede uma justificativa e um teste.
+
+\vfill\nota{\fonteEstudo{https://developer.apple.com/design/human-interface-guidelines/modality}{HIG · Modality}\quad / \quad
+\fonteEstudo{https://developer.apple.com/documentation/swiftui/view/interactivedismissdisabled(\_:)}{SwiftUI · Fechamento interativo}\quad / \quad
+\fonteEstudo{https://developer.apple.com/app-store/review/guidelines/}{App Review Guidelines}}
+
+\paginaDez{leitura}{LEITURA CRÍTICA\quad / \quad INTERPRETAÇÃO}{É uma regra ou uma escolha?}
+\abertura{Um colega escreveu “A Apple exige uma confirmação sempre que o editor fecha”. Abra a página Sheets e procure a condição que sumiu dessa frase.}
+
+\intertitulo{01\quad Recupere o alcance da orientação}
+Anote a plataforma indicada no subtítulo, a ação descrita e o risco que motivou o conselho. Neste caso, a pessoa começa a arrastar uma folha para fechá-la e ainda tem alterações por salvar. Se não houve edição, falta uma das condições do trecho.
+
+Ao ler em inglês, observe palavras como \textit{if} (se), \textit{consider} (considere) e \textit{avoid} (evite). Leia o parágrafo inteiro, inclusive as exceções. Um verbo isolado não informa a plataforma nem o que a ferramenta permite.
+
+\intertitulo{02\quad Dê um nome ao tipo de afirmação}
+\textbf{Recomendação.} Confirmar a intenção quando o gesto pode apagar a edição protege o trabalho da pessoa. Registre a condição junto com o conselho.
+
+\textbf{Convenção.} Quem usa uma folha de uma etapa no iPhone pode procurar Cancelar no início da barra. Confira o contexto antes de repetir a posição no Mac.
+
+\textbf{Limite técnico.} O modificador de SwiftUI que bloqueia a saída interativa deixa o fechamento por código disponível. Isso precisa ser conferido na documentação da API.
+
+\textbf{Decisão local.} O Dérive compara o horário atual com o salvo. A equipe precisa testar o caso em que alguém muda o horário e depois desfaz a mudança.
+
+\intertitulo{03\quad Refute a frase inicial}
+Abra a visita e feche sem fazer nada. Que conteúdo desapareceria? Guarde esse contraexemplo na ficha. Ao atualizar o app, confira a seção da plataforma e o histórico de mudanças (\textit{Change log}), quando disponível.
+
+\vfill\nota{\fonteEstudo{https://developer.apple.com/design/human-interface-guidelines/sheets}{Apple HIG · Sheets}\quad / \quad
+\fonteEstudo{https://developer.apple.com/design/human-interface-guidelines/modality}{Modality}\quad / \quad
+\fonteEstudo{https://developer.apple.com/documentation/swiftui/view/interactivedismissdisabled(\_:)}{SwiftUI · Limite do bloqueio}}
+
+\paginaDez{modal}{PADRÃO\quad / \quad MODALIDADE}{Vale interromper o roteiro?}
+\abertura{Você só precisa corrigir o início da visita. Agora imagine que precisa conferir o horário do ônibus no roteiro enquanto edita. O que deve permanecer ao alcance?}
+
+\comparacao{fig:10-modal}
+  {Duas propostas do Dérive para a mesma edição. O fundo escurecido em A ilustra a indisponibilidade da tela de origem.}
+  {\variante{\modalDez{1}}{Edição modal}{A pessoa termina ou cancela a tarefa antes de interagir novamente com o roteiro.}}
+  {\variante{\modalDez{2}}{Edição no contexto}{O roteiro continua acessível. É preciso definir o que ocorre ao trocar de evento.}}
+
+\intertitulo{O que uma folha resolve}
+Uma \textit{sheet} é uma apresentação sobre a tela de origem. Uma apresentação \textbf{modal} concentra a interação em uma tarefa e impede a interação com a área de origem até que a tarefa seja encerrada. A Apple também descreve folhas que permitem interagir com o conteúdo de fundo.
+
+\intertitulo{Uma escolha para a visita}
+Para corrigir um horário já conhecido, o Dérive usa uma folha modal de uma etapa. O contexto relevante cabe nela. Para conciliar ônibus e visita, experimente manter as duas informações acessíveis.
+
+Faça a pergunta antes de escolher a apresentação. Se a pessoa precisa voltar ao roteiro várias vezes só para consultar um dado, considere trazer esse dado para o editor ou permitir a consulta durante a edição.
+
+\vfill\nota{\fonteEstudo{https://developer.apple.com/design/human-interface-guidelines/modality}{Apple HIG · Modality}\quad / \quad
+\fonteEstudo{https://developer.apple.com/design/human-interface-guidelines/sheets}{Sheets}\quad / \quad
+\fonteEstudo{https://developer.apple.com/design/human-interface-guidelines/layout}{Layout}}
+
+\paginaDez{escolha}{COMPONENTES\quad / \quad AÇÃO E CONSEQUÊNCIA}{O que vai ser descartado?}
+\abertura{A pessoa trocou o horário para 19h30 e tentou sair. Leia só os botões. Qual conjunto deixa mais claro que é possível voltar ao editor sem apagar o evento?}
+
+\comparacao{fig:10-escolha}
+  {O título, a ordem e as cores são iguais. Os rótulos variam. A apresentação é esquemática.}
+  {\variante{\escolhaDez{1}}{Resposta à pergunta}{“Sim” e “Não” dependem da lembrança exata do enunciado.}}
+  {\variante{\escolhaDez{2}}{Resultado de cada ação}{Uma escolha abandona as mudanças. A outra conserva o horário em edição.}}
+
+\intertitulo{Folha, folha de ações ou alerta?}
+A \textbf{folha} contém a edição. A \textbf{folha de ações} (\textit{action sheet}) reúne alternativas relacionadas a uma ação iniciada pela pessoa. No caso do gesto com alterações pendentes, \textit{Sheets} indica confirmar a intenção com uma folha de ações.
+
+Um \textbf{alerta} destaca um problema que merece atenção. Se uma falha puder ser explicada junto ao campo, considere uma mensagem no próprio editor.
+
+\intertitulo{Nomeie aquilo que se perde}
+Descartar a edição devolve o roteiro às 19h00. Excluir a visita removeria o evento inteiro. O Dérive prefere “Descartar alterações” para evitar essa confusão. “Continuar editando” descreve a saída segura do exemplo. A apresentação nativa pode oferecer essa saída de outra forma.
+
+\vfill\nota{\fonteEstudo{https://developer.apple.com/design/human-interface-guidelines/sheets}{Apple HIG · Sheets}\quad / \quad
+\fonteEstudo{https://developer.apple.com/design/human-interface-guidelines/action-sheets}{Action sheets}\quad / \quad
+\fonteEstudo{https://developer.apple.com/design/human-interface-guidelines/alerts}{Alerts}\quad / \quad
+\fonteEstudo{https://developer.apple.com/design/human-interface-guidelines/buttons}{Buttons}}
+
+\paginaDez{plataforma}{PLATAFORMAS\quad / \quad CONVENÇÕES}{Cancelar fica sempre à esquerda?}
+\abertura{Compare os comandos de uma folha com uma única etapa. Imagine que você precisa orientar alguém por telefone. O que é mais seguro dizer, a função ou a posição?}
+
+\comparacao{fig:10-plataforma}
+  {Esquemas em português, com leitura da esquerda para a direita. O exemplo destaca a posição relativa dos comandos.}
+  {\variante{\plataformaDez{1}}{iOS e iPadOS}{Cancelar ocupa o início da barra superior da folha de uma etapa.}}
+  {\variante{\plataformaDez{2}}{macOS}{No grupo ao final, a ação de cancelar vem antes da ação de confirmação.}}
+
+\intertitulo{Identifique a condição antes de generalizar}
+Nas HIG, procure as considerações de plataforma em \textit{Sheets}. Em iOS e iPadOS, a indicação de início da barra (\textit{leading}) depende do sentido de leitura. A posição também pode variar em uma tarefa com várias etapas.
+
+Para o Mac, consulte o papel \texttt{cancellationAction} na documentação de SwiftUI. A ação fica no lado final do grupo, antes da confirmação. A folha está ligada à janela de origem. A pessoa ainda pode precisar trazer outra janela à frente.
+
+\intertitulo{O que preservar}
+Mantenha a diferença entre salvar e desistir. Peça “Cancele a edição” em vez de “Toque no canto esquerdo”. Teste outra largura de janela no iPad. Uma convenção sobre o papel de um comando pode sobreviver à mudança de posição.
+
+\vfill\nota{\fonteEstudo{https://developer.apple.com/design/human-interface-guidelines/sheets}{Apple HIG · Sheets}\quad / \quad
+\fonteEstudo{https://developer.apple.com/documentation/swiftui/toolbaritemplacement/cancellationaction}{SwiftUI · cancellationAction}\quad / \quad
+\fonteEstudo{https://developer.apple.com/design/human-interface-guidelines/layout}{HIG · Layout}}
+
+\paginaDez{origem}{VERSÃO\quad / \quad UIKIT NO IOS 26}{Para onde foi o botão Cancelar?}
+\abertura{Você acionou Cancelar e quer voltar à edição. Procure a saída em duas confirmações possíveis no iPhone.}
+
+\comparacao{fig:10-origem}
+  {Esquemas didáticos da sessão 284 da WWDC25. O contexto é uma folha de ações em UIKit no iOS 26.}
+  {\variante{\origemDez{1}}{Com origem indicada}{A escolha aparece junto ao controle de origem. Tocar fora cancela a confirmação.}}
+  {\variante{\origemDez{2}}{Sem origem indicada}{No caso descrito na sessão, a folha aparece centralizada e inclui Cancelar.}}
+
+\intertitulo{Veja o trecho no contexto}
+No vídeo, a partir de 13min31s, veja como uma folha de ações pode aparecer no iPhone junto ao controle de origem, como no iPad. A Apple apresenta essa mudança para o iOS 26. Em UIKit, use \texttt{sourceItem} ou \texttt{sourceView} no controlador de apresentação do popover para indicar a origem.
+
+\intertitulo{O que uma captura deixa de fora}
+Na apresentação ancorada do exemplo, tocar fora abandona a escolha. O Dérive deve conservar 19h30 no editor e 19h00 no roteiro. Uma captura sem o botão Cancelar, sozinha, não informa se essa saída funciona.
+
+Anote sistema, versão, tecnologia e origem. Confira separadamente o caso em que o pedido de saída começa por um gesto.
+
+\vfill\nota{\fonteEstudo{https://developer.apple.com/videos/play/wwdc2025/284/?time=811}{Apple · WWDC25 · Presentations aos 13min31s}\quad / \quad
+\fonteEstudo{https://developer.apple.com/design/human-interface-guidelines/action-sheets}{Action sheets}\par
+\fonteEstudo{https://developer.apple.com/design/human-interface-guidelines/popovers}{HIG · Popovers}\quad / \quad
+\capDez{composicao-e-hierarquia-visual}{Capítulo 9 · Prioridade das ações}}
+
+\paginaDez{limite}{RESTRIÇÃO TÉCNICA\quad / \quad SWIFTUI}{Bloquear o gesto basta?}
+\abertura{O editor contém 19h30. O código bloqueia o fechamento interativo. Agora compare uma tentativa por gesto com um botão programado para fechar imediatamente.}
+
+\comparacao{fig:10-limite}
+  {Exemplo hipotético de implementação. Em B, o código ignora o rascunho e chama o comando de fechamento diretamente.}
+  {\variante{\limiteDez{1}}{Tentativa por gesto}{O modificador impede o fechamento. A equipe ainda precisa oferecer uma saída.}}
+  {\variante{\limiteDez{2}}{Fechamento por código}{O comando continua disponível. Nessa implementação, o rascunho se perde.}}
+
+\intertitulo{Leia o limite na documentação}
+Em SwiftUI, \texttt{interactiveDismissDisabled} pode impedir a dispensa interativa de uma folha. A documentação explica que o modificador não interfere no fechamento programático, seja por uma mudança no vínculo de apresentação ou pelo comando \texttt{dismiss}.
+
+O bloqueio também não cria uma confirmação por conta própria. Se você quer oferecer opções ao detectar a tentativa, precisa definir como a implementação vai recebê-la e responder.
+
+\intertitulo{Em outro conjunto de ferramentas}
+Em UIKit, a Apple demonstra como impedir a saída por gesto e informar o responsável pela apresentação quando uma tentativa é bloqueada. Esse exemplo ajuda a conversar com quem programa. Ele não demonstra que a mesma resposta surge automaticamente em SwiftUI.
+
+\nota{Confira cada caminho que encerra a apresentação. Um botão pode executar código mesmo quando o gesto está bloqueado.}
+
+\vfill\nota{\fonteEstudo{https://developer.apple.com/documentation/swiftui/view/interactivedismissdisabled(\_:)}{SwiftUI · interactiveDismissDisabled}\quad / \quad
+\fonteEstudo{https://developer.apple.com/documentation/uikit/disabling-the-pull-down-gesture-for-a-sheet}{UIKit · Gesto de fechar}}
+
+\paginaDez{volta}{DECISÃO DO DÉRIVE\quad / \quad CONTRAEXEMPLO}{Ainda há algo para salvar?}
+\abertura{Uma pessoa escolheu 19h30 e voltou às 19h00. Se a equipe registrar só o primeiro toque, que aviso aparecerá sem necessidade?}
+
+\comparacao{fig:10-volta}
+  {O valor salvo e o primeiro ajuste são iguais. A diferença relevante é o valor presente no momento de sair.}
+  {\variante{\voltaDez{1}}{Alteração pendente}{O editor contém uma escolha que ainda não está no roteiro.}}
+  {\variante{\voltaDez{2}}{Alteração revertida}{A pessoa voltou às 19h00. Fechar o editor preserva o mesmo resultado.}}
+
+\intertitulo{Teste a condição mais simples}
+Somente o início é editável. Ao sair, compare o valor no editor com o horário salvo. Se forem iguais, feche. Se forem diferentes, ofereça a escolha de continuar ou descartar.
+
+\textbf{Continuar} preserva o editor. \textbf{Descartar} fecha sem substituir o que estava salvo. \textbf{Salvar} é outro caminho, iniciado no próprio editor. A mudança só passa ao roteiro quando a gravação tem sucesso.
+
+\intertitulo{Quando a regra precisa crescer}
+Se o editor permitir mudar a data, voltar às 19h00 pode deixar outra diferença pendente. Compare todos os campos que serão gravados. Trate 19h e 19h00 como o mesmo horário.
+
+\vfill\nota{\fonteEstudo{https://developer.apple.com/design/human-interface-guidelines/modality}{Apple HIG · Modality}\quad / \quad
+\fonteEstudo{\urlProjeto/tree/main/laboratorio}{Laboratório · Alterar e reverter}\par
+\capDez{principios-de-usabilidade}{Capítulo 6 · Recuperação e estado salvo}}
+
+\paginaDez{falha}{REVISÃO DE ESTADOS\quad / \quad FALHA CONHECIDA}{Se a gravação falhar, o que fica?}
+\abertura{O editor recebe uma resposta inequívoca de que a alteração falhou. Sem voltar ao roteiro, identifique o que aconteceu e como repetir a tentativa.}
+
+\comparacao{fig:10-falha}
+  {Nos dois casos o roteiro continua às 19h00 e a edição às 19h30. Compare o texto e a ação de recuperação em conjunto.}
+  {\variante{\falhaDez{1}}{Resposta genérica}{A palavra “Erro” não identifica qual ação falhou. “OK” deixa a próxima etapa em aberto.}}
+  {\variante{\falhaDez{2}}{Resposta específica}{A mensagem identifica a falha. O comando permite repetir a gravação.}}
+
+\intertitulo{Separe a orientação da solução}
+A página \textit{Feedback} recomenda ajudar a pessoa a entender o resultado e a próxima ação. O Dérive mantém o editor aberto, informa que o horário não foi salvo e oferece outra tentativa. O botão repete a operação com o valor que estiver no campo.
+
+Se a pessoa tentar fechar antes de salvar, a alteração continua pendente. Se a nova tentativa funcionar, o roteiro passa a mostrar o horário escolhido. Reabra o editor para conferir.
+
+\intertitulo{Um limite importante}
+O ensaio simula uma falha confirmada. Se apenas faltou a resposta do servidor, o resultado pode estar em aberto. Nesse cenário, confira o estado da operação antes de afirmar que falhou ou repetir o envio.
+
+\vfill\nota{\fonteEstudo{https://developer.apple.com/design/human-interface-guidelines/feedback}{Apple HIG · Feedback}\quad / \quad
+\fonteEstudo{https://developer.apple.com/design/human-interface-guidelines/buttons}{Buttons}\quad / \quad
+\fonteEstudo{\urlProjeto/tree/main/laboratorio}{Laboratório · Falha}\par
+\capDez{introducao-ao-ui-ux}{Capítulo 1 · Resultado incerto}}
+
+\paginaDez{ficha}{RASTREABILIDADE\quad / \quad EXEMPLO RESOLVIDO}{Outra pessoa repetiria a revisão?}
+\abertura{Você recebeu duas anotações sobre o mesmo editor. Qual delas permite localizar a orientação usada e construir um teste que possa revelar um erro?}
+
+\comparacao{fig:10-ficha}
+  {A segunda nota dá um ponto de partida. A ficha abaixo acrescenta o contexto e o resultado a verificar.}
+  {\variante{\fichaDez{1}}{Parecer genérico}{Quem revisa ainda precisa adivinhar a fonte, a plataforma e o risco.}}
+  {\variante{\fichaDez{2}}{Decisão localizada}{A condição, a ação e a página de origem permitem refazer o caminho.}}
+
+\intertitulo{Ficha da decisão · Visita à cúpula}
+\textbf{Contexto.} Folha modal de uma etapa no iPhone, com salvamento explícito. Referência para a revisão em iOS 26. Consulta em 27 de dezembro de 2026.
+
+\textbf{Fonte e orientação.} HIG, \textit{Sheets}, trecho de iOS e iPadOS sobre o gesto de fechar com alterações pendentes. A Apple orienta confirmar a intenção antes de perder a edição.
+
+\textbf{Decisão local.} Ao tentar sair com uma diferença pendente, oferecer descarte ou continuidade. A equipe aplica o mesmo cuidado ao botão Cancelar.
+
+\textbf{Verificação.} Mudar 19h00 para 19h30, tentar sair e continuar editando. Espera-se ver 19h30 no editor e 19h00 no roteiro. Se a edição tiver voltado ao valor inicial, a confirmação é dispensável.
+
+\textbf{Estado.} Proposta a verificar no dispositivo. Ao rever a ficha, registre sistema, versão do app, resultado observado e divergências.
+
+\vfill\nota{\fonteEstudo{https://developer.apple.com/design/human-interface-guidelines/sheets}{Apple HIG · Sheets}\quad / \quad
+\fonteEstudo{https://developer.apple.com/design/human-interface-guidelines/modality}{Modality}\quad / \quad
+\fonteEstudo{\urlProjeto/tree/main/laboratorio}{Laboratório · Ficha de revisão}}
+
+\paginaDez{ensaio}{LABORATÓRIO\quad / \quad VERIFICAÇÃO}{A saída protege a edição?}
+\abertura{Use o laboratório ou duas folhas de papel. Escreva o horário salvo em uma e o horário editado na outra. Faça sua previsão antes de cada tentativa.}
+
+\intertitulo{01\quad Experimente duas saídas}
+Abra \textbf{Editar evento}, escolha 19h30 e acione \textbf{Simular gesto de fechar}. Escolha \textbf{Continuar editando}. Confira as duas horas. Tente sair pelo botão \textbf{Cancelar} e escolha \textbf{Descartar alterações}. Reabra o evento. O valor deve ser 19h00.
+
+\intertitulo{02\quad Procure o aviso desnecessário}
+Escolha 19h30 e volte a 19h00. Tente sair. Se aparecer uma confirmação, anote o que o editor estaria prestes a perder. Repita sem tocar no campo. Os dois percursos devem terminar no roteiro sem pedir confirmação.
+
+\intertitulo{03\quad Force uma falha}
+Marque a falha da próxima gravação, abra o editor e escolha 19h30. Salve. Confira a mensagem, o valor no editor e o que permanece no roteiro. Tente novamente. Reabra a visita e confirme o novo horário.
+
+\intertitulo{04\quad Registre o que o teste demonstra}
+Confira a ficha do laboratório. Ela separa o pedido de saída do resultado. Use \textbf{Restaurar valores} para recomeçar. No papel, risque o horário do roteiro somente após uma gravação bem-sucedida.
+
+O botão de simulação representa a intenção de fechar. Ele não reproduz o gesto nativo. Verifique separadamente no aparelho o movimento, a apresentação das escolhas e a leitura com VoiceOver.
+
+\vfill\nota{\fonteEstudo{\urlProjeto/tree/main/laboratorio}{Laboratório · Editar evento}\quad / \quad
+\fonteEstudo{https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/}{W3C · Diálogo modal}\quad / \quad
+\fonteEstudo{https://html.spec.whatwg.org/multipage/interactive-elements.html}{HTML · Dialog}\par
+\capDez{pesquisa-e-experiencia-do-usuario}{Capítulo 8 · Separar observação de interpretação}}
+
+\paginaDez{revisao}{REVISÃO\quad / \quad MÉTODO DE PROJETO}{E se o editor salvasse sozinho?}
+\abertura{Imagine que o Dérive agora grava cada alteração de horário imediatamente. O botão ainda se chama Cancelar. O que a pessoa espera recuperar ao tocar nele?}
+
+\intertitulo{01\quad Refaça a consulta}
+Se a gravação já ocorreu, que orientação ainda vale? Onde você consultaria o funcionamento da folha e os requisitos de distribuição?
+
+\nota{\relerDez{consulta}{Mapa das HIG}\quad / \quad \relerDez{fontes}{Fontes}\quad / \quad \relerDez{leitura}{Interpretação}\quad / \quad \relerDez{modal}{Modalidade}}
+
+\intertitulo{02\quad Escolha as palavras e a plataforma}
+Se o toque apenas encerrar o editor, compare “Fechar” com “Cancelar”. Se o objetivo for voltar ao horário anterior, qual ação precisaria existir? Leve a decisão para o Mac e indique qual parte deve permanecer igual.
+
+\nota{\relerDez{escolha}{Escolhas}\quad / \quad \relerDez{plataforma}{Convenções}\quad / \quad \relerDez{origem}{Versão e origem}}
+
+\intertitulo{03\quad Desafie a implementação}
+Explique por que bloquear o gesto não resolve todos os caminhos de saída. Repita o teste com uma alteração revertida e com uma falha de gravação. Em qual caso a pessoa ainda pode perder trabalho?
+
+\nota{\relerDez{limite}{Limite da API}\quad / \quad \relerDez{volta}{Contraexemplo}\quad / \quad \relerDez{falha}{Recuperação}}
+
+\intertitulo{04\quad Atualize a ficha}
+Separe a orientação da Apple da escolha da equipe. Anote uma condição que invalidaria sua proposta. Compare o resultado esperado ao que verificou de fato e identifique o que falta testar em cada plataforma.
+
+\nota{\relerDez{ficha}{Ficha de decisão}\quad / \quad \relerDez{ensaio}{Roteiro de verificação}}
+
+\vfill\nota{\fonteEstudo{\urlProjeto/tree/main/volume-3}{Volume III · Atividades e gabaritos}\quad / \quad
+\fonteEstudo{\urlProjeto/tree/main/laboratorio}{Laboratório do evento}}
+\voltarAoPlano
+\endgroup

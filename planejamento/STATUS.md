@@ -1,10 +1,10 @@
 # Estado da formação
 
-O [PR #13](https://github.com/JoaoVitorSesma/Formacao-ui-ux/pull/13) integrou o capítulo 8. A [publicação automática](https://github.com/JoaoVitorSesma/Formacao-ui-ux/actions/runs/52127162184) atualizou a edição anterior de 106 páginas. O capítulo **9 · Composição e hierarquia visual** encerra o módulo 2, Ciência e comportamento humano.
+O [PR #14](https://github.com/JoaoVitorSesma/Formacao-ui-ux/pull/14) integrou o capítulo 9. A [publicação automática](https://github.com/JoaoVitorSesma/Formacao-ui-ux/actions/runs/52138995298) atualizou a edição anterior de 119 páginas. O capítulo **10 · Human Interface Guidelines** abre o módulo 3, Metodologia de projeto.
 
 ## Para estudar
 
-[Abra o Volume I](../publicacao/Formacao_UI_UX_Volume_I.pdf). As páginas 2 a 4 apresentam o plano dos 60 capítulos. A edição de 119 páginas inclui dez textos.
+[Abra o Volume I](../publicacao/Formacao_UI_UX_Volume_I.pdf). As páginas 2 a 4 apresentam o plano dos 60 capítulos. A edição de 133 páginas inclui onze textos.
 
 | Capítulo | Páginas | Prática |
 |---|---|---|
@@ -17,16 +17,17 @@ O [PR #13](https://github.com/JoaoVitorSesma/Formacao-ui-ux/pull/13) integrou o 
 | 7 · Ergonomia e interação humano-computador | 72 a 83 | Anotar o armário da mala, comparar áreas de toque e retomar uma escolha com o teclado. |
 | 8 · Pesquisa e experiência do usuário | 84 a 97 | Investigar uma mudança de encontro, comparar dois convites e distinguir acertos com e sem ajuda. |
 | 9 · Composição e hierarquia visual | 98 a 110 | Distinguir o prazo de embarque da partida, organizar o bilhete e calcular quando empilhar os horários. |
-| 14 · Curvas, arredondamentos e concentricidade | 111 a 119 | Comparar raios e perfis e adaptar o editor ao aumento do texto. |
+| 10 · Human Interface Guidelines | 111 a 124 | Consultar a documentação da Apple, decidir como fechar o editor de eventos e registrar o que testar. |
+| 14 · Curvas, arredondamentos e concentricidade | 125 a 133 | Comparar raios e perfis e adaptar o editor ao aumento do texto. |
 
 Cada capítulo tem quatro [atividades com gabaritos separados](../volume-3/) e uma [demonstração offline](../laboratorio/). Consulte [como atualizar a cópia local](../volume-1/README.md) após a publicação.
 
 ## Para revisar
 
-Confira o [roteiro de revisão](../templates/REVISAO.md), a [matriz de fontes](MATRIZ-DE-COBERTURA.md) e o [estado por capítulo](capitulos.csv). O registro editorial mantém dez textos em revisão e 50 planejados. A aprovação cabe ao mantenedor.
+Confira o [roteiro de revisão](../templates/REVISAO.md), a [matriz de fontes](MATRIZ-DE-COBERTURA.md) e o [estado por capítulo](capitulos.csv). O registro editorial mantém onze textos em revisão e 49 planejados. A aprovação cabe ao mantenedor.
 
-O bilhete e a travessia são fictícios. O laboratório isola mudanças de escala e estilo e mostra a largura disponível para cada horário. Os 144 px CSS por coluna são uma meta didática. Continuam pendentes as verificações com leitores, VoiceOver, aparelhos físicos, Dynamic Type nativo e impressão A4.
+A visita ao observatório é fictícia. O laboratório permite revisar o que ocorre ao fechar o editor, descartar alterações ou repetir uma gravação. O pedido por gesto é simulado por um botão. As verificações com participantes, gesto nativo, VoiceOver, aparelhos físicos, Dynamic Type e impressão A4 continuam pendentes.
 
 ## Próxima etapa
 
-Após a revisão, abrir o módulo 3, Metodologia de projeto, com o capítulo **10 · Human Interface Guidelines**. O [sumário](SUMARIO.md) prevê consulta à documentação, diretrizes por plataforma, recomendações, convenções, restrições técnicas, rastreabilidade e revisão.
+Após a revisão, seguir com o capítulo **11 · Privacidade, ética e confiança**. O [sumário](SUMARIO.md) prevê consentimento, permissões contextuais, autonomia, controle de dados, padrões manipulativos, ações destrutivas, exclusão de conta e IA responsável.

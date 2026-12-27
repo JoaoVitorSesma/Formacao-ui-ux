@@ -83,6 +83,15 @@ Use o [Volume I](../publicacao/Formacao_UI_UX_Volume_I.pdf) como referência. Ab
 | [03 · O rótulo que quase passa](exercicios/cap09-q03.md) | Avaliar contraste sem arredondar o resultado para aprovação. | [Gabarito 03](gabaritos/cap09-q03.md) |
 | [04 · A porta do teatro](exercicios/cap09-q04.md) | Comparar duas propostas sem misturar as variáveis do teste. | [Gabarito 04](gabaritos/cap09-q04.md) |
 
+## Capítulo 10 · Human Interface Guidelines
+
+| Atividade | O que você vai praticar | Depois de resolver |
+|---|---|---|
+| [01 · A regra que perdeu uma condição](exercicios/cap10-q01.md) | Identificar recomendação, convenção, limite técnico e decisão local. | [Gabarito 01](gabaritos/cap10-q01.md) |
+| [02 · O botão que sumiu da captura](exercicios/cap10-q02.md) | Revisar uma comparação entre plataformas e versões. | [Gabarito 02](gabaritos/cap10-q02.md) |
+| [03 · Duas saídas e uma falha](exercicios/cap10-q03.md) | Prever o conteúdo do roteiro e do editor após cada ação. | [Gabarito 03](gabaritos/cap10-q03.md) |
+| [04 · O convite que se salva sozinho](exercicios/cap10-q04.md) | Reescrever uma decisão diante de uma mudança no produto. | [Gabarito 04](gabaritos/cap10-q04.md) |
+
 ## Capítulo 14 · Curvas, arredondamentos e concentricidade
 
 | Atividade | O que você vai praticar | Depois de resolver |

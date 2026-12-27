@@ -150,6 +150,20 @@ As distâncias em pixels CSS são parâmetros da demonstração. Os desenhos em 
 | Adaptação | Apple, WWDC24 sessão 10074, WCAG 1.4.4 e 1.4.10 | Dimensionar colunas e passar a uma pilha. Distinguir Dynamic Type do teste em HTML. |
 | Análise comparativa | Protocolo do capítulo 8 e protótipo do Dérive | Isolar uma variável por rodada e avaliar o conjunto na situação de uso. |
 
+## Capítulo 10 · Human Interface Guidelines
+
+[Fontes consultadas em 27 de dezembro de 2026](../referencias/fontes.csv). O capítulo abre o módulo 3 com uma consulta guiada sobre o fechamento do editor de eventos do Dérive. A decisão se refere a uma tarefa curta com salvamento explícito. Outras áreas das HIG continuam nos capítulos indicados no início da matriz.
+
+| Tema | Referência verificada | Aplicação e limite |
+|---|---|---|
+| Localização | HIG, Design principles, Patterns, Inputs e Technologies | Transformar uma dúvida sobre a interface em uma consulta por tarefa e componente. |
+| Escopo | HIG, Modality e Sheets, documentação SwiftUI e App Review Guidelines | Separar orientação de projeto, comportamento de API e avaliação da loja. |
+| Escolha de componente | HIG, Sheets, Action sheets, Alerts, Buttons e Feedback | Distinguir a edição, a escolha de descartar e a falha ao salvar. |
+| Plataformas | Sheets, Layout, Popovers e SwiftUI, cancellationAction | Comparar uma etapa no iOS e iPadOS com uma janela do macOS. |
+| Versão | Apple, WWDC25 sessão 284, Presentations | Explicitar origem e contexto da folha de ações em UIKit no iOS 26. |
+| Limite técnico | SwiftUI, interactiveDismissDisabled e UIKit, Disabling the pull-down gesture for a sheet | Testar a tentativa por gesto separadamente do fechamento iniciado pelo código. |
+| Rastreabilidade | Fontes acima, W3C APG e WHATWG HTML | Registrar decisão, condição, contraexemplo e teste. A simulação web não certifica o comportamento nativo. |
+
 ## Capítulo 14 · Curvas, arredondamentos e concentricidade
 
 Fontes conferidas em 25 e 26 de dezembro de 2026. O [registro](../referencias/fontes.csv) identifica seções, plataformas e datas por fonte. A revisão do capítulo é independente da verificação documental.

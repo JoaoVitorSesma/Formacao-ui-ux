@@ -1,0 +1,298 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Editar evento · Laboratório 10 · Formação em UI/UX</title>
+<style>
+:root {
+  font:100%/1.5 system-ui,sans-serif; color-scheme:light;
+  --tinta:#101b31; --texto:#41516b; --azul:#1946bd; --linha:#c7d3e2;
+  --gelo:#eff4fc; --verde:#075e65;
+  color:var(--tinta); background:white
+}
+* { box-sizing:border-box }
+[hidden] { display:none !important }
+body { margin:0 auto; max-width:74rem; padding:0 5%; overflow-wrap:anywhere }
+header,.linha { display:flex; align-items:center; justify-content:space-between; gap:.4rem 1rem; flex-wrap:wrap }
+header { padding:1.1rem 0; color:var(--azul); border-bottom:1px solid var(--linha) }
+h1,h2,h3,p,fieldset,figure { margin:0 }
+h1,h2,h3 { line-height:1.16; letter-spacing:-.035em }
+h1 { font-size:clamp(2rem,4.7vw,3.2rem); margin:1.65rem 0 .7rem }
+h2 { font-size:1.48rem; margin:.4rem 0 .8rem }
+h3 { font-size:1.24rem }
+p,ol,footer,figcaption { color:var(--texto) }
+.intro { font-size:1.1rem; max-width:65ch }
+section { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.04fr); gap:1.5rem 6%;
+  align-items:start; padding:2rem 0 }
+section + section,footer { border-top:1px solid var(--linha) }
+ol { padding-left:1.5rem }
+li + li { margin-top:.6rem }
+li::marker,.passo { color:var(--azul); font-weight:700 }
+.passo { font-size:.9rem }
+button,label,input { cursor:pointer; accent-color:var(--azul) }
+button,label { min-height:48px; max-width:100%; font:inherit; font-weight:600 }
+button { background:var(--azul); color:white; border:2px solid var(--azul);
+  border-radius:1.6rem; padding:.55rem 1rem; line-height:1.3; overflow-wrap:anywhere }
+.secundario { color:var(--azul); background:white }
+label { display:flex; gap:.55rem; align-items:center }
+input { width:1.2rem; height:1.2rem; flex:none; margin:0 }
+fieldset { padding:0; border:0; min-inline-size:0 }
+legend { font-weight:bold; max-width:100%; padding:0 }
+:focus-visible { outline:3px solid var(--tinta); outline-offset:4px }
+.opcoes { display:flex; flex-wrap:wrap; gap:.2rem 1.2rem }
+.espaco { margin:1rem 0 }
+article { min-width:0; padding:1rem; background:var(--gelo); border-radius:1.6rem }
+article svg { width:100%; display:block; border-radius:.7rem }
+article h2 { margin-top:1rem }
+#salvo { font-size:1.85rem; color:var(--verde); letter-spacing:-.04em }
+#editar { width:100%; margin-top:1rem }
+#mensagem { margin:.7rem 0; color:var(--verde); font-weight:600 }
+h3 { margin:1.1rem 0 .55rem }
+ol { margin:.5rem 0 }
+#historico { list-style-position:outside; margin:1rem 0 }
+#historico li { padding-bottom:.7rem; border-bottom:1px solid var(--linha) }
+#historico small { color:var(--texto); display:block; font-size:.94rem }
+dialog { background:white; color:var(--tinta); border:none; border-radius:1.5rem; width:min(30rem,94vw);
+  padding:1.4rem; max-height:90vh; max-width:94vw; overflow:auto; overflow-wrap:anywhere }
+dialog::backdrop { background:rgba(12,20,48,.58) }
+dialog h2 { margin-top:0 }
+dialog fieldset,.painel { border-radius:.9rem; padding:.75rem; background:var(--gelo); margin:1rem 0 }
+dialog legend { padding:.22rem .4rem; background:white; border-radius:.4rem }
+dialog label { min-width:0 }
+dialog button { padding:.55rem .72rem }
+.acoes { display:flex; flex-wrap:wrap; gap:.85rem }
+.acoes button { flex:1 1 8rem }
+#gesto { width:100%; margin-top:.9rem; background:var(--gelo); border-color:var(--gelo); color:var(--azul) }
+#pendencia { color:var(--tinta); font-weight:600 }
+#erro { color:#94321e; font-weight:700 }
+#confirmar button { margin-top:.85rem; width:100% }
+#descartar { background:white; color:#94321e; border-color:currentColor }
+footer { padding:1rem 0 2rem }
+@media (max-width:48rem) {
+  section { grid-template-columns:minmax(0,1fr) }
+  h1 { font-size:1.7rem }
+  h2 { font-size:1.33rem }
+  article,dialog { padding:.68rem }
+  .painel,dialog fieldset { padding:.52rem }
+  button { padding:.5rem .65rem }
+}
+@media(forced-colors:active) {
+  article,dialog { border:2px solid CanvasText }
+}
+</style>
+</head>
+<body>
+<header><b>Formação em UI/UX</b><span>Laboratório 10 · Dérive</span></header>
+<main>
+<h1>Uma noite no observatório</h1>
+<p class="intro">Ajuste o início da visita no roteiro. O que deve acontecer se você fechar o editor antes de salvar? Compare sua previsão com a ficha de revisão.</p>
+<noscript>
+  <h2>Ensaio em papel</h2>
+  <p>Escreva “Roteiro · 19h00” em uma folha e “Editor · 19h30” em outra. Ao sair, escolha entre guardar a segunda folha para continuar e descartá-la. Só copie o valor para o roteiro ao salvar com sucesso. Simule uma falha mantendo as duas folhas. Repita com 19h00 em ambas e compare a necessidade do aviso.</p>
+</noscript>
+<div id="laboratorio" hidden>
+  <section aria-label="Simulação e instruções">
+    <article aria-labelledby="evento">
+      <svg viewBox="0 0 710 240" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <rect width="710" height="240" fill="#1c2659"/>
+        <path fill="#55539a" d="M0 140C240 90 400 240 710 100V240H0Z"/>
+        <circle cx="560" cy="70" r="36" fill="#ffe6a1"/>
+        <circle cx="576" cy="59" r="33" fill="#1c2659"/>
+        <path stroke="#fff" stroke-width="4" stroke-linecap="round" d="M40 80h1M100 30h1M150 90h1M220 20h1M340 80h1M440 60h1M510 120h1M630 50h1M680 100h1M480 20h1M380 130h1M70 120h1M540 30h1M390 40h1"/>
+        <path stroke="#ffe6a1" stroke-width="3" d="M50 50h20M60 40v20M290 30h20M300 20v20M450 100h20M460 90v20M640 90h20M650 80v20"/>
+        <path fill="#373b78" d="M0 200L100 140L220 210L360 180L420 210L580 140L710 170V240H0Z"/>
+        <path fill="#a8caec" d="M130 160A90 90 0 0 1 310 160Z"/>
+        <path fill="#1c2659" d="M190 160V75L220 70V160Z"/>
+        <path stroke="white" stroke-width="7" d="M205 140L157 44"/>
+        <path stroke="#a8caec" stroke-width="15" d="M185 100L157 44"/>
+        <path fill="white" d="M130 160H310V230H130Z"/>
+        <path stroke="#1c2659" stroke-width="6" d="M120 160H320"/>
+        <path stroke="#1c2659" stroke-width="30" stroke-dasharray="20 20" d="M150 195H300"/>
+        <path fill="#101b31" d="M0 200C100 210 200 240 340 210S550 210 710 180V240H0Z M30 210L50 150L70 210Z M62 222L80 166L98 222Z M340 214L360 148L380 214Z M600 209L620 143L640 209Z M640 204L660 140L680 204Z"/>
+      </svg>
+      <h2 id="evento">Visita à cúpula</h2>
+      <div class="linha"><span>Início no roteiro</span><strong id="salvo">19h00</strong></div>
+      <button id="editar" aria-haspopup="dialog">Editar evento</button>
+      <p id="mensagem" role="status"></p>
+    </article>
+    <div>
+      <div class="passo">01 · Antes de abrir</div>
+      <h2>Escolha o que testar</h2>
+      <ol>
+        <li>Mude o horário e tente sair pelo gesto simulado. Continue a edição e tente pelo botão Cancelar.</li>
+        <li>Volte ao horário original antes de fechar. Veja se há confirmação.</li>
+        <li>Ative a falha, altere o início e salve. Compare as horas antes de tentar outra vez.</li>
+      </ol>
+      <label class="espaco"><input type="checkbox" id="falha"> Simular falha na próxima gravação</label>
+      <p>O exercício altera apenas esta página. Não modifica reservas, não grava dados no aparelho e não reproduz os gestos nativos do iOS.</p>
+    </div>
+  </section>
+  <section aria-labelledby="ficha">
+    <div>
+      <div class="passo">02 · Conferência</div>
+      <h2 id="ficha">Ficha de revisão</h2>
+      <p>HIG · Sheets e Modality. Ao sair, confira se existe uma mudança que pode se perder. O Dérive compara o horário em edição com o que está no roteiro.</p>
+      <h3>O que procurar</h3>
+      <p>Ao continuar, os dois valores devem permanecer disponíveis. Se descartar, o roteiro conserva o valor anterior. Se salvar com sucesso, o novo horário deve aparecer ao reabrir.</p>
+    </div>
+    <div>
+      <h3>Últimos passos</h3>
+      <p id="vazio">O histórico começa quando você abre o editor. São mantidos até 12 passos desta sessão.</p>
+      <ol id="historico" aria-label="Ações realizadas em ordem"></ol>
+    </div>
+  </section>
+  <footer class="linha"><span>Evento fictício · Demonstração web offline</span>
+    <button class="secundario" id="restaurar">Restaurar valores</button>
+  </footer>
+</div>
+<dialog id="editor" aria-labelledby="titulo">
+  <h2 id="titulo">Editar evento</h2>
+  <p>Visita à cúpula</p>
+  <fieldset>
+    <legend>Início</legend>
+    <div class="opcoes">
+      <label><input type="radio" name="inicio" value="19h00" id="hora00"> 19h00</label>
+      <label><input type="radio" name="inicio" value="19h30" id="hora30"> 19h30</label>
+    </div>
+  </fieldset>
+  <div class="painel" role="status">
+    <p id="resumo"></p>
+    <p id="pendencia"></p>
+    <p id="erro"></p>
+  </div>
+  <div class="acoes">
+    <button id="cancelar" class="secundario">Cancelar</button>
+    <button id="salvar">Salvar</button>
+  </div>
+  <button id="gesto">Simular gesto de fechar</button>
+</dialog>
+<dialog id="confirmar" aria-labelledby="pergunta" aria-describedby="aviso">
+  <h2 id="pergunta">Descartar alterações?</h2>
+  <p id="aviso"></p>
+  <button id="continuar" autofocus>Continuar editando</button>
+  <button id="descartar">Descartar alterações</button>
+</dialog>
+</main>
+<script>
+"use strict";
+const obter = id => document.getElementById(id);
+const editor = obter("editor");
+const confirmar = obter("confirmar");
+const historico = obter("historico");
+const horarios = [...document.querySelectorAll('[name="inicio"]')];
+let salvo, edicao, origem, passos;
+
+function registrar(acao) {
+  obter("vazio").hidden = true;
+  const item = document.createElement("li");
+  const valores = document.createElement("small");
+  valores.textContent = "Roteiro " + salvo + " · Editor " + (editor.open ? edicao : "fechado");
+  item.append(acao, valores);
+  historico.append(item);
+  passos++;
+  if (historico.children.length > 12) historico.firstElementChild.remove();
+  historico.start = passos - historico.children.length + 1;
+}
+
+function mostrar(falhou = false) {
+  obter("resumo").textContent = "No roteiro " + salvo + " · Em edição " + edicao;
+  obter("pendencia").textContent = edicao === salvo ? "Sem alteração pendente." : "Alteração pendente.";
+  obter("erro").textContent = falhou ? "Horário não salvo. Tente novamente." : "";
+  obter("salvar").textContent = falhou ? "Tentar novamente" : "Salvar";
+}
+
+obter("editar").onclick = () => {
+  edicao = salvo;
+  for (const hora of horarios) hora.checked = hora.value === salvo;
+  mostrar();
+  editor.showModal();
+  horarios.find(hora => hora.checked).focus();
+  registrar("Editor aberto");
+};
+for (const hora of horarios) {
+  hora.onchange = () => {
+    edicao = hora.value;
+    mostrar();
+    registrar(edicao === salvo ? "Horário original restaurado" : "Início alterado");
+  };
+}
+
+function concluir(mensagem) {
+  editor.close();
+  obter("salvo").textContent = salvo;
+  obter("mensagem").textContent = mensagem;
+  obter("editar").focus();
+  registrar(mensagem);
+}
+
+function pedirSaida(caminho, controle) {
+  if (edicao === salvo) {
+    concluir(caminho + " · Saída sem alterações.");
+    return;
+  }
+  origem = controle;
+  registrar(caminho + " · Confirmação solicitada");
+  obter("aviso").textContent = "O horário de " + edicao + " ainda não foi salvo. Se descartar, a visita continua às " + salvo + ".";
+  confirmar.showModal();
+  obter("continuar").focus();
+}
+
+obter("gesto").onclick = e => pedirSaida("Gesto simulado", e.currentTarget);
+obter("cancelar").onclick = e => pedirSaida("Cancelar", e.currentTarget);
+editor.oncancel = e => {
+  e.preventDefault();
+  pedirSaida("Escape", editor.contains(document.activeElement) ? document.activeElement : obter("cancelar"));
+};
+
+function continuar() {
+  confirmar.close();
+  origem.focus();
+  registrar("Edição mantida");
+}
+obter("continuar").onclick = continuar;
+confirmar.oncancel = e => {
+  e.preventDefault();
+  continuar();
+};
+obter("descartar").onclick = () => {
+  confirmar.close();
+  concluir("Alterações descartadas.");
+};
+obter("salvar").onclick = () => {
+  if (edicao === salvo) {
+    concluir("Sem mudanças para salvar.");
+    return;
+  }
+  if (obter("falha").checked) {
+    obter("falha").checked = false;
+    mostrar(true);
+    registrar("Falha confirmada");
+    obter("salvar").focus();
+    return;
+  }
+  salvo = edicao;
+  concluir("Horário salvo no roteiro.");
+};
+
+function restaurar() {
+  salvo = "19h00";
+  edicao = salvo;
+  passos = 0;
+  obter("salvo").textContent = salvo;
+  obter("mensagem").textContent = "";
+  obter("falha").checked = false;
+  historico.replaceChildren();
+  historico.start = 1;
+  obter("vazio").hidden = false;
+  mostrar();
+}
+obter("restaurar").onclick = () => {
+  restaurar();
+  obter("editar").focus();
+};
+restaurar();
+obter("laboratorio").hidden = false;
+</script>
+</body>
+</html>

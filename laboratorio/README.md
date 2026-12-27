@@ -128,6 +128,21 @@ Baixe [09-travessia.html](09-travessia.html) e abra no navegador. O bilhete é f
 
 Copie a figura 9.3 em duas folhas. Mantenha o tamanho da página e mude só a escala de 14h20. Depois use a figura 9.9 para testar os botões. Desenhe o esquema da figura 9.8 com uma quadrícula a cada 8 px e confira a [atividade 02](../volume-3/exercicios/cap09-q02.md) com outras medidas. Há instruções no HTML para leitura sem JavaScript.
 
+## 10 · Editar evento
+
+Baixe [10-editar-evento.html](10-editar-evento.html) e abra no navegador. O ensaio compara a saída com e sem alteração em uma visita fictícia. Nenhuma ação altera uma reserva real. A ficha mostra até 12 passos em memória.
+
+1. Abra **Editar evento**, escolha **19h30** e use **Simular gesto de fechar**. Selecione **Continuar editando**. O horário salvo ainda é 19h00. Acione **Cancelar** e **Descartar alterações**. Confira o roteiro e a ficha.
+2. Reabra a visita. Mude para 19h30, volte a 19h00 e saia. A função `pedirSaida` compara o valor atual com o salvo. Apenas uma diferença pendente exige confirmação.
+3. Ative **Simular falha na próxima gravação**. Edite o horário e salve. A falha confirmada conserva o rascunho e o dado anterior. Escolha **Tentar novamente** e reabra o evento. Salvar sem mudanças preserva a falha para a próxima gravação efetiva.
+4. Percorra os controles com Tab e Shift + Tab, selecione o horário com as setas e use espaço ou Enter nos botões. Escape no editor pede a saída. Escape na confirmação mantém a edição. Ao voltar ao roteiro, use **Restaurar valores** para limpar a ficha e recomeçar.
+
+O botão de simulação dispara um pedido de saída. O teste no navegador cobre a lógica do exemplo e os diálogos HTML. Gesto, VoiceOver e apresentação nativa devem ser avaliados no dispositivo.
+
+### Alternativa no papel
+
+Use um cartão para o roteiro e outro para o editor. Anote 19h00 no primeiro e 19h30 no segundo. Faça as quatro rodadas da [atividade 03](../volume-3/exercicios/cap10-q03.md). Na falha, conserve os dois cartões. Copie o novo horário para o roteiro apenas após o sucesso. Há instruções no HTML para leitura sem JavaScript.
+
 ## 14 · Quanto mede a faixa no canto?
 
 Baixe [14-concentricidade.html](14-concentricidade.html) pelo botão de download do arquivo no GitHub ou abra a cópia da pasta clonada em um navegador. Tudo funciona localmente. O exercício acompanha as figuras 14.1 e 14.2 do [Volume I](../publicacao/Formacao_UI_UX_Volume_I.pdf) e a [atividade 02](../volume-3/exercicios/cap14-q02.md).
@@ -159,7 +174,7 @@ O código original segue a licença [MIT](../LICENSES/MIT.txt). Os exemplos func
 
 ### Testes dos laboratórios
 
-A verificação dos pull requests usa Chrome no Ubuntu 24.04 e registra a versão no log. Para reproduzir com Chrome instalado, instale `playwright==1.56.0` em um ambiente Python separado. Na raiz, execute `python3 scripts/testar_cap01.py`, `python3 scripts/testar_cap02.py`, `python3 scripts/testar_cap03.py`, `python3 scripts/testar_cap04.py`, `python3 scripts/testar_cap05.py`, `python3 scripts/testar_cap06.py`, `python3 scripts/testar_cap07.py`, `python3 scripts/testar_cap08.py`, `python3 scripts/testar_cap09.py` e `python3 scripts/testar_cap14.py`.
+A verificação dos pull requests usa Chrome no Ubuntu 24.04 e registra a versão no log. Para reproduzir com Chrome instalado, instale `playwright==1.56.0` em um ambiente Python separado. Na raiz, execute `python3 scripts/testar_cap01.py`, `python3 scripts/testar_cap02.py`, `python3 scripts/testar_cap03.py`, `python3 scripts/testar_cap04.py`, `python3 scripts/testar_cap05.py`, `python3 scripts/testar_cap06.py`, `python3 scripts/testar_cap07.py`, `python3 scripts/testar_cap08.py`, `python3 scripts/testar_cap09.py`, `python3 scripts/testar_cap10.py` e `python3 scripts/testar_cap14.py`.
 
 - [Capítulo 1](../scripts/testar_cap01.py) — gravação, segundo acionamento, retorno ao roteiro, conservação do rascunho, nova tentativa e restauração durante a espera.
 - [Capítulo 2](../scripts/testar_cap02.py) — seleção, foco, marcador, convite, histórico, mapa oculto, retorno à edição e restauração com redução de movimento. Também verifica o estado final após a animação.
@@ -170,6 +185,7 @@ A verificação dos pull requests usa Chrome no Ubuntu 24.04 e registra a versã
 - [Capítulo 7](../scripts/testar_cap07.py) — escolha por setas, foco, passagem do ponteiro, cancelamento com mouse, pausa e retomada, medidas da grade e dos círculos.
 - [Capítulo 8](../scripts/testar_cap08.py) — ensaio com duas versões, consulta, falha, recuperação, foco, classificação das notas, contagens e restauração.
 - [Capítulo 9](../scripts/testar_cap09.py) — tamanho dos horários, estilo e dimensões dos botões, retorno do foco e geometria do diagrama em cinco larguras.
+- [Capítulo 10](../scripts/testar_cap10.py) — pedido de saída, foco dos diálogos, reversão, descarte, gravação com falha, nova tentativa e histórico temporário.
 - [Capítulo 14](../scripts/testar_cap14.py) — controles de raio e recuo, exibição dos centros e restauração.
 
 Os testes verificam funcionamento offline, teclado e foco em 1280 px, toque simulado em 320 e 390 px, ampliação de texto em 320 px e alternativa sem JavaScript. A preferência por movimento reduzido fica ativa durante os testes de interação. A simulação não substitui a leitura com VoiceOver nem o uso em telefone físico.

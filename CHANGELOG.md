@@ -1,6 +1,13 @@
 # Histórico de alterações
 
-## Em preparação · Capítulo 9 · Composição e hierarquia visual
+## Em preparação · Capítulo 10 · Human Interface Guidelines
+
+- O Volume I chega a 133 páginas. O capítulo 10 abre o módulo 3 nas páginas 111 a 124. O capítulo 14 passa às páginas 125 a 133.
+- Onze figuras acompanham a consulta à documentação da Apple e a revisão do editor de eventos do Dérive. A página 118 remete à sessão 284 da WWDC25. A página 122 apresenta uma ficha de decisão preenchida.
+- O laboratório offline simula uma tentativa de sair da edição, compara o rascunho com o roteiro e permite repetir uma gravação após uma falha. A ficha guarda até 12 passos enquanto a página está aberta.
+- Quatro exercícios e gabaritos completam 44 atividades no Volume III. A última questão revê a decisão caso o produto passe a salvar automaticamente.
+
+## Capítulo 9 · Composição e hierarquia visual · Integrado em 27 de dezembro de 2026
 
 - O Volume I chega a 119 páginas. O capítulo 9 encerra o módulo 2 nas páginas 98 a 110. O capítulo 14 passa às páginas 111 a 119.
 - Onze comparações mostram como a escala dos horários, o contraste dos rótulos, o alinhamento, a proximidade, a repetição e o estilo das ações afetam a leitura de um bilhete. A página 105 resolve o cálculo das colunas.
