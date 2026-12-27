@@ -56,6 +56,15 @@ Use o [Volume I](../publicacao/Formacao_UI_UX_Volume_I.pdf) como referência. Ab
 | [03 · O que fica depois da falha?](exercicios/cap06-q03.md) | Acompanhar o rascunho, o valor salvo e o histórico. | [Gabarito 03](gabaritos/cap06-q03.md) |
 | [04 · A visita mudou de horário](exercicios/cap06-q04.md) | Rever uma regra do Dérive com duas heurísticas de Nielsen. | [Gabarito 04](gabaritos/cap06-q04.md) |
 
+## Capítulo 7 · Ergonomia e interação humano-computador
+
+| Atividade | O que você vai praticar | Depois de resolver |
+|---|---|---|
+| [01 · A área segura resolve o alcance?](exercicios/cap07-q01.md) | Separar posição, alcance e precisão do toque. | [Gabarito 01](gabaritos/cap07-q01.md) |
+| [02 · Dois círculos e uma grade](exercicios/cap07-q02.md) | Verificar o espaçamento e dimensionar os alvos na web. | [Gabarito 02](gabaritos/cap07-q02.md) |
+| [03 · B15 ainda está em edição?](exercicios/cap07-q03.md) | Prever o efeito de foco, ponteiro, pausa e confirmação. | [Gabarito 03](gabaritos/cap07-q03.md) |
+| [04 · A mala e o assento da janela](exercicios/cap07-q04.md) | Transferir a análise de distância e oclusão para outro seletor. | [Gabarito 04](gabaritos/cap07-q04.md) |
+
 ## Capítulo 14 · Curvas, arredondamentos e concentricidade
 
 | Atividade | O que você vai praticar | Depois de resolver |
