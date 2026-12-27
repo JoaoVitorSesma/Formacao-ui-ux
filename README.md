@@ -6,7 +6,7 @@
 
 <a href="publicacao/Formacao_UI_UX_Volume_I.pdf"><img src="volume-1/editorial/do-esboco-ao-icone.png" width="300" alt="Abrir o Volume I em PDF — Do esboço ao ícone"></a>
 
-**Novidade no Volume I · Psicologia e percepção visual, páginas 45 a 57.** Faça a baldeação em Vila Nova. Identifique a plataforma de partida, siga a rota no mapa e compare duas ilusões nas páginas 51 e 52. Na página 55, experimente mudar a leitura dos horários sem aumentar a altura da tela.
+**Novidade no Volume I · Princípios de usabilidade, páginas 58 a 71.** A balsa sai às 16h. Como mudar o lembrete sem dar a impressão de que a partida mudou? Compare os botões na página 58, experimente o [laboratório da balsa](laboratorio/06-lembrete.html) com o roteiro da página 68 e avalie a tela com as dez heurísticas de Nielsen nas páginas 69 e 70.
 
 | Capítulo | Páginas | O que você vai praticar |
 |---|---|---|
@@ -15,9 +15,10 @@
 | 3 · História e evolução do design | 22 a 32 | Localizar a plataforma, abrir o bilhete e testar a leitura em diferentes fundos. |
 | 4 · Sistemas de design de referência | 33 a 44 | Comparar cinco propostas para a escolha de um ponto de embarque e corrigir a resposta antes de salvar. |
 | 5 · Psicologia e percepção visual | 45 a 57 | Agrupar horários e plataformas, interpretar um mapa e conferir duas ilusões visuais. |
-| 14 · Curvas, arredondamentos e concentricidade | 58 a 66 | Comparar a geometria de cartões e botões com texto ampliado. |
+| 6 · Princípios de usabilidade | 58 a 71 | Editar o lembrete da balsa, corrigir um horário inválido e recuperar a escolha após uma falha. |
+| 14 · Curvas, arredondamentos e concentricidade | 72 a 80 | Comparar a geometria de cartões e botões com texto ampliado. |
 
-[Experimentar os seis laboratórios](laboratorio/) · [Resolver as 24 atividades](volume-3/)
+[Experimentar os sete laboratórios](laboratorio/) · [Resolver as 28 atividades](volume-3/)
 
 Formação independente em UI/UX, em português, com as *Human Interface Guidelines* da Apple como referência principal. O projeto acompanha a criação do **Dérive**, um aplicativo de viagens, para estudar como decisões de interface afetam tarefas como editar um evento, consultar um roteiro ou navegar por um mapa.
 

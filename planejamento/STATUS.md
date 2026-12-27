@@ -1,10 +1,10 @@
 # Estado da formação
 
-O [PR #9](https://github.com/JoaoVitorSesma/Formacao-ui-ux/pull/9) integrou o capítulo 4. A [publicação automática](https://github.com/JoaoVitorSesma/Formacao-ui-ux/actions/runs/52010451861) atualizou a edição anterior de 53 páginas. O capítulo **5 · Psicologia e percepção visual** abre o módulo 2, Ciência e comportamento humano.
+O [PR #10](https://github.com/JoaoVitorSesma/Formacao-ui-ux/pull/10) integrou o capítulo 5. A [publicação automática](https://github.com/JoaoVitorSesma/Formacao-ui-ux/actions/runs/52044145534) atualizou a edição anterior de 66 páginas. O capítulo **6 · Princípios de usabilidade** continua o módulo 2, Ciência e comportamento humano.
 
 ## Para estudar
 
-[Abra o Volume I](../publicacao/Formacao_UI_UX_Volume_I.pdf). As páginas 2 a 4 apresentam o plano dos 60 capítulos. A edição de 66 páginas inclui seis textos.
+[Abra o Volume I](../publicacao/Formacao_UI_UX_Volume_I.pdf). As páginas 2 a 4 apresentam o plano dos 60 capítulos. A edição de 80 páginas inclui sete textos.
 
 | Capítulo | Páginas | Prática |
 |---|---|---|
@@ -13,16 +13,17 @@ O [PR #9](https://github.com/JoaoVitorSesma/Formacao-ui-ux/pull/9) integrou o ca
 | 3 · História e evolução do design | 22 a 32 | Comparar seis linguagens no embarque, conferir a linha do tempo da Apple e calcular contraste. |
 | 4 · Sistemas de design de referência | 33 a 44 | Comparar cinco propostas para a escolha de um ponto de embarque e corrigir a resposta antes de salvar. |
 | 5 · Psicologia e percepção visual | 45 a 57 | Agrupar horários e plataformas, interpretar um mapa e conferir duas ilusões visuais. |
-| 14 · Curvas, arredondamentos e concentricidade | 58 a 66 | Comparar raios e perfis e adaptar o editor ao aumento do texto. |
+| 6 · Princípios de usabilidade | 58 a 71 | Editar o lembrete da balsa, corrigir um horário inválido e recuperar a escolha após uma falha. |
+| 14 · Curvas, arredondamentos e concentricidade | 72 a 80 | Comparar raios e perfis e adaptar o editor ao aumento do texto. |
 
 Cada capítulo tem quatro [atividades com gabaritos separados](../volume-3/) e uma [demonstração offline](../laboratorio/). Consulte [como atualizar a cópia local](../volume-1/README.md) após a publicação.
 
 ## Para revisar
 
-Confira o [roteiro de revisão](../templates/REVISAO.md), a [matriz de fontes](MATRIZ-DE-COBERTURA.md) e o [estado por capítulo](capitulos.csv). O registro editorial mantém seis textos em revisão e 54 planejados. A aprovação cabe ao mantenedor.
+Confira o [roteiro de revisão](../templates/REVISAO.md), a [matriz de fontes](MATRIZ-DE-COBERTURA.md) e o [estado por capítulo](capitulos.csv). O registro editorial mantém sete textos em revisão e 53 planejados. A aprovação cabe ao mantenedor.
 
-O caso de Vila Nova é fictício. As comparações vetoriais e o laboratório são autorais. Os exemplos de percepção permitem formular hipóteses para o Dérive. Os intervalos em pixels CSS pertencem ao exercício web. Permanecem pendentes os testes com participantes, VoiceOver, aparelhos físicos, Dynamic Type nativo e impressão A4.
+A balsa, os horários e a falha são fictícios. O laboratório mantém o relógio em 15h20, sem agendar notificações. A página 66 diferencia a preferência salva da solicitação ao sistema e da apresentação do aviso. Permanecem pendentes os testes com participantes, VoiceOver, aparelhos físicos, Dynamic Type nativo, agendamento real e impressão A4.
 
 ## Próxima etapa
 
-Após a revisão, prosseguir com o capítulo **6 · Princípios de usabilidade**. O [sumário](SUMARIO.md) prevê as leis de Fitts, Hick-Hyman e Jakob, heurísticas de Nielsen, carga cognitiva, modelos mentais, pistas de ação e prevenção de erros.
+Após a revisão, prosseguir com o capítulo **7 · Ergonomia e interação humano-computador**. O [sumário](SUMARIO.md) prevê alcance das mãos e dos polegares, tamanho dos alvos, oclusão, precisão, distância de visualização e uso com toque, mouse e teclado em diferentes contextos.

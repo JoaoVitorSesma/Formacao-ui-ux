@@ -1,0 +1,213 @@
+% Diagramas e paisagem autorais. O relógio do exercício fica em 15h20.
+\definecolor{PortoVI}{HTML}{075E65}
+\definecolor{AguaVI}{HTML}{B3E5E7}
+\definecolor{MarVI}{HTML}{268C99}
+\definecolor{CoralVI}{HTML}{B74725}
+\definecolor{AvisoVI}{HTML}{962A16}
+\definecolor{CeuVI}{HTML}{D9EBFE}
+\definecolor{FarolVI}{HTML}{FFCF70}
+\tikzset{quadroVI/.style={x=1mm,y=1mm,inner sep=0pt,line cap=round,line join=round,
+  text=Tinta,font=\tipo{10.8}{13}},
+  menorVI/.style={font=\tipo{9.6}{11.5},text=Secundaria},
+  forteVI/.style={font=\bfseries\tipo{11.4}{14}},
+  topoVI/.style={font=\bfseries\tipo{13.5}{16}}}
+\newcommand{\baseVI}[1]{\fill[Nevoa,rounded corners=3mm] (0,0) rectangle (79,#1);}
+\newcommand{\cartaoVI}[2]{\fill[white,rounded corners=2.7mm] (4,#1) rectangle (75,#2);}
+\newcommand{\botaoVI}[2]{%
+  \fill[Azul,rounded corners=5.5mm] (5,{#1-5.5}) rectangle (74,{#1+5.5});
+  \node[forteVI,text=white] at (39.5,#1) {#2};}
+\newcommand{\marcaVI}[2]{\draw[Azul,line width=1.6pt,shift={(#1,#2)}] (-2,0)--(-.55,-1.55)--(2.3,1.7);}
+\newcommand{\balsaVI}{%
+  \begin{scope}
+    \clip[rounded corners=2mm] (4,35) rectangle (75,58);
+    \fill[CeuVI] (4,35) rectangle (75,58);
+    \fill[FarolVI] (57,51) circle (4);
+    \fill[MarVI!55] (31,42) .. controls (42,44) and (47,52) .. (57,47)
+      .. controls (63,45) and (66,52) .. (77,51) --(77,41)--cycle;
+    \fill[PortoVI] (58,41) .. controls (65,45) and (69,45) .. (76,49)--(76,41)--cycle;
+    \fill[AguaVI] (4,42) rectangle (75,34);
+    \fill[MarVI] (4,39) .. controls (20,41) and (33,37) .. (52,39)
+      .. controls (67,41) and (65,40) .. (76,39)--(76,34)--(4,34)--cycle;
+    \fill[CoralVI] (24,48) rectangle (27,53);
+    \fill[white,rounded corners=.8mm] (20,45) rectangle (36,51);
+    \fill[white,rounded corners=.8mm] (14,41) rectangle (40,47);
+    \fill[Azul] (19,50.5) rectangle (37,51.5);
+    \foreach \x in {22,26,30,34} \fill[PortoVI] (\x,49) circle (.87);
+    \foreach \x in {17,21,25,29,33,37} \fill[Tinta] (\x,44.8) circle (1.05);
+    \fill[Tinta] (12,43)--(45,43)--(40,39.7)--(15,39.7)--cycle;
+    \draw[white,line width=.7pt] (7,38.6)--(18,38.6) (20,37.8)--(30,37.8) (35,38.5)--(44,38.5);
+  \end{scope}}
+\newcommand{\viagemVI}[1]{%
+  \begin{tikzpicture}[quadroVI]
+    \baseVI{62}\balsaVI
+    \node[forteVI,anchor=west] at (6,29.5) {Balsa para a Ilha};
+    \node[menorVI,anchor=west] at (6,22.5) {Partida às 16h};
+    \node[forteVI,anchor=east] at (73,22.5) {Aviso às 15h30};
+    \ifnum#1=1 \botaoVI{10}{Salvar horário}\else \botaoVI{10}{Salvar lembrete}\fi
+  \end{tikzpicture}}
+
+\newcommand{\listaVI}[1]{%
+  \begin{tikzpicture}[quadroVI]
+    \baseVI{45}
+    \node[menorVI,anchor=west] at (6,38) {Balsa para a Ilha \(\cdot\) 16h};
+    \cartaoVI{6}{31}
+    \node[forteVI,anchor=west] at (10,22) {30 min antes};
+    \node[menorVI,anchor=west] at (10,14.5) {15h30};
+    \ifnum#1=1
+      \draw[Azul,line width=1.5pt] (64,21)--(66.5,18.5)--(64,16);
+    \else \marcaVI{65}{18.5}\fi
+  \end{tikzpicture}}
+
+% 0,32 mm por unidade apenas neste esquema. O deslocamento é horizontal.
+\newcommand{\alvoVI}[1]{%
+  \begin{tikzpicture}[quadroVI]
+    \baseVI{52}
+    \node[menorVI] at (35.04,45) {Distância de 144};
+    \draw[Secundaria,line width=.75pt] (12,39)--(58.08,39) (12,37.5)--(12,40.5)
+      (58.08,37.5)--(58.08,40.5);
+    \draw[Secundaria,dashed] (12,25)--(58.08,25);
+    \fill[Tinta] (12,25) circle (1.5);
+    \node[menorVI] at (12,17) {Início};
+    \fill[Azul,rounded corners=1mm] ({58.08-.16*#1},16) rectangle ({58.08+.16*#1},34);
+    \draw[white,line width=.85pt] (58.08,23)--(58.08,27) (56.08,25)--(60.08,25);
+    \draw[Azul,line width=.85pt] ({58.08-.16*#1},12)--({58.08+.16*#1},12)
+      foreach \s in {-1,1}{({58.08+\s*.16*#1},10.5)--({58.08+\s*.16*#1},13.5)};
+    \node[forteVI,text=Azul] at (58.08,6) {Largura #1};
+  \end{tikzpicture}}
+
+% Cada sinal tem uma resposta correspondente. A posição das quatro primeiras é fixa.
+\newcommand{\sinaisVI}[1]{%
+  \begin{tikzpicture}[quadroVI]
+    \baseVI{55}
+    \node[menorVI,anchor=west] at (6,47.5) {Sinal recebido};
+    \node[font=\bfseries\tipo{18}{20},text=Azul] at (66,47.5) {3};
+    \foreach \i in {1,...,#1}{
+      \pgfmathsetmacro{\x}{14+17*mod(\i-1,4)}
+      \pgfmathsetmacro{\y}{31-17*floor((\i-1)/4)}
+      \draw[fill=white,draw=Secundaria,rounded corners=2.6mm,line width=.6pt]
+        ({\x-6.8},{\y-6.8}) rectangle ({\x+6.8},{\y+6.8});
+      \node[forteVI] at (\x,\y) {\i};}
+  \end{tikzpicture}}
+
+\newcommand{\horasVI}[1]{%
+  \begin{tikzpicture}[quadroVI]
+    \baseVI{62}
+    \node[forteVI,anchor=west] at (6,55) {Partida às 16h};
+    \cartaoVI{4}{48}
+    \foreach \y/\m/\h in {40/5/15h55,29/10/15h50,18/15/15h45,7/30/15h30}{
+      \node[anchor=west] at (9,{\y+2}) {\m\ min antes};
+      \ifnum#1=2 \node[forteVI,anchor=east] at (69,{\y+2}) {\h};\fi}
+    \foreach \y in {15,26,37} \draw[Linha] (9,\y)--(70,\y);
+  \end{tikzpicture}}
+
+\newcommand{\sinoVI}[2]{%
+  \begin{scope}[shift={(#1,#2)},line width=1.3pt,Azul]
+    \draw (-3.6,-2).. controls (-1.8,.2) and (-3.9,3.4)..(0,3.4)
+      .. controls (3.9,3.4) and (1.8,.2)..(3.6,-2)--cycle;
+    \draw (-.95,-3.35) .. controls (-.48,-4.35) and (.48,-4.35) .. (.95,-3.35);
+    \draw (0,3.4)--(0,4.2);
+  \end{scope}}
+\newcommand{\pistaVI}[1]{%
+  \begin{tikzpicture}[quadroVI]
+    \baseVI{46}
+    \node[menorVI,anchor=west] at (6,39) {Lembrete atual \(\cdot\) 15h45};
+    \cartaoVI{5}{32}
+    \ifnum#1=1 \sinoVI{39.5}{18.5}
+    \else \sinoVI{17}{18.5}
+      \node[forteVI,text=Azul,anchor=west] at (25,18.5) {Editar lembrete};\fi
+  \end{tikzpicture}}
+
+\newcommand{\invalidoVI}[1]{%
+  \begin{tikzpicture}[quadroVI]
+    \baseVI{61}
+    \node[forteVI,anchor=west] at (6,54) {Agora são 15h20};
+    \cartaoVI{23}{47}
+    \node[anchor=west] at (9,41) {45 min antes};
+    \node[forteVI,anchor=east] at (69,41) {15h15};
+    \ifnum#1=2
+      \node[menorVI,text=AvisoVI,anchor=west] at (9,34) {Esse horário já passou.};
+      \node[menorVI,text=AvisoVI,anchor=west] at (9,28) {Escolha 15h30 ou 15h45.};
+    \fi
+    \ifnum#1=1 \botaoVI{11}{Salvar lembrete}
+    \else \botaoVI{11}{Rever horários}\fi
+  \end{tikzpicture}}
+
+\newcommand{\voltarVI}[1]{%
+  \begin{tikzpicture}[quadroVI]
+    \baseVI{57}
+    \node[menorVI,anchor=west] at (6,50) {Balsa para a Ilha \(\cdot\) 16h};
+    \cartaoVI{19}{44}
+    \ifnum#1=1
+      \node[anchor=west] at (9,37) {Em edição};
+      \node[forteVI,anchor=east] at (69,37) {15h30};
+      \node[anchor=west] at (9,26) {Salvo};
+      \node[forteVI,anchor=east] at (69,26) {15h45};
+      \node[forteVI,text=Azul] at (39.5,10) {Cancelar edição};
+    \else
+      \node[anchor=west] at (9,37) {Salvo};
+      \node[forteVI,anchor=east] at (69,37) {15h30};
+      \node[anchor=west] at (9,26) {Anterior};
+      \node[forteVI,anchor=east] at (69,26) {15h45};
+      \node[forteVI,text=Azul] at (39.5,10) {Desfazer alteração};
+    \fi
+  \end{tikzpicture}}
+
+\newcommand{\permissaoVI}[1]{%
+  \begin{tikzpicture}[quadroVI]
+    \baseVI{53}
+    \node[menorVI,anchor=west] at (6,46) {Balsa para a Ilha \(\cdot\) 16h};
+    \cartaoVI{5}{39}
+    \node[forteVI,anchor=west] at (9,32) {Preferência salva};
+    \node[forteVI,anchor=east] at (69,32) {15h30};
+    \draw[Linha] (9,26)--(70,26);
+    \ifnum#1=1
+      \node[anchor=west,text=AvisoVI] at (9,20) {Notificações desativadas};
+      \node[menorVI,anchor=west] at (9,12) {Nenhum aviso agendado.};
+    \else
+      \node[anchor=west,text=PortoVI] at (9,20) {Aviso agendado};
+      \node[menorVI,anchor=west] at (9,12) {Pedido aceito pelo sistema.};
+    \fi
+  \end{tikzpicture}}
+
+\newcommand{\falhaVI}[1]{%
+  \begin{tikzpicture}[quadroVI]
+    \baseVI{60}
+    \cartaoVI{20}{55}
+    \node[forteVI,anchor=west] at (9,48) {Novo horário};
+    \node[forteVI,anchor=east] at (70,48) {15h30};
+    \draw[Linha] (9,42)--(70,42);
+    \ifnum#1=1
+      \node[anchor=west,text=AvisoVI] at (9,34) {Erro 27};
+      \node[menorVI,anchor=west] at (9,26.5) {Falha na operação.};
+    \else
+      \node[anchor=west,text=AvisoVI] at (9,34) {Não foi possível salvar.};
+      \node[menorVI,anchor=west] at (9,26.5) {O aviso continua às 15h45.};
+    \fi
+    \botaoVI{10}{Tentar novamente}
+  \end{tikzpicture}}
+
+\newcommand{\finalVI}[1]{%
+  \begin{tikzpicture}[quadroVI]
+    \ifnum#1=1
+      \baseVI{73}
+      \node[menorVI,anchor=west] at (6,66) {Balsa para a Ilha \(\cdot\) 16h};
+      \cartaoVI{31}{59}
+      \node[anchor=west] at (9,52) {15 min antes};
+      \node[anchor=east] at (61,52) {15h45};
+      \draw[Linha] (9,45)--(70,45);
+      \node[forteVI,anchor=west] at (9,38) {30 min antes};
+      \node[forteVI,anchor=east] at (61,38) {15h30};
+      \marcaVI{67.5}{38}
+      \node[menorVI,anchor=west] at (6,24.5) {Salvo até agora \(\cdot\) 15h45};
+      \botaoVI{11}{Salvar lembrete}
+    \else
+      \baseVI{73}
+      \begin{scope}[shift={(0,11)}]\balsaVI\end{scope}
+      \node[forteVI,anchor=west] at (6,39) {Balsa para a Ilha};
+      \node[forteVI,anchor=east] at (73,39) {16h};
+      \cartaoVI{17}{32}
+      \node[anchor=west] at (9,24.5) {Lembrete salvo};
+      \node[forteVI,anchor=east,text=PortoVI] at (69,24.5) {15h30};
+      \node[forteVI,text=Azul] at (39.5,9) {Desfazer alteração};
+    \fi
+  \end{tikzpicture}}

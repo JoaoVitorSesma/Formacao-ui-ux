@@ -47,6 +47,15 @@ Use o [Volume I](../publicacao/Formacao_UI_UX_Volume_I.pdf) como referência. Ab
 | [03 · Meu marcador encolheu?](exercicios/cap05-q03.md) | Conferir tamanho e cor sem confundir aparência com medida. | [Gabarito 03](gabaritos/cap05-q03.md) |
 | [04 · O horário antigo ainda parece válido](exercicios/cap05-q04.md) | Transferir a solução do embarque para o calendário do Dérive. | [Gabarito 04](gabaritos/cap05-q04.md) |
 
+## Capítulo 6 · Princípios de usabilidade
+
+| Atividade | O que você vai praticar | Depois de resolver |
+|---|---|---|
+| [01 · Qual parte da tarefa ficou mais difícil?](exercicios/cap06-q01.md) | Distinguir o esforço de apontar do tempo de escolher. | [Gabarito 01](gabaritos/cap06-q01.md) |
+| [02 · O mesmo toque, duas causas](exercicios/cap06-q02.md) | Investigar um deslize e um engano antes de redesenhar a tela. | [Gabarito 02](gabaritos/cap06-q02.md) |
+| [03 · O que fica depois da falha?](exercicios/cap06-q03.md) | Acompanhar o rascunho, o valor salvo e o histórico. | [Gabarito 03](gabaritos/cap06-q03.md) |
+| [04 · A visita mudou de horário](exercicios/cap06-q04.md) | Rever uma regra do Dérive com duas heurísticas de Nielsen. | [Gabarito 04](gabaritos/cap06-q04.md) |
+
 ## Capítulo 14 · Curvas, arredondamentos e concentricidade
 
 | Atividade | O que você vai praticar | Depois de resolver |
