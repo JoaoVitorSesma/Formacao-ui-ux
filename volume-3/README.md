@@ -65,6 +65,15 @@ Use o [Volume I](../publicacao/Formacao_UI_UX_Volume_I.pdf) como referência. Ab
 | [03 · B15 ainda está em edição?](exercicios/cap07-q03.md) | Prever o efeito de foco, ponteiro, pausa e confirmação. | [Gabarito 03](gabaritos/cap07-q03.md) |
 | [04 · A mala e o assento da janela](exercicios/cap07-q04.md) | Transferir a análise de distância e oclusão para outro seletor. | [Gabarito 04](gabaritos/cap07-q04.md) |
 
+## Capítulo 8 · Pesquisa e experiência do usuário
+
+| Atividade | O que você vai praticar | Depois de resolver |
+|---|---|---|
+| [01 · A pergunta que já traz uma solução](exercicios/cap08-q01.md) | Conduzir uma entrevista sem induzir a resposta. | [Gabarito 01](gabaritos/cap08-q01.md) |
+| [02 · Uma imagem e duas explicações](exercicios/cap08-q02.md) | Ligar uma hipótese de perfil aos registros que a sustentam. | [Gabarito 02](gabaritos/cap08-q02.md) |
+| [03 · A pista que muda a conta](exercicios/cap08-q03.md) | Medir escolhas autônomas e identificar um denominador enganoso. | [Gabarito 03](gabaritos/cap08-q03.md) |
+| [04 · Um ônibus, duas plataformas](exercicios/cap08-q04.md) | Planejar um teste de compreensão e uma tentativa de recuperação. | [Gabarito 04](gabaritos/cap08-q04.md) |
+
 ## Capítulo 14 · Curvas, arredondamentos e concentricidade
 
 | Atividade | O que você vai praticar | Depois de resolver |
