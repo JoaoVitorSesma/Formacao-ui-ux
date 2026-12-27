@@ -6,7 +6,7 @@
 
 <a href="publicacao/Formacao_UI_UX_Volume_I.pdf"><img src="volume-1/editorial/do-esboco-ao-icone.png" width="300" alt="Abrir o Volume I em PDF — Do esboço ao ícone"></a>
 
-**Novidade no Volume I · Ergonomia e interação humano-computador, páginas 72 a 83.** A mala está no armário B15, mas o Dérive ainda mostra B12. Compare a posição do botão na página 72, experimente uma interrupção no [laboratório do armário](laboratorio/07-armario.html) e confira na página 82 como dimensionar a grade.
+**Novidade no Volume I · Pesquisa e experiência do usuário, páginas 84 a 97.** A captura no celular indica a praça. O convite do grupo indica o jardim. Para onde você iria? Compare os títulos na página 94, use o roteiro da página 95 no [laboratório do encontro](laboratorio/08-encontro.html) e confira a contagem na página 96.
 
 | Capítulo | Páginas | O que você vai praticar |
 |---|---|---|
@@ -17,9 +17,10 @@
 | 5 · Psicologia e percepção visual | 45 a 57 | Agrupar horários e plataformas, interpretar um mapa e conferir duas ilusões visuais. |
 | 6 · Princípios de usabilidade | 58 a 71 | Editar o lembrete da balsa, corrigir um horário inválido e recuperar a escolha após uma falha. |
 | 7 · Ergonomia e interação humano-computador | 72 a 83 | Anotar o armário da mala, comparar áreas de toque e retomar uma escolha com o teclado. |
-| 14 · Curvas, arredondamentos e concentricidade | 84 a 92 | Comparar a geometria de cartões e botões com texto ampliado. |
+| 8 · Pesquisa e experiência do usuário | 84 a 97 | Investigar uma mudança de encontro, comparar dois convites e distinguir acertos com e sem ajuda. |
+| 14 · Curvas, arredondamentos e concentricidade | 98 a 106 | Comparar a geometria de cartões e botões com texto ampliado. |
 
-[Experimentar os oito laboratórios](laboratorio/) · [Resolver as 32 atividades](volume-3/)
+[Experimentar os nove laboratórios](laboratorio/) · [Resolver as 36 atividades](volume-3/)
 
 Formação independente em UI/UX, em português, com as *Human Interface Guidelines* da Apple como referência principal. O projeto acompanha a criação do **Dérive**, um aplicativo de viagens, para estudar como decisões de interface afetam tarefas como editar um evento, consultar um roteiro ou navegar por um mapa.
 

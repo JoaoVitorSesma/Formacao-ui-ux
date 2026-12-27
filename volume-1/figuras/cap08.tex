@@ -1,0 +1,210 @@
+% Ilustrações autorais. Todos os horários, lugares e registros são fictícios.
+\definecolor{LagoVIII}{HTML}{08625D}
+\definecolor{AguaVIII}{HTML}{99DED9}
+\definecolor{CeuVIII}{HTML}{D8EBFE}
+\definecolor{SolVIII}{HTML}{FFD16D}
+\definecolor{BarroVIII}{HTML}{983C21}
+\definecolor{FolhaVIII}{HTML}{389689}
+\tikzset{quadroVIII/.style={x=1mm,y=1mm,inner sep=0pt,line cap=round,line join=round,
+  text=Tinta,font=\tipo{10.8}{13}},
+  forteVIII/.style={font=\bfseries\tipo{11.8}{14}},
+  leveVIII/.style={font=\tipo{9.6}{11.5},text=Secundaria},
+  tituloVIII/.style={font=\bfseries\tipo{14}{16}}}
+\newcommand{\baseVIII}[1]{\fill[Nevoa,rounded corners=3mm] (0,0) rectangle (79,#1);}
+\newcommand{\caixaVIII}[2]{\fill[white,rounded corners=2mm] (4,#1) rectangle (75,#2);}
+\newcommand{\arvoreVIII}[2]{%
+  \begin{scope}[shift={(#1,#2)}]
+    \fill[LagoVIII] (-2,4) .. controls (-4,8) and (-1,13) .. (0,13)
+      .. controls (1,13) and (4,6) .. (2,4) .. controls (1,2) and (-1,2) .. cycle;
+    \draw[Tinta,line width=.7pt] (0,0)--(0,7.5) (0,4.5)--(1,5.8);
+  \end{scope}}
+\newcommand{\vistaVIII}[1]{%
+  \begin{scope}
+    \clip[rounded corners=2.2mm] (4,31) rectangle (75,55);
+    \fill[CeuVIII] (4,31) rectangle (75,55);
+    \fill[SolVIII] (58,48) circle (4.2);
+    \fill[AguaVIII] (3,41) .. controls (18,53) and (33,35) .. (50,43)
+      .. controls (59,48) and (63,38) .. (76,46) --(76,30)--(3,30)--cycle;
+    \fill[FolhaVIII] (3,40) .. controls (18,37) and (30,49) .. (50,41)
+      .. controls (57,38) and (65,42) .. (76,41)--(76,30)--(3,30)--cycle;
+    \ifnum#1=1
+      \fill[LagoVIII] (3,35) rectangle (76,30);
+      \fill[SolVIII!56!white] (22,35)--(31,35)--(42,30)--(8,30)--cycle;
+      \arvoreVIII{15}{35}\arvoreVIII{38}{35}\arvoreVIII{68}{35}
+      \fill[white] (22,35) rectangle (31,49);
+      \fill[BarroVIII] (20,49)--(26.5,54)--(33,49)--cycle;
+      \draw[Tinta,line width=.8pt] (26.5,45.5) circle (2.5) (26.5,47.4)--(26.5,45.5)--(28,45.5);
+      \fill[Tinta,rounded corners=1.5mm] (24.5,33) rectangle (28.5,41);
+      \fill[SolVIII!56!white] (24.5,33) rectangle (28.5,35);
+      \draw[Tinta,line width=1pt] (46,38)--(56,38) (47,35)--(47,40) (55,35)--(55,40) (46,40)--(56,40);
+    \else
+      \fill[AguaVIII] (4,39) rectangle (75,30);
+      \fill[LagoVIII] (4,31)--(4,41)--(20,39)--(27,36)--(9,31)--cycle;
+      \fill[LagoVIII] (53,36)--(76,41)--(76,30)--(68,30)--cycle;
+      \arvoreVIII{10}{39}\arvoreVIII{17}{38}\arvoreVIII{65}{38}\arvoreVIII{72}{40}
+      \draw[Tinta,line width=1.1pt] (20,39) .. controls (31,45) and (49,45) .. (60,39);
+      \foreach \x in {22,26,...,58}{
+        \pgfmathsetmacro{\altura}{43.5-4.5*((\x-40)/20)^2}
+        \draw[Tinta,line width=.55pt] (\x,\altura)--++(0,-3);}
+      \draw[BarroVIII,line width=2pt] (20,36) .. controls (31,42) and (49,42) .. (60,36);
+      \draw[white,line width=.75pt] (30,35)--(36,35) (41,36.5)--(52,36.5)
+        (33,33)--(45,33) (51,33.5)--(55,33.5);
+    \fi
+  \end{scope}}
+\newcommand{\conviteVIII}[1]{%
+  \begin{tikzpicture}[quadroVIII]
+    \baseVIII{59}\vistaVIII{#1}
+    \ifnum#1=1
+      \node[leveVIII,anchor=west] at (6,25) {Mensagem das 16h10};
+      \node[tituloVIII,anchor=west] at (6,17) {Praça do Relógio};
+      \node[anchor=west] at (6,8.5) {Saída Norte};
+    \else
+      \node[leveVIII,anchor=west] at (6,25) {Mensagem das 16h40};
+      \node[tituloVIII,anchor=west] at (6,17) {Jardim do Lago};
+      \node[anchor=west] at (6,8.5) {Saída Sul};
+    \fi
+    \node[forteVIII,anchor=east,text=Azul] at (72,8.5) {17h};
+  \end{tikzpicture}}
+\newcommand{\metodoVIII}[1]{%
+  \begin{tikzpicture}[quadroVIII]
+    \baseVIII{47}
+    \draw[Linha,line width=1.5pt] (10,36)--(10,11);
+    \foreach \y/\tempo in {36/16h10,23.5/16h40,11/16h50}{
+      \fill[white] (10,\y) circle (2.3);
+      \draw[Azul,line width=1pt] (10,\y) circle (2.3);
+      \node[leveVIII,anchor=west] at (15,\y) {\tempo};}
+    \node[anchor=west] at (32,36) {Lê o convite};
+    \ifnum#1=1
+      \node[anchor=west,text=BarroVIII] at (32,23.5) {Sem atualização};
+      \node[forteVIII,anchor=west] at (32,11) {Abre a captura};
+    \else
+      \node[anchor=west,text=LagoVIII] at (32,23.5) {Lê a atualização};
+      \node[forteVIII,anchor=west] at (32,11) {Abre a captura};
+    \fi
+  \end{tikzpicture}}
+\newcommand{\dadosVIII}[1]{%
+  \begin{tikzpicture}[quadroVIII]
+    \baseVIII{48}\caixaVIII{4}{44}
+    \node[forteVIII,anchor=west] at (9,37) {Ficha da sessão};
+    \draw[Linha] (9,31.5)--(70,31.5);
+    \ifnum#1=1
+      \def\um{Nome completo}\def\dois{Histórico de localização}\def\tres{Conversa do grupo}
+    \else
+      \def\um{Código da sessão}\def\dois{Primeira escolha}\def\tres{Ajuda recebida}
+    \fi
+    \foreach \y/\palavra in {25.5/\um,17.5/\dois,9.5/\tres}{
+      \draw[Azul,rounded corners=.7mm] (9,\y-1.6) rectangle ++(3.2,3.2);
+      \node[anchor=west] at (15,\y) {\palavra};}
+  \end{tikzpicture}}
+\newcommand{\perguntaVIII}[1]{%
+  \begin{tikzpicture}[quadroVIII]
+    \baseVIII{47}
+    \node[leveVIII,anchor=west] at (6,40) {Entrevista \(\cdot\) primeira pergunta};
+    \fill[white,rounded corners=3mm] (5,11) rectangle (74,34);
+    \fill[white] (10,15)--(8,6)--(19,13)--cycle;
+    \ifnum#1=1
+      \node[forteVIII,anchor=west,text width=57mm,align=left] at (11,22.5) {Um aviso maior teria ajudado você a ver a mudança?};
+    \else
+      \node[forteVIII,anchor=west,text width=57mm,align=left] at (11,22.5) {Na última vez que o grupo mudou de lugar, o que você fez?};
+    \fi
+  \end{tikzpicture}}
+\newcommand{\notaVIII}[1]{%
+  \begin{tikzpicture}[quadroVIII]
+    \baseVIII{46}\caixaVIII{5}{41}
+    \node[leveVIII,anchor=west] at (9,34) {R1 \(\cdot\) exemplo fictício};
+    \draw[Azul,line width=1.7pt] (9,11)--(9,26);
+    \ifnum#1=1
+      \node[anchor=west,text width=54mm,align=left] at (14,18.5) {Abriu a captura das 16h10 e voltou à mensagem das 16h40.};
+    \else
+      \node[anchor=west,text width=54mm,align=left] at (14,18.5) {Achou que o grupo marcou dois encontros diferentes.};
+    \fi
+  \end{tikzpicture}}
+\newcommand{\alternativaVIII}[1]{%
+  \begin{tikzpicture}[quadroVIII]
+    \baseVIII{51}
+    \ifnum#1=1
+      \node[forteVIII,anchor=west] at (6,44) {Conversa do grupo};
+      \fill[Azul,rounded corners=3mm] (19,25) rectangle (74,38);
+      \node[text=white] at (46.5,31.5) {Ainda é na praça?};
+      \fill[white,rounded corners=3mm] (5,6) rectangle (61,21);
+      \node[align=left,anchor=west] at (10,13.5) {Mudou para o jardim.\\Saída Sul, às 17h.};
+    \else
+      \node[forteVIII,anchor=west] at (6,44) {Convite do grupo};
+      \caixaVIII{6}{38}
+      \node[leveVIII,anchor=west] at (9,31) {Novo local do encontro};
+      \node[tituloVIII,anchor=west] at (9,22) {Jardim do Lago};
+      \node[anchor=west] at (9,12.5) {Saída Sul};
+      \node[forteVIII,anchor=east,text=Azul] at (69,12.5) {17h};
+    \fi
+  \end{tikzpicture}}
+\newcommand{\perfilVIII}[1]{%
+  \begin{tikzpicture}[quadroVIII]
+    \baseVIII{48}\caixaVIII{4}{44}
+    \ifnum#1=1
+      \node[leveVIII,anchor=west] at (9,37) {Perfil imaginado};
+      \node[forteVIII,anchor=west] at (9,28) {Turista de 26 anos};
+      \node[anchor=west,align=left] at (9,15) {Gosta de viajar.\\Prefere aplicativos simples.};
+    \else
+      \node[leveVIII,anchor=west] at (9,37) {Hipótese de perfil \(\cdot\) R1 e R2};
+      \node[forteVIII,anchor=west] at (9,28) {Quem guarda uma cópia};
+      \node[anchor=west,align=left] at (9,15) {Consulta a captura ao chegar.\\Precisa conferir se ainda vale.};
+    \fi
+  \end{tikzpicture}}
+\newcommand{\jornadaVIII}[1]{%
+  \begin{tikzpicture}[quadroVIII]
+    \baseVIII{53}
+    \ifnum#1=1
+      \def\tipoJ{No aplicativo}\def\ja{Abre o convite}\def\jb{Lê a atualização}\def\jc{Consulta o mapa}
+    \else
+      \def\tipoJ{Ao longo da viagem}\def\ja{Guarda a captura}\def\jb{Lê a atualização}\def\jc{Compara as versões}
+    \fi
+    \node[forteVIII,anchor=west] at (6,46.5) {\tipoJ};
+    \draw[Azul,line width=.9pt] (8,35)--(8,10);
+    \foreach \y/\momento/\acao in {35/Antes/\ja,22.5/Trajeto/\jb,10/Estação/\jc}{
+      \fill[Azul] (8,\y) circle (1.7);
+      \node[leveVIII,anchor=west] at (12,\y) {\momento};
+      \node[anchor=west] at (30,\y) {\acao};}
+  \end{tikzpicture}}
+\newcommand{\etapaVIII}[3]{%
+  \fill[white,rounded corners=2mm] (5,#1-5.3) rectangle (74,#1+5.3);
+  \node[anchor=west,text=#2] at (10,#1) {#3};}
+\newcommand{\setaVIII}[1]{%
+  \draw[Secundaria,line width=.9pt] (39.5,#1+2.3)--(39.5,#1-2.3)
+    (38,#1-.6)--(39.5,#1-2.3)--(41,#1-.6);}
+\newcommand{\fluxoVIII}[1]{%
+  \begin{tikzpicture}[quadroVIII]
+    \baseVIII{55}
+    \etapaVIII{44.5}{Tinta}{Consultar o convite}
+    \setaVIII{36}\setaVIII{19}
+    \ifnum#1=1
+      \etapaVIII{27.5}{LagoVIII}{Atualização recebida}
+      \etapaVIII{10.5}{Tinta}{Mostrar o Jardim do Lago}
+    \else
+      \etapaVIII{27.5}{BarroVIII}{Falha na consulta}
+      \etapaVIII{10.5}{Tinta}{Oferecer nova tentativa}
+    \fi
+  \end{tikzpicture}}
+\newcommand{\prototipoVIII}[1]{%
+  \begin{tikzpicture}[quadroVIII]
+    \baseVIII{59}\vistaVIII{2}
+    \ifnum#1=1\def\rotuloP{Encontro do grupo}\else\def\rotuloP{Novo local do encontro}\fi
+    \node[leveVIII,anchor=west] at (6,25) {\rotuloP};
+    \node[tituloVIII,anchor=west] at (6,17) {Jardim do Lago};
+    \node[anchor=west] at (6,8.5) {Saída Sul};
+    \node[forteVIII,anchor=east,text=Azul] at (72,8.5) {17h};
+  \end{tikzpicture}}
+% As letras são marcas de classificação de fichas inventadas para o exercício.
+\newcommand{\contagemVIII}[1]{%
+  \begin{tikzpicture}[quadroVIII]
+    \baseVIII{46}
+    \foreach \x/\n in {12.5/1,30.5/2,48.5/3,66.5/4}{
+      \node[leveVIII] at (\x,39) {Ficha \n};
+      \ifnum\n<3 \def\corC{LagoVIII}\def\letraC{S}\else
+        \ifnum\n=3 \def\corC{Azul}\def\letraC{A}\else
+          \ifnum#1=1 \def\corC{BarroVIII}\def\letraC{P}\else \def\corC{LagoVIII}\def\letraC{S}\fi
+        \fi
+      \fi
+      \fill[\corC,rounded corners=2mm] (\x-7,16) rectangle ++(14,16);
+      \node[tituloVIII,text=white] at (\x,24) {\letraC};}
+    \node[forteVIII] at (39.5,7.8) {\ifnum#1=1 2 de 4\else 3 de 4\fi\ sem ajuda};
+  \end{tikzpicture}}

@@ -132,6 +132,30 @@ capitulo,titulo,url,data_consulta,versao,status,observacoes
 7,Gestures,https://developer.apple.com/design/human-interface-guidelines/gestures,2026-12-26,Apple HIG,verificado,Gestos em diferentes dispositivos e alternativas de entrada
 7,Dragging Movements,https://www.w3.org/WAI/WCAG22/Understanding/dragging-movements.html,2026-12-26,WCAG 2.2 · 2.5.7 AA,verificado,Alternativa de ponteiro único ao arraste e limites de aplicação
 7,Investigating the Effects of Encumbrance on One- and Two-Handed Interactions with Mobile Devices,https://eprints.gla.ac.uk/117068/1/117068.pdf,2026-12-26,Ng et al. · Universidade de Glasgow,verificado,Aquisição de alvos ao caminhar com e sem sacolas
+8,Design principles,https://developer.apple.com/design/human-interface-guidelines/design-principles,2026-12-27,Apple HIG,verificado,Propósito e responsabilidade na escolha da pergunta de pesquisa
+8,Maps,https://developer.apple.com/design/human-interface-guidelines/maps,2026-12-27,Apple HIG,verificado,Contexto para identificar um lugar no mapa
+8,Plan user research for your service,https://www.gov.uk/service-manual/user-research/plan-user-research-for-your-service,2026-12-27,GOV.UK · Service Manual,verificado,Objetivos e escolha de métodos por rodada
+8,Finding participants for user research,https://www.gov.uk/service-manual/user-research/find-user-research-participants,2026-12-27,GOV.UK · Service Manual,verificado,Recrutar pessoas que realmente enfrentam a situação
+8,Involving Users in Evaluating Web Accessibility,https://www.w3.org/WAI/test-evaluate/involving-users/,2026-12-27,W3C · WAI,verificado,Incluir pessoas com deficiência e combinar a pesquisa com inspeção
+8,Getting informed consent for user research,https://www.gov.uk/service-manual/user-research/getting-users-consent-for-research,2026-12-27,GOV.UK · Service Manual,verificado,Explicação da participação e possibilidade de desistir
+8,Managing user research data and participant privacy,https://www.gov.uk/service-manual/user-research/managing-user-research-data-participant-privacy,2026-12-27,GOV.UK · Service Manual,verificado,Minimização e proteção dos registros de pesquisa
+8,Privacy,https://developer.apple.com/design/human-interface-guidelines/privacy,2026-12-27,Apple HIG,verificado,Solicitar apenas os dados necessários para a experiência
+8,Using in-depth interviews,https://www.gov.uk/service-manual/user-research/using-in-depth-interviews,2026-12-27,GOV.UK · Service Manual,verificado,Planejar o roteiro e aprofundar relatos de situações específicas
+8,Contextual research and observation,https://www.gov.uk/service-manual/user-research/contextual-research-and-observation,2026-12-27,GOV.UK · Service Manual,verificado,Contexto da tarefa e questões a esclarecer
+8,Taking notes and recording user research sessions,https://www.gov.uk/service-manual/user-research/taking-notes-and-recording-user-research-sessions,2026-12-27,GOV.UK · Service Manual,verificado,Registro de ações e falas sem interpretação antecipada
+8,Analyse a research session,https://www.gov.uk/service-manual/user-research/analyse-a-research-session,2026-12-27,GOV.UK · Service Manual,verificado,Agrupar observações e voltar à evidência antes de decidir
+8,Learning about users and their needs,https://www.gov.uk/service-manual/user-research/start-by-learning-user-needs,2026-12-27,GOV.UK · Service Manual,verificado,Descrever o problema sem escolher a solução antecipadamente
+8,Jobs to Be Done Theory,https://www.christenseninstitute.org/theory/jobs-to-be-done/,2026-12-27,Christensen Institute,verificado,Progresso em uma circunstância e dimensões funcional social e emocional
+8,"3 Persona Types: Lightweight, Qualitative, and Statistical",https://www.nngroup.com/articles/persona-types/,2026-12-27,Nielsen Norman Group,verificado,Distinguir persona baseada em pesquisa de perfil provisório
+8,Creating an experience map,https://www.gov.uk/service-manual/user-research/creating-an-experience-map,2026-12-27,GOV.UK · Service Manual,verificado,Etapas e evidências ao longo dos pontos de contato
+8,Writing,https://developer.apple.com/design/human-interface-guidelines/writing,2026-12-27,Apple HIG,verificado,Vocabulário reconhecível e contexto do texto de interface
+8,Feedback,https://developer.apple.com/design/human-interface-guidelines/feedback,2026-12-27,Apple HIG,verificado,Informar o resultado e oferecer recuperação em caso de falha
+8,60-Second Prototyping,https://developer.apple.com/videos/play/wwdc2017/818/,2026-12-27,Apple · WWDC17 · sessão 818,verificado,Prototipar uma ideia rapidamente para aprender antes de construir
+8,Making prototypes,https://www.gov.uk/service-manual/design/making-prototypes,2026-12-27,GOV.UK · Service Manual,verificado,Escolher o nível de detalhe de acordo com a dúvida
+8,Using moderated usability testing,https://www.gov.uk/service-manual/user-research/using-moderated-usability-testing,2026-12-27,GOV.UK · Service Manual,verificado,Tarefas sem pistas e moderação
+8,Accessibility,https://developer.apple.com/design/human-interface-guidelines/accessibility,2026-12-27,Apple HIG,verificado,Legibilidade e verificação com recursos assistivos
+8,Quantitative vs. Qualitative Usability Testing,https://www.nngroup.com/articles/quant-vs-qual/,2026-12-27,Nielsen Norman Group,verificado,Distinguir diagnóstico qualitativo de comparação estatística
+8,Sharing user research findings,https://www.gov.uk/service-manual/user-research/sharing-user-research-findings,2026-12-27,GOV.UK · Service Manual,verificado,Comunicar o achado com contexto e próximos passos
 14,Get to know the new design system,https://developer.apple.com/videos/play/wwdc2025/356/,2026-12-25,WWDC25 · sessão 356,verificado,Design Language · raio fixo · cápsulas · ajuste ao contêiner
 14,RoundedCornerStyle,https://developer.apple.com/documentation/swiftui/roundedcornerstyle,2026-12-25,SwiftUI,verificado,Getting corner styles · circular e continuous
 14,concentric,https://developer.apple.com/documentation/swiftui/edge/corner/style/concentric,2026-12-25,SwiftUI · Edge.Corner.Style,verificado,Discussion · centro comum e distância entre os cantos
