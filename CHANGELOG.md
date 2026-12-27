@@ -1,6 +1,13 @@
 # Histórico de alterações
 
-## Em preparação · Capítulo 6 · Princípios de usabilidade
+## Em preparação · Capítulo 7 · Ergonomia e interação humano-computador
+
+- A edição de leitura do Volume I chega a 92 páginas. O capítulo 7 ocupa as páginas 72 a 83 e o capítulo 14 passa para as páginas 84 a 92.
+- Onze figuras comparam a posição do botão, a área acionável, o espaçamento, a oclusão, a distância de leitura e a interação por toque, ponteiro e teclado. A página 82 resolve a distribuição de uma grade em 240 px CSS.
+- O laboratório do terminal permite interromper e retomar a escolha de um armário. Os testes do navegador medem os controles e os vãos e verificam foco e cancelamento com o mouse.
+- O Volume III chega a 32 atividades com gabaritos. O último exercício do capítulo aplica os conceitos a um seletor de assentos de ônibus.
+
+## Capítulo 6 · Princípios de usabilidade · Integrado em 26 de dezembro de 2026
 
 - O Volume I chega a 80 páginas. O capítulo 6 ocupa as páginas 58 a 71. O capítulo 14 passa às páginas 72 a 80.
 - Onze figuras mostram como escolher e corrigir o lembrete da balsa. O capítulo compara apontamento e decisão, explora modelos mentais e memória de trabalho e aplica as dez heurísticas de Nielsen ao Dérive.
