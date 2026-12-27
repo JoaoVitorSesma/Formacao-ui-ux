@@ -1,6 +1,271 @@
-% Capítulo 05: Psicologia e percepção visual
-% Estado: pesquisa. Consulte planejamento/SUMARIO.md.
-% Produzir a partir do modelo em templates/capitulo.tex.
+% Estado: rascunho. Caso fictício. Os estudos orientam as hipóteses do exercício.
 \chapter{Psicologia e percepção visual}
 \label{cap:psicologia-e-percepcao-visual}
-\emph{Capítulo planejado. Conteúdo e referências ainda serão desenvolvidos e validados.}
+\begingroup
+\input{figuras/cap05.tex}
+\newcommand{\paginaCinco}[3]{%
+  \clearpage\pdfbookmark[1]{#3}{percepcao-#1}%
+  \rotulo{#2}\par\vspace{2mm}\tituloPagina{#3}\vspace{3mm}}
+\newcommand{\fonteCinco}[1]{\vfill\nota{#1}}
+\newcommand{\relerCinco}[2]{\hyperlink{percepcao-#1.1}{\textcolor{Azul}{#2}}}
+\newcommand{\capCinco}[2]{\hyperref[cap:#1]{\textcolor{Azul}{#2}}}
+\abertura{Você chega a Vila Nova às 10h10 e tem oito minutos para trocar de trem. Antes de ler a legenda, aponte a plataforma de partida. Que palavras você leu juntas?}
+
+\comparacao{fig:05-viagem}
+  {Mesma estação, mesmos dados e mesma área. A primeira e a última linha ficam no lugar. Apenas as duas linhas do meio se deslocam.}
+  {\variante{\tremV{0}}{Espaços iguais}{O número 2 fica tão perto da partida quanto da chegada.}}
+  {\variante{\tremV{3}}{Espaços agrupados}{Cada plataforma se aproxima do horário a que pertence.}}
+
+\intertitulo{Quando o horário se liga ao número errado}
+O próximo trem sai da \textbf{plataforma 5}. Quem lê o número 2 junto de “Partida às 10h18” pode entender cada palavra e ainda assim ir ao lugar errado. Em B, a pausa maior entre os trechos ajuda a separar duas etapas da viagem.
+
+A psicologia da \textbf{Gestalt} estuda como organizamos partes em conjuntos. Neste exemplo, a posição de uma linha sugere a qual evento ela pertence. O teste é saber se quem lê associa o número ao trem certo.
+
+\intertitulo{O que observar neste capítulo}
+Retome a escolha de embarque do \capCinco{sistemas-de-design-de-referencia}{capítulo 4}. Aqui, vamos interpretar os dados do roteiro e adaptar a tela a uma mudança de plataforma e ao texto ampliado.
+
+\fonteCinco{\fonteEstudo{https://pmc.ncbi.nlm.nih.gov/articles/PMC3482144/}{Wagemans e colaboradores · Organização perceptiva}\quad / \quad
+\fonteEstudo{https://developer.apple.com/design/human-interface-guidelines/layout}{Apple HIG · Layout}\par
+Vila Nova e os horários são fictícios. Todas as figuras são desenhos autorais.}
+
+\paginaCinco{malha}{GESTALT\quad / \quad PROXIMIDADE}{Quantos grupos você vê?}
+\abertura{Olhe para o centro de cada malha. Descreva a direção das faixas que percebe antes de contar os pontos. Depois gire a página em um quarto de volta.}
+
+\comparacao{fig:05-malha}
+  {Cada malha tem 36 pontos iguais. A distância entre os centros varia em um eixo. Em B, os eixos trocam de papel.}
+  {\variante{\malhaV{1}}{Pares de fileiras}{Há três faixas horizontais possíveis. Cada uma contém duas fileiras próximas.}}
+  {\variante{\malhaV{2}}{Pares de colunas}{A mesma distribuição, girada, pode favorecer três faixas verticais.}}
+
+\intertitulo{A distância é relativa}
+Na vertical de A, o intervalo curto mede 4 unidades e o longo, 14. Na horizontal, os centros se repetem a cada 8. A \textbf{proximidade} favorece reunir primeiro elementos vizinhos. Se você viu pares de pontos antes das faixas, explique como os dois níveis se encaixam.
+
+Kubovy e colaboradores estudaram agrupamentos possíveis em malhas de pontos. O resultado ajuda a formular uma hipótese sobre linhas de texto. Ler um horário envolve também idioma, ordem de leitura e experiência com tabelas.
+
+\intertitulo{Onde a analogia funciona}
+Na figura~\ref{fig:05-viagem}, um intervalo maior separa dois eventos. Se você ampliar todos os espaços na mesma proporção, a relação entre eles continua igual. Se aumentar só o espaço entre eventos, essa relação muda. Teste as duas operações no papel.
+
+\fonteCinco{\fonteEstudo{https://pubmed.ncbi.nlm.nih.gov/9520318/}{Kubovy e colaboradores · Proximidade}\quad / \quad
+\fonteEstudo{https://pmc.ncbi.nlm.nih.gov/articles/PMC3482144/}{Revisão · Princípios de agrupamento}}
+
+\paginaCinco{regiao}{GESTALT\quad / \quad SEMELHANÇA E REGIÃO COMUM}{Comparar ou seguir viagem?}
+\abertura{Faça duas buscas nos mesmos dados. Primeiro compare os horários. Depois diga, em uma frase, de onde e a que horas sai o próximo trem.}
+
+\comparacao{fig:05-regiao}
+  {Os seis textos mantêm posição, tamanho e peso. Muda a direção dos contornos que os reúnem.}
+  {\variante{\regiaoV{1}}{Por tipo de informação}{Os horários compartilham uma faixa. A comparação começa na mesma linha.}}
+  {\variante{\regiaoV{2}}{Por etapa da viagem}{O contorno da direita reúne a partida, o horário e a plataforma.}}
+
+\intertitulo{Quando duas pistas competem}
+A \textbf{semelhança} favorece agrupar itens de forma ou peso similares. Repare que 10h10 e 10h18 estão em negrito nos dois desenhos. Já a \textbf{região comum} favorece reunir o que está dentro de uma mesma área delimitada.
+
+Em B, o horário de partida se parece com o de chegada, mas está dentro do mesmo contorno que “Plataforma 5”. Experimente cobrir as bordas com tiras de papel. Quais relações você ainda consegue perceber?
+
+\intertitulo{Uma decisão para o Dérive}
+Usaria B para orientar a troca de trem. Para comparar muitas partidas, testaria uma tabela com os horários alinhados. No iPhone, se a largura não comportar as duas colunas com texto grande, empilhe os eventos e mantenha cada horário junto da plataforma.
+
+\fonteCinco{\fonteEstudo{https://pubmed.ncbi.nlm.nih.gov/1516361/}{Palmer · Região comum}\quad / \quad
+\fonteEstudo{https://pmc.ncbi.nlm.nih.gov/articles/PMC3482144/}{Semelhança}\quad / \quad
+\fonteEstudo{https://developer.apple.com/design/human-interface-guidelines/layout}{Apple HIG · Layout e texto ampliado}}
+
+\paginaCinco{rota}{GESTALT\quad / \quad BOA CONTINUIDADE}{Cruzar permite trocar de trem?}
+\abertura{Saia de Parque e siga o traço contínuo. Onde você chega? Agora tente ir de Parque a Lago. Neste mapa, um anel com ponto central indica uma estação de troca.}
+
+\comparacao{fig:05-rota}
+  {A linha contínua liga Parque a Serra. A tracejada liga Porto a Lago. A única diferença entre os mapas é a marca no cruzamento.}
+  {\variante{\linhasV{1}}{Cruzamento sem troca}{O trajeto segue até Serra. O desenho não oferece conexão para Lago.}}
+  {\variante{\linhasV{2}}{Estação de troca}{Para chegar a Lago, mude da linha contínua para a tracejada no anel.}}
+
+\intertitulo{O olho pode seguir um caminho que o trem não faz}
+A \textbf{boa continuidade} favorece reunir segmentos que mantêm uma direção suave. No encontro das diagonais, seguir em frente preserva a direção. Virar para Lago exige mudar de trajetória. A regularidade do traçado e o padrão dos segmentos dão pistas diferentes.
+
+Estudos de integração de contornos investigam como alinhamos pequenos elementos em um percurso. O significado do anel, por sua vez, depende da legenda que definimos para este mapa.
+
+\intertitulo{Como explicar o trajeto sem o mapa}
+Para B, escreva “Embarque em Parque no sentido Serra. Na conexão, troque para a linha no sentido Lago”. Na tela, dê um nome à estação de troca. Com VoiceOver, confira se é possível descobrir o sentido e a troca sem acompanhar a linha com o dedo.
+
+\fonteCinco{\fonteEstudo{https://pubmed.ncbi.nlm.nih.gov/8447091/}{Integração de contornos · Boa continuidade}\quad / \quad
+\fonteEstudo{https://developer.apple.com/help/app-store-connect/manage-app-accessibility/voiceover-evaluation-criteria}{Apple · Avaliação com VoiceOver}}
+
+\paginaCinco{forma}{PERCEPÇÃO DA FORMA\quad / \quad SIMETRIA E FECHAMENTO}{Onde termina a moldura?}
+\abertura{Passe o dedo ao redor do número 5 sem tocar na página. Onde você seguiu um traço impresso? Onde completou uma parte que faltava?}
+
+\comparacao{fig:05-forma}
+  {Os cantos, os números e os eixos permanecem nas mesmas posições. Em B, os lados conectam os quatro cantos.}
+  {\variante{\molduraV{1}}{Quatro cantos}{Os trechos opostos se espelham. É possível imaginar a moldura entre eles.}}
+  {\variante{\molduraV{2}}{Contorno completo}{Agora a linha percorre o limite inteiro de cada região.}}
+
+\intertitulo{Duas ideias que aparecem juntas}
+Há \textbf{simetria} quando uma transformação preserva uma forma. Aqui, se dobrássemos a moldura pelo eixo vertical, os cantos coincidiriam. Examine só os traços azuis. A forma do algarismo pode quebrar a simetria do conjunto.
+
+O \textbf{fechamento} ajuda a descrever por que você pode perceber uma forma delimitada em A. Também participam a proximidade e o alinhamento dos segmentos. Como a simetria se mantém, este par não mede o efeito de torná-los simétricos.
+
+\intertitulo{Um limite prático}
+Cantos soltos podem lembrar um visor de câmera ou uma área de leitura de código. Para identificar uma plataforma, eu começaria pelo número com o rótulo “Plataforma”. Só acrescentaria a moldura se ela ajudasse a distinguir o grupo sem sugerir uma ação inexistente.
+
+\fonteCinco{\fonteEstudo{https://pmc.ncbi.nlm.nih.gov/articles/PMC3482144/}{Revisão · Simetria e forma}\quad / \quad
+\fonteEstudo{https://pubmed.ncbi.nlm.nih.gov/15342221/}{Integração de contornos · Limites do fechamento}}
+
+\paginaCinco{camadas}{FIGURA E FUNDO\quad / \quad PROFUNDIDADE}{O mapa passa por onde?}
+\abertura{Imagine que o painel do próximo trem apareceu sobre o mapa. Qual superfície parece mais próxima em cada caso? Procure o encontro entre a rota e as laterais do painel.}
+
+\comparacao{fig:05-camadas}
+  {As cores e as posições permanecem. Só muda a ordem em que o painel e a rota são desenhados.}
+  {\variante{\camadasV{1}}{Rota na frente}{A linha atravessa a área branca e pode parecer um divisor entre o título e o número.}}
+  {\variante{\camadasV{2}}{Painel na frente}{A rota fica oculta no trecho central. É possível imaginar sua continuação atrás do painel.}}
+
+\intertitulo{A quem pertence a borda?}
+Na organização de \textbf{figura e fundo}, uma borda pode parecer pertencer à figura que se destaca. Em B, a lateral do painel continua e a rota termina junto dela. Esse encontro forma uma \textbf{junção em T}, pista de que uma superfície encobre parte de outra. Chamamos esse encobrimento de oclusão.
+
+A imagem é plana. Alinhamento, continuidade e oclusão podem sugerir profundidade sem sombra nem movimento. A interpretação depende do restante da cena.
+
+\intertitulo{Até onde cobrir o mapa}
+No iOS, a Apple reserva ao Liquid Glass uma camada de navegação e controles acima do conteúdo. Aqui usamos um painel opaco. No Dérive, se ele esconder a estação de troca, reposicione o mapa para que a conexão e a instrução fiquem visíveis juntas.
+
+\fonteCinco{\fonteEstudo{https://pubmed.ncbi.nlm.nih.gov/12009051/}{Junções em T e oclusão}\quad / \quad
+\fonteEstudo{https://developer.apple.com/design/human-interface-guidelines/materials}{Apple HIG · Materials}\quad / \quad
+\capCinco{historia-e-evolucao-do-design}{Capítulo 3 · Materiais}}
+
+\paginaCinco{cinza}{PERCEPÇÃO DE COR\quad / \quad CONTRASTE SIMULTÂNEO}{Qual cinza parece mais claro?}
+\abertura{Compare os dois quadrados menores. Cubra os fundos com uma folha branca recortada, deixando apenas os centros visíveis. A sua resposta mudou?}
+
+\comparacao{fig:05-cinza}
+  {Os quadrados centrais recebem o mesmo cinza em sRGB. O da esquerda pode parecer mais claro que o da direita.}
+  {\variante{\cinzaV{EscuroV}}{Fundo escuro}{Centro \texttt{\#808080} sobre \texttt{\#222222}.}}
+  {\variante{\cinzaV{ClaroV}}{Fundo claro}{Centro \texttt{\#808080} sobre \texttt{\#EEEEEE}.}}
+
+\intertitulo{Valor digital e aparência}
+O \textbf{contraste simultâneo} é uma influência da vizinhança na aparência de uma região. Aqui, cada canal do centro vale 128 nos dois lados. As diferenças percebidas podem variar com a tela, a impressão e a iluminação. Se os centros parecerem iguais para você, registre essa observação.
+
+\intertitulo{E se esse cinza fosse usado no texto?}
+Aplique a conta de luminância relativa do \capCinco{historia-e-evolucao-do-design}{capítulo 3}. Para o centro e os fundos A e B, os valores aproximados são \(0{,}216\), \(0{,}016\) e \(0{,}855\). Divida o valor mais claro acrescido de \(0{,}05\) pelo mais escuro com o mesmo acréscimo.
+
+As razões são cerca de \textbf{4,03 para 1} em A e \textbf{3,40 para 1} em B. Para texto comum na web, ambas ficam abaixo de 4,5 para 1 no critério 1.4.3, nível AA. Os quadrados servem ao experimento. O critério de texto entra apenas na aplicação hipotética.
+
+\fonteCinco{\fonteEstudo{https://pubmed.ncbi.nlm.nih.gov/23664881/}{Soranzo e colaboradores · Contraste simultâneo}\quad / \quad
+\fonteEstudo{https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html}{W3C · WCAG 2.2 · 1.4.3}}
+
+\paginaCinco{tamanho}{ILUSÃO DE EBBINGHAUS\quad / \quad TAMANHO APARENTE}{Qual marcador é maior?}
+\abertura{Faça uma estimativa sem medir. Copie em uma tira de papel a largura do círculo central de A. Aproxime a tira do círculo central de B. O que acontece?}
+
+\comparacao{fig:05-tamanho}
+  {Cada centro azul mede 10 mm de diâmetro na página em tamanho original. Os seis vizinhos mantêm seus centros fixos.}
+  {\variante{\circulosV{2.6}}{Vizinhos pequenos}{Os discos em volta têm raio de 2,6 mm. Há bastante fundo entre eles.}}
+  {\variante{\circulosV{8}}{Vizinhos grandes}{Os discos em volta têm raio de 8 mm. Os espaços vazios diminuem.}}
+
+\intertitulo{O contexto muda a escala percebida}
+Na ilusão de Ebbinghaus, o círculo entre vizinhos pequenos pode parecer maior. Os dois alvos aqui são iguais. Se você imprimir com ajuste à página, a largura medida pode mudar. Compare os dois centros na mesma escala.
+
+\intertitulo{Uma variável que muda junto}
+A distância do centro azul ao centro de cada vizinho é 18 mm. Para medir o espaço livre entre as bordas, subtraia os dois raios. Em A, \(18-5-2{,}6=10{,}4\) mm. Em B, \(18-5-8=5\) mm. Mudar o raio também mudou a folga.
+
+No Dérive, outros marcadores podem disputar atenção com o ponto de embarque. Teste o mapa com o nome do ponto sempre visível. Avalie a área de toque pelo método do \capCinco{sistemas-de-design-de-referencia}{capítulo 4}.
+
+\fonteCinco{\fonteEstudo{https://pubmed.ncbi.nlm.nih.gov/16124270/}{Roberts, Harris e Yates · Tamanho e distância na ilusão de Ebbinghaus}}
+
+\paginaCinco{cor}{ACESSIBILIDADE\quad / \quad COR, FORMA E TEXTO}{A plataforma mudou}
+\abertura{Vila Nova acaba de atualizar o painel. A partida das 10h18 passou da plataforma 5 para a 8. Qual das propostas permite saber o que mudou mesmo sem conhecer o código de cores?}
+
+\comparacao{fig:05-cor}
+  {Os dois painéis já mostram o número atual. Em B, entram uma forma de aviso e os textos de estado.}
+  {\variante{\estadoV{1}}{Estado indicado pela cor}{O número 8 está legível. Para interpretar o ponto ao lado, é preciso saber o que sua cor significa.}}
+  {\variante{\estadoV{2}}{Mudança descrita}{O triângulo destaca a alteração e a frase registra o valor anterior e o atual.}}
+
+\intertitulo{O que precisa sobreviver sem cor}
+Em A, as marcas circulares têm a mesma forma. Mesmo percebendo cores diferentes, como saber se uma delas indica atraso, lotação ou mudança de plataforma? Em B, o triângulo chama a atenção para o aviso. A frase resolve a ambiguidade.
+
+A Apple recomenda oferecer outras maneiras de identificar uma diferença importante. Na web, o critério 1.4.1 das WCAG exige uma pista visual além da cor quando ela transmite informação. Um aviso disponível apenas para o leitor de tela deixaria parte do público sem essa pista.
+
+\intertitulo{Dois testes distintos}
+Imprima em cinza e peça a alguém que identifique o trem e a nova plataforma. Depois, avalie com VoiceOver se horário, número atual e mudança fazem sentido na sequência em que são anunciados.
+
+\fonteCinco{\fonteEstudo{https://developer.apple.com/design/human-interface-guidelines/color}{Apple HIG · Color}\quad / \quad
+\fonteEstudo{https://developer.apple.com/help/app-store-connect/manage-app-accessibility/voiceover-evaluation-criteria}{Apple · VoiceOver}\quad / \quad
+\fonteEstudo{https://www.w3.org/WAI/WCAG22/Understanding/use-of-color.html}{W3C · WCAG 2.2 · 1.4.1}}
+
+\paginaCinco{busca}{ATENÇÃO\quad / \quad BUSCA VISUAL}{O que você veio procurar?}
+\abertura{Na primeira leitura, descubra a que horas o café fecha. Na segunda, imagine que está atrasado para o trem e precisa localizar a plataforma nova.}
+
+\comparacao{fig:05-busca}
+  {A posição e o texto de cada item permanecem. Um único destaque azul passa de uma linha para outra.}
+  {\variante{\buscaV{1}}{Destaque no café}{A cor diferencia uma informação útil para quem ainda tem tempo na estação.}}
+  {\variante{\buscaV{2}}{Destaque na alteração}{A área destacada coincide com a tarefa de encontrar a nova plataforma.}}
+
+\intertitulo{Duas influências sobre a busca}
+\textbf{Saliência} é o quanto um elemento se distingue dos vizinhos. Uma área colorida isolada pode atrair atenção. Já o \textbf{objetivo} pode orientar a procura por “10h18” mesmo quando o destaque está no café. Experiências anteriores e a organização da cena também influem na busca visual.
+
+Para o Dérive, eu priorizaria a mudança até a partida. Se tudo ganhasse o mesmo fundo intenso, a cor perderia a capacidade de distinguir o aviso.
+
+\intertitulo{O que dá para medir}
+Mostre uma versão por pessoa, com a mesma tarefa, e registre a primeira resposta e o tempo até ela. Repetir a pergunta com os mesmos dados pode favorecer quem já sabe a resposta. Um acerto rápido, por si só, não revela a primeira fixação do olhar.
+
+\fonteCinco{\fonteEstudo{https://pmc.ncbi.nlm.nih.gov/articles/PMC8965574/}{Wolfe · Guided Search 6.0}\quad / \quad
+\fonteEstudo{https://developer.apple.com/design/human-interface-guidelines/color}{Apple HIG · Color}\quad / \quad
+\fonteEstudo{https://developer.apple.com/design/human-interface-guidelines/typography}{Apple HIG · Typography}}
+
+\paginaCinco{conta}{EXEMPLO RESOLVIDO\quad / \quad ESPAÇAMENTO}{Como repartir 48 pixels?}
+\abertura{Volte ao roteiro antes da atualização. A tela tem quatro linhas e três espaços livres. Aproxime cada plataforma de seu horário sem aumentar a altura total.}
+
+\comparacao{fig:05-conta}
+  {A régua mede os vãos entre as caixas brancas. A altura das linhas fica fixa. Os valores pertencem ao exercício web.}
+  {\variante{\medidaV{16}}{Distribuição uniforme}{Os três vãos somam \(16+16+16=48\) pixels CSS.}}
+  {\variante{\medidaV{8}}{Distribuição por etapa}{Os dois vãos internos cedem 8 pixels cada. O central recebe 16.}}
+
+\intertitulo{Resolva de fora para dentro}
+Chame de \(d\) o espaço interno de cada etapa. Como existem dois desses espaços, o intervalo entre chegada e partida vale \(48-2d\). Para \(d=8\), sobram \(48-16=32\) pixels CSS. Para \(d=12\), sobram 24.
+
+Para separar mais as etapas do que as linhas internas, queremos \(48-2d>d\). Portanto, \(d<16\). Acima de 16, a plataforma de chegada fica mais perto do título da partida. Experimente \(d=20\) e confira os três valores no laboratório.
+
+\intertitulo{O que a conta não decide}
+O cálculo preserva apenas a soma dos espaços. Se o texto quebrar em duas linhas, a altura do conteúdo cresce. Permita que o painel cresça também. Os 48 pixels são uma escolha didática. Para o iPhone, teste o agrupamento com Dynamic Type e os nomes reais da interface.
+
+\fonteCinco{\fonteEstudo{\urlProjeto/tree/main/laboratorio}{Laboratório · Baldeação}\quad / \quad
+\fonteEstudo{https://developer.apple.com/design/human-interface-guidelines/layout}{Apple HIG · Layout}\quad / \quad
+\fonteEstudo{https://pubmed.ncbi.nlm.nih.gov/9520318/}{Proximidade}}
+
+\paginaCinco{aplicar}{DÉRIVE\quad / \quad SOLUÇÃO COMENTADA}{O que precisa ficar junto?}
+\abertura{A partida agora é pela plataforma 8. A pessoa que organiza a viagem ampliou o texto. Leia as duas versões sem voltar ao mapa e explique a mudança para outra pessoa.}
+
+\comparacao{fig:05-aplicar}
+  {O conteúdo e a largura disponível permanecem. Em B, o texto cresce e cada grupo ganha altura. Os tamanhos ilustram a adaptação.}
+  {\variante{\fichaV{1}}{Texto padrão}{Cada etapa reúne horário e plataforma. O aviso pertence à partida.}}
+  {\variante{\fichaV{2}}{Texto maior}{O número atual continua em destaque e o aviso acompanha o mesmo grupo.}}
+
+\intertitulo{Três decisões de projeto}
+\textbf{1. Agrupar por etapa.} Reúna evento, hora e local. Quando o texto crescer, permita que o aviso ocupe mais linhas dentro do grupo da partida.
+
+\textbf{2. Preservar a sequência.} Na web, associe cada título aos seus dados. Desative os estilos e leia em ordem. A chegada deve terminar antes de começar a partida.
+
+\textbf{3. Conferir o resultado.} Pergunte “Onde você desembarca?” e “Para onde vai depois?”. As respostas esperadas são 2 e 8. Se a pessoa disser 5, investigue se o número antigo compete com o atual. Uma alternativa é reservar o histórico para os detalhes e manter “Plataforma 8” com o aviso “Plataforma alterada”.
+
+\fonteCinco{\fonteEstudo{https://developer.apple.com/design/human-interface-guidelines/typography}{Apple HIG · Typography}\quad / \quad
+\fonteEstudo{https://developer.apple.com/help/app-store-connect/manage-app-accessibility/voiceover-evaluation-criteria}{Apple · Avaliação com VoiceOver}\par
+\fonteEstudo{https://www.w3.org/WAI/WCAG22/Understanding/info-and-relationships.html}{W3C · 1.3.1 · Estrutura}\quad / \quad
+\fonteEstudo{https://www.w3.org/WAI/WCAG22/Understanding/meaningful-sequence.html}{1.3.2 · Ordem de leitura}}
+
+\paginaCinco{revisao}{REVISÃO\quad / \quad TRANSFERÊNCIA PARA OUTRA TAREFA}{Como reconstruir a tela?}
+\abertura{Feche o exemplo anterior. Desenhe em um minuto as duas etapas de Vila Nova e marque a plataforma atual. Depois explique cada decisão sem usar a palavra “intuitivo”.}
+
+\intertitulo{01\quad Reconstrua a relação}
+Se o horário está perto do número, por que ainda pode ser útil contornar uma etapa? Imagine uma tabela com três trens. O que mudaria para comparar horários em vez de acompanhar um só trem?
+
+\nota{\relerCinco{malha}{Proximidade}\quad / \quad \relerCinco{regiao}{Região comum}\quad / \quad \relerCinco{conta}{Cálculo dos intervalos}}
+
+\intertitulo{02\quad Localize uma pista enganosa}
+Duas linhas de metrô se cruzam sob o painel da próxima saída. Desenhe o que deve ficar visível para mostrar que existe uma conexão. E se a pessoa só puder ouvir o itinerário? Explique o percurso em uma frase.
+
+\nota{\relerCinco{rota}{Continuidade}\quad / \quad \relerCinco{forma}{Simetria e fechamento}\quad / \quad \relerCinco{camadas}{Figura e fundo}}
+
+\intertitulo{03\quad Separe observação e medida}
+Um colega diz que o marcador ficou menor e mais claro. O que você mediria no arquivo? Como compararia os marcadores preservando o entorno? Repita o teste sobre um fundo comum e explique o que essa segunda comparação isola.
+
+\nota{\relerCinco{cinza}{Contraste simultâneo}\quad / \quad \relerCinco{tamanho}{Tamanho aparente}}
+
+\intertitulo{04\quad Leve a ideia ao calendário}
+Uma visita mudou das 14h para as 16h. Mostre a hora atual sem confundi-la com o início de outro evento. Desenhe a versão com texto grande. Escreva uma pergunta que permita verificar se a pessoa sabe quando chegar.
+
+\nota{\relerCinco{cor}{Cor e estado}\quad / \quad \relerCinco{busca}{Busca visual}\quad / \quad \relerCinco{aplicar}{Solução do Dérive}}
+
+\fonteCinco{\fonteEstudo{\urlProjeto/tree/main/volume-3}{Volume III · Quatro atividades e gabaritos}\quad / \quad
+\fonteEstudo{\urlProjeto/tree/main/laboratorio}{Laboratório de Vila Nova}}
+\voltarAoPlano
+\endgroup
