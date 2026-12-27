@@ -38,6 +38,15 @@ Use o [Volume I](../publicacao/Formacao_UI_UX_Volume_I.pdf) como referência. Ab
 | [03 · Foco significa escolha?](exercicios/cap04-q03.md) | Verificar teclado, mensagens de erro e preservação do rascunho. | [Gabarito 03](gabaritos/cap04-q03.md) |
 | [04 · Dois pontos para o grupo](exercicios/cap04-q04.md) | Redesenhar a seleção quando muda a regra da viagem. | [Gabarito 04](gabaritos/cap04-q04.md) |
 
+## Capítulo 5 · Psicologia e percepção visual
+
+| Atividade | O que você vai praticar | Depois de resolver |
+|---|---|---|
+| [01 · Para qual trem vale o número 2?](exercicios/cap05-q01.md) | Calcular os espaços e testar uma associação entre linhas. | [Gabarito 01](gabaritos/cap05-q01.md) |
+| [02 · O mapa promete uma troca?](exercicios/cap05-q02.md) | Separar a continuidade do traçado da possibilidade de conexão. | [Gabarito 02](gabaritos/cap05-q02.md) |
+| [03 · Meu marcador encolheu?](exercicios/cap05-q03.md) | Conferir tamanho e cor sem confundir aparência com medida. | [Gabarito 03](gabaritos/cap05-q03.md) |
+| [04 · O horário antigo ainda parece válido](exercicios/cap05-q04.md) | Transferir a solução do embarque para o calendário do Dérive. | [Gabarito 04](gabaritos/cap05-q04.md) |
+
 ## Capítulo 14 · Curvas, arredondamentos e concentricidade
 
 | Atividade | O que você vai praticar | Depois de resolver |

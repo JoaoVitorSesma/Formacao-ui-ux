@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Baldeação em Vila Nova · Laboratório 5 · Formação em UI/UX</title>
+<style>
+:root {
+  font:100%/1.5 system-ui,sans-serif; color-scheme:light;
+  --tinta:#101b31; --texto:#41516b; --azul:#1946bd; --linha:#c7d3e2; --gelo:#eff4fc;
+  color:var(--tinta); background:white
+}
+* { box-sizing:border-box }
+[hidden] { display:none !important }
+body { margin:0 auto; padding:0 5%; max-width:74rem; overflow-wrap:anywhere }
+header,.linha,.atalhos { display:flex; align-items:center; flex-wrap:wrap; gap:.5rem .8rem }
+header { padding:1.1rem 0; color:var(--azul); border-bottom:1px solid var(--linha); justify-content:space-between }
+h1,h2,h3,p,dl,dd,figure { margin:0 }
+h1,h2,h3 { letter-spacing:-.035em; line-height:1.16 }
+h1 { font-size:clamp(2rem,4.7vw,3.2rem); margin:1.65rem 0 .7rem }
+h2 { font-size:1.48rem; margin-bottom:.7rem }
+h3 { font-size:1.25rem }
+p,footer,figcaption { color:var(--texto) }
+.intro { font-size:1.1rem; max-width:62ch }
+section { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.08fr); align-items:start;
+  gap:1.4rem 6%; padding:2rem 0 }
+section + section,footer { border-top:1px solid var(--linha) }
+.passo { display:block; font-weight:700; font-size:.9rem; color:var(--azul); margin-bottom:.5rem }
+button,input,label { cursor:pointer; accent-color:var(--azul); min-height:44px }
+button { font:inherit; font-weight:650; overflow-wrap:anywhere; max-width:100%; color:var(--azul);
+  border:1px solid currentColor; background:white; border-radius:2rem; padding:.6rem .95rem }
+button[aria-pressed="true"],#restaurar { color:white; background:var(--azul); border-color:var(--azul) }
+button:hover { text-decoration:underline; text-underline-offset:.18em }
+:focus-visible { outline:3px solid var(--tinta); outline-offset:4px }
+label { display:flex; align-items:center; gap:.65rem }
+input[type="checkbox"] { margin:0; min-height:0; width:1.2rem; height:1.2rem; flex:none }
+input[type="range"] { display:block; width:100%; min-width:0; margin:0 0 .5rem }
+#opcoes { margin:1rem 0 .8rem }
+#leitura { margin:.8rem 0; color:var(--azul); font-weight:600; font-variant-numeric:tabular-nums }
+#tela { padding:clamp(16px,3vw,32px); background:var(--gelo); border-radius:1.55rem }
+#tela h3 { margin-bottom:1.1rem }
+#itinerario { --interno:16px; --entre:16px;
+  display:grid; grid-template-columns:minmax(0,1fr); gap:var(--entre); background:white; border-radius:1rem; padding:1rem }
+.etapa { display:grid; grid-template-columns:minmax(0,1fr); gap:var(--interno); padding:0 6px; border-radius:.65rem }
+dt { font-weight:700 }
+dd,dt { line-height:1.35 }
+#itinerario.bordas .etapa { outline:2px solid var(--azul); outline-offset:0 }
+#itinerario.ampliado { font-size:1.35rem }
+#aviso { display:block; margin-top:.5rem; font-size:.94em; color:#8b3509; font-weight:650 }
+#explicacao { margin-top:.9rem }
+.par { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px }
+.amostra { display:grid; place-items:center; aspect-ratio:1; border-radius:12%;
+  background:var(--gelo); overflow:hidden }
+#a { background:#222 }
+#b { background:#eee }
+.centro { width:29%; aspect-ratio:1; background:#808080 }
+#cinzas.neutro .amostra { background:var(--gelo) }
+svg { display:block; width:100%; height:auto }
+svg .alvo { fill:#214fca }
+.vizinhos { fill:#47566d }
+#circulos.neutro .vizinhos { display:none }
+figcaption { font-size:.92rem; text-align:center; margin-top:.45rem }
+.revelar { margin:.85rem 0 .3rem }
+.dado { color:var(--tinta); margin:.5rem 0 }
+#controle { padding-bottom:2rem }
+footer { padding:1.3rem 0 2rem }
+@media (max-width:48rem) { section { grid-template-columns:minmax(0,1fr) } }
+@media (forced-colors:active) {
+  .amostra,.amostra svg,.centro { forced-color-adjust:none }
+  button[aria-pressed="true"] { border:3px double ButtonText }
+}
+</style>
+</head>
+<body>
+<header><strong>Formação em UI/UX</strong><span>Laboratório 5 · Dérive</span></header>
+<main>
+  <h1>Baldeação em Vila Nova</h1>
+  <p class="intro">Você tem oito minutos para trocar de trem. De qual plataforma sai o próximo? Responda antes de mexer nos controles.</p>
+  <noscript>
+    <h2>Teste em papel</h2>
+    <p>Escreva quatro linhas em tiras separadas. Use “Chegada às 10h10”, “Plataforma 2”, “Partida às 10h18” e “Plataforma 5”. Arrume-as com 16 mm de intervalo. Depois use 8, 32 e 8 mm. Compare a leitura. Para as figuras 5.7 e 5.8, cubra a vizinhança dos centros com uma folha recortada.</p>
+  </noscript>
+  <div id="laboratorio" hidden>
+    <section aria-labelledby="tituloEspacos">
+      <div>
+        <span class="passo">01 / Agrupamento</span>
+        <h2 id="tituloEspacos">Divida os 48 pixels</h2>
+        <p>O primeiro e o último vão têm a mesma medida. O espaço que sobra separa chegada e partida. Compare os três arranjos.</p>
+        <div id="opcoes" class="atalhos" role="group" aria-label="Valores de espaço interno">
+          <button data-d="8">8 px</button>
+          <button data-d="16">16 px</button>
+          <button data-d="20">20 px</button>
+        </div>
+        <label for="distancia"><strong>Espaço interno de cada etapa</strong></label>
+        <input type="range" min="4" max="20" step="1" value="16" id="distancia" aria-describedby="leitura">
+        <p id="leitura"></p>
+        <label><input id="bordas" type="checkbox">Contornar as etapas</label>
+        <label><input id="ampliar" type="checkbox">Ampliar o texto do roteiro</label>
+        <label><input id="mudanca" type="checkbox">Simular mudança de plataforma</label>
+      </div>
+      <div>
+        <div id="tela">
+          <h3>Vila Nova</h3>
+          <dl id="itinerario">
+            <div class="etapa">
+              <dt>Chegada às <time datetime="10:10">10h10</time></dt>
+              <dd>Plataforma 2</dd>
+            </div>
+            <div class="etapa">
+              <dt>Partida às <time datetime="10:18">10h18</time></dt>
+              <dd aria-live="polite" aria-atomic="true">
+                <span id="local">Plataforma 5</span>
+                <span id="aviso" hidden>Mudou da 5 para a 8</span>
+              </dd>
+            </div>
+          </dl>
+        </div>
+        <p id="explicacao" role="status"></p>
+      </div>
+    </section>
+    <section aria-labelledby="tituloCinza">
+      <div>
+        <span class="passo">02 / Contraste simultâneo</span>
+        <h2 id="tituloCinza">Qual centro parece mais claro?</h2>
+        <p>Observe os quadrados antes de mudar o fundo. Se parecerem iguais, registre essa impressão.</p>
+        <label class="revelar"><input id="igualar" type="checkbox">Usar o mesmo fundo</label>
+        <p class="dado" id="provaCinza" hidden>Ambos os centros usam #808080. Os fundos originais são #222222 e #EEEEEE. Sob o fundo comum, compare os dois centros de novo.</p>
+      </div>
+      <div id="cinzas" class="par" role="img" aria-label="Dois quadrados cinza sobre fundos escuro e claro">
+        <figure><div class="amostra" id="a"><div class="centro"></div></div><figcaption>A</figcaption></figure>
+        <figure><div class="amostra" id="b"><div class="centro"></div></div><figcaption>B</figcaption></figure>
+      </div>
+    </section>
+    <section aria-labelledby="tituloCirculos">
+      <div>
+        <span class="passo">03 / Tamanho aparente</span>
+        <h2 id="tituloCirculos">Qual marcador parece maior?</h2>
+        <p>Compare os círculos azuis e confira a largura de cada um com uma tira de papel. Retire os vizinhos sem mudar o zoom.</p>
+        <label class="revelar"><input type="checkbox" id="ocultar">Ocultar os vizinhos</label>
+        <p class="dado" id="provaCirculos" hidden>Os dois centros medem 10 unidades no desenho. A distância aos centros vizinhos é de 18 unidades. Os raios dos vizinhos são 2,6 e 8. A largura na tela depende da janela.</p>
+      </div>
+      <div id="circulos" class="par">
+        <figure><div class="amostra">
+          <svg viewBox="-30 -30 60 60" role="img" aria-label="Círculo azul entre seis discos pequenos">
+            <g class="vizinhos" data-raio="2.6"></g><circle class="alvo" r="5"/>
+          </svg>
+        </div><figcaption>A</figcaption></figure>
+        <figure><div class="amostra">
+          <svg viewBox="-30 -30 60 60" role="img" aria-label="Círculo azul entre seis discos grandes">
+            <g class="vizinhos" data-raio="8"></g><circle class="alvo" r="5"/>
+          </svg>
+        </div><figcaption>B</figcaption></figure>
+      </div>
+    </section>
+    <div id="controle"><button id="restaurar">Restaurar valores</button></div>
+  </div>
+</main>
+<footer>Estação fictícia. Os intervalos são medidas em pixels CSS deste exercício. A ampliação simula texto maior na web. A página funciona offline e não armazena suas respostas.</footer>
+<script>
+const porId = id => document.getElementById(id);
+const distancia = porId("distancia");
+const painel = porId("itinerario");
+const atalhos = document.querySelectorAll("[data-d]");
+const desenhos = document.querySelectorAll("#circulos svg");
+const descricoes = Array.from(desenhos, svg => svg.getAttribute("aria-label"));
+
+for (const grupo of document.querySelectorAll(".vizinhos")) {
+  for (let angulo = 0; angulo < 360; angulo += 60) {
+    const disco = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+    disco.setAttribute("cx", 18);
+    disco.setAttribute("r", grupo.dataset.raio);
+    disco.setAttribute("transform", "rotate(" + angulo + ")");
+    grupo.append(disco);
+  }
+}
+
+function repartir() {
+  const interno = distancia.valueAsNumber;
+  const central = 48 - 2 * interno;
+  painel.style.setProperty("--interno", interno + "px");
+  painel.style.setProperty("--entre", central + "px");
+  for (const botao of atalhos) botao.setAttribute("aria-pressed", Number(botao.dataset.d) === interno);
+  distancia.setAttribute("aria-valuetext", interno + " pixels dentro de cada etapa, " + central + " entre elas");
+  porId("leitura").textContent = [interno, central, interno].join(" + ") + " = 48 px";
+  const mensagem = central === interno ? "Os três vãos são iguais. Que outra pista identifica cada etapa?" :
+    central > interno ? "O maior intervalo separa a chegada da partida. Compare cada horário com o número abaixo." :
+    "A plataforma 2 está mais perto do título da partida. Ela ainda pertence à chegada.";
+  if (porId("explicacao").textContent !== mensagem) porId("explicacao").textContent = mensagem;
+}
+function atualizarRoteiro() {
+  painel.classList.toggle("bordas", porId("bordas").checked);
+  painel.classList.toggle("ampliado", porId("ampliar").checked);
+  const mudou = porId("mudanca").checked;
+  const destino = mudou ? "Plataforma 8" : "Plataforma 5";
+  if (porId("local").textContent !== destino) porId("local").textContent = destino;
+  porId("aviso").hidden = !mudou;
+}
+function atualizarContexto() {
+  const comum = porId("igualar").checked;
+  porId("cinzas").classList.toggle("neutro", comum);
+  porId("cinzas").setAttribute("aria-label", comum ? "Dois quadrados cinza sobre fundos iguais" :
+    "Dois quadrados cinza sobre fundos escuro e claro");
+  porId("provaCinza").hidden = !comum;
+  const isolado = porId("ocultar").checked;
+  porId("circulos").classList.toggle("neutro", isolado);
+  porId("provaCirculos").hidden = !isolado;
+  desenhos.forEach((svg, indice) => {
+    svg.setAttribute("aria-label", isolado ? "Círculo azul isolado" : descricoes[indice]);
+  });
+}
+function restaurar() {
+  distancia.value = 16;
+  for (const caixa of document.querySelectorAll('input[type="checkbox"]')) caixa.checked = false;
+  repartir();
+  atualizarRoteiro();
+  atualizarContexto();
+}
+for (const botao of atalhos) botao.onclick = () => {
+  distancia.value = botao.dataset.d;
+  repartir();
+};
+distancia.oninput = repartir;
+for (const id of ["bordas", "ampliar", "mudanca"]) porId(id).onchange = atualizarRoteiro;
+for (const id of ["igualar", "ocultar"]) porId(id).onchange = atualizarContexto;
+porId("restaurar").onclick = () => {
+  restaurar();
+  atalhos[1].focus();
+};
+restaurar();
+porId("laboratorio").hidden = false;
+</script>
+</body>
+</html>

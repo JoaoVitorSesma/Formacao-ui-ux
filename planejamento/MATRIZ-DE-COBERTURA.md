@@ -79,6 +79,21 @@ As oito seções de [Design principles](https://developer.apple.com/design/human
 
 Os desenhos e o HTML são interpretações do Dérive. A comparação entre famílias não isola uma causa. Os dados numéricos são fictícios e a avaliação com pessoas está pendente.
 
+## Capítulo 5 · Psicologia e percepção visual
+
+[Fontes consultadas em 26 de dezembro de 2026](../referencias/fontes.csv). O caso do Dérive é uma baldeação fictícia em Vila Nova. A leitura de diagramas de percepção orienta hipóteses para a interface. Uma conclusão sobre passageiros exige avaliação com pessoas.
+
+| Tema | Evidência verificada | O que conferir no exercício |
+|---|---|---|
+| Gestalt | Revisão de Wagemans e estudos de proximidade, região comum e integração de contornos | Comparar distâncias, semelhança, simetria, continuidade e fechamento. |
+| Figura e fundo | Junções em T, oclusão e camadas nas HIG | Manter a troca de plataforma visível quando o painel cobre o mapa. |
+| Ilusões | Contraste simultâneo e configuração dos círculos de Ebbinghaus | Conferir o cinza e o diâmetro em condições conhecidas. |
+| Atenção | Modelo Guided Search 6.0 | Separar o objetivo de busca da saliência e do percurso do olhar. |
+| iPhone | Layout, tipografia, cor, materiais e critérios de VoiceOver da Apple | Conferir o próximo trem com texto ampliado e sem depender de cor. |
+| Web | WCAG 2.2, critérios 1.3.1, 1.3.2, 1.4.1 e 1.4.3 | Verificar a estrutura, a ordem de leitura e o contraste de texto comum. |
+
+As distâncias em pixels CSS são parâmetros da demonstração. Os desenhos em papel e a simulação web têm escalas próprias. A implementação em iOS e a avaliação de acessibilidade em aparelho físico ficam pendentes.
+
 ## Capítulo 14 · Curvas, arredondamentos e concentricidade
 
 Fontes conferidas em 25 e 26 de dezembro de 2026. O [registro](../referencias/fontes.csv) identifica seções, plataformas e datas por fonte. A revisão do capítulo é independente da verificação documental.
