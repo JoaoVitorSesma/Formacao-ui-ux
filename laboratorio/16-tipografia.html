@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<title>Leitura no Jardim de Vidro · Laboratório 16 · Formação em UI/UX</title>
+<style>
+:root {
+  font:100%/1.5 system-ui,sans-serif; color-scheme:light;
+  --texto:#101b31; --apoio:#43536c; --azul:#214fca; --linha:#ccd6e4;
+  --flor:#78285b; --folha:#116054; --foco:#923914;
+  background:white; color:var(--texto); accent-color:var(--flor)
+}
+* { box-sizing:border-box; min-width:0 }
+[hidden] { display:none !important }
+body { max-width:72rem; margin:auto; padding:0 5% 2rem; overflow-wrap:anywhere }
+header,footer,.largura { display:flex; flex-wrap:wrap; gap:.4rem; align-items:center; justify-content:space-between }
+header { color:var(--azul); padding:1rem 0; border-bottom:1px solid var(--linha) }
+footer { padding-top:1rem; border-top:1px solid var(--linha); color:var(--apoio) }
+h1,h2,p,ol,fieldset { margin:0 }
+h1,h2 { line-height:1.14; letter-spacing:-.035em }
+h1 { font-size:clamp(1.8rem,4vw,3.25rem); margin:1.65rem 0 .75rem }
+h2 { font-size:1.4rem }
+main > p { color:var(--apoio); max-width:59ch; font-size:1.1rem }
+#estudo { margin:2rem 0; display:grid; grid-template-columns:minmax(0,4fr) minmax(0,5fr); gap:6%; align-items:start }
+#ajustes { display:grid; gap:1rem }
+#ajustes h2 { margin-top:.4rem }
+#medidas { color:var(--folha); padding-left:1rem; border-left:4px solid currentColor }
+.nota { font-size:.96rem; color:var(--apoio) }
+label,button,input { cursor:pointer }
+button,input { font:inherit }
+button { width:100%; min-height:48px; background:white; color:var(--azul); border:1px solid currentColor;
+  padding:.6em .9em; border-radius:1.8em; font-weight:650; overflow-wrap:anywhere }
+button:hover { background:#eff4fc }
+:focus-visible { outline:3px solid var(--foco); outline-offset:3px }
+input[type=range] { width:100%; display:block; margin:0; height:44px }
+input[type=radio],input[type=checkbox] { width:1.25rem; height:1.25rem; flex:none; margin:0 }
+.ajuste { display:flex; gap:.75rem; align-items:center; min-height:46px; border-bottom:1px solid var(--linha) }
+#jardim { border-radius:22px; background:#eff4fc; box-shadow:0 0 0 1px var(--linha); width:100%; max-width:32rem; margin:auto }
+svg { display:block; width:100%; height:auto; border-radius:22px 22px 0 0 }
+#amostra { padding:clamp(12px,2vw,22px); font-size:1.25rem; line-height:1.32 }
+#amostra.serifa { font-family:serif }
+#amostra h2 { font-size:1.22em; line-height:inherit; letter-spacing:inherit }
+#amostra.espaco, #amostra.espaco :is(h2,legend,button) { line-height:1.5; letter-spacing:.12em; word-spacing:.16em }
+#amostra.espaco :is(p,.nome) { margin-bottom:2em }
+fieldset { border:none; padding:0; margin:1rem 0 }
+legend { max-width:100%; padding:0 0 .6em; font-size:.9em; color:var(--apoio) }
+.opcao { display:flex; gap:12px; align-items:flex-start; background:white; padding:14px 12px;
+  border:1px solid #718293; border-radius:15px; margin-bottom:12px }
+.opcao > span { flex:1; min-width:0 }
+.opcao:hover { border-color:var(--flor) }
+.opcao input { margin-top:.18em; width:min(1em,40px); height:min(1em,40px) }
+.opcao:has(:checked) { background:#f9e9f0; border-color:var(--flor); box-shadow:inset 0 0 0 1px var(--flor) }
+.opcao:focus-within { outline:3px solid var(--foco); outline-offset:2px }
+.nome { display:block; font-weight:600; margin-bottom:.25em }
+.horario { color:var(--apoio) }
+#confirmar { padding-inline:min(.9em,6%); color:white; background:var(--azul); border:0; letter-spacing:inherit; word-spacing:inherit }
+#confirmar:hover { background:#173b9f }
+#resposta { color:var(--folha); font-weight:600 }
+#resposta:not(:empty) { margin-top:1em }
+#papel { padding:2rem 0 }
+#papel ol { padding-left:1.3em; margin-top:1rem }
+@media (max-width:52rem) {
+  #estudo { grid-template-columns:100%; gap:1.7rem }
+  #ajustes { width:100%; max-width:32rem; margin:auto }
+}
+</style>
+</head>
+<body>
+<header><strong>Formação em UI/UX</strong><span>Laboratório 16 · Tipografia</span></header>
+<main>
+<h1>Duas estufas, dois portões</h1>
+<p>O grupo combinou a visita das 16h30 à Estufa de Orquídeas. Compare os nomes, mude a letra e confira se ainda consegue indicar a entrada certa.</p>
+<noscript>
+  <section id="papel">
+    <h2>Ensaio em papel</h2>
+    <ol>
+      <li>Escreva “Portão Sul da Estufa de Bromélias” e “Portão Sul da Estufa de Orquídeas” em duas tiras de mesma largura.</li>
+      <li>Cubra a última palavra de cada nome. Onde o grupo se encontra? Reescreva os nomes começando pela estufa.</li>
+      <li>Dobre a altura das letras, permita mais linhas e marque a entrada de Orquídeas. Verifique se o portão e o horário das 16h30 continuam juntos.</li>
+    </ol>
+  </section>
+</noscript>
+<div id="estudo" hidden>
+  <section id="ajustes" aria-labelledby="configurar">
+    <h2 id="configurar">Ajuste a leitura</h2>
+    <div>
+      <div class="largura"><label for="escala">Tamanho do texto</label><strong id="percentual">100%</strong></div>
+      <input id="escala" type="range" min="100" max="200" step="5" value="100" aria-describedby="instrucao">
+      <p class="nota" id="instrucao">Use as setas para variar 5 pontos percentuais. O ajuste vale para a ficha do jardim.</p>
+    </div>
+    <div>
+      <label class="ajuste"><input id="serifa" type="checkbox">Fonte com serifa</label>
+      <label class="ajuste"><input id="espaco" type="checkbox">Espaçamento ampliado</label>
+    </div>
+    <p id="medidas" role="status" aria-atomic="true"></p>
+    <button type="button" id="restaurar">Restaurar valores</button>
+    <p class="nota">Compare uma mudança de cada vez. O espaçamento ampliado testa linha, parágrafos, letras e palavras em conjunto, conforme a WCAG 2.2, critério 1.4.12.</p>
+    <p class="nota">O navegador escolhe as fontes locais. A escala web é uniforme. Para comparar com Dynamic Type, consulte a figura 16.9 do Volume I.</p>
+  </section>
+  <section id="jardim" aria-labelledby="titulo">
+    <svg viewBox="0 0 480 122" aria-hidden="true">
+      <defs>
+        <g id="flor">
+          <g fill="#d9699c">
+            <ellipse cy="-19" rx="18" ry="25"/>
+            <ellipse cy="-19" rx="18" ry="25" transform="rotate(72)"/>
+            <ellipse cy="-19" rx="18" ry="25" transform="rotate(144)"/>
+            <ellipse cy="-19" rx="18" ry="25" transform="rotate(216)"/>
+            <ellipse cy="-19" rx="18" ry="25" transform="rotate(288)"/>
+          </g>
+          <path fill="#f9e9f0" d="M0-23Q13-21 9-6Q27-12 20 4L9 9Q9 30-1 18Q-15 28-11 6Q-31 1-20-8L-7-6Q-15-19 0-23"/>
+          <circle r="12" fill="#78285b"/>
+          <circle cy="-4" r="5" fill="#ffbf65"/>
+        </g>
+      </defs>
+      <path fill="#c7ebe1" d="M0 0H480V122H0Z"/>
+      <path fill="white" d="M44 122Q195-46 389 122Z"/>
+      <path fill="none" stroke="white" stroke-width="2" d="M64 122A105 105 0 0 1 230 48M278 122A105 105 0 0 1 441 40"/>
+      <path fill="#116054" d="M0 122V50Q59 50 115 120Q222 47 307 120Q365 30 407 101Q439 45 480 39V122Z"/>
+      <path d="M304 122Q318 55 406 50" stroke="#116054" stroke-width="6" fill="none"/>
+      <use href="#flor" transform="translate(392 52)"/>
+      <use href="#flor" transform="translate(317 82) rotate(-20) scale(.8)"/>
+      <use href="#flor" transform="translate(445 100) rotate(18) scale(.55)"/>
+    </svg>
+    <div id="amostra">
+      <h2 id="titulo">Jardim de Vidro</h2>
+      <fieldset>
+        <legend>Escolha a entrada</legend>
+        <label class="opcao">
+          <input type="radio" name="estufa" value="bromelias" checked>
+          <span><span class="nome">Portão Sul da Estufa de Bromélias</span> <span class="horario">Encontro às 16h30</span></span>
+        </label>
+        <label class="opcao">
+          <input type="radio" name="estufa" value="orquideas">
+          <span><span class="nome">Portão Sul da Estufa de Orquídeas</span> <span class="horario">Encontro às 16h30</span></span>
+        </label>
+      </fieldset>
+      <button type="button" id="confirmar">Confirmar entrada</button>
+      <p id="resposta" role="status" aria-atomic="true"></p>
+    </div>
+  </section>
+</div>
+</main>
+<footer><span>Jardim fictício · Dérive</span><span>Simulação local, sem reservas ou envio de dados</span></footer>
+<script>
+"use strict";
+const porId = id => document.getElementById(id);
+const amostra = porId("amostra"), escala = porId("escala"), resposta = porId("resposta");
+const serifa = porId("serifa"), espaco = porId("espaco");
+const nomes = Array.from(document.querySelectorAll(".nome"));
+const opcoes = Array.from(document.querySelectorAll(".opcao input"));
+
+function medir() {
+  // Cada nome ocupa um bloco sem borda ou preenchimento e com altura de linha explícita.
+  const linhas = nomes.map(nome => {
+    const altura = parseFloat(getComputedStyle(nome).lineHeight);
+    const total = Math.round(nome.getBoundingClientRect().height / altura);
+    return total + (total === 1 ? " linha" : " linhas");
+  });
+  const corpo = parseFloat(getComputedStyle(nomes[0]).fontSize);
+  const largura = Math.round(nomes[0].getBoundingClientRect().width);
+  const texto = "Corpo de " + corpo.toLocaleString("pt-BR") + " px em " + largura +
+    " px de largura. Bromélias ocupa " + linhas[0] + ". Orquídeas ocupa " + linhas[1] + ".";
+  if (porId("medidas").textContent !== texto) porId("medidas").textContent = texto;
+}
+
+function atualizar() {
+  porId("percentual").textContent = escala.value + "%";
+  escala.setAttribute("aria-valuetext", escala.value + "%");
+  amostra.style.fontSize = (1.25 * Number(escala.value) / 100) + "rem";
+  amostra.classList.toggle("serifa", serifa.checked);
+  amostra.classList.toggle("espaco", espaco.checked);
+  medir();
+}
+
+for (const ajuste of [escala, serifa, espaco]) ajuste.addEventListener("input", atualizar);
+for (const opcao of opcoes) opcao.addEventListener("change", () => { resposta.textContent = ""; });
+porId("confirmar").addEventListener("click", () => {
+  const selecionada = opcoes.findIndex(opcao => opcao.checked);
+  resposta.textContent = "Entrada confirmada na simulação. " + nomes[selecionada].textContent + ", às 16h30.";
+});
+porId("restaurar").addEventListener("click", () => {
+  escala.value = "100";
+  serifa.checked = espaco.checked = false;
+  opcoes[0].checked = true;
+  resposta.textContent = "";
+  atualizar();
+  escala.focus();
+});
+porId("estudo").hidden = false;
+atualizar();
+if ("ResizeObserver" in window) {
+  const observador = new ResizeObserver(medir);
+  for (const nome of nomes) observador.observe(nome);
+} else {
+  window.addEventListener("resize", medir);
+}
+</script>
+</body>
+</html>

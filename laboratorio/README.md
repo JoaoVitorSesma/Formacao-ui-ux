@@ -223,6 +223,22 @@ A faixa de 20 px é uma ilustração. O exemplo web não consulta os recuos nati
 
 Trace um retângulo de 80 mm de altura na escala de 4 px por milímetro. Cubra os 21 mm inferiores com uma tira. Deslize outra folha por baixo dela até que a última opção termine 3 mm antes da tira. A base deve ficar a 56 mm do topo. O arquivo também oferece instruções com JavaScript desligado.
 
+## 16 · Duas estufas, dois portões
+
+Baixe [16-tipografia.html](16-tipografia.html) e abra o arquivo em um navegador. A tarefa é confirmar o Portão Sul da Estufa de Orquídeas às 16h30. O outro destino começa com as mesmas palavras. As duas visitas são fictícias.
+
+1. Anote o tamanho da fonte e a quantidade de linhas que cada nome ocupa. Acione **Fonte com serifa**. Compare a largura do texto e as quebras. A escolha entre `system-ui` e `serif` depende das fontes disponíveis no navegador.
+2. Restaure os valores. Use as setas no controle de tamanho para ampliar o texto de 100% a 200% em passos de 5 pontos percentuais. A ficha parte de 1,25 rem. A escala é uniforme e não reproduz as curvas de Dynamic Type da figura 16.9.
+3. Volte a 100% e marque **Espaçamento ampliado**. A ficha usa altura de linha de 1,5, vão de 2 em depois do nome, 0,12 em entre letras e 0,16 em entre palavras. Confira os nomes, o horário e a ação. Em outro ensaio, restaure e reduza a largura da janela a 320 px CSS.
+4. Entre no grupo de opções com Tab, confirme Bromélias com o botão e volte ao grupo com Shift e Tab. Avance com a seta para a direita. A confirmação antiga desaparece. Altere a família e confirme de novo. Confira se a resposta identifica Orquídeas, Portão Sul e 16h30.
+5. Use **Restaurar valores** e repita por toque. Registre se alguma palavra ficou encoberta. O exemplo não usa animação, não inclui arquivos de fonte e não envia nem armazena a escolha.
+
+A contagem divide a altura de cada bloco de nome pela altura de linha calculada pelo navegador. Os nomes têm uma única combinação de fonte, tamanho e entrelinha e os blocos não têm bordas nem preenchimento interno. O horário fica fora da contagem.
+
+### Alternativa no papel
+
+Escreva os dois nomes em tiras de mesma largura. Cubra a última palavra e tente escolher a estufa indicada. Inverta a ordem dos campos, aumente as letras e compare as quebras. Com JavaScript desligado, o arquivo também apresenta o roteiro de papel.
+
 ## Escopo dos laboratórios
 
 O código original segue a licença [MIT](../LICENSES/MIT.txt). Os exemplos funcionam sem servidor. A escolha dos arquivos locais não define a tecnologia do futuro site. Liquid Glass, rolagem e outras experiências serão estudados nos respectivos capítulos.
