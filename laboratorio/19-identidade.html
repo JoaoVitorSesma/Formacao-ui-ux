@@ -1,0 +1,336 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Uma passagem para o jardim · Laboratório 19</title>
+<style>
+:root { color-scheme: light; --ink:#102e49; --sub:#435972; --blue:#214fca; --pine:#105849;
+  --soft:#edf3fa; --line:#cddbea; --leaf:#d6f0db; --size:64px; }
+* { box-sizing:border-box; min-width:0 }
+[hidden] { display:none !important }
+body { margin:0; color:var(--ink); background:#f3f7fb; font:1rem/1.5 system-ui,sans-serif;
+  overflow-wrap:anywhere; accent-color:var(--blue) }
+main { margin:auto; width:min(100% - 24px, 760px); padding:clamp(12px,4vw,48px) 0 }
+header,.linha { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:.65rem }
+header { margin-bottom:1rem }
+.selo { font-size:.8rem; color:var(--pine); font-weight:750; letter-spacing:.09em; text-transform:uppercase }
+h1,h2,h3,p { margin:0 0 .8rem }
+h1,h2,h3 { line-height:1.16; letter-spacing:-.025em; text-wrap:balance }
+h1,h2 { font-size:clamp(1.65rem,4vw,2.25rem) }
+h3 { font-size:1.2rem }
+p { max-width:62ch }
+small,.obs,footer { color:var(--sub); font-size:.95rem }
+footer { margin:1rem 0 }
+section,article { background:white; padding:clamp(14px,4.6vw,38px); border-radius:22px; border:1px solid var(--line) }
+article { margin-top:1rem }
+button,input { font:inherit; cursor:pointer; max-width:100% }
+button,label { min-height:48px; display:flex; align-items:center; justify-content:center; gap:.5rem;
+  padding:.62rem 1rem; border:1px solid transparent; font-weight:650; line-height:1.3; border-radius:14px }
+button { color:var(--blue); background:var(--soft) }
+button.forte { background:var(--blue); color:white }
+button:disabled,input:disabled { cursor:default }
+button:disabled { color:#47596f; background:#e6ebf1 }
+button:not(:disabled):active { box-shadow:inset 0 0 0 3px currentColor }
+:focus-visible { outline:3px solid #923c10; outline-offset:3px }
+@media (hover:hover) { button:not(:disabled):hover,label:hover { border-color:currentColor } }
+fieldset { border:none; margin:0 0 1.2rem; padding:0 }
+legend { padding:0; margin-bottom:.6rem; font-weight:650 }
+.opcoes { display:flex; flex-wrap:wrap; gap:10px }
+.opcoes label { flex:1 1 7rem; background:var(--soft) }
+label:has(input:checked) { background:#e3ecff; color:#143d9e; border-color:var(--blue) }
+input:is([type=radio],[type=checkbox]) { margin:0; width:1.2rem; height:1.2rem; flex:none }
+.paisagem { width:100%; display:block; border-radius:14px; margin:0 0 1.5rem }
+#progresso { height:5px; background:var(--soft); border-radius:5px; margin:0 0 1.4rem }
+#barra { background:var(--pine); height:100%; border-radius:5px }
+.grade { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:4px; margin:auto; max-width:420px }
+.app { display:flex; align-items:center; flex-direction:column; gap:8px; text-align:center;
+  background:white; color:var(--ink); padding:10px 2px; font-weight:550; font-size:1rem }
+.app svg { display:block; width:var(--size); max-width:100%; height:auto; border-radius:22% }
+.lista { display:grid; gap:10px }
+.local,.hora { background:var(--leaf); color:var(--ink); display:flex; justify-content:flex-start;
+  flex-wrap:wrap; text-align:left; gap:12px; padding:1rem; border-radius:14px }
+.local svg { width:48px; height:48px; align-self:center }
+.local small { display:block; margin-top:.2rem; font-weight:500 }
+.hora { justify-content:space-between; background:var(--soft); font-variant-numeric:tabular-nums }
+#resposta { color:#8c330c; font-weight:600; margin:1rem 0 0 }
+li { margin:.4rem 0 }
+ol { padding-left:1.4rem }
+.linha-corte { margin:1.4rem 0; border:0; border-top:1px solid var(--line) }
+.comparar { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,275px),1fr)); gap:12px }
+.amostra { background:var(--soft); border-radius:16px; padding:12px }
+.amostra .grade { gap:0; background:white; border-radius:12px }
+.amostra .app { background:transparent }
+#luz svg { display:block; width:min(100%,172px); margin:1.4rem auto; border-radius:22% }
+#avanco { display:block; margin:.35rem 0; width:100%; min-height:44px }
+[for=avanco] { padding:0; justify-content:space-between; min-height:0; flex-wrap:wrap }
+.esquerda { justify-content:flex-start; margin:1rem 0 .8rem; padding-inline:.4rem }
+@media (max-width:370px) { .amostra { padding:6px } .app { font-size:.9rem } }
+@media (max-width:24rem) and (min-resolution:1dppx) { .local,.hora { padding:.8rem } }
+@media (forced-colors:active) { button,label { border:1px solid ButtonText } }
+</style>
+</head>
+<body>
+<main>
+<header><span class="selo">Laboratório 19 · Dérive</span>
+<button id="restaurar" type="button" hidden>Restaurar ensaio</button></header>
+<noscript>
+  <section><h1>Ensaio em papel</h1>
+    <p>Use as figuras 19.1 a 19.3 da apostila. Cubra uma proposta de cada vez. Peça para abrir o aplicativo da viagem e descobrir o horário da estufa.</p>
+    <p>Ofereça as opções Estufa e Lago, depois Ver horários e Ver mapa. A visita das 16h está lotada. Há vagas às 16h30 e às 17h. Pergunte qual é o primeiro horário com vagas.</p>
+    <p>Troque os aplicativos de posição e peça para reencontrar o da viagem. Registre a primeira ação em cada tela. Compare o desenho com e sem arco e siga a luz nos cinco quadros da figura 19.8.</p>
+  </section>
+</noscript>
+<div id="estudo" hidden>
+  <section id="inicio">
+    <svg class="paisagem" aria-hidden="true" viewBox="0 0 640 178">
+      <path fill="#a8e2ed" d="M0 0h640v178H0z"/>
+      <circle fill="#ffaf54" cx="104" cy="55" r="29"/>
+      <path fill="#fff" d="M204 49Q210 22 240 30Q271 2 301 31Q337 23 352 49Z"/>
+      <path fill="#478581" d="M0 101Q98 50 223 104T470 89T640 88V178H0Z"/>
+      <path fill="#d6f0db" d="M0 126Q125 97 254 137T640 109V178H0Z"/>
+      <path fill="#fff1cf" d="M108 178Q214 139 402 145T520 119Q610 144 420 150Q280 154 235 178Z"/>
+      <g fill="#105849"><path d="M330 126v-16h7v16zm-45-8V93h6v25zM581 117V86h7v31z"/>
+        <circle cx="333" cy="94" r="24"/><circle cx="288" cy="88" r="17"/><circle cx="584" cy="73" r="28"/></g>
+      <path fill="#a74431" d="M474 75h74v16h-6v39h-10V91h-42v39h-10V91h-6Z"/>
+      <path fill="#fff1cf" d="M491 81h40v4h-40z"/>
+    </svg>
+    <h1>Uma passagem para o jardim</h1>
+    <p>Observe como alguém encontra uma visita em cinco decisões. Escolha a proposta antes de mostrar a primeira tela. Você também pode fazer o percurso por conta própria.</p>
+    <fieldset><legend>Qual versão observar primeiro?</legend>
+      <div class="opcoes">
+        <label><input id="a" type="radio" name="versao" value="A" checked>Proposta A</label>
+        <label><input id="b" type="radio" name="versao" value="B">Proposta B</label>
+      </div>
+    </fieldset>
+    <button class="forte" id="iniciar">Iniciar ensaio</button>
+  </section>
+  <section id="tarefa" hidden aria-labelledby="pergunta">
+    <p class="selo" id="etapa"></p>
+    <div id="progresso" aria-hidden="true"><div id="barra"></div></div>
+    <h2 id="pergunta" tabindex="-1"></h2>
+    <p class="obs" id="apoio"></p>
+    <div id="escolhas"></div>
+    <p id="resposta" role="status"></p>
+  </section>
+  <div id="fim" hidden>
+    <section>
+      <p class="selo" id="proposta"></p>
+      <h2 tabindex="-1" id="resultado">O que você procurou primeiro?</h2>
+      <p>Antes de comparar as figuras, descreva a pista que usou na volta. Foi o nome, o desenho ou a posição?</p>
+      <h3>Primeira ação em cada tela</h3>
+      <ol id="historico"></ol>
+      <p class="obs">As tentativas seguintes permitem avançar sem apagar a primeira escolha. Anote à parte as pistas dadas por outra pessoa. O nome permaneceu visível durante a busca.</p>
+      <button class="forte" id="comparar" aria-expanded="false" aria-controls="oficina">Comparar desenhos</button>
+    </section>
+    <article id="oficina" hidden>
+      <h2 id="tituloOficina" tabindex="-1">O que o arco acrescenta?</h2>
+      <p>A mostra o sol e o rio. B acrescenta uma passagem em torno deles. Confirme se o traço continua legível ao diminuir a imagem.</p>
+      <fieldset><legend>Largura em pixels CSS</legend><div class="opcoes">
+        <label><input id="grande" type="radio" name="medida" value="64" checked>64 px</label>
+        <label><input id="pequeno" type="radio" name="medida" value="32">32 px</label>
+      </div></fieldset>
+      <div id="pares" class="comparar"></div>
+      <hr class="linha-corte">
+      <h3>Como a luz atravessa a proposta B?</h3>
+      <p>Experimente cinco posições de uma faixa clara. O arco, o rio e o sol ficam imóveis. Compare o limite do sol com a cor do fundo.</p>
+      <div id="luz" role="img" aria-label="Um arco claro emoldura o sol e o rio sobre fundo azul."></div>
+      <label for="avanco">Percurso da luz <span id="valor">0%</span></label>
+      <input type="range" id="avanco" min="0" max="100" step="25" value="0">
+      <div class="linha">
+        <button class="forte" id="tocar">Reproduzir</button>
+        <button id="voltar">Voltar ao início da luz</button>
+      </div>
+      <label class="esquerda"><input type="checkbox" id="reduzir">Reduzir movimento</label>
+      <p id="modo" class="obs" role="status"></p>
+      <p class="obs">A faixa é um desenho para estudo. A resposta do Liquid Glass precisa ser conferida no Icon Composer e no aparelho.</p>
+    </article>
+  </div>
+</div>
+<footer>Formação em UI/UX · Dados fictícios. A rodada fica na memória desta página até restaurar ou fechar. Nenhuma reserva é feita.</footer>
+</main>
+<script>
+"use strict";
+const el = id => document.getElementById(id);
+const preferencia = matchMedia("(prefers-reduced-motion: reduce)");
+const formas = {
+  arco: '<path fill="#FFF1CF" d="M192 800V468C192 290 334 148 512 148C690 148 832 290 832 468V800H728V468C728 348 632 252 512 252C392 252 296 348 296 468V800Z"/>',
+  paisagem: '<path fill="#FFAF54" d="M600 405C600 454 561 493 512 493C463 493 424 454 424 405C424 356 463 317 512 317C561 317 600 356 600 405Z"/><path fill="#68E0D0" d="M470 545C683 539 759 623 564 691C464 726 441 758 670 853H411C285 741 338 683 510 641C650 607 635 573 470 545Z"/>',
+  Serra: '<rect width="1024" height="1024" fill="#105849"/><circle cx="666" cy="358" r="123" fill="#ffaf54"/><path fill="#d6f0db" d="M102 768L410 307L563 538L666 461L922 768Z"/>',
+  Notas: '<rect width="1024" height="1024" fill="#a74431"/><path fill="#fff1cf" d="M256 205H768V819H256Z"/><path fill="#a74431" d="M358 358H666V410H358ZM358 512H563V563H358Z"/>',
+  Estufa: '<path fill="#105849" d="M0 922V358L358 51L717 358L870 256L1024 410V922ZM205 922H410V614H205ZM717 922H768V435H717Z" fill-rule="evenodd"/>',
+  Lago: '<circle fill="#105849" cx="512" cy="300" r="212"/><path d="M36 640Q160 540 304 640T576 640T848 640T1060 640M36 864Q160 764 304 864T576 864T848 864T1060 864" stroke="#105849" stroke-width="98" fill="none"/>'
+};
+const svg = conteudo => '<svg viewBox="0 0 1024 1024" aria-hidden="true">' + conteudo + '</svg>';
+function icone(versao, luz = false) {
+  const faixa = luz ? '<path id="faixa" d="M-205 0H0L205 1024H0Z" opacity=".38" fill="white"/>' : "";
+  return svg('<rect width="1024" height="1024" fill="#102e49"/>' +
+    (versao === "B" ? formas.arco : "") + formas.paisagem + faixa);
+}
+const vizinhos = ["Serra", "Dérive", "Notas"];
+const telas = [
+  ["Entrada", "Abra o aplicativo da viagem e descubra o horário da estufa.", "Por onde você começaria?", vizinhos, "Dérive"],
+  ["Lugar", "Qual lugar você quer consultar?", "Dérive · Jardim de Vidro", ["Lago", "Estufa"], "Estufa"],
+  ["Ação", "Como descobrir a hora da visita?", "Dérive · Jardim de Vidro", ["Ver horários", "Ver mapa"], "Ver horários"],
+  ["Horário", "Qual é o primeiro horário com vagas?", "Estufa · Portão Sul", ["16h", "16h30", "17h"], "16h30"],
+  ["Reencontro", "Reencontre o aplicativo da viagem.", "Você voltou à tela de início.", ["Dérive", "Notas", "Serra"], "Dérive"]
+];
+let etapa, versao, primeiras, relogio = null;
+
+function aplicativo(nome, proposta) {
+  return (nome === "Dérive" ? icone(proposta) : svg(formas[nome])) + "<span>" + nome + "</span>";
+}
+function local(nome) {
+  const porta = nome === "Estufa" ? "Portão Sul" : "Portão Norte";
+  return svg(formas[nome]) + "<span>" + nome + "<small>" + porta + "</small></span>";
+}
+function mostrarTela() {
+  const [, pergunta, apoio, opcoes, alvo] = telas[etapa];
+  el("etapa").textContent = "Decisão " + (etapa + 1) + " de " + telas.length;
+  el("barra").style.width = (etapa + 1) * 100 / telas.length + "%";
+  el("pergunta").textContent = pergunta;
+  el("apoio").textContent = apoio;
+  el("resposta").textContent = "";
+  const area = el("escolhas");
+  area.replaceChildren();
+  const grade = etapa === 0 || etapa === 4;
+  area.className = grade ? "grade" : "lista";
+  if (etapa === 2) {
+    const ficha = document.createElement("div");
+    ficha.className = "local";
+    ficha.innerHTML = local("Estufa");
+    area.append(ficha);
+  }
+  for (const nome of opcoes) {
+    const botao = document.createElement("button");
+    if (grade) {
+      botao.className = "app";
+      botao.innerHTML = aplicativo(nome, versao);
+    } else if (etapa === 1) {
+      botao.className = "local";
+      botao.innerHTML = local(nome);
+    } else if (etapa === 2) {
+      botao.className = nome === "Ver horários" ? "forte" : "";
+      botao.textContent = nome;
+    } else {
+      botao.className = "hora";
+      const situacao = nome === "16h" ? "Lotado" : "Com vagas";
+      botao.innerHTML = "<span>" + nome + "</span><span>" + situacao + "</span>";
+    }
+    botao.addEventListener("click", () => {
+      primeiras[etapa] ??= nome;
+      if (nome !== alvo) {
+        el("resposta").textContent = nome + " · Essa escolha não resolve a tarefa. Tente outra opção.";
+        return;
+      }
+      etapa++;
+      if (etapa < telas.length) mostrarTela();
+      else concluir();
+    });
+    area.append(botao);
+  }
+  el("pergunta").focus();
+}
+function concluir() {
+  el("tarefa").hidden = true;
+  el("fim").hidden = false;
+  el("proposta").textContent = "Proposta " + versao + " · Percurso concluído";
+  el("historico").replaceChildren();
+  telas.forEach(([titulo, , , , alvo], indice) => {
+    const linha = document.createElement("li");
+    const primeira = primeiras[indice];
+    linha.textContent = titulo + " · " + primeira +
+      (primeira === alvo ? " no primeiro toque." : " primeiro. Avançou com " + alvo + ".");
+    el("historico").append(linha);
+  });
+  el("resultado").focus();
+}
+function comparar() {
+  const abrir = el("oficina").hidden;
+  el("oficina").hidden = !abrir;
+  el("comparar").setAttribute("aria-expanded", String(abrir));
+  el("comparar").textContent = abrir ? "Fechar comparação" : "Comparar desenhos";
+  if (abrir) el("tituloOficina").focus();
+  else pausar();
+}
+for (const letra of ["A", "B"]) {
+  const par = document.createElement("div");
+  par.className = "amostra";
+  par.innerHTML = "<strong>Proposta " + letra + '</strong><div class="grade">' +
+    vizinhos.map(nome => '<div class="app">' + aplicativo(nome, letra) + "</div>").join("") + "</div>";
+  el("pares").append(par);
+}
+for (const radio of document.querySelectorAll('[name="medida"]')) {
+  radio.addEventListener("change", () => el("pares").style.setProperty("--size", radio.value + "px"));
+}
+
+el("luz").innerHTML = icone("B", true);
+const reduzido = () => preferencia.matches || el("reduzir").checked;
+function quadro(valor) {
+  el("avanco").value = valor;
+  el("valor").textContent = valor + "%";
+  el("avanco").setAttribute("aria-valuetext", valor + "%");
+  el("faixa").setAttribute("transform", "translate(" + (valor * 12.288) + " 0)");
+}
+function pausar() {
+  clearInterval(relogio);
+  relogio = null;
+  el("tocar").textContent = "Reproduzir";
+}
+function ajustarMovimento() {
+  pausar();
+  const parar = reduzido();
+  el("faixa").style.display = parar ? "none" : "";
+  for (const id of ["avanco", "tocar", "voltar"]) el(id).disabled = parar;
+  if (parar) quadro(0);
+  el("modo").textContent = preferencia.matches ? "Imagem estática pela preferência de movimento do sistema." :
+    parar ? "Imagem estática. Desmarque a opção para estudar a luz." :
+    "Cada avanço dura meio segundo. Use a barra para examinar um quadro por vez.";
+}
+function reproduzir() {
+  if (reduzido()) return;
+  if (relogio !== null) return pausar();
+  if (el("avanco").valueAsNumber === 100) quadro(0);
+  el("tocar").textContent = "Pausar";
+  relogio = setInterval(() => {
+    const novo = Math.min(100, el("avanco").valueAsNumber + 25);
+    quadro(novo);
+    if (novo === 100) pausar();
+  }, 500);
+}
+function restaurar() {
+  etapa = 0;
+  primeiras = [];
+  versao = "A";
+  el("a").checked = el("grande").checked = true;
+  el("reduzir").checked = false;
+  el("pares").style.removeProperty("--size");
+  el("historico").replaceChildren();
+  el("escolhas").replaceChildren();
+  el("resposta").textContent = "";
+  el("proposta").textContent = "";
+  el("tarefa").hidden = el("fim").hidden = el("restaurar").hidden = true;
+  el("inicio").hidden = false;
+  if (!el("oficina").hidden) comparar();
+  quadro(0);
+  ajustarMovimento();
+}
+el("iniciar").addEventListener("click", () => {
+  versao = document.querySelector('[name="versao"]:checked').value;
+  el("inicio").hidden = true;
+  el("tarefa").hidden = el("restaurar").hidden = false;
+  mostrarTela();
+});
+el("restaurar").addEventListener("click", () => { restaurar(); el("a").focus(); });
+el("comparar").addEventListener("click", comparar);
+el("reduzir").addEventListener("change", ajustarMovimento);
+preferencia.addEventListener("change", ajustarMovimento);
+el("avanco").addEventListener("input", () => { pausar(); quadro(el("avanco").valueAsNumber); });
+el("voltar").addEventListener("click", () => { pausar(); quadro(0); });
+el("tocar").addEventListener("click", reproduzir);
+document.addEventListener("visibilitychange", () => { if (document.hidden) pausar(); });
+restaurar();
+el("estudo").hidden = false;
+</script>
+</body>
+</html>

@@ -275,6 +275,20 @@ Baixe [18-iconografia.html](18-iconografia.html) e abra no navegador. O ensaio u
 
 O ensaio simula a entrega de arquivos inteiros enquanto a página está aberta. A restauração devolve o foco à largura. Sem JavaScript, siga o roteiro em papel. Compare os tamanhos do mapa com os da [atividade 04](../volume-3/exercicios/cap18-q04.md).
 
+## 19 · Identidade visual e recursos gráficos
+
+Baixe [19-identidade.html](19-identidade.html) e abra no navegador. Para fazer o ensaio antes de ler o resultado, apresente uma única proposta por pessoa. Acompanhe depois as páginas 246 a 263 do [Volume I](../publicacao/Formacao_UI_UX_Volume_I.pdf).
+
+1. Escolha A ou B e inicie. Peça “Abra o aplicativo da viagem e descubra o horário da estufa”. Deixe a pessoa escolher e pergunte pelo primeiro horário com vagas quando a lista aparecer.
+2. Na volta, peça para reencontrar o app. Compare a primeira ação registrada em cada tela com a que permitiu avançar. O nome do aplicativo permanece visível. Anote à parte as pistas dadas em voz alta.
+3. Em **Comparar desenhos**, escolha 32 ou 64 pixels CSS. Veja o que acontece entre o sol e o rio. A única diferença entre as propostas é o arco. Os três [originais para a oficina](../assets/cap19/) também estão incorporados no HTML.
+4. Reproduza, pause e percorra os cinco quadros com as setas na barra de luz. A faixa avança a cada 500 ms. Com **Reduzir movimento** ou com a preferência do sistema ativa, o ícone permanece estático. O efeito é um desenho para estudo. A avaliação do material nativo requer o Icon Composer.
+5. **Restaurar ensaio** cancela a luz, apaga a rodada e devolve o foco à proposta A. O arquivo funciona offline e mantém as escolhas somente na memória da página. Para interpretar os registros, resolva a [atividade 04](../volume-3/exercicios/cap19-q04.md).
+
+### Alternativa no papel
+
+Cubra uma coluna da figura 19.1. Use cartões para o lugar, a ação e os horários. Troque a posição do aplicativo antes de reapresentá-lo. Compare as formas nas figuras 19.2 a 19.4 e marque onde o reflexo atravessa a figura 19.8.
+
 ## Escopo dos laboratórios
 
 O código original segue a licença [MIT](../LICENSES/MIT.txt). Os exemplos funcionam sem servidor. A escolha dos arquivos locais não define a tecnologia do futuro site. Liquid Glass, rolagem e outras experiências serão estudados nos respectivos capítulos.
