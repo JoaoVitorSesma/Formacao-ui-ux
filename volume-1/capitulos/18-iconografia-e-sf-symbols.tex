@@ -1,6 +1,369 @@
-% Capítulo 18: Iconografia e SF Symbols
-% Estado: planejado. Consulte planejamento/SUMARIO.md.
-% Produzir a partir do modelo em templates/capitulo.tex.
+% Estado: rascunho. Horários fictícios. Os desenhos são exemplos originais do livro.
 \chapter{Iconografia e SF Symbols}
 \label{cap:iconografia-e-sf-symbols}
-\emph{Capítulo planejado. Conteúdo e referências ainda serão desenvolvidos e validados.}
+\begingroup
+\input{figuras/cap18.tex}
+\newcommand{\pagIcone}[3]{%
+  \clearpage\pdfbookmark[1]{#3}{icone-#1}%
+  \rotulo{#2}\par\vspace{2mm}\tituloPagina{#3}\vspace{3mm}}
+\newcommand{\relerI}[2]{\hyperlink{icone-#1.1}{\textcolor{Azul}{#2}}}
+\newcommand{\capI}[2]{\hyperref[cap:#1]{\textcolor{Azul}{#2}}}
+\newcommand{\sepI}{\quad / \quad}
+\abertura{Você procura uma visita depois das 16h. Quer ver os horários antes de decidir. Cubra a opção B. O que espera que aconteça ao tocar no sinal de mais?}
+
+\comparacao{fig:18-mapa}
+  {Dérive · Nas duas telas, o botão abre a lista de horários. O roteiro continua intacto.}
+  {\variante{\mapaI{1}}{Uma ação ambígua}{O mais sugere adicionar algo. No capítulo anterior, um sinal parecido indicava vagas.}}
+  {\variante{\mapaI{2}}{Uma previsão verificável}{O verbo descreve a próxima tela. A escolha da visita ainda está por vir.}}
+
+\intertitulo{O lugar e a ação}
+Na figura~\ref{fig:18-mapa}, o desenho dos telhados identifica a estufa no mapa. Já o botão precisa dizer o que vai acontecer. O mesmo desenho pode resolver a primeira tarefa e deixar a segunda sem resposta.
+
+\intertitulo{Como estudar este capítulo}
+Comece com a pergunta do usuário. Depois escolha uma forma, ajuste o peso ao texto e teste os estados. Vamos usar a estufa para estudar iconografia e um mapa dividido em quatro setores para decidir quando animar um símbolo.
+
+Os desenhos são autorais. Para comparar com os símbolos reais, use o catálogo da Apple indicado abaixo. As contas exigem apenas subtração e divisão.
+
+\vfill\nota{\fonteEstudo{https://developer.apple.com/design/human-interface-guidelines/icons}{Apple HIG · Icons}\sepI \fonteEstudo{https://developer.apple.com/design/human-interface-guidelines/buttons}{Buttons}\sepI \fonteEstudo{https://developer.apple.com/sf-symbols/}{SF Symbols}\sepI
+\capI{cores-e-contraste}{Capítulo 17 · Cores e contraste}}
+
+\pagIcone{desenho}{DESENHO\quad / \quad SILHUETA}{Quais linhas fazem falta?}
+\abertura{Comece pelas miniaturas à direita de cada quadro. Tente contar os telhados. Depois olhe a ampliação e descubra o que desapareceu.}
+
+\comparacao{fig:18-desenho}
+  {Uma estufa de duas naves. A perspectiva, a porta e os dois pontos altos do telhado permanecem.}
+  {\variante{\desenhoI{1}}{Cada painel de vidro}{Os montantes contam como a estufa foi construída. Na miniatura, eles disputam espaço com a porta.}}
+  {\variante{\desenhoI{2}}{Uma pista de cada vez}{A diferença de altura separa as coberturas. O vão inferior ainda funciona como entrada.}}
+
+\intertitulo{Encontre o vizinho mais parecido}
+Uma forma simples pode ser genérica demais. Desenhe um chalé de telhado único ao lado de B. Se a segunda cobertura sumir quando você reduzir a estufa, os dois lugares podem ganhar a mesma silhueta.
+
+Na figura~\ref{fig:18-desenho}, eu preservaria primeiro a diferença entre os telhados. Só devolveria uma linha interna se ela ajudasse a distinguir o destino no tamanho de uso.
+
+\intertitulo{Procure antes de desenhar}
+No Mac, abra SF Symbols e procure termos relacionados à tarefa. Para uma agenda, experimente \texttt{calendar}. Para uma planta, experimente \texttt{leaf}. Compare os resultados dentro de uma lista com o nome do lugar. Uma folha pode identificar todos os jardins e ainda ser insuficiente para distinguir esta estufa.
+
+Se o texto resolver a dúvida, use-o. Reserve uma forma própria para uma diferença que realmente ajude a pessoa a escolher.
+
+\vfill\nota{\fonteEstudo{https://developer.apple.com/design/human-interface-guidelines/icons}{HIG · Desenho de ícones}\sepI \fonteEstudo{https://developer.apple.com/sf-symbols/}{Catálogo da Apple}\sepI \relerI{modelo}{Criar uma forma própria}}
+
+\pagIcone{peso}{GEOMETRIA\quad / \quad PESO}{O vão também muda de peso?}
+\abertura{Observe as duas barras centrais. A linha fina marca a distância entre seus eixos. Se o traço dobrar, quanto espaço livre ainda restará?}
+
+\comparacao{fig:18-peso}
+  {Detalhe ampliado da fachada. As linhas tracejadas indicam os eixos. A unidade \(u\) pertence à grade do desenho.}
+  {\variante{\pesoI{1}}{Traço de 2 unidades}{Cada lado ocupa uma unidade do intervalo. O vão entre as bordas mede 10 unidades.}}
+  {\variante{\pesoI{2}}{Traço de 4 unidades}{Os dois eixos continuam no lugar. O vão agora mede 8 unidades.}}
+
+\intertitulo{O que a conta revela}
+Se os eixos estão separados por \(d\) e as espessuras centradas são \(e_1\) e \(e_2\), subtraia metade de cada traço para obter o vão livre \(v\).
+\[
+ v=d-\frac{e_1+e_2}{2}
+ \qquad\Longrightarrow\qquad
+ 12-\frac{4+4}{2}=8.
+\]
+Na figura~\ref{fig:18-peso}, o vão perdeu \(2/10=20\%\) da largura inicial. A conta descreve retas paralelas. Nas junções dos telhados, inspecione os cantos separadamente.
+
+\intertitulo{A escolha na interface da Apple}
+Os nove pesos de SF Symbols correspondem aos pesos da fonte San Francisco. Comece pelo peso do texto vizinho. Passe a palavra para negrito. Ainda dá para ver as aberturas do ícone? No desenho próprio, afastar duas linhas pode preservar mais informação do que afinar tudo.
+
+\vfill\nota{\fonteEstudo{https://developer.apple.com/documentation/uikit/configuring-and-displaying-symbol-images-in-your-ui}{Apple · Peso e escala}\sepI \fonteEstudo{https://developer.apple.com/design/human-interface-guidelines/icons}{HIG · Consistência}\sepI \capI{tipografia-da-apple}{Capítulo 16 · Tipografia}}
+
+\pagIcone{escala}{INTERAÇÃO\quad / \quad ESCALA}{Quanto espaço recebe o toque?}
+\abertura{Imagine tocar no canto superior esquerdo da área verde. Qual versão responde? Qual delas dá mais destaque ao desenho ao lado da palavra?}
+
+\comparacao{fig:18-escala}
+  {A região tracejada representa o alvo. Medimos a largura do desenho entre os eixos das laterais, sem o traço.}
+  {\variante{\escalaI{1}}{Mais respiro}{Na largura de 44 unidades, um desenho de 20 deixa 12 unidades de cada lado.}}
+  {\variante{\escalaI{2}}{Mais destaque}{Com o desenho de 28, sobram 8 por lado. O canto do alvo continua acionável.}}
+
+\intertitulo{Três medidas independentes}
+Na figura~\ref{fig:18-escala}, os dois alvos respondem. Para um desenho centralizado, a margem lateral é \((44-w)/2\), em que \(w\) é sua largura. Aumentar o símbolo muda a relação com o texto. Aumentar o alvo muda onde se pode tocar. Engrossar o traço muda o peso visual.
+
+Em SF Symbols, use \emph{small}, \emph{medium} ou \emph{large} para ajustar a ênfase em relação à fonte. Os números da figura são do exercício. Eles não definem a escala interna da Apple.
+
+\intertitulo{Confira a unidade antes de aprovar}
+A tabela das HIG para iOS e iPadOS traz \(44\times44\) pt como tamanho padrão de controle e \(28\times28\) pt como mínimo. No Dérive, parta do padrão e teste os vizinhos. Na web, a WCAG 2.2 AA, critério 2.5.8, usa \(24\times24\) px CSS e prevê exceções. Não converta os pontos do iPhone em pixels CSS pela aparência.
+
+\vfill\nota{\fonteEstudo{https://developer.apple.com/design/human-interface-guidelines/accessibility}{HIG · Mobilidade}\sepI \fonteEstudo{https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html}{WCAG · Alvos}\sepI \fonteEstudo{https://developer.apple.com/design/human-interface-guidelines/sf-symbols}{SF Symbols}\sepI \capI{ergonomia-e-interacao-humano-computador}{Capítulo 7}}
+
+\pagIcone{optico}{GEOMETRIA\quad / \quad ALINHAMENTO}{A estufa parece baixa?}
+\abertura{Cubra as guias com duas tiras de papel e compare o telhado com a palavra SUL. Qual versão parece pertencer à mesma linha? Descubra depois o que se moveu.}
+
+\comparacao{fig:18-optico}
+  {A caixa clara, a linha de base e a altura das maiúsculas ficam fixas. Só a posição vertical do desenho muda.}
+  {\variante{\opticoI{1}}{Perto do centro da caixa}{O telhado termina numa ponta. A base larga concentra mais tinta na metade inferior.}}
+  {\variante{\opticoI{2}}{Um pouco acima}{A subida aproxima o corpo da estufa do centro das letras. A ponta ultrapassa a guia superior.}}
+
+\intertitulo{Uma hipótese para testar}
+Na figura~\ref{fig:18-optico}, a base pode parecer pesada mesmo com a caixa centralizada. B testa uma compensação. Se a estufa parecer flutuar, teste uma posição entre A e B no tamanho final.
+
+\intertitulo{Use a linha de texto como referência}
+A linha de base sustenta as letras. A altura das maiúsculas mede a distância até o topo de uma letra plana como H. Uma ponta ocupa menos área que uma borda horizontal. Por isso, dois desenhos que parecem igualmente altos podem ultrapassar as guias de maneiras diferentes.
+
+Os símbolos de sistema já trazem alinhamento tipográfico. Em uma forma própria, verifique as guias e margens junto ao texto antes de aplicar um deslocamento fixo. Teste também um horário com algarismos e uma linha com letras minúsculas.
+
+\vfill\nota{\fonteEstudo{https://developer.apple.com/design/human-interface-guidelines/icons}{HIG · Alinhamento óptico}\sepI \fonteEstudo{https://developer.apple.com/documentation/technologyoverviews/creating-custom-sf-symbols}{Apple · Guides}\sepI \capI{geometria-aplicada-ao-design}{Capítulo 13 · Geometria}}
+
+\pagIcone{estado}{APPLE\quad / \quad VARIANTES}{Preenchido quer dizer salvo?}
+\abertura{Você tocou na estufa para consultar a agenda. O desenho ficou sólido. Que informação ainda falta para afirmar que a visita entrou no roteiro?}
+
+\comparacao{fig:18-estado}
+  {Dois estados de um marcador do Dérive. O preenchimento acompanha a seleção do lugar no mapa.}
+  {\variante{\estadoI{1}}{Contorno}{A estufa é uma opção. A porta e o segundo telhado permitem reconhecer o desenho.}}
+  {\variante{\estadoI{2}}{Preenchimento}{O corpo recebe tinta. O recorte mantém a porta aberta e a legenda explicita a seleção.}}
+
+\intertitulo{Uma família de formas}
+Uma \textbf{variante} muda a forma do símbolo. No catálogo da Apple, compare \texttt{heart}, \texttt{heart.fill}, \texttt{heart.circle} e \texttt{heart.circle.fill}. O preenchimento pode marcar uma seleção. O círculo cria um contorno externo. Uma barra diagonal (\emph{slash}) pode indicar indisponibilidade ou uma função desligada.
+
+\intertitulo{Escreva o contrato da interação}
+No mapa da figura~\ref{fig:18-estado}, selecione outra estufa. A primeira volta ao contorno e a segunda ganha preenchimento. O roteiro continua igual. Uma confirmação de visita precisa identificar a hora salva e o lugar onde consultá-la.
+
+Em SwiftUI, o ambiente pode influenciar a variante apresentada. Antes de fixar uma variante à mão, coloque a imagem no componente real e observe os estados. Confira no catálogo quais combinações existem para aquele símbolo.
+
+\vfill\nota{\fonteEstudo{https://developer.apple.com/documentation/swiftui/symbolvariants}{SwiftUI · SymbolVariants}\sepI \fonteEstudo{https://developer.apple.com/design/human-interface-guidelines/sf-symbols}{HIG · Variantes}\sepI \relerI{pausa}{Resposta da interface}}
+
+\pagIcone{camadas}{APPLE\quad / \quad RENDERIZAÇÃO}{Quem escolhe a cor de cada parte?}
+\abertura{Olhe primeiro para o vaso e depois para as folhas. Onde muda apenas a intensidade? Em qual par você consegue dar ao vaso uma cor independente?}
+
+\comparacao{fig:18-camadas}
+  {Estudo de três camadas sobre branco. O vaso e as duas folhas têm os mesmos contornos nas quatro amostras.}
+  {\variante{\camadasI{1}}{Uma tinta}{À esquerda, a tinta é uniforme. À direita, a opacidade separa os níveis de importância.}}
+  {\variante{\camadasI{2}}{Várias tintas}{A paleta do exemplo atribui duas cores. A última amostra ilustra cores definidas no desenho.}}
+
+\intertitulo{Quatro decisões de renderização}
+\textbf{Monocromático.} Uma tinta reúne as camadas. Comece aqui se o desenho precisar caber ao lado de um horário em uma lista densa.
+
+\textbf{Hierárquico.} Uma cor em opacidades diferentes destaca a parte principal. Na figura~\ref{fig:18-camadas}, a folha direita ganha destaque. Se o vaso for essencial, confira o contraste da camada mais clara.
+
+\textbf{Paleta.} O app define cores por nível. Em três níveis com só duas cores, o segundo e o terceiro compartilham a segunda cor. A ordem das camadas importa.
+
+\textbf{Multicolor.} Alguns símbolos trazem cores próprias. O resultado pode parecer idêntico ao de uma paleta. Inspecione a configuração para saber de onde veio a cor.
+
+Desde SF Symbols 7, um gradiente opcional pode acompanhar os modos. No catálogo, compare a prévia automática com a monocromática e verifique a leitura no menor tamanho.
+
+\vfill\nota{\fonteEstudo{https://developer.apple.com/design/human-interface-guidelines/sf-symbols}{HIG · Renderização}\sepI \fonteEstudo{https://developer.apple.com/videos/play/wwdc2025/337/?time=421}{WWDC25 · Gradientes}\sepI \fonteEstudo{https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html}{WCAG · Contraste não textual}}
+
+\pagIcone{medida}{VARIABILIDADE\quad / \quad VALOR}{Metade do mapa ou um quarto?}
+\abertura{O mapa offline tem quatro setores de 1, 1, 2 e 4 MB, nessa ordem. Os dois primeiros chegaram. Qual das duas medidas você mostraria a quem precisa abrir o setor 3?}
+
+\comparacao{fig:18-medida}
+  {As duas representações descrevem o mesmo instante. A unidade escolhida muda o denominador.}
+  {\variante{\medidaI{1}}{Setores completos}{Duas partes de quatro estão prontas. A contagem mostra \(2/4=0{,}5\), ou 50\%.}}
+  {\variante{\medidaI{2}}{Dados recebidos}{Chegaram 2 dos 8 MB. O volume de dados corresponde a \(2/8=0{,}25\), ou 25\%.}}
+
+\intertitulo{Escolha o que varia}
+A figura~\ref{fig:18-medida} oferece duas respostas corretas. Para a pergunta sobre o setor 3, acrescente “Setor 3 pendente”. Mesmo 99\% dos bytes recebidos podem ser insuficientes para abrir o setor desejado.
+
+\intertitulo{Como representar a fração}
+Em símbolos compatíveis, \emph{Variable Color} ativa camadas conforme o valor cruza faixas. Já \emph{Variable Draw}, apresentado em SF Symbols 7, revela uma fração do traçado anotado. A API pode receber um \texttt{variableValue} de 0 a 1. Um símbolo com poucas camadas pode parecer igual para dois valores próximos.
+
+O modo hierárquico indica importância. A fração indica uma quantidade. Com o total ainda desconhecido, mostre que a tarefa avança e espere a medição para exibir a porcentagem.
+
+\vfill\nota{\fonteEstudo{https://developer.apple.com/documentation/swiftui/image/init(systemname:variablevalue:)}{SwiftUI · Valor}\sepI \fonteEstudo{https://developer.apple.com/videos/play/wwdc2025/337/?time=139}{WWDC25 · Draw}\sepI \fonteEstudo{https://developer.apple.com/design/human-interface-guidelines/progress-indicators}{HIG · Progresso}\sepI \relerI{camadas}{Camadas}}
+
+\pagIcone{tempo}{MOVIMENTO\quad / \quad RESPOSTA}{Qual evento merece movimento?}
+\abertura{O último setor foi conferido. Olhe apenas o quadro final de cada sequência. Se você voltasse à tela dois segundos depois, como descobriria que já pode abrir o mapa?}
+
+\comparacao{fig:18-tempo}
+  {Sinal de conclusão após o quarto setor. As marcas ao redor representam uma ênfase breve no exemplo do livro.}
+  {\variante{\tempoI{1}}{Com ênfase}{Uma única mudança chama atenção para a confirmação. O sinal permanece quando o efeito acaba.}}
+  {\variante{\tempoI{2}}{Sem movimento}{A confirmação aparece diretamente. O texto “Mapa disponível” acompanha os dois percursos.}}
+
+\intertitulo{Evento e valor têm ritmos diferentes}
+Vincule a transferência a dados reais. Para celebrar o fim, reaja à passagem de incompleto para completo. Não dispare um salto a cada atualização de bytes. Reabrir um mapa já pronto também dispensa a celebração.
+
+\intertitulo{Escolha o efeito pelo que aconteceu}
+Na biblioteca da Apple, \emph{Appear} e \emph{Disappear} marcam entrada e saída. \emph{Replace} troca um símbolo por outro. \emph{Bounce} dá ênfase transitória. \emph{Draw On} e \emph{Draw Off} percorrem traços preparados para esses efeitos. Confira a compatibilidade da combinação no sistema de destino.
+
+A figura~\ref{fig:18-tempo} mostra o estado final. No SwiftUI, consulte \texttt{accessibilityReduceMotion}. Ao reduzir o movimento, preserve a mensagem e a ação de abrir o mapa.
+
+\vfill\nota{\fonteEstudo{https://developer.apple.com/videos/play/wwdc2023/10197/}{WWDC23 · Efeitos}\sepI \fonteEstudo{https://developer.apple.com/videos/play/wwdc2025/337/?time=362}{WWDC25 · Troca}\sepI \fonteEstudo{https://developer.apple.com/documentation/swiftui/view/symboleffect(\_:options:value:)}{SwiftUI · Evento}\sepI \fonteEstudo{https://developer.apple.com/documentation/swiftui/environmentvalues/accessibilityreducemotion}{Reduzir Movimento}}
+
+\pagIcone{sentido}{LOCALIZAÇÃO\quad / \quad DIREÇÃO}{Qual seta deve virar?}
+\abertura{O jardim está no mesmo lugar. A pessoa mudou o idioma da interface para um que se lê da direita para a esquerda. Observe as duas setas separadamente.}
+
+\comparacao{fig:18-sentido}
+  {Esquema de direção. As legendas em português identificam a intenção e ficam fixas para a comparação.}
+  {\variante{\sentidoI{1}}{Leitura da esquerda para a direita}{A próxima tela fica no sentido da leitura. A curva no caminho também é para a direita.}}
+  {\variante{\sentidoI{2}}{Leitura da direita para a esquerda}{O avanço na sequência muda de sentido. A curva física ainda leva ao mesmo destino.}}
+
+\intertitulo{Faça uma pergunta antes de espelhar}
+A direção pertence à sequência da interface ou ao caminho no jardim? Na figura~\ref{fig:18-sentido}, um espelhamento indiscriminado mandaria a pessoa virar para o lado errado.
+
+Nas HIG, o sentido de avanço de uma sequência acompanha o idioma. Uma instrução que aponta para um lugar específico preserva a direção. O mesmo cuidado vale para marcas universais, como o sinal de confirmação.
+
+\intertitulo{Confira a adaptação que já existe}
+SF Symbols inclui versões para outros idiomas e sentidos de leitura. Experimente a tela no idioma de destino antes de aplicar uma segunda transformação. Teste a volta, o avanço, a orientação do trajeto e o anúncio dos controles. Peça a uma pessoa que lê o idioma para conferir a sequência completa.
+
+\vfill\nota{\fonteEstudo{https://developer.apple.com/design/human-interface-guidelines/right-to-left}{HIG · Right to left}\sepI \fonteEstudo{https://developer.apple.com/sf-symbols/}{Apple · Localização}\sepI \relerI{estado}{Variantes}}
+
+\pagIcone{sistemas}{COMPARAÇÃO\quad / \quad SISTEMAS}{O mesmo pedido em dois sistemas}
+\abertura{“A estufa ficou leve demais ao lado do título.” Como você transformaria esse comentário em uma hipótese para testar no iPhone e na web?}
+
+\comparacao{fig:18-sistemas}
+  {O desenho do livro e o rótulo são idênticos. As instruções abaixo mudam conforme a biblioteca investigada.}
+  {\variante{\sistemasI{1}}{Apple · SF Symbols}{Verifique primeiro o peso tipográfico. Compare as três escalas se quiser mudar a ênfase.}}
+  {\variante{\sistemasI{2}}{Google · Material Symbols}{Separe preenchimento, peso, ajuste fino da espessura e tamanho óptico.}}
+
+\intertitulo{Comece pelo mesmo problema}
+Na proposta A da figura~\ref{fig:18-sistemas}, mantenha a fonte e a escala. Compare o peso do símbolo com o das letras. Depois mantenha o peso e altere só a escala. Observe o vão da porta em cada tentativa.
+
+Em Material Symbols, o eixo \texttt{wght} controla o peso. Para uma correção menor, experimente \texttt{GRAD}, que tem pouco impacto no tamanho. O eixo \texttt{opsz} ajusta o desenho ao tamanho óptico. O eixo \texttt{FILL} altera o preenchimento.
+
+\intertitulo{Compare os resultados}
+No relatório, descreva se o ícone ainda é reconhecido e se a palavra continua fácil de localizar. Uma escala \emph{large} e um valor de \texttt{opsz} respondem a perguntas diferentes. Evite criar uma tabela de conversão direta entre eles.
+
+\vfill\nota{\fonteEstudo{https://developer.apple.com/documentation/uikit/configuring-and-displaying-symbol-images-in-your-ui}{Apple · Configuração}\sepI \fonteEstudo{https://developers.google.com/fonts/docs/material\_symbols}{Google · Material Symbols}\sepI \capI{sistemas-de-design-de-referencia}{Capítulo 4}}
+
+\pagIcone{modelo}{OFICINA\quad / \quad SÍMBOLO PRÓPRIO}{De onde vem a nova linha?}
+\abertura{Ligue mentalmente cada ponto marcado da versão leve ao ponto correspondente da versão pesada. Em qual par sobra uma divisão sem origem?}
+
+\comparacao{fig:18-modelo}
+  {Uma nave da estufa. Marcamos só o contorno externo e a divisão adicional para explicar a correspondência.}
+  {\variante{\modeloI{1}}{Estrutura preservada}{Os cinco cantos externos têm correspondentes. O vão encolhe conforme a borda aumenta.}}
+  {\variante{\modeloI{2}}{Elemento adicional}{Uma divisão aparece só no peso forte. Faltam os dados correspondentes na versão leve.}}
+
+\intertitulo{Escolha o tipo de modelo}
+Confira a permissão no SF Symbols e exporte o modelo para um editor vetorial. Para uma só combinação de peso e escala, considere o modelo estático. O variável parte de três desenhos para gerar os demais.
+
+\intertitulo{Prepare os extremos e o intermediário}
+A documentação indica \texttt{Ultralight-S}, \texttt{Regular-S} e \texttt{Black-S}. Use caminhos preenchidos, sem traços. Mantenha o mesmo número de caminhos e de pontos de controle. Verifique se eles se correspondem. Na figura~\ref{fig:18-modelo}, remova a divisão de B ou inclua-a em todas as origens.
+
+\intertitulo{Valide antes de integrar}
+Preserve identificadores, guias e versão. Exporte o SVG com alta precisão. No SF Symbols, use \emph{File > Validate Templates}. Confira as margens, anote as camadas e revise os resultados nos pesos intermediários.
+
+\vfill\nota{\fonteEstudo{https://developer.apple.com/documentation/technologyoverviews/creating-custom-sf-symbols}{Apple · Modelo e validação}\sepI \fonteEstudo{https://developer.apple.com/videos/play/wwdc2025/337/?time=482}{WWDC25 · Símbolos próprios}\sepI \relerI{origem}{Antes de exportar}}
+
+\pagIcone{origem}{AUTORIA\quad / \quad USO}{O que pode virar uma marca?}
+\abertura{O símbolo que abre a ficha da estufa funciona bem. Alguém quer colocá-lo no ícone do aplicativo. Qual é a primeira informação que você precisa recuperar?}
+
+\comparacao{fig:18-origem}
+  {Duas criações do livro. À esquerda, uma ação do mapa. À direita, uma ilustração editorial para explorar identidade.}
+  {\variante{\origemI{1}}{Uso na interface}{O contorno precisa funcionar pequeno e indicar um lugar. Registre quem o criou e sua origem.}}
+  {\variante{\origemI{2}}{Estudo de identidade}{O lago, o sol e o caminho formam uma cena própria. A equipe ainda precisa avaliar a marca.}}
+
+\intertitulo{Recupere a origem antes de reutilizar}
+As HIG proíbem empregar símbolos SF ou imagens que possam ser confundidas com eles em ícones de apps, logotipos ou outros usos como marca. A restrição permanece após uma troca de cor. Na figura~\ref{fig:18-origem}, a paisagem é uma criação independente.
+
+\intertitulo{Leia a indicação do símbolo}
+Alguns símbolos de produtos ou recursos da Apple não admitem personalização. Procure a marca de informação e leia o inspetor. Confira a licença vigente para a plataforma e o uso pretendido antes de exportar ou distribuir.
+
+\intertitulo{O que entra no repositório}
+Registre a autoria dos desenhos. Neste livro, as figuras explicam a geometria. O catálogo da Apple permite consultar os originais.
+
+\vfill\nota{\fonteEstudo{https://developer.apple.com/design/human-interface-guidelines/sf-symbols}{HIG · SF Symbols e restrições}\sepI \fonteEstudo{https://developer.apple.com/design/human-interface-guidelines/app-icons}{HIG · App icons}\sepI \relerI{modelo}{Modelo personalizado}}
+
+\pagIcone{ausente}{COMPATIBILIDADE\quad / \quad RÓTULOS}{E se o desenho não aparecer?}
+\abertura{O protótipo foi feito no sistema mais recente da equipe. No telefone mais antigo que o app atende, a imagem esperada está ausente. A visita ainda pode ser consultada?}
+
+\comparacao{fig:18-ausente}
+  {Mesma tarefa e mesmo alvo. O desenho é opcional e o nome da ação permanece visível.}
+  {\variante{\ausenteI{1}}{Imagem e rótulo}{O desenho reforça a relação com o marcador do mapa. O texto identifica a ação.}}
+  {\variante{\ausenteI{2}}{Só o rótulo}{O botão continua dizendo “Ver horários”. O espaço antes ocupado pela imagem foi devolvido.}}
+
+\intertitulo{Duas falhas com sintomas diferentes}
+Se o símbolo não aceitar o modo pedido, ele pode aparecer em uma só cor. Verifique se um detalhe essencial dependia da segunda cor.
+
+O sistema não encontra o nome pedido? No UIKit, \texttt{UIImage(systemName:)} pode retornar \texttt{nil}. A figura~\ref{fig:18-ausente} mostra uma decisão explícita do projeto para esse caso. Teste o sistema mais antigo atendido e defina quando usar um símbolo anterior ou manter apenas o texto.
+
+\intertitulo{Um nome para uma ação}
+Agrupe texto e imagem em um controle. Na web, um SVG que só repete o rótulo visível pode ficar fora da árvore de acessibilidade. Com um leitor de tela, confira se “Ver horários” aparece uma vez e se a ação funciona. Um botão que mostre só o desenho ainda precisa de um nome acessível.
+
+\vfill\nota{\fonteEstudo{https://developer.apple.com/documentation/uikit/uiimage/init(systemname:)}{UIKit · Busca}\sepI \fonteEstudo{https://developer.apple.com/documentation/uikit/configuring-and-displaying-symbol-images-in-your-ui}{Renderização}\sepI \fonteEstudo{https://developer.apple.com/documentation/swiftui/label}{SwiftUI · Label}\sepI \fonteEstudo{https://www.w3.org/WAI/ARIA/apg/patterns/button/}{W3C · Button}}
+
+\pagIcone{pausa}{DÉRIVE\quad / \quad RECUPERAÇÃO}{Até onde o mapa chegou?}
+\abertura{Duas partes foram salvas e o setor 3 falhou. Sem olhar para a cor, descubra qual parte precisa de outra tentativa. Depois identifique como continuar.}
+
+\comparacao{fig:18-pausa}
+  {Os dois setores prontos permanecem iguais. A versão B acrescenta a causa imediata e uma ação específica.}
+  {\variante{\pausaI{1}}{Mensagem genérica}{O aviso interrompe a tarefa. A pessoa pode pensar que precisa baixar todo o mapa outra vez.}}
+  {\variante{\pausaI{2}}{Retomada identificada}{O aviso aponta a etapa interrompida. A ação usa a contagem que o aplicativo preservou.}}
+
+\intertitulo{Guarde apenas o que foi conferido}
+No exemplo, um setor só entra na contagem depois de concluído. Durante a falha da figura~\ref{fig:18-pausa}, os dois primeiros continuam prontos. Ao retomar, repita o setor 3. Só quando ele terminar a interface passa a mostrar 3 de 4.
+
+\intertitulo{Anuncie a mudança sem sequestrar o foco}
+No laboratório, o botão de avanço mantém o foco e um texto de estado comunica a interrupção. Depois da recuperação, confira se a mensagem mudou junto com o desenho. Se os quatro setores estiverem disponíveis, ofereça acesso ao mapa.
+
+\intertitulo{Delimite a promessa}
+Na simulação, os dados duram enquanto a página estiver aberta. Para prometer acesso offline em um app real, feche o app, desligue a rede, abra de novo e tente consultar cada trecho do percurso.
+
+\vfill\nota{\fonteEstudo{https://developer.apple.com/design/human-interface-guidelines/feedback}{HIG · Feedback}\sepI \fonteEstudo{https://www.w3.org/WAI/WCAG22/Understanding/status-messages.html}{WCAG · Mensagens de estado}\sepI \relerI{medida}{O que medir}}
+
+\pagIcone{app}{PRÁTICA\quad / \quad SWIFTUI}{Do catálogo à tela do iPhone}
+\abertura{Monte uma pequena prova para o mapa. O primeiro teste pergunta o que o botão faz. O segundo verifica se a pessoa sabe quanto ainda falta.}
+
+\intertitulo{01\quad Confira o nome e o destino}
+No app SF Symbols, procure \texttt{calendar}. Confira nome, disponibilidade e eventuais restrições. Experimente os pesos ao lado do título. No trecho didático abaixo, a função \texttt{abrirAgenda} pertence à vista do projeto.
+
+\begin{verbatim}
+Button(action: abrirAgenda) {
+    Label("Ver horários", systemImage: "calendar")
+        .labelStyle(.titleAndIcon)
+}
+\end{verbatim}
+
+Compare com a versão de texto puro. Amplie as letras, confira a ordem dos controles e ouça o nome com VoiceOver. Se a imagem competir com a palavra, experimente uma escala menor.
+
+\intertitulo{02\quad Mostre o progresso real}
+Para os quatro arquivos de 1, 1, 2 e 4 MB, suponha que \texttt{recebidos} seja um valor \texttt{Double} em MB, entre zero e oito, e que \texttt{prontos} conte os setores concluídos.
+
+\begin{verbatim}
+ProgressView(value: recebidos, total: 8.0) {
+    Text("Dados do mapa")
+} currentValueLabel: {
+    Text("\(recebidos, specifier: "%.1f") de 8 MB")
+}
+Text("\(prontos) de 4 setores prontos")
+\end{verbatim}
+
+Teste com 2 MB recebidos e dois setores completos. O avanço por dados deve estar em um quarto. Se usar um símbolo variável como reforço, forneça a fração correspondente e verifique se ele aceita essa configuração.
+
+\vfill\nota{\fonteEstudo{https://developer.apple.com/documentation/swiftui/button}{SwiftUI · Button}\sepI \fonteEstudo{https://developer.apple.com/documentation/swiftui/label}{Label}\sepI \fonteEstudo{https://developer.apple.com/documentation/swiftui/progressview}{ProgressView}\sepI \fonteEstudo{https://developer.apple.com/documentation/swiftui/image/init(systemname:variablevalue:)}{Imagem variável}}
+
+\pagIcone{laboratorio}{LABORATÓRIO\quad / \quad WEB}{Prepare o mapa para a visita}
+\abertura{Baixe o laboratório 18 e abra o HTML no navegador. As mudanças são locais. Você controla a passagem de cada setor e pode repetir a mesma falha.}
+
+\intertitulo{01\quad Meça antes de tocar}
+Mantenha o alvo de 44 px CSS e troque o desenho de 20 para 28 px. Calcule o espaço que sobra de cada lado. Ligue as guias e confira o valor indicado. Compare os pesos com a mesma largura. A porta ainda aparece?
+
+Alterne entre imagem com texto e texto sem imagem. Acione \textbf{Ver horários}. A lista deve abrir nos dois casos. Use Tab para conferir o foco e Enter ou espaço para ativar o botão.
+
+\intertitulo{02\quad Interrompa o setor 3}
+Avance dois setores. Anote as duas frações antes de prosseguir. Marque \textbf{Interromper o setor 3} e avance. O aviso precisa informar que os dois setores prontos foram mantidos. Retome o terceiro e conclua o quarto. Abra o mapa para conferir se a estufa está identificada.
+
+\intertitulo{03\quad Repita com menos movimento}
+Use \textbf{Restaurar ensaio}, marque \textbf{Reduzir movimento} e repita o percurso. O navegador também respeita a preferência do sistema. O texto, o total e a ação final devem continuar disponíveis. O desenho vetorial do laboratório usa CSS para a ênfase breve.
+
+\intertitulo{Em papel}
+Faça quatro cartões com 1, 1, 2 e 4 MB. Vire um de cada vez. Na terceira tentativa, devolva o cartão à mesa sem virá-lo. Peça a alguém que diga o que já está pronto e qual será o próximo passo.
+
+\vfill\nota{\fonteEstudo{\urlProjeto/blob/main/laboratorio/18-iconografia.html}{Laboratório 18 · HTML}\sepI \fonteEstudo{https://www.w3.org/WAI/WCAG22/Techniques/css/C39}{W3C · Movimento reduzido}\sepI \relerI{tempo}{Efeito e evento}}
+
+\pagIcone{revisao}{REVISÃO\quad / \quad TRANSFERÊNCIA}{Um mapa para outra cidade}
+\abertura{Uma nova rota tem um píer, um museu e uma estação. O grupo quer consultar a hora da última balsa sem comprar um bilhete. Como você sinalizaria essa ação?}
+
+\intertitulo{01\quad Desenhe a menor pista útil}
+Esboce o píer no mapa. Remova uma linha e compare com o desenho da estação. O que ainda distingue os dois? Se a espessura subir de 2 para 4 unidades e a distância entre eixos continuar em 12, o que muda na abertura?
+
+\nota{\capI{iconografia-e-sf-symbols}{Abertura}\sepI \relerI{desenho}{Silhueta}\sepI \relerI{peso}{Peso}\sepI \relerI{escala}{Escala}\sepI \relerI{optico}{Alinhamento}}
+
+\intertitulo{02\quad Diferencie o lugar da ação}
+Compare uma forma preenchida com outra em contorno. Indique qual estado muda. Escreva a ação que vai ao lado da imagem e mostre como ela sobrevive sem cor e sem símbolo. Prepare uma versão para leitura da direita para a esquerda.
+
+\nota{\relerI{estado}{Variantes}\sepI \relerI{camadas}{Camadas}\sepI \relerI{sentido}{Direção}\sepI \relerI{sistemas}{Sistemas}\sepI \relerI{ausente}{Compatibilidade}}
+
+\intertitulo{03\quad Confira o que pode ser entregue}
+Separe os desenhos próprios das referências. Se a rota tiver arquivos desiguais, escolha a unidade da barra. Mostre o que acontece durante uma falha, o que pode ser retomado e qual resposta permanece sem animação.
+
+\nota{\relerI{medida}{Valor}\sepI \relerI{tempo}{Efeito}\sepI \relerI{modelo}{Modelo}\sepI \relerI{origem}{Uso}\sepI \relerI{pausa}{Falha}\sepI \relerI{app}{SwiftUI}\sepI \relerI{laboratorio}{Ensaio}}
+
+\intertitulo{Do mapa para a tela de início}
+A estufa ajuda a reconhecer um ponto do jardim. O ícone do Dérive precisa representar o aplicativo inteiro. No capítulo 19, vamos estudar identidade visual, Icon Composer e recursos gráficos.
+
+\vfill\nota{\fonteEstudo{\urlProjeto/tree/main/volume-3}{Volume III · Exercícios}\sepI
+\fonteEstudo{\urlProjeto/tree/main/laboratorio}{Laboratório 18 · Iconografia}\sepI \capI{iconografia-e-sf-symbols}{Início do capítulo}}
+
+\voltarAoPlano
+\endgroup
