@@ -226,3 +226,16 @@ Fontes conferidas em 25 e 26 de dezembro de 2026. O [registro](../referencias/fo
 | Área segura | HIG Layout e SwiftUI, safeAreaInset na borda inferior | Separar a margem do projeto, a proteção do sistema e a altura da ação. A faixa do laboratório é simulada. |
 | Rolagem e bordas | HIG Scroll views, WWDC25 219, WCAG 2.2 sobre foco e sequência | Conferir o último item e distinguir espaço para rolar de separação visual. O exemplo web não implementa Liquid Glass. |
 | Orientação e ampliação | HIG Typography e Layout, CSS Values 4 e WCAG 2.2 | Reorganizar horários com a largura disponível, testar texto a 200% e manter a escolha ao mudar de formato. |
+
+## Capítulo 16 · Tipografia da Apple
+
+[Fontes verificadas](../referencias/fontes.csv) em 28 de dezembro de 2026. A tarefa é distinguir os portões de duas estufas no Jardim de Vidro. Os desenhos usam as famílias editoriais do volume. As medidas nativas citadas são das tabelas da Apple para iOS e iPadOS.
+
+| Subtema | Base consultada | Aplicação e limite |
+|---|---|---|
+| San Francisco e New York | HIG Typography, Fonts for Apple platforms, SwiftUI Font | Comparar o papel de um título e o de uma instrução. A amostra serifada do livro usa Latin Modern. |
+| Peso, escala e entrelinha | HIG Specifications, UIFont, Material 3 em Compose | Separar hierarquia e tamanho. Comparar funções e unidades sem converter pontos diretamente em sp. |
+| Tamanho óptico e legibilidade | WWDC20 10175 e CSS Fonts 4 | Distinguir alteração do desenho, ajuste de pares e espaçamento do trecho. O esquema do ponto do i é autoral. |
+| Dynamic Type | WWDC24 10074, SwiftUI, UIKit e HIG | Calcular variações por estilo, reorganizar texto e conferir cortes. Os exemplos nativos exigem validação no Xcode. |
+| Licenças e alternativas | Apple Fonts, projeto Inter, SIL OFL 1.1 e APIs de escala | Distinguir consulta ao sistema de inclusão de arquivo com licença própria. Nenhuma fonte da Apple é distribuída. |
+| Leitura na web | WCAG 2.2, critérios 1.4.4, 1.4.10 e 1.4.12 | Ampliar, reorganizar e alterar espaçamentos sem perder o nome do portão ou a ação de confirmar. |
