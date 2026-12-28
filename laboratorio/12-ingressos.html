@@ -1,0 +1,294 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<title>Oficina de azulejos · Laboratório 12 · Formação em UI/UX</title>
+<style>
+:root {
+  font:100%/1.5 system-ui,sans-serif;
+  color-scheme:light;
+  --tinta:#101b31; --texto:#43536c; --azul:#1946bd; --fundo:#eff4fc;
+  --borda:#677890; --linha:#c7d3e2; --foco:#80391c; --mar:#086058;
+  color:var(--tinta); background:white
+}
+* { box-sizing:border-box; min-width:0 }
+[hidden] { display:none !important }
+body { max-width:74rem; margin:auto; padding:0 5% 2rem; overflow-wrap:anywhere }
+header,.topo { display:flex; flex-wrap:wrap; align-items:center; gap:.4rem 1rem; justify-content:space-between }
+header { border-bottom:1px solid var(--linha); padding:1rem 0; color:var(--azul) }
+main { display:grid; gap:1.5rem 7%; grid-template-columns: minmax(0,5fr) minmax(0,6fr);
+  margin:clamp(1.6rem,6vw,4.6rem) 0; align-items:start }
+h1,h2,h3,p,fieldset,dl,dd,ol { margin:0 }
+h1,h2,h3 { letter-spacing:-.035em; line-height:1.14 }
+h1 { font-size:clamp(2rem,4.8vw,3.9rem) }
+h2 { font-size:1.55rem }
+h3 { font-size:1.16rem }
+.intro,section,fieldset,#simulacao,#painel { display:grid; gap:1rem }
+.intro { font-size:1.13rem; align-content:start }
+.faixa { display:flex; gap:.23rem; color:var(--azul); margin-bottom:.6rem }
+.faixa svg { width:min(19%,4.25rem); aspect-ratio:1 }
+.faixa svg:nth-child(even) { color:var(--mar) }
+#painel,noscript { border-radius:1.6rem; padding:clamp(14px,3vw,2rem); background:var(--fundo) }
+p,ol,dt,footer,.topo span { color:var(--texto) }
+footer { padding-top:1.2rem; border-top:1px solid var(--linha) }
+fieldset { border:0; padding:0; gap:.5rem }
+legend { padding:0 0 .55rem; font-weight:700; max-width:100% }
+button,label { cursor:pointer; border-radius:.9rem; min-height:2.9rem; background:white;
+  padding:.65rem .95rem; font:inherit; border:1px solid var(--borda); color:var(--tinta);
+  overflow-wrap:anywhere; max-width:100%; line-height:1.35 }
+label { display:flex; align-items:center; gap:.65rem }
+input { flex:none; width:1.18rem; height:1.18rem; margin:0; accent-color:var(--azul) }
+label:has(:checked) { border-color:var(--azul); box-shadow:inset 0 0 0 1px var(--azul); color:var(--azul) }
+button { font-weight:650; color:var(--azul); border-color:var(--azul) }
+button.principal { color:white; background:var(--azul) }
+button.simples { border-color:transparent; background:transparent; text-decoration:underline; text-underline-offset:.2em }
+:focus-visible,[tabindex="-1"]:focus { outline:3px solid var(--foco); outline-offset:4px }
+@media (hover:hover) {
+  button:hover,label:hover { box-shadow:inset 0 0 0 2px var(--azul) }
+  button.principal:hover { background:#10338d }
+}
+#lista { display:grid; gap:.45rem }
+.linha { display:grid; align-items:center; grid-template-columns:auto 1fr auto; gap:.8rem;
+  text-align:left; padding:1rem; color:var(--tinta); border-color:var(--borda) }
+.linha svg { width:3rem; height:3rem; color:#18468d }
+.linha small { display:block; font-size:1rem; color:var(--texto); font-weight:450; margin-top:.35rem }
+.linha::after { content:""; width:.5rem; height:.5rem; transform:rotate(45deg);
+  border:solid var(--azul); border-width:2px 2px 0 0; margin-right:.25rem }
+.bilhete,dl { display:grid; gap:.75rem; border-radius:1rem; background:white; padding:1rem }
+.bilhete svg { width:3.5rem; height:3.5rem; color:#18468d }
+#sessao { color:var(--tinta); font-size:1.32rem; font-weight:650 }
+#documento,#situacao { padding-top:.8rem; border-top:1px dashed var(--borda) }
+#documento strong { display:block; color:var(--mar); font-size:2rem; letter-spacing:.04em }
+#situacao:empty { display:none }
+dl div { display:flex; flex-wrap:wrap; justify-content:space-between; column-gap:.7rem }
+dd { font-weight:650 }
+#desfecho { color:var(--tinta); font-weight:600 }
+@media (max-width:54rem) { main { grid-template-columns:minmax(0,1fr) } }
+@media (max-width:25rem) {
+  .linha { grid-template-columns:auto 1fr; gap:.5rem; padding:.7rem }
+  .linha span { grid-row:2; grid-column:1/-1 }
+  .linha::after { justify-self:end }
+  .linha svg { width:2rem; height:2rem }
+  .bilhete,dl,button,label { padding:.55rem }
+}
+ol { padding-left:1.3em }
+</style>
+</head>
+<body>
+<svg aria-hidden="true" width="0" height="0" style="position:absolute">
+  <defs>
+    <g id="petala">
+      <path fill="white" d="M48 48C26 32 38 14 48 4C58 14 70 32 48 48"/>
+      <path fill="#a4dcdf" d="M61 35C64 12 86 17 91 5C79 11 84 32 61 35"/>
+    </g>
+    <symbol id="azulejo" viewBox="0 0 96 96">
+      <rect width="96" height="96" rx="6" fill="currentColor"/>
+      <use href="#petala"/><use href="#petala" transform="rotate(90 48 48)"/>
+      <use href="#petala" transform="rotate(180 48 48)"/><use href="#petala" transform="rotate(270 48 48)"/>
+      <circle cx="48" cy="48" r="11" fill="#ffba6c"/>
+    </symbol>
+  </defs>
+</svg>
+<header><strong>Formação em UI/UX</strong><span>Laboratório 12</span></header>
+<main>
+  <div class="intro">
+    <div aria-hidden="true" class="faixa">
+      <svg viewBox="0 0 96 96"><use href="#azulejo"/></svg>
+      <svg viewBox="0 0 96 96"><use href="#azulejo"/></svg>
+      <svg viewBox="0 0 96 96"><use href="#azulejo"/></svg>
+      <svg viewBox="0 0 96 96"><use href="#azulejo"/></svg>
+    </div>
+    <h1>Oficina de azulejos</h1>
+    <p id="meta">Você chegou à oficina das 15h. Mostre o ingresso ao atendente.</p>
+    <p>O celular está sem sinal. Ao terminar, compare o primeiro ingresso aberto com o que você apresentou.</p>
+  </div>
+  <noscript>
+    <h2>Ensaio em papel</h2>
+    <ol>
+      <li>Use a lista A ou B da figura 12.1. Separe os cartões da figura 12.8 e peça a alguém que mostre só o cartão escolhido.</li>
+      <li>Experimente voltar, escolher de novo ou apresentar o ingresso. Anote a primeira escolha, as voltas e o resultado.</li>
+      <li>Repita sem a cópia da tarde. Cubra a referência e devolva o documento após simular a conexão e o download.</li>
+    </ol>
+  </noscript>
+  <div id="painel" hidden>
+    <section id="ajustes">
+      <h2>Preparar tentativa</h2>
+      <fieldset>
+        <legend>Informação na lista</legend>
+        <label><input id="a" type="radio" name="versao" checked>A · Sala</label>
+        <label><input id="b" type="radio" name="versao">B · Horário e sala</label>
+      </fieldset>
+      <fieldset>
+        <legend>Condições iniciais</legend>
+        <label><input id="inverter" type="checkbox">Inverter a ordem</label>
+        <label><input id="sem" type="checkbox">Sem cópia das 15h</label>
+      </fieldset>
+      <button id="iniciar" class="principal">Iniciar tentativa</button>
+    </section>
+    <div id="simulacao" hidden>
+      <section id="ingressos">
+        <div class="topo"><h2 id="titulo" tabindex="-1" aria-describedby="meta">Ingressos</h2><span>18 de maio</span></div>
+        <div id="lista"></div>
+      </section>
+      <section id="detalhe" hidden>
+        <h2 id="oficina" tabindex="-1" aria-describedby="sessao">Oficina de azulejos</h2>
+        <div class="bilhete">
+          <div class="topo"><span>18 de maio</span><svg aria-hidden="true"><use href="#azulejo"/></svg></div>
+          <p id="sessao"></p>
+          <p id="documento">Referência fictícia <strong id="referencia"></strong></p>
+          <p id="situacao" role="status"></p>
+        </div>
+        <button id="apresentar" class="principal">Simular apresentação</button>
+        <button id="conectar" class="principal">Simular reconexão</button>
+        <button id="baixar" class="principal">Baixar ingresso</button>
+        <button id="voltar">Voltar aos ingressos</button>
+      </section>
+      <button id="encerrar" class="simples">Encerrar sem apresentar</button>
+    </div>
+    <section id="registro" hidden>
+      <h2 id="resultado" tabindex="-1" aria-describedby="desfecho">Registro da tentativa</h2>
+      <p id="desfecho"></p>
+      <dl>
+        <div><dt>Lista</dt><dd id="versao"></dd></div>
+        <div><dt>Ordem das salas</dt><dd id="ordem"></dd></div>
+        <div><dt>Cópias no início</dt><dd id="copias"></dd></div>
+        <div><dt>Primeira abertura</dt><dd id="primeira"></dd></div>
+        <div><dt>Voltas à lista</dt><dd id="voltas"></dd></div>
+        <div><dt>Aberturas sem cópia</dt><dd id="bloqueios"></dd></div>
+        <div><dt>Download simulado</dt><dd id="download"></dd></div>
+        <div><dt>Apresentação</dt><dd id="final"></dd></div>
+      </dl>
+      <p>Se quiser comparar as tentativas, anote este registro antes de continuar.</p>
+      <button id="nova" class="principal">Nova tentativa</button>
+    </section>
+    <button id="restaurar" class="simples">Restaurar valores</button>
+  </div>
+</main>
+<footer>Estudo com ingressos fictícios. A rede e o download são simulados. Nenhum dado é enviado ou salvo. Restaurar valores apaga a tentativa e volta à lista A com as duas cópias.</footer>
+<template id="modelo">
+  <button class="linha">
+    <svg aria-hidden="true"><use href="#azulejo"/></svg>
+    <span>Oficina de azulejos<small></small></span>
+  </button>
+</template>
+<script>
+"use strict";
+const el = id => document.getElementById(id);
+const manha = {id:"mar", sala:"Mar", hora:"10h", ref:"R41"};
+const tarde = {id:"sol", sala:"Sol", hora:"15h", ref:"K82"};
+const descricao = item => item.hora + " · Sala " + item.sala;
+let rodada;
+
+function painel(nome) {
+  for (const id of ["ajustes", "simulacao", "registro"]) el(id).hidden = id !== nome;
+}
+
+function preparar(restaurar) {
+  if (restaurar) {
+    el("a").checked = true;
+    el("inverter").checked = el("sem").checked = false;
+  }
+  rodada = null;
+  el("lista").replaceChildren();
+  for (const campo of document.querySelectorAll("dd, #desfecho, #referencia, #sessao, #situacao")) {
+    campo.textContent = "";
+  }
+  painel("ajustes");
+  document.querySelector("input:checked").focus();
+}
+
+function iniciar() {
+  const ordem = el("inverter").checked ? [tarde, manha] : [manha, tarde];
+  rodada = {
+    ordem, comHora:el("b").checked, falta:el("sem").checked,
+    atual:null, primeira:null, voltas:0, bloqueios:0, conectada:false, baixou:false
+  };
+  for (const item of ordem) {
+    const linha = el("modelo").content.firstElementChild.cloneNode(true);
+    linha.id = item.id;
+    linha.querySelector("small").textContent = rodada.comHora ? descricao(item) : "Sala " + item.sala;
+    linha.addEventListener("click", () => abrir(item));
+    el("lista").append(linha);
+  }
+  painel("simulacao");
+  listar();
+}
+
+function listar(origem) {
+  el("detalhe").hidden = true;
+  el("ingressos").hidden = false;
+  el(origem ? origem.id : "titulo").focus();
+}
+
+function indisponivel() {
+  return rodada.atual === tarde && rodada.falta && !rodada.baixou;
+}
+
+function detalhar() {
+  const falta = indisponivel();
+  el("sessao").textContent = descricao(rodada.atual);
+  el("referencia").textContent = falta ? "" : rodada.atual.ref;
+  el("documento").hidden = el("apresentar").hidden = falta;
+  el("conectar").hidden = !falta || rodada.conectada;
+  el("baixar").hidden = !falta || !rodada.conectada;
+  let aviso = "";
+  if (falta) aviso = rodada.conectada
+    ? "Conexão restabelecida. Baixe o ingresso para ter uma cópia neste aparelho."
+    : "Sem cópia neste aparelho. Conecte-se para baixar.";
+  else if (rodada.atual === tarde && rodada.baixou) aviso = "Cópia disponível neste aparelho.";
+  el("situacao").textContent = aviso;
+}
+
+function abrir(item) {
+  rodada.atual = item;
+  if (!rodada.primeira) rodada.primeira = item;
+  if (indisponivel()) rodada.bloqueios++;
+  el("ingressos").hidden = true;
+  detalhar();
+  el("detalhe").hidden = false;
+  el("oficina").focus();
+}
+
+function concluir(apresentado) {
+  el("desfecho").textContent = !apresentado ? "Você encerrou sem apresentar um ingresso."
+    : apresentado === tarde ? "Você apresentou o ingresso das 15h."
+    : "Você apresentou o ingresso das 10h. A tarefa pedia o das 15h.";
+  el("versao").textContent = rodada.comHora ? "B · Horário e sala" : "A · Sala";
+  el("ordem").textContent = rodada.ordem.map(item => item.sala).join(" e ");
+  el("copias").textContent = rodada.falta ? "Só a das 10h" : "As duas";
+  el("primeira").textContent = rodada.primeira ? descricao(rodada.primeira) : "Nenhuma";
+  el("voltas").textContent = rodada.voltas;
+  el("bloqueios").textContent = rodada.bloqueios;
+  el("download").textContent = rodada.baixou ? "Sim" : "Não";
+  el("final").textContent = apresentado ? apresentado.hora + " · " + apresentado.ref : "Nenhuma";
+  painel("registro");
+  el("resultado").focus();
+}
+
+el("iniciar").onclick = iniciar;
+el("voltar").onclick = () => {
+  rodada.voltas++;
+  listar(rodada.atual);
+};
+el("conectar").onclick = () => {
+  rodada.conectada = true;
+  detalhar();
+  el("baixar").focus();
+};
+el("baixar").onclick = () => {
+  rodada.baixou = true;
+  detalhar();
+  el("apresentar").focus();
+};
+el("apresentar").onclick = () => {
+  if (!indisponivel()) concluir(rodada.atual);
+};
+el("encerrar").onclick = () => concluir(null);
+el("nova").onclick = () => preparar(false);
+el("restaurar").onclick = () => preparar(true);
+el("painel").hidden = false;
+</script>
+</body>
+</html>
