@@ -1,0 +1,263 @@
+% Jardim de Vidro · formas vetoriais e diagramas autorais. Unidades da página em mm.
+\definecolor{MataQuinze}{HTML}{08574B}
+\definecolor{VidroQuinze}{HTML}{ABE4D3}
+\definecolor{LagoQuinze}{HTML}{218275}
+\definecolor{SolQuinze}{HTML}{FFBF72}
+\definecolor{ArgilaQuinze}{HTML}{9C4520}
+\tikzset{quinze/.style={x=1mm,y=1mm,inner sep=0pt,text=Tinta,
+  font=\tipo{11}{13},line join=round,line cap=round},
+  forteQ/.style={font=\bfseries\tipo{12}{14}},
+  notaQ/.style={font=\tipo{10.5}{12},text=Secundaria},
+  marcaQ/.style={text=MataQuinze,font=\bfseries\tipo{10.5}{12}},
+  guiaQ/.style={draw=Secundaria,dash pattern=on 1mm off .8mm,line width=.6pt}}
+\newcommand{\fundoQ}[1]{\fill[Nevoa,rounded corners=3mm] (0,0) rectangle (79,#1);}
+\newcommand{\brancoQ}[4]{\fill[white,rounded corners=2mm] (#1,#2) rectangle (#3,#4);}
+\newcommand{\jardimQ}{%
+  \begin{scope}
+    \clip[rounded corners=2mm] (0,0) rectangle (71,21);
+    \fill[VidroQuinze] (0,0) rectangle (71,21);
+    \fill[SolQuinze] (53,14) circle (5.2);
+    \fill[LagoQuinze] (0,0) -- (0,11) .. controls (12,14) and (20,5) .. (33,6)
+      .. controls (55,5) and (55,14) .. (71,10) -- (71,0) -- cycle;
+    \fill[white] (12,2) -- (12,10) -- (23,14) -- (46,14) -- (57,10) -- (57,2) -- cycle;
+    \fill[white] (24,2) -- (24,10) arc(180:0:10.5) -- (45,2) -- cycle;
+    \draw[MataQuinze,line width=.8pt] (12,2) -- (12,10) -- (23,14) -- (24.8,14)
+      (44.2,14) -- (46,14) -- (57,10) -- (57,2)
+      (24,2) -- (24,10) arc(180:0:10.5) -- (45,2)
+      (12,10) -- (57,10) (34.5,20.5) -- (34.5,10);
+    \foreach \x in {16,20,29,40,49,53}{\draw[MataQuinze] (\x,2)--(\x,10);}
+    \draw[MataQuinze] (29,10) .. controls (29,15) and (31,19) .. (34.5,20.5)
+      .. controls (38,19) and (40,15) .. (40,10) (25.3,15)--(43.7,15);
+    \fill[MataQuinze] (31.5,0) -- (31.5,6) arc (180:0:3) -- (37.5,0) -- cycle;
+    \fill[MataQuinze] (0,0) -- (0,7) .. controls (12,2) and (17,6) .. (30,2)
+      -- (39,2) .. controls (58,6) and (67,4) .. (71,8) -- (71,0) -- cycle;
+    \fill[SolQuinze] (31.5,2)--(37.5,2)--(41,0)--(28,0)--cycle;
+    \foreach \x/\s in {5/1,65/-1}{
+      \begin{scope}[shift={(\x,0)},xscale=\s]
+        \foreach \a/\r in {-45/10,-12/15,28/12,56/15}{
+          \begin{scope}[rotate={-\a}]
+            \fill[MataQuinze] (0,0) .. controls (-2,3) and (-4,7) .. (0,\r)
+              .. controls (3,7) and (2,4) .. (0,0);
+            \draw[VidroQuinze,line width=.35pt] (0,0)--(0,{\r-2});
+          \end{scope}}
+      \end{scope}}
+  \end{scope}}
+\newcommand{\botaoQ}[2]{%
+  \fill[Azul,rounded corners=4.8mm] (7,#1) rectangle (72,{#1+10});
+  \node[white,font=\bfseries\tipo{11}{13}] at (39.5,{#1+5}) {#2};}
+\newcommand{\duplaQ}[1]{%
+  \brancoQ{5}{#1}{38}{#1+16}\brancoQ{41}{#1}{74}{#1+16}
+  \node[forteQ,anchor=west] at (9,{#1+11}) {15h};
+  \node[notaQ,anchor=west] at (9,{#1+5}) {Portão Norte};
+  \node[forteQ,anchor=west] at (45,{#1+11}) {16h30};
+  \node[notaQ,anchor=west] at (45,{#1+5}) {Portão Sul};}
+\newcommand{\ultimaQ}[1]{%
+  \begin{tikzpicture}[quinze]
+    \fundoQ{70}
+    \begin{scope}[shift={(4,45)}]\jardimQ\end{scope}
+    \node[anchor=west,forteQ] at (5,40) {Jardim de Vidro};
+    \ifnum#1=1 \duplaQ{10}\else\duplaQ{18}\fi
+    \fill[Nevoa] (3,2) rectangle (76,16.8);
+    \draw[Linha] (3,16.8)--(76,16.8);
+    \botaoQ{4}{Adicionar ao roteiro}
+  \end{tikzpicture}}
+\newcommand{\gradeQ}[1]{%
+  \begin{tikzpicture}[quinze]
+    \fundoQ{51}
+    \node[forteQ] at (39.5,44) {360 px};
+    \begin{scope}[shift={(3.5,16)},scale=.2]
+      \fill[white] (0,0) rectangle (360,108);
+      \fill[VidroQuinze] (16,0) rectangle (344,108);
+      \ifnum#1=2 \fill[white] (174,0) rectangle (186,108);\fi
+      \draw[guiaQ] (16,-6)--(16,114) (344,-6)--(344,114);
+      \ifnum#1=1 \node[forteQ] at (180,54) {328};
+      \else \node[forteQ] at (95,54) {158};\node[forteQ] at (265,54) {158};\fi
+    \end{scope}
+    \node[notaQ] at (39.5,7) {\ifnum#1=1 Margens de 16\else Intervalo de 12\fi};
+  \end{tikzpicture}}
+\newcommand{\caixaQ}[1]{%
+  \begin{tikzpicture}[quinze]
+    \fundoQ{51}
+    \node[forteQ] at (39.5,44) {158 px};
+    \fill[Tinta] (7.9,13) rectangle (71.1,38);
+    \fill[white] (8.3,13.4) rectangle (70.7,37.6);
+    \fill[VidroQuinze] ({8.3+.4*#1},{13.4+.4*#1}) rectangle ({70.7-.4*#1},{37.6-.4*#1});
+    \node[forteQ] at (39.5,25.5) {\ifnum#1=12 132\else 124\fi{} px úteis};
+    \node[notaQ] at (39.5,6) {Preenchimento de #1 px};
+  \end{tikzpicture}}
+\newcommand{\limiteQ}[1]{%
+  \begin{tikzpicture}[quinze]
+    \fundoQ{57}
+    \node[forteQ] at (39.5,50) {#1 px};
+    \ifnum#1=347
+      \brancoQ{5}{27}{74}{44}\brancoQ{5}{7}{74}{24}
+      \node[forteQ,anchor=west] at (9,38) {15h};
+      \node[notaQ,anchor=west] at (9,32) {Portão Norte};
+      \node[forteQ,anchor=west] at (9,18) {16h30};
+      \node[notaQ,anchor=west] at (9,12) {Portão Sul};
+    \else
+      \duplaQ{28}
+      \node[marcaQ] at (39.5,16) {152 px por coluna};
+    \fi
+  \end{tikzpicture}}
+\newcommand{\ritmoQ}[1]{%
+  \begin{tikzpicture}[quinze]
+    \fundoQ{58}\brancoQ{4}{4}{75}{54}
+    \node[anchor=west,forteQ] at (11,47) {15h};
+    \node[anchor=west,notaQ] at (11,{47-#1}) {Portão Norte};
+    \node[anchor=west,forteQ] at (11,{11+#1}) {16h30};
+    \node[anchor=west,notaQ] at (11,11) {Portão Sul};
+    \draw[guiaQ] (57,47)--(57,11);
+    \foreach \y in {47,47-#1,11+#1,11}{\draw[MataQuinze] (54,{\y})--(60,{\y});}
+    \node[marcaQ] at (66,29) {\ifnum#1=12 12\else 22\fi};
+    \node[notaQ] at (66,{47-.5*#1}) {#1};
+    \node[notaQ] at (66,{11+.5*#1}) {#1};
+  \end{tikzpicture}}
+\newcommand{\alinhaQ}[1]{%
+  \begin{tikzpicture}[quinze]
+    \fundoQ{53}\brancoQ{4}{4}{75}{49}
+    \foreach \y/\h/\p in {41/12h/Leste,31/13h30/Sul,21/15h/Norte,11/16h30/Sul}{
+      \node[forteQ,anchor=west] at (10,\y) {\h};
+      \ifnum#1=1
+        \node[anchor=west,notaQ] at ({\y==41||\y==21?23:29},\y) {Portão \p};
+      \else
+        \node[anchor=west,notaQ] at (31,\y) {Portão \p};
+      \fi}
+    \ifnum#1=2 \draw[guiaQ] (29,47)--(29,6);\fi
+  \end{tikzpicture}}
+\newcommand{\tokenQ}[1]{%
+  \begin{tikzpicture}[quinze]
+    \fundoQ{55}
+    \node[anchor=west,forteQ] at (6,48) {Visitas};
+    \foreach \x in {6,41}{
+      \brancoQ{\x}{21}{\x+32}{41}
+      \node[forteQ,anchor=west] at ({\x+3},34) {\ifnum\x=6 15h\else 16h30\fi};
+      \node[notaQ,anchor=west] at ({\x+3},27) {Portão \ifnum\x=6 Norte\else Sul\fi};}
+    \ifnum#1=1
+      \draw[guiaQ] (6,53)--(6,18) (73,43)--(73,18);
+      \node[marcaQ] at (39.5,12) {Alinhar ao título};
+      \node[notaQ] at (39.5,6) {Adaptar ao espaço};
+    \else
+      \draw[ArgilaQuinze,line width=1pt] (38,31)--(41,31) (38,28)--(38,34) (41,28)--(41,34);
+      \node[marcaQ] at (39.5,12) {Intervalo entre as opções};
+      \node[notaQ] at (39.5,6) {spacing-04};
+    \fi
+  \end{tikzpicture}}
+\newcommand{\seguraQ}[1]{%
+  \begin{tikzpicture}[quinze]
+    \fundoQ{57}
+    \node[forteQ,anchor=west] at (6,49) {16h30};
+    \node[notaQ,anchor=west] at (6,42) {Portão Sul};
+    \fill[VidroQuinze] (2,2) rectangle (77,15);
+    \ifnum#1=1\botaoQ{5}{Adicionar ao roteiro}\else\botaoQ{20}{Adicionar ao roteiro}\fi
+    \draw[guiaQ] (2,15)--(77,15);
+    \draw[Tinta,line width=1.8pt] (30,6)--(49,6);
+  \end{tikzpicture}}
+\newcommand{\cursoQ}[1]{%
+  \begin{tikzpicture}[quinze]
+    \fundoQ{64}
+    \begin{scope}[shift={(5,8)},yscale=.16]
+      \fill[white] (0,0) rectangle (33,320);
+      \ifnum#1=1\def\baseQ{0}\else\def\baseQ{96}\fi
+      \fill[VidroQuinze] (1,\baseQ) rectangle (32,{\baseQ+76});
+      \draw[MataQuinze,line width=1pt] (1,\baseQ) rectangle (32,{\baseQ+76});
+      \foreach \y in {86,172,258}{
+        \begin{scope}
+          \clip (0,0) rectangle (33,320);
+          \fill[Linha] (1,{\y+\baseQ}) rectangle (32,{\y+\baseQ+76});
+        \end{scope}}
+      \fill[Azul,opacity=.85] (0,20) rectangle (33,84);
+      \fill[Secundaria] (0,0) rectangle (33,20);
+      \node[white,font=\bfseries\tipo{10}{12}] at (16.5,52) {Barra};
+      \ifnum#1=2\node[marcaQ] at (16.5,134) {16h30};\fi
+      \draw[guiaQ] (33,84)--(39,84);
+    \end{scope}
+    \node[anchor=west,forteQ] at (46,52) {320 px};
+    \node[anchor=west,notaQ] at (46,46) {de altura};
+    \node[anchor=west,marcaQ] at (46,30) {\ifnum#1=1 Sem sobra\else Vão de 12\fi};
+    \node[anchor=west,notaQ] at (46,21.5) {Barra de 64};
+    \node[anchor=west,notaQ] at (46,10) {Faixa de 20};
+    \node[notaQ] at (39.5,4) {Rolagem máxima de \ifnum#1=1 280\else 376\fi{} px};
+  \end{tikzpicture}}
+\newcommand{\bordaQ}[1]{%
+  \begin{tikzpicture}[quinze]
+    \fundoQ{54}
+    \begin{scope}[shift={(4,29)}]\jardimQ\end{scope}
+    \ifnum#1=2
+      \foreach \y in {0,1,...,16}{
+        \fill[white,opacity={min(1,.07*\y)}] (4,{33+\y}) rectangle (75,{34.05+\y});}
+    \fi
+    \node[anchor=west,forteQ] at (8,43) {Visitas};
+    \node[anchor=east,forteQ] at (71,43) {Fechar};
+    \duplaQ{7}
+  \end{tikzpicture}}
+\newcommand{\janelaQ}[1]{%
+  \begin{tikzpicture}[quinze]
+    \fundoQ{60}
+    \ifnum#1=1
+      \brancoQ{18}{5}{61}{55}
+      \node[forteQ,anchor=west] at (22,48) {Visitas};
+      \node[anchor=west] at (22,37) {15h};
+      \node[anchor=west,notaQ] at (22,31) {Portão Norte};
+      \fill[VidroQuinze,rounded corners=1.5mm] (20,8) rectangle (59,25);
+      \node[anchor=west,forteQ] at (22,20) {16h30};
+      \node[anchor=west,notaQ] at (22,13) {Portão Sul};
+      \fill[MataQuinze] (54,19) circle (1.5);
+    \else
+      \brancoQ{3}{13}{76}{47}
+      \node[forteQ,anchor=west] at (7,40) {Visitas};
+      \node[anchor=west] at (7,29) {15h};
+      \node[anchor=west,notaQ] at (7,22) {Portão Norte};
+      \fill[VidroQuinze,rounded corners=1.5mm] (39,17) rectangle (73,34);
+      \node[anchor=west,forteQ] at (42,29) {16h30};
+      \node[anchor=west,notaQ] at (42,22) {Portão Sul};
+      \fill[MataQuinze] (68,28) circle (1.5);
+    \fi
+  \end{tikzpicture}}
+\newcommand{\grandeQ}[1]{%
+  \begin{tikzpicture}[quinze,font=\tipo{14}{16}]
+    \fundoQ{57}
+    \ifnum#1=1
+      \brancoQ{4}{29}{38}{53}\brancoQ{41}{29}{75}{53}
+      \node[anchor=west] at (7,45) {15h};
+      \node[anchor=west] at (7,36) {Portão\ldots};
+      \node[anchor=west] at (44,45) {16h30};
+      \node[anchor=west] at (44,36) {Portão\ldots};
+    \else
+      \brancoQ{4}{29}{75}{53}\brancoQ{4}{4}{75}{27}
+      \node[anchor=west] at (7,45) {15h};
+      \node[anchor=west] at (7,36) {Portão Norte};
+      \node[anchor=west] at (7,19) {16h30};
+      \node[anchor=west] at (7,10) {Portão Sul};
+    \fi
+  \end{tikzpicture}}
+\newcommand{\ordemQ}[1]{%
+  \begin{tikzpicture}[quinze]
+    \fundoQ{57}
+    \foreach \i/\hora in {0/9h,1/10h30,2/12h,3/13h30,4/15h,5/16h30}{
+      \pgfmathtruncatemacro{\colQ}{mod(\i,2)}
+      \pgfmathtruncatemacro{\linQ}{int(\i/2)}
+      \pgfmathtruncatemacro{\passoQ}{#1==1 ? 1+3*\colQ+\linQ : \i+1}
+      \begin{scope}[shift={({4+37*\colQ},{39-17*\linQ})}]
+        \brancoQ{0}{0}{34}{14}
+        \fill[Azul] (6.5,7) circle (3.5);
+        \node[white,font=\bfseries\tipo{10}{12}] at (6.5,7) {\passoQ};
+        \node[anchor=west,forteQ] at (13,7) {\hora};
+      \end{scope}}
+  \end{tikzpicture}}
+\newcommand{\focoQ}[1]{%
+  \begin{tikzpicture}[quinze]
+    \fundoQ{54}
+    \node[anchor=west,forteQ] at (6,47) {Última visita};
+    \begin{scope}[shift={(0,#1)}]
+      \brancoQ{6}{0}{73}{19}
+      \draw[ArgilaQuinze,rounded corners=2mm,line width=1.2pt] (5,-1) rectangle (74,20);
+      \node[anchor=west,forteQ] at (10,13) {16h30};
+      \node[anchor=west,notaQ] at (10,6) {Portão Sul};
+      \draw[MataQuinze,line width=1pt] (65,9) circle (2.7);
+      \fill[MataQuinze] (65,9) circle (1.5);
+    \end{scope}
+    \fill[white] (3,2) rectangle (76,17);
+    \draw[Linha] (3,17)--(76,17);
+    \botaoQ{4}{Adicionar ao roteiro}
+  \end{tikzpicture}}
