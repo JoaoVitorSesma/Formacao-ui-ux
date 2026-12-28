@@ -1,6 +1,367 @@
-% Capítulo 20: Light Mode e Dark Mode
-% Estado: planejado. Consulte planejamento/SUMARIO.md.
-% Produzir a partir do modelo em templates/capitulo.tex.
+% Estado: rascunho. Roteiro fictício, ilustrações autorais e amostras sRGB de estudo.
 \chapter{Light Mode e Dark Mode}
 \label{cap:light-mode-e-dark-mode}
-\emph{Capítulo planejado. Conteúdo e referências ainda serão desenvolvidos e validados.}
+\begingroup
+\input{figuras/cap20.tex}
+\newcommand{\pagNoite}[3]{%
+  \clearpage\pdfbookmark[1]{#3}{noite-#1}%
+  \rotulo{#2}\par\vspace{2mm}\tituloPagina{#3}\vspace{3mm}}
+\newcommand{\relerK}[2]{\hyperlink{noite-#1.1}{\textcolor{Azul}{#2}}}
+\newcommand{\capK}[2]{\hyperref[cap:#1]{\textcolor{Azul}{#2}}}
+\newcommand{\sepK}{\quad / \quad}
+\newcommand{\hexK}[1]{\texttt{\##1}}
+\abertura{Você anotou uma visita às 16h30 e agora pensa em ir às 17h. A tela escurece antes de você salvar. Qual horário continua no roteiro? E qual outra opção ainda tem vagas?}
+
+\comparacao{fig:20-agenda}
+  {Dérive · A mesma edição em duas aparências. O jardim abriu um horário extra às 17h30.}
+  {\variante{\agendaK{1}}{Antes da troca}{A marca ao lado de 16h30 indica o horário salvo. O círculo preenchido acompanha a escolha em edição.}}
+  {\variante{\agendaK{2}}{Depois da troca}{Confira o texto ao lado dos três horários. Apenas a aparência mudou durante a tarefa.}}
+
+\intertitulo{Três perguntas para uma tela}
+Na figura~\ref{fig:20-agenda}, “Com vagas” descreve a disponibilidade, “Selecionado” mostra a intenção atual e “No roteiro” indica o resultado da última gravação. Salvar no Dérive organiza a viagem. A reserva de ingresso continua a cargo do jardim.
+
+\intertitulo{O teste que uma captura não resolve}
+A aparência automática pode mudar enquanto a pessoa usa o app. As diretrizes da Apple recomendam acompanhar a preferência do sistema. Neste capítulo você vai abrir uma folha de confirmação, mudar a aparência e voltar à agenda. Procure qualquer toque que precise repetir.
+
+\intertitulo{Como começar}
+Faça primeiro o ensaio sem cores de destaque. Para conferir os cálculos, retome a luminância do capítulo 17. Os desenhos e as cores são exemplos próprios do livro.
+
+\vfill\nota{\fonteEstudo{https://developer.apple.com/design/human-interface-guidelines/dark-mode}{Apple HIG · Dark Mode}\sepK \capK{cores-e-contraste}{Capítulo 17 · Contraste}\sepK \relerK{ensaio}{Fazer o ensaio}}
+
+\pagNoite{tinta}{CORES / FUNÇÃO}{Por que o link sumiu?}
+\abertura{Leia “Ver horários” nas duas linhas de A. Agora passe para B. O que a equipe precisa especificar para que um mesmo link continue reconhecível quando o fundo muda?}
+
+\comparacao{fig:20-tinta}
+  {A linha superior usa branco e a inferior usa azul escuro. O sublinhado identifica a ação.}
+  {\variante{\tintaK{1}}{Valor fixo}{O mesmo azul atravessa a troca. A ação perde contraste sobre o fundo escuro.}}
+  {\variante{\tintaK{2}}{Função constante}{O azul do link muda conforme a superfície. O texto e a pista de que se trata de uma ação continuam.}}
+
+\intertitulo{Um nome para cada responsabilidade}
+Uma cor semântica é escolhida pela função que desempenha. No UIKit, \texttt{label} é uma opção para o título do lugar e \texttt{link} para uma ligação. Quando o design exige uma cor própria, defina variantes no catálogo de recursos e indique sobre quais fundos a equipe pode usá-la.
+
+\intertitulo{Meça os dois pares}
+Na figura~\ref{fig:20-tinta}, o azul \hexK{214FCA} sobre branco chega a $6{,}92{:}1$. Sobre \hexK{1D2C43}, cai para $2{,}03{:}1$. Ao mudar só o primeiro plano para \hexK{9ECCFF}, a leitura no fundo escuro sobe para $8{,}39{:}1$.
+
+\intertitulo{O que levar ao projeto}
+Registre “link na linha da agenda” com os dois fundos de teste. Se o mesmo texto aparecer sobre o mapa, meça a nova combinação. A cor de um link isolado não tem razão de contraste própria.
+
+\vfill\nota{\fonteEstudo{https://developer.apple.com/documentation/uikit/ui-element-colors}{UIKit · UI element colors}\sepK \fonteEstudo{https://developer.apple.com/documentation/uikit/supporting-dark-mode-in-your-interface}{Cores adaptativas}\sepK \fonteEstudo{https://developer.apple.com/design/human-interface-guidelines/color}{Apple HIG · Color}\sepK \relerK{medida}{Ver a conta}}
+
+\pagNoite{niveis}{SUPERFÍCIES / AGRUPAMENTO}{Quantas camadas você vê?}
+\abertura{Comece pelo horário da oficina na Sala Sol. Siga uma linha imaginária do centro da hora até a margem da página. Em que pontos o fundo muda?}
+
+\comparacao{fig:20-niveis}
+  {Oficina e estufa na mesma agenda · A ordem, os intervalos e as dimensões permanecem iguais.}
+  {\variante{\niveisK{1}}{No claro}{O branco agrupa lugar e horário. Uma pequena área de cor ajuda a percorrer a coluna de horas.}}
+  {\variante{\niveisK{2}}{No escuro}{A linha se distingue do fundo da agenda. A área do horário continua dentro dessa linha.}}
+
+\intertitulo{Leia a hierarquia de dentro para fora}
+Na figura~\ref{fig:20-niveis}, a hora está sobre um preenchimento local. A hora e o lugar pertencem à mesma linha. As duas linhas estão na superfície da agenda. Essas relações continuam válidas mesmo quando a distância entre os tons diminui.
+
+\intertitulo{Escolha uma família de fundos}
+No UIKit, \texttt{systemBackground} serve de referência para uma área comum. Em uma lista agrupada, examine o fundo geral com \texttt{systemGroupedBackground}.
+
+A cor \texttt{secondarySystemGroupedBackground} serve a áreas sobre esse fundo. Confira primeiro o componente padrão antes de criar outra superfície.
+
+\intertitulo{Um teste de subtração}
+Cubra o fundo colorido das horas. Se alinhamento e proximidade ainda ligarem cada hora ao lugar certo, você pode retirar esse preenchimento em uma agenda mais densa.
+
+\vfill\nota{\fonteEstudo{https://developer.apple.com/documentation/uikit/ui-element-colors}{UIKit · Fundos}\sepK \fonteEstudo{https://developer.apple.com/videos/play/wwdc2019/808/}{WWDC19 · Hierarquia no iOS 13}\sepK \capK{layout-e-espacamentos}{Capítulo 15 · Layout}}
+
+\pagNoite{folha}{SUPERFÍCIES / APRESENTAÇÃO}{Qual plano recebe o toque?}
+\abertura{Você acaba de pedir a mudança para 17h. A hora antiga ainda aparece no alto. Em qual versão é mais fácil perceber o que precisa ser resolvido antes de voltar à lista?}
+
+\comparacao{fig:20-folha}
+  {Um pedido de confirmação sobre a agenda · Apenas a superfície da folha muda de tom.}
+  {\variante{\folhaK{1}}{Um fundo em comum}{O título da agenda e a pergunta parecem pertencer ao mesmo plano. A área da folha se perde.}}
+  {\variante{\folhaK{2}}{Uma superfície elevada}{Uma área mais clara reúne a pergunta e as duas ações. O horário anterior continua visível atrás.}}
+
+\intertitulo{Grupo e elevação resolvem problemas distintos}
+O grupo da página anterior organiza elementos que convivem em uma tela. A folha da figura~\ref{fig:20-folha} apresenta uma tarefa temporária sobre a tela que a originou. No modo escuro do iOS e do iPadOS, as cores de fundo do sistema podem assumir valores de base ou elevados conforme a apresentação.
+
+\intertitulo{O que acontece atrás da folha}
+Uma folha (\emph{sheet}) pode ser modal ou não modal no iPhone e no iPad. Para esta confirmação, escolhemos uma folha modal. Enquanto estiver aberta, o foco e as ações ficam dentro dela. Clarear um retângulo por si só não impede um toque na lista.
+
+\intertitulo{Ao fechar}
+Cancelar conserva 16h30 e devolve a pessoa à edição. Salvar depende do resultado da gravação. Nos dois casos, mantenha uma referência clara ao controle que abriu a folha.
+
+\vfill\nota{\fonteEstudo{https://developer.apple.com/design/human-interface-guidelines/dark-mode}{Apple HIG · Base e elevação}\sepK \fonteEstudo{https://developer.apple.com/design/human-interface-guidelines/sheets}{Sheets}\sepK \relerK{decisao}{Cancelar e salvar}}
+
+\pagNoite{medida}{CONTRASTE / SUPERFÍCIE REAL}{O mesmo cinza ainda serve?}
+\abertura{Leia a linha do portão nos dois fundos. A tabela de cores da equipe aprovou o primeiro par. Esse resultado também vale para uma folha elevada?}
+
+\comparacao{fig:20-medida}
+  {Texto comum em sRGB · A segunda linha usa a mesma cor opaca nos dois casos.}
+  {\variante{\medidaK{1}}{Base da agenda}{A amostra aparece sobre o fundo mais escuro. A luminância relativa do fundo é cerca de 0,0112.}}
+  {\variante{\medidaK{2}}{Fundo elevado}{A superfície mais clara tem luminância de aproximadamente 0,0579. A tinta do portão se aproxima dela.}}
+
+\intertitulo{Substitua apenas o fundo}
+Na figura~\ref{fig:20-medida}, a luminância de \hexK{94A5BF} é cerca de $0{,}36968$. Some $0{,}05$ a cada luminância e divida o maior resultado pelo menor. Com \hexK{101B31} e \hexK{33455F}, obtemos, respectivamente,
+\[
+ \frac{0{,}36968+0{,}05}{0{,}01116+0{,}05}\approx 6{,}86
+ \qquad
+ \frac{0{,}36968+0{,}05}{0{,}05786+0{,}05}\approx 3{,}89.
+\]
+
+\intertitulo{Recupere a leitura}
+Na web, o nível AA das WCAG 2.2 exige pelo menos $4{,}5{:}1$ para este texto comum. Compare antes de arredondar. Só A passa. Trocar a tinta de B por \hexK{CCD9EF} eleva a razão para $6{,}83{:}1$. Confira se o portão continua distinto do título. No app, examine o resultado real nas duas apresentações com os recursos de acessibilidade ativos e inativos.
+
+\vfill\nota{\fonteEstudo{https://www.w3.org/TR/WCAG22/}{WCAG 2.2 · Luminância}\sepK \fonteEstudo{https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html}{Texto}\sepK \fonteEstudo{https://developer.apple.com/design/human-interface-guidelines/accessibility}{Apple HIG · Acessibilidade}\sepK \capK{cores-e-contraste}{Cálculo em sRGB}}
+
+\pagNoite{vidro}{MATERIAIS / LIQUID GLASS}{O mapa atravessa a letra?}
+\abertura{Trace o caminho pontilhado que sai do marcador. Onde ele cruza a indicação de entrada? Compare as duas fichas sem mudar o mapa nem a barra superior.}
+
+\comparacao{fig:20-vidro}
+  {Estudo estático · A ficha usa um azul a 42\% em A e opaco em B. A barra mantém o mesmo fundo a 90\%.}
+  {\variante{\vidroK{1}}{O mapa compete com a visita}{A rota e a rua aparecem por baixo de “Portão Sul”. A leitura agora depende do trecho de mapa.}}
+  {\variante{\vidroK{2}}{O portão mantém seu fundo}{A ficha cobre a rota nesse ponto. Antes de aprovar, confira também se o caminho ainda pode ser seguido.}}
+
+\intertitulo{O que deve ficar à frente}
+A barra da figura~\ref{fig:20-vidro} reúne controles de navegação. A ficha contém informação da visita. A Apple reserva o Liquid Glass para a camada funcional de controles e navegação. Para o conteúdo, considere uma superfície opaca ou um material padrão. Se a ficha encobrir a chegada, mova o mapa ou reduza a área coberta.
+
+\intertitulo{Escolha pelo que fica atrás}
+A variante \emph{regular} se adapta a fundos variados. A variante \emph{clear} deixa mais da mídia visível e pode exigir escurecimento adicional. Sobre uma rota com nomes e linhas finas, comece avaliando a legibilidade com a regular.
+
+\intertitulo{O limite do papel}
+Estas sobreposições planas isolam a transparência. No aparelho, arraste o mapa. Observe como rótulos, bordas e sombras respondem à mudança de fundo.
+
+\vfill\nota{\fonteEstudo{https://developer.apple.com/design/human-interface-guidelines/materials}{Apple HIG · Materials}\sepK \fonteEstudo{https://developer.apple.com/videos/play/wwdc2025/219/?time=360}{WWDC25 · Adaptação}\sepK \relerK{ajustes}{Preferências}}
+
+\pagNoite{ajustes}{ACESSIBILIDADE / PREFERÊNCIAS}{O que cada ajuste resolve?}
+\abertura{Compare as faixas superiores. Onde você vê a rua sob o nome do portão? Observe agora as bordas das faixas inferiores.}
+
+\comparacao{fig:20-ajustes}
+  {Colunas variam transparência. Linha superior com contraste padrão e inferior com contraste aumentado.}
+  {\variante{\ajustesK{1}}{Fundo translúcido}{Nas duas alturas, parte do desenho atravessa o painel. Na linha inferior, o texto ganha peso e há uma borda.}}
+  {\variante{\ajustesK{2}}{Fundo opaco}{O mapa deixa de interferir na área das letras. A linha inferior conserva a borda e o texto reforçado.}}
+
+\intertitulo{Duas decisões independentes}
+Na figura~\ref{fig:20-ajustes}, compare A com B na mesma altura para manter o trecho de mapa igual. Para investigar só o contraste, congele a posição do mapa no laboratório. As faixas de cima e de baixo atravessam regiões diferentes.
+
+\intertitulo{O que testar na Apple}
+Ative Aumentar Contraste e Reduzir Transparência separadamente e depois em conjunto. No Liquid Glass, o sistema pode reforçar contornos ou obscurecer o fundo. Na simulação do livro escolhemos opacidade total como alternativa simples. O resultado nativo depende do componente e do ambiente.
+
+\intertitulo{Registre a consequência}
+Se a rota sumir, experimente mover a ficha. Confira se agora dá para ler o nome do portão e seguir a rua até a entrada.
+
+\vfill\nota{\fonteEstudo{https://developer.apple.com/design/human-interface-guidelines/dark-mode}{Apple HIG · Teste combinado}\sepK \fonteEstudo{https://developer.apple.com/videos/play/wwdc2025/219/?time=631}{WWDC25 · Materiais e ajustes}\sepK \relerK{matriz}{Oito combinações}}
+
+\pagNoite{modelo}{IMAGENS / SÍMBOLOS}{A estufa perdeu o telhado?}
+\abertura{Procure os dois telhados à direita de cada quadro. O que mudou entre a figura e o fundo?}
+
+\comparacao{fig:20-modelo}
+  {Identificador do lugar na lista · Os quatro desenhos têm o mesmo contorno e os mesmos vãos.}
+  {\variante{\modeloK{1}}{Cor gravada na imagem}{O desenho escuro tem boa leitura na ficha branca. Em fundo escuro, a legenda faz quase todo o trabalho.}}
+  {\variante{\modeloK{2}}{Forma com tinta adaptativa}{A área preenchida acompanha a tinta do primeiro plano. Os vazios continuam mostrando a superfície.}}
+
+\intertitulo{Quando a forma é suficiente}
+Uma imagem de modelo (\emph{template image}) usa a transparência para definir onde aplicar a tinta. No caso da figura~\ref{fig:20-modelo}, os dois telhados identificam a estufa. Aplique uma cor dinâmica à silhueta e confira os vãos em escala de uso. Uma ilustração com várias cores significativas merece outra estratégia.
+
+\intertitulo{Que detalhe é indispensável?}
+Se um símbolo for necessário para identificar um controle ou o estado na web, verifique o contraste de pelo menos $3{:}1$ contra as cores adjacentes, nas condições do critério 1.4.11. Aqui o nome “Estufa” já identifica o lugar. Não aplique esse limiar a todo detalhe decorativo.
+
+\intertitulo{Teste de uso}
+Retire a imagem e procure a estufa entre dez visitas. Reponha o desenho. Que pista você usou em cada busca?
+
+\vfill\nota{\fonteEstudo{https://developer.apple.com/documentation/uikit/supporting-dark-mode-in-your-interface}{UIKit · Imagens}\sepK \fonteEstudo{https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html}{WCAG · Indicadores}\sepK \capK{iconografia-e-sf-symbols}{Capítulo 18 · Símbolos}}
+
+\pagNoite{cena}{IMAGENS / ILUSTRAÇÃO}{O portão ainda é vermelho?}
+\abertura{Alguém descreveu a entrada como “o portão vermelho depois da curva”. Confira o caminho, os pilares e a abertura em A e B. Alguma pista da instrução deixou de funcionar?}
+
+\comparacao{fig:20-cena}
+  {Duas versões da mesma ilustração de orientação · A aparência da interface não informa a hora da visita.}
+  {\variante{\cenaK{1}}{Paleta clara}{A trilha clara passa pela faixa verde. O contorno destaca a entrada junto à última árvore.}}
+  {\variante{\cenaK{2}}{Paleta escura}{A área clara do céu diminui em brilho. A posição do portal, a trilha e a cor de referência permanecem.}}
+
+\intertitulo{Comece com um único arquivo}
+Use o mesmo recurso se ele funcionar bem nas duas aparências. Na figura~\ref{fig:20-cena}, uma grande região de céu claro ao lado de uma lista escura pode puxar o olhar para a imagem. A segunda versão é uma hipótese de correção. Compare as duas na agenda e pergunte onde fica a entrada.
+
+\intertitulo{Preserve a informação da cena}
+Inverter todos os canais também modificaria o vermelho usado como referência. Nos desenhos, ajuste seletivamente céu, caminho e contornos. Se uma fotografia registra o estado real do local, preserve a evidência. Experimente antes uma margem que a separe do fundo da interface.
+
+\intertitulo{Como orientar sem a imagem}
+Mantenha “Portão Sul” em texto. Se a curva for necessária para chegar, inclua essa relação na instrução de acesso. A indicação deve funcionar mesmo sem distinguir vermelho de verde.
+
+\vfill\nota{\fonteEstudo{https://developer.apple.com/design/human-interface-guidelines/dark-mode}{Apple HIG · Imagens}\sepK \fonteEstudo{https://developer.apple.com/design/human-interface-guidelines/color}{Uso inclusivo da cor}\sepK \capK{identidade-visual-e-recursos-graficos}{Capítulo 19 · Recorte e descrição}}
+
+\pagNoite{troca}{PLATAFORMAS / ESTADO}{Para onde foram as 17h?}
+\abertura{Leia de cima para baixo. A aparência mudou sem ninguém cancelar ou salvar. Onde seria preciso refazer a escolha?}
+
+\comparacao{fig:20-troca}
+  {O mesmo teste para iOS e Android · A e B representam resultados possíveis em qualquer um deles.}
+  {\variante{\trocaK{1}}{A edição recomeça}{A interface volta a usar a hora gravada para preencher o campo. A intenção de mudança se perde.}}
+  {\variante{\trocaK{2}}{A edição continua}{A hora em edição mantém seu próprio valor. A alteração da aparência afeta somente a apresentação.}}
+
+\intertitulo{Separe os dados da aparência}
+Na figura~\ref{fig:20-troca}, os dois horários respondem a perguntas diferentes. Guarde a hora salva e a seleção temporária separadamente. Inicialize a seleção com o valor salvo quando a edição começar. Evite repetir essa inicialização a cada atualização visual.
+
+\intertitulo{Apple}
+Em SwiftUI, a aparência efetiva vem do ambiente da apresentação. A leitura de \texttt{colorScheme} permite adaptar um desenho próprio. Uma mudança nesse valor não é uma instrução para iniciar uma nova edição.
+
+\intertitulo{Android}
+Mudar o tema altera a configuração \texttt{uiMode} e pode recriar a \texttt{Activity}. Em Compose, considere \texttt{rememberSaveable} para preservar uma seleção simples. Confira a edição após a troca.
+
+\vfill\nota{\fonteEstudo{https://developer.apple.com/documentation/swiftui/environmentvalues/colorscheme}{SwiftUI · Ambiente}\sepK \fonteEstudo{https://developer.android.com/develop/ui/views/theming/darktheme}{Android · Tema escuro}\sepK \fonteEstudo{https://developer.android.com/guide/topics/resources/runtime-changes}{Recriação da Activity}}
+
+\pagNoite{tempo}{MOVIMENTO / CINCO QUADROS}{A hora some no meio}
+\abertura{Tape os três quadros centrais de A. Você aprovaria a mudança de aparência olhando só o início e o fim? Descubra agora os outros instantes e procure o horário em cada um.}
+
+\comparacao{fig:20-tempo}
+  {Modelo de estudo · O tempo avança em quartos iguais. A posição da hora é fixa. O quadro vazio é intencional.}
+  {\variante{\tempoK{1}}{Transição simultânea}{O texto vai do preto ao branco enquanto o fundo faz o caminho inverso. No meio, chegam ao mesmo cinza.}}
+  {\variante{\tempoK{2}}{Troca do par inteiro}{O conjunto de texto e fundo muda de uma vez na metade. A hora permanece legível em todos os quadros.}}
+
+\intertitulo{Calcule o instante crítico}
+Na figura~\ref{fig:20-tempo}, $t$ varia de 0 a 1. No modelo A, cada canal sRGB codificado vale $255t$ no texto e $255(1-t)$ no fundo. Com $t=0{,}5$, os dois chegam a 127,5. Arredondados para 128, produzem a mesma luminância e a razão $1{:}1$. Nos extremos, a razão é $21{:}1$.
+
+\intertitulo{Por que trocar o par}
+Se duas luminâncias contínuas trocam de ordem, em algum instante elas se igualam. A estratégia B evita essa passagem ao trocar o par de uma vez. A tela real pode usar outro processo de composição. O exercício não descreve a animação do iOS.
+
+\intertitulo{Interrompa o ensaio}
+Pause a sequência antes da metade. Avance manualmente e volte um quadro. O horário deve permanecer na mesma posição. Com movimento reduzido, use apenas os quadros estáticos.
+
+\vfill\nota{\fonteEstudo{https://www.w3.org/TR/WCAG22/}{WCAG · Contraste}\sepK \fonteEstudo{https://www.w3.org/WAI/WCAG22/Techniques/css/C39}{W3C · Movimento}\sepK \relerK{ensaio}{Experimentar os quadros}}
+
+\pagNoite{teclado}{INTERAÇÃO / TECLADO}{O foco mudou a visita?}
+\abertura{Sem a cor de destaque, encontre a hora gravada, a opção selecionada e o controle que responderia à próxima pressão de Enter. Procure apenas a diferença entre A e B.}
+
+\comparacao{fig:20-teclado}
+  {Cada horário disponível é um botão. Tab muda o foco. A ativação explícita muda a seleção.}
+  {\variante{\tecladoK{1}}{Seleção em 17h}{A borda contínua e o ponto registram a escolha. A marca de 16h30 continua no roteiro.}}
+  {\variante{\tecladoK{2}}{Foco em 17h30}{O tracejado percorre a última linha. Nenhum horário mudou até aqui. A pessoa ainda pode voltar.}}
+
+\intertitulo{Três indicadores com vidas diferentes}
+A figura~\ref{fig:20-teclado} mostra o foco de teclado como um contorno tracejado. Ele dura enquanto aquele controle recebe a entrada. A seleção persiste quando o foco sai. A marca de gravação muda somente depois de salvar com sucesso.
+
+\intertitulo{Escolha a interação antes de desenhar}
+O laboratório usa botões de seleção com \texttt{aria-pressed}. Cada um entra na sequência de Tab. Ao ativar outro, a seleção passa a ele. Um grupo de opções de rádio teria outra convenção de teclado. Teste segundo o componente que você realmente usou.
+
+\intertitulo{Com e sem cor}
+Faça a troca de aparência pelo sistema com o último botão em foco. Verifique se o contorno permanece visível em toda a volta. Com uma paleta forçada pelo navegador, confira também os nomes e as bordas.
+
+\vfill\nota{\fonteEstudo{https://www.w3.org/WAI/WCAG22/Understanding/focus-visible.html}{WCAG · Foco}\sepK \fonteEstudo{https://www.w3.org/WAI/WCAG22/Understanding/use-of-color.html}{Uso de cor}\sepK \fonteEstudo{https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html}{Indicadores}\sepK \fonteEstudo{https://www.w3.org/TR/css-color-adjust-1/}{CSS · Cores forçadas}}
+
+\pagNoite{decisao}{UX / SAÍDA DA FOLHA}{O que foi confirmado?}
+\abertura{A folha mostra “Salvar 17h no roteiro?”. Imagine dois finais para a mesma edição. Leia o resultado que deveria aparecer na agenda depois de cancelar e depois de salvar com sucesso.}
+
+\comparacao{fig:20-decisao}
+  {Os quadros mostram apenas o resumo salvo. A seleção temporária pode continuar visível no editor.}
+  {\variante{\decisaoK{1}}{Cancelar a confirmação}{A agenda mantém a hora anterior. A pessoa volta ao editor com 17h ainda em avaliação.}}
+  {\variante{\decisaoK{2}}{Salvar a mudança}{A agenda passa a indicar 17h. A confirmação menciona o roteiro para evitar confusão com o ingresso.}}
+
+\intertitulo{Especifique o alcance de Cancelar}
+Fechar a folha e descartar a edição inteira são decisões distintas. Na figura~\ref{fig:20-decisao}, o cancelamento fecha apenas a confirmação. Quem voltar encontra sua escolha. Se o app também permitir sair do editor sem salvar, deixe claro em que momento a seleção será descartada.
+
+\intertitulo{Devolva a referência}
+Ao abrir a folha, anuncie o destino da mudança e deixe uma saída acessível. Ao fechar, devolva o foco ao botão que iniciou a revisão, se ele continuar disponível. A pessoa pode então conferir o resultado ou rever a escolha.
+
+\intertitulo{Dê uma resposta proporcional}
+“17h salvo no roteiro” comunica o resultado. Na web, uma região de status pode anunciar a mudança sem tomar o foco. Evite anunciar a mesma confirmação a cada mudança de aparência.
+
+\vfill\nota{\fonteEstudo{https://developer.apple.com/design/human-interface-guidelines/sheets}{Apple HIG · Sheets}\sepK \fonteEstudo{https://www.w3.org/WAI/WCAG22/Understanding/status-messages.html}{WCAG · Status}\sepK \capK{principios-de-usabilidade}{Capítulo 6 · Retorno}}
+
+\pagNoite{falha}{UX / RECUPERAÇÃO}{E se a vaga acabar?}
+\abertura{A última vaga das 17h acabou durante a confirmação. Qual resposta permite decidir o próximo passo sem consultar a lista?}
+
+\comparacao{fig:20-falha}
+  {No cenário fictício, o Dérive só grava uma nova visita se ainda houver vaga na conferência final.}
+  {\variante{\falhaK{1}}{Repetir a mesma tentativa}{A mensagem informa uma falha. Repetir a operação com o horário lotado oferece pouca orientação.}}
+  {\variante{\falhaK{2}}{Escolher uma alternativa}{O texto recupera o horário que permaneceu salvo. A ação indica o caminho de volta às opções.}}
+
+\intertitulo{Reconstrua a ordem dos fatos}
+A figura~\ref{fig:20-falha} reúne duas mudanças possíveis. Uma atualização de disponibilidade pode invalidar a escolha das 17h. A aparência pode mudar ao mesmo tempo. Para descobrir a causa da perda, repita o teste uma vez só com a troca de tema e outra só com a lotação.
+
+\intertitulo{Uma regra explícita para este ensaio}
+Na simulação, a falha mantém 16h30 no roteiro, marca 17h como lotado e retoma a seleção de 16h30. A mensagem continua visível ao mudar a aparência. A pessoa pode escolher 17h30 ou encerrar a edição.
+
+\intertitulo{O que registrar}
+Anote a hora que a pessoa acredita estar salva, a primeira ação após o aviso e qualquer ajuda. Se ela repetir a tentativa, investigue como entendeu a mensagem.
+
+\vfill\nota{\fonteEstudo{https://www.w3.org/WAI/WCAG22/Understanding/status-messages.html}{W3C · Resultado da ação}\sepK \capK{pesquisa-e-experiencia-do-usuario}{Capítulo 8 · Pesquisa}\sepK \relerK{troca}{Isolar a troca}}
+
+\pagNoite{matriz}{VERIFICAÇÃO / COBERTURA}{Oito combinações bastam?}
+\abertura{Em cada quadro, leia o contraste por coluna e a transparência por linha. Localize a combinação com aparência escura, contraste maior e transparência reduzida. Qual número você anotaria?}
+
+\comparacao{fig:20-matriz}
+  {Roteiro de testes · Cada número representa uma configuração a observar. As células não indicam aprovação.}
+  {\variante{\matrizK{1}}{Quatro casos claros}{O caso 1 serve de referência. Em 2 muda o contraste, em 3 a transparência e em 4 os dois ajustes.}}
+  {\variante{\matrizK{2}}{Quatro casos escuros}{A mesma sequência começa no caso 5. O caso 8 combina os dois ajustes sobre o tema escuro.}}
+
+\intertitulo{Conte as situações}
+Na figura~\ref{fig:20-matriz}, duas aparências, dois níveis de contraste e duas alternativas de transparência produzem $2 \times 2 \times 2 = 8$ configurações. Examine cada uma na lista, na folha e após a falha. São $8 \times 3 = 24$ observações de tela. Uma única passagem pode produzir várias observações.
+
+\intertitulo{Olhe também a passagem}
+Para testar a troca isolada de aparência, vá de 1 a 5, de 2 a 6, de 3 a 7 e de 4 a 8. Repita a volta. Se o horário sumir só durante a passagem, as capturas finais podem parecer perfeitas.
+
+\intertitulo{Registre uma evidência útil}
+Anote configuração, tela, hora salva, hora selecionada, foco e texto lido. Acrescente uma rodada com texto ampliado e outra sem cor de destaque. As oito combinações são um ponto de partida.
+
+\vfill\nota{\fonteEstudo{https://developer.apple.com/design/human-interface-guidelines/dark-mode}{Apple HIG · Verificação}\sepK \fonteEstudo{https://developer.apple.com/design/human-interface-guidelines/accessibility}{Acessibilidade}\sepK \relerK{tempo}{Quadros}\sepK \relerK{ensaio}{Laboratório}}
+
+\pagNoite{app}{APLICAÇÃO / DESENVOLVIMENTO}{Da tela para o código}
+\abertura{Como entregar uma única agenda que acompanha o sistema? Comece por descrever o que a pessoa estava fazendo antes de especificar as cores.}
+
+\intertitulo{01\quad Defina os dados da edição}
+Use dois valores, \texttt{salvo} e \texttt{escolha}. O primeiro vem do roteiro. O segundo pertence ao editor. Na abertura do editor, copie o valor salvo. Ao tocar em outro horário disponível, atualize apenas a escolha. Abrir a folha congela a proposta que a pessoa vai revisar.
+
+Ao receber uma confirmação positiva da gravação, atualize o roteiro. Se a vaga acabar, informe o resultado e mantenha a última gravação. Mudar a aparência não altera esses valores nem deve repetir a solicitação.
+
+\intertitulo{02\quad No app da Apple}
+Em SwiftUI, experimente \texttt{Text(hora).foregroundStyle(.primary)} no contexto de uma lista. Para um desenho que precisa de duas artes, configure as variantes no catálogo de recursos. Use \texttt{Image("Portao")} para solicitar a imagem pelo nome. Os exemplos pressupõem uma variável de texto e um recurso com esse nome.
+
+Se a arte depender da aparência, consulte \texttt{colorScheme} no ambiente da apresentação. Leia \texttt{colorSchemeContrast} para conhecer o contraste solicitado. Uma preferência não determina a outra.
+
+No UIKit, uma cor adaptativa pode produzir um valor diferente após a troca. Se a borda de uma camada recebeu um \texttt{CGColor} já resolvido, confira se o código atualiza essa borda quando o ambiente muda.
+
+\intertitulo{03\quad Na web}
+A propriedade \texttt{color-scheme} informa ao navegador as aparências compatíveis, inclusive para controles nativos. Consulte \texttt{prefers-color-scheme} para ajustar sua paleta. Defina também um estilo básico que funcione quando uma preferência não puder ser lida.
+
+Com cores forçadas, o navegador pode substituir fundos e tintas. Preserve rótulos, bordas e indicadores de foco. Experimente a tarefa completa com a paleta da pessoa.
+
+\vfill\nota{\fonteEstudo{https://developer.apple.com/documentation/swiftui/environmentvalues/colorscheme}{SwiftUI · Aparência}\sepK \fonteEstudo{https://developer.apple.com/documentation/swiftui/environmentvalues/colorschemecontrast}{Contraste}\sepK \fonteEstudo{https://developer.apple.com/documentation/uikit/supporting-dark-mode-in-your-interface}{UIKit}\sepK \fonteEstudo{https://www.w3.org/TR/mediaqueries-5/}{CSS · Preferências}\sepK \fonteEstudo{https://www.w3.org/TR/css-color-adjust-1/}{Controles}}
+
+\pagNoite{ensaio}{LABORATÓRIO 20 / DÉRIVE}{De dia, de noite e de volta}
+\abertura{Baixe o HTML do laboratório 20. O seletor de aparência é uma ferramenta para reproduzir condições de teste. Comece em Sistema e acompanhe o horário que está no roteiro.}
+
+\intertitulo{01\quad Faça uma previsão}
+A agenda abre com 16h30 no roteiro e 17h em edição, como na figura 20.1. Antes de tocar em Salvar, retire o destaque de cor. Localize o horário com vagas às 17h30. Use Tab para alcançá-lo sem ativá-lo e veja se a seleção continua em 17h.
+
+\intertitulo{02\quad Mude a aparência com a folha aberta}
+Abra a confirmação em Revisar mudança. Alterne a aparência dentro da folha. Confira a hora anterior e a proposta. Cancele. O foco deve voltar ao botão de revisão e o roteiro deve continuar em 16h30. Abra de novo e salve. O novo resumo deve mostrar 17h.
+
+\intertitulo{03\quad Reproduza a perda da vaga}
+Restaure o ensaio. Ative a simulação de lotação das 17h antes de revisar. Salve e leia o aviso. Mude o tema novamente. Qual opção deixou de aceitar toque? Escolha 17h30 e conclua a troca. A simulação só altera o roteiro nesta página.
+
+\intertitulo{04\quad Confira o mapa e a luz}
+Combine contraste e transparência no mapa. Registre a configuração efetiva. Na sequência de cinco quadros, compare o instante de 50\% nas duas estratégias. Pause, avance e volte ao início. Com movimento reduzido, faça a leitura manual. A agenda permanece disponível durante o ensaio.
+
+\intertitulo{Sem navegador}
+Desenhe duas colunas para a hora salva e a seleção. Use cartões para simular Salvar, Cancelar e Lotado. Troque a folha clara pela escura sem mover os cartões. Depois cubra os quadros de transição e revele um de cada vez.
+
+\vfill\nota{\fonteEstudo{\urlProjeto/tree/main/laboratorio}{Laboratório 20 · Aparência}\sepK \capK{light-mode-e-dark-mode}{Abertura}\sepK \relerK{matriz}{Matriz}\sepK \relerK{tempo}{Quadros}}
+
+\pagNoite{revisao}{REVISÃO / CONCLUSÃO DO MÓDULO 4}{Outra sala, a mesma decisão}
+\abertura{Na Oficina de azulejos, sua reserva é para a Sala Sol às 15h. Você edita apenas um lembrete do Dérive. Ao abrir a confirmação, a tela escurece. O que precisa permanecer igual?}
+
+\intertitulo{01\quad Nomeie os estados}
+Anote o horário reservado, o lembrete já salvo e a nova proposta. Desenhe uma lista agrupada e uma folha sobreposta. Indique as áreas que aceitam toque, a superfície de cada rótulo e o que acontece ao cancelar. Como evitar que a pessoa pense ter remarcado a oficina?
+
+\nota{\capK{light-mode-e-dark-mode}{Abertura}\sepK \relerK{tinta}{Cor do link}\sepK \relerK{niveis}{Grupos}\sepK \relerK{folha}{Elevação}\sepK \relerK{medida}{Contraste}}
+
+\intertitulo{02\quad Escolha o que muda}
+O cartaz da sala tem uma ilustração e um símbolo de acesso. Qual deles pode receber uma única tinta? Qual cor ajuda a identificar a porta real? Mostre a entrada sobre um mapa e confira o que acontece quando a pessoa reduz a transparência e aumenta o contraste.
+
+\nota{\relerK{vidro}{Materiais}\sepK \relerK{ajustes}{Ajustes}\sepK \relerK{modelo}{Símbolos}\sepK \relerK{cena}{Ilustração}\sepK \relerK{app}{Implementação}}
+
+\intertitulo{03\quad Tente interromper}
+Troque a aparência no meio da edição. Verifique a posição do foco e o resultado de salvar. E se a gravação falhar? Registre o texto que impediria a pessoa de confundir uma falha local com o cancelamento da reserva.
+
+\nota{\relerK{troca}{Estado}\sepK \relerK{tempo}{Quadros}\sepK \relerK{teclado}{Foco}\sepK \relerK{decisao}{Saída}\sepK \relerK{falha}{Falha}\sepK \relerK{matriz}{Testes}\sepK \relerK{ensaio}{Ensaio}}
+
+\intertitulo{Da composição aos componentes}
+O módulo 4 termina com a agenda funcionando em duas aparências. No capítulo 21, vamos organizar as sessões por sala ou por horário e comparar como cada lista ajuda a encontrar a Sala Sol às 15h.
+
+\vfill\nota{\fonteEstudo{\urlProjeto/tree/main/volume-3}{Volume III · Exercícios}\sepK \fonteEstudo{\urlProjeto/tree/main/laboratorio}{Laboratório 20 · Aparência}\sepK \capK{light-mode-e-dark-mode}{Início do capítulo}}
+
+\voltarAoPlano
+\endgroup
