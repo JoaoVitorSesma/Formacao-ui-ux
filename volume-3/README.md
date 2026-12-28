@@ -92,6 +92,15 @@ Use o [Volume I](../publicacao/Formacao_UI_UX_Volume_I.pdf) como referência. Ab
 | [03 · Duas saídas e uma falha](exercicios/cap10-q03.md) | Prever o conteúdo do roteiro e do editor após cada ação. | [Gabarito 03](gabaritos/cap10-q03.md) |
 | [04 · O convite que se salva sozinho](exercicios/cap10-q04.md) | Reescrever uma decisão diante de uma mudança no produto. | [Gabarito 04](gabaritos/cap10-q04.md) |
 
+## Capítulo 11 · Privacidade, ética e confiança
+
+| Atividade | O que você vai praticar | Depois de resolver |
+|---|---|---|
+| [01 · Um empate na alameda](exercicios/cap11-q01.md) | Calcular quando uma sugestão deixa de ser segura. | [Gabarito 01](gabaritos/cap11-q01.md) |
+| [02 · A recusa que bloqueou o convite](exercicios/cap11-q02.md) | Separar permissão do aparelho, escolha manual e envio. | [Gabarito 02](gabaritos/cap11-q02.md) |
+| [03 · O pedido ainda está na fila](exercicios/cap11-q03.md) | Mostrar o estado real de uma ação destrutiva. | [Gabarito 03](gabaritos/cap11-q03.md) |
+| [04 · O convite que mudou de portão](exercicios/cap11-q04.md) | Auditar o envio a uma IA e a fidelidade da resposta. | [Gabarito 04](gabaritos/cap11-q04.md) |
+
 ## Capítulo 14 · Curvas, arredondamentos e concentricidade
 
 | Atividade | O que você vai praticar | Depois de resolver |
