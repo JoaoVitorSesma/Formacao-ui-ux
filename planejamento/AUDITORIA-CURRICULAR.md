@@ -96,6 +96,8 @@ A pessoa está no meio da lista do dia e abre a oficina das 15h. Marque o ponto 
 
 ![Em cinco instantes o cartão verde da sessão das 15h se expande até ocupar a tela. O título acompanha a abertura e o número K82 aparece no detalhe.](quadros-ingresso.svg)
 
+**[Abra o estudo interativo em HTML](../laboratorio/estudo-movimento.html)** e use o botão de download do GitHub. Abra a cópia no navegador, sem servidor. Selecione a duração de 4 segundos, use **Abrir ingresso**, pause e inverta por **Voltar à lista**. Repita a 25% usando as setas do controle. Compare com **Reduzir movimento**. A preferência do sistema prevalece. O diagrama controla a reprodução. A navegação e o foco do produto são uma especificação a testar à parte.
+
 **Leitura da sequência.** Siga “15h · Sala Sol”. A escala de tempo indica 0%, 25%, 50%, 75% e 100%. A posição muda de acordo com a curva. Na alternativa reduzida, compare diretamente o primeiro e o último quadros. O código K82 representa uma cópia disponível neste exercício. Se o arquivo faltar, preserve a sessão e apresente a mensagem de recuperação no lugar do código.
 
 ![Vista explodida do roteiro, com fundo, conteúdo, origem, navegação e detalhe aberto. Só o detalhe está ativo na última etapa.](planos-ingresso.svg)
