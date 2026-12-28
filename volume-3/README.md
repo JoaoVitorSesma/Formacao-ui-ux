@@ -129,3 +129,12 @@ Use o [Volume I](../publicacao/Formacao_UI_UX_Volume_I.pdf) como referência. Ab
 | [04 · O evento termina amanhã?](exercicios/cap14-q04.md) | Adaptar o editor do Dérive e preparar um teste de leitura. | [Gabarito 04](gabaritos/cap14-q04.md) |
 
 Experimente os valores da segunda questão no [laboratório](../laboratorio/). Para fazer a atividade sem computador, use uma régua e papel quadriculado.
+
+## Capítulo 15 · Layout e espaçamentos
+
+| Atividade | O que você vai praticar | Depois de resolver |
+|---|---|---|
+| [01 · O nome cabe por dois pixels?](exercicios/cap15-q01.md) | Calcular a largura útil e o limite de duas colunas. | [Gabarito 01](gabaritos/cap15-q01.md) |
+| [02 · Quatro colunas obrigam quatro visitas?](exercicios/cap15-q02.md) | Distinguir a grade da página dos grupos de informação. | [Gabarito 02](gabaritos/cap15-q02.md) |
+| [03 · Uma barra com duas linhas](exercicios/cap15-q03.md) | Calcular a rolagem sem reservar a barra duas vezes. | [Gabarito 03](gabaritos/cap15-q03.md) |
+| [04 · Onde ficou a seleção?](exercicios/cap15-q04.md) | Verificar a visita escolhida após mudanças de janela e de texto. | [Gabarito 04](gabaritos/cap15-q04.md) |
