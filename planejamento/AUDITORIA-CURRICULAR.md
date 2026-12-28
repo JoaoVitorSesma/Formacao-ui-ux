@@ -6,7 +6,7 @@ Uma pessoa abre o ingresso das 15h e descobre que a cópia não está no telefon
 
 Essas três perguntas orientam a revisão. A recomendação é **manter os 60 capítulos e ligar quatro oficinas às decisões do Dérive**. A primeira usa material já disponível. As demais acompanham a produção do curso. O exercício de cada oficina ocupa uma atividade de aplicação ou revisão do módulo. Evitamos criar quatro tarefas extras por capítulo.
 
-[Sumário](SUMARIO.md) · [Fontes da análise](../referencias/auditoria-curricular.md) · [Diagnóstico da oficina de azulejos](../volume-4/01-diagnostico.md)
+[Sumário](SUMARIO.md) · [Percurso dos capítulos 19 a 60](PERCURSO-DERIVE.md) · [Fontes da análise](../referencias/auditoria-curricular.md) · [Diagnóstico da oficina de azulejos](../volume-4/01-diagnostico.md)
 
 ## O que merece mudar primeiro
 

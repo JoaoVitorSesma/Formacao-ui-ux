@@ -185,6 +185,7 @@
 - Taxonomia, busca e filtros
 - Progressive Disclosure
 - Continuidade e contexto
+- Organização de cartões e teste de árvore a partir dos relatos de pesquisa
 
 **24. Formulários e entrada de dados**
 
@@ -200,6 +201,7 @@
 - Menus contextuais
 - Modais e tela cheia
 - Fechamento e retorno ao contexto
+- Foco, cancelamento e preservação do rascunho durante uma transição
 
 **26. Padrões de experiência**
 
@@ -208,6 +210,8 @@
 - Colaboração e compartilhamento
 - Gerenciamento de arquivos
 - Ajuda, avaliações e notificações
+- Jornada do cliente e desenho de serviços com mapa de bastidores
+- Design emocional, motivação e limites éticos de recompensas e lembretes
 
 **27. Estados, feedback e tratamento de erros**
 
@@ -215,6 +219,7 @@
 - Confirmação, recuperação e undo/redo
 - Uso offline
 - Feedback visual, sonoro e tátil
+- Confiança após a falha e alternativas sem som ou vibração
 
 ### Módulo 06 — Movimento e comportamento dinâmico
 
@@ -224,6 +229,7 @@
 - Mouse, teclado e foco
 - Pencil, voz e entradas espaciais
 - Recursos físicos de dispositivos
+- Passagem do gesto ao movimento e alternativa sem arraste
 
 **29. Animações e microinterações**
 
@@ -232,6 +238,8 @@
 - Morphing
 - Animações curtas e feedback
 - Gestos, símbolos e resposta tátil
+- Atenção, continuidade espacial e transições com elemento compartilhado
+- Coreografia por quadros e alternativa com movimento reduzido
 
 **30. Física e matemática do Motion Design**
 
@@ -240,6 +248,7 @@
 - Molas, amortecimento e inércia
 - Gráficos e parametrização
 - Modelos didáticos
+- Posição e velocidade na passagem do gesto à animação
 
 **31. Design de comportamentos dinâmicos**
 
@@ -247,6 +256,7 @@
 - Expansão, contração e adaptação ao scroll
 - Interrupção e reversibilidade
 - Sincronização, continuidade de velocidade e retomada
+- Ordem dos eventos, destino do foco e retorno à posição de leitura
 
 ### Módulo 07 — Comunicação e adaptação
 
@@ -256,6 +266,7 @@
 - Botões, títulos e mensagens
 - Tom de voz
 - Localização, tradução, RTL e adaptação cultural
+- Teste de compreensão e linguagem em situações de incerteza
 
 **33. Acessibilidade e inclusão**
 
@@ -264,6 +275,7 @@
 - Reduce Motion e Reduce Transparency
 - Alternativas de interação
 - WCAG e testes
+- Teste da mesma tarefa com e sem efeitos, incluindo navegação por teclado
 
 **34. Visualização de dados e informações**
 
@@ -280,6 +292,7 @@
 - iOS, iPadOS, macOS, watchOS, tvOS, visionOS e CarPlay
 - Multitarefa, janelas e formatos
 - Continuidade
+- Retomada de tarefas após mudança de dispositivo e de janela
 
 ### Módulo 08 — Liquid Glass
 
@@ -289,6 +302,7 @@
 - Materiais padrão
 - Sombras, desfoque e elevação
 - Comparações com Fluent, Material e glassmorphism
+- Vista explodida e ordem de leitura dos planos de uma interface
 
 **37. Fundamentos do Liquid Glass**
 
@@ -318,6 +332,7 @@
 - Sheets, popovers e scroll edge
 - Fundos, contrastes e acessibilidade
 - Uso criterioso
+- Inspeção durante a rolagem e alternativa opaca
 
 **41. Implementação nativa do Liquid Glass**
 
@@ -350,6 +365,7 @@
 - Sticky sections
 - CSS scroll-driven animations e GSAP ScrollTrigger
 - Controle e acessibilidade
+- Narrativa opcional, leitura linear e efeitos vinculados à rolagem
 
 **45. Interações avançadas com cursor e toque**
 
@@ -405,6 +421,7 @@
 - Inspeção renderizada e testes funcionais
 - Revisão da originalidade, geometria e HIG
 - Refinamento e checklist reproduzível
+- Comparação por tarefa, recuperação, foco e movimento reduzido
 
 ### Módulo 11 — Design Systems e implementação
 
@@ -429,6 +446,7 @@
 - Auto Layout, constraints e variables
 - Bibliotecas, variantes e protótipos
 - Handoff
+- Protótipo de teste com variações de sucesso, cancelamento e falha
 
 **55. Especificação técnica de interfaces**
 
@@ -454,6 +472,7 @@
 - Core Web Vitals
 - Fallback e carregamento progressivo
 - Testes em dispositivos reais
+- Tempo até a ação ficar disponível e até o resultado ser confirmado
 
 **58. Pesquisa e testes avançados de UX**
 
@@ -461,6 +480,8 @@
 - Conclusão de tarefas, erros e tempo
 - Interpretação de evidências
 - Refinamento
+- Recrutamento, consentimento e síntese de observações
+- Autonomia, abandono, incerteza e desenho de experimentos
 
 **59. Auditoria profissional de design**
 
@@ -468,6 +489,7 @@
 - Componentes, geometria e navegação
 - Acessibilidade, materiais, animações e consistência
 - Priorização de correções
+- Gravidade, alcance, evidência e verificação após a correção
 
 **60. Projeto integrador — Dérive**
 
@@ -476,3 +498,4 @@
 - Interfaces, efeitos e adaptação
 - Implementação e validação
 - Documentação final
+- Estratégia de UX, indicadores de sucesso e critérios para rever uma decisão
