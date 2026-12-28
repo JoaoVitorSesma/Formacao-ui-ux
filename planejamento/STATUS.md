@@ -1,10 +1,10 @@
 # Estado da formação
 
-O [PR #18](https://github.com/JoaoVitorSesma/Formacao-ui-ux/pull/18) integrou o capítulo 13. A [publicação automática](https://github.com/JoaoVitorSesma/Formacao-ui-ux/actions/runs/52207440812) atualizou a edição de 177 páginas. O piloto do capítulo 14 já faz parte da sequência. O capítulo **15 · Layout e espaçamentos** continua o módulo 4, Geometria e organização visual.
+O [PR #19](https://github.com/JoaoVitorSesma/Formacao-ui-ux/pull/19) integrou o capítulo 15. A [publicação automática](https://github.com/JoaoVitorSesma/Formacao-ui-ux/actions/runs/52211441651) atualizou a edição de 193 páginas. O capítulo **16 · Tipografia da Apple** continua o módulo 4, Geometria e organização visual.
 
 ## Para estudar
 
-[Abra o Volume I](../publicacao/Formacao_UI_UX_Volume_I.pdf). As páginas 2 a 4 apresentam o plano dos 60 capítulos. A edição de 193 páginas inclui os capítulos 1 a 15.
+[Abra o Volume I](../publicacao/Formacao_UI_UX_Volume_I.pdf). As páginas 2 a 4 apresentam o plano dos 60 capítulos. A edição de 210 páginas inclui os capítulos 1 a 16.
 
 | Capítulo | Páginas | Prática |
 |---|---|---|
@@ -23,14 +23,15 @@ O [PR #18](https://github.com/JoaoVitorSesma/Formacao-ui-ux/pull/18) integrou o 
 | 13 · Geometria aplicada ao design | 155 a 168 | Centralizar um triângulo, comparar escalas e preservar o farol ao recortar a ilustração. |
 | 14 · Curvas, arredondamentos e concentricidade | 169 a 177 | Comparar raios e perfis e adaptar o editor ao aumento do texto. |
 | 15 · Layout e espaçamentos | 178 a 193 | Calcular quando mudar de coluna e manter o portão da última visita visível ao rolar a agenda. |
+| 16 · Tipografia da Apple | 194 a 210 | Distinguir duas estufas, calcular a escala por estilo e manter os nomes legíveis com texto maior. |
 
 A [Etapa I do Dérive](../volume-4/01-diagnostico.md) reúne o diagnóstico da oficina e uma ficha para aplicar em outro fluxo. Cada capítulo disponível tem quatro [atividades com gabaritos separados](../volume-3/) e uma [demonstração offline](../laboratorio/). Consulte [como atualizar a cópia local](../volume-1/README.md) após a publicação.
 
 ## Para revisar
 
-Confira o [roteiro de revisão](../templates/REVISAO.md), a [matriz de fontes](MATRIZ-DE-COBERTURA.md) e o [estado por capítulo](capitulos.csv). O registro editorial mantém 15 textos em revisão e 45 planejados. A aprovação cabe ao mantenedor.
+Confira o [roteiro de revisão](../templates/REVISAO.md), a [matriz de fontes](MATRIZ-DE-COBERTURA.md) e o [estado por capítulo](capitulos.csv). O registro editorial mantém 16 textos em revisão e 44 planejados. A aprovação cabe ao mantenedor.
 
-A agenda do Jardim de Vidro é fictícia. O laboratório usa pixels CSS e uma faixa simulada de 20 px. As medidas servem para o exercício. Ainda faltam testes com participantes, VoiceOver, Dynamic Type, áreas seguras em aparelhos físicos e impressão A4.
+Os dois portões são fictícios. A comparação editorial usa Nimbus Sans e Latin Modern. O laboratório mede a composição de fontes locais no navegador. Ainda faltam a execução dos exemplos SwiftUI e UIKit no Xcode, a verificação em aparelhos físicos com Dynamic Type, Texto em Negrito e VoiceOver, a leitura com participantes e a prova impressa em A4.
 
 ### Marco de Fundamentos
 
@@ -38,4 +39,4 @@ A [edição integrada após o PR #17](https://github.com/JoaoVitorSesma/Formacao
 
 ## Próxima etapa
 
-Depois do merge, conferir a publicação de 193 páginas e o acesso ao laboratório na base integrada. O próximo texto é o [capítulo 16 · Tipografia da Apple](SUMARIO.md), sobre San Francisco, New York, escala, entrelinha, Dynamic Type, tamanhos ópticos, licenças e alternativas.
+Depois do merge, conferir a publicação de 210 páginas e o acesso ao laboratório na base integrada. O próximo texto é o [capítulo 17 · Cores e contraste](SUMARIO.md), sobre espaços de cor, cores semânticas, estados, contraste e paletas próprias.
