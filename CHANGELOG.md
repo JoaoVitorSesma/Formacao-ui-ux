@@ -1,6 +1,13 @@
 # Histórico de alterações
 
-## Em preparação · Capítulo 17 · Cores e contraste
+## Em preparação · Capítulo 18 · Iconografia e SF Symbols
+
+- A edição de 245 páginas inclui o capítulo 18 nas páginas 228 a 245. Os capítulos 1 a 17 mantêm a paginação.
+- Quinze figuras comparam a forma da estufa, peso, escala, alinhamento, variantes, renderização, movimento e leitura em diferentes direções. A página 238 aproxima SF Symbols e Material Symbols. As páginas 239 e 240 tratam de símbolos personalizados e limites de uso.
+- O laboratório 18 permite variar o desenho em um alvo fixo, abrir os horários sem imagem, comparar setores e dados e retomar o mapa após uma interrupção.
+- O Volume III chega a 72 atividades com quatro novos exercícios e gabaritos comentados.
+
+## Capítulo 17 · Cores e contraste · Integrado em 28 de dezembro de 2026
 
 - A edição de 227 páginas inclui o capítulo 17 nas páginas 211 a 227. Os capítulos 1 a 16 conservam a paginação.
 - Quatorze figuras comparam estados da visita, espaços de cor, funções de sistema, paletas próprias e fundos variáveis. As páginas 219 e 220 mostram o cálculo do contraste. A página 223 discute a leitura sobre imagens e o uso do Liquid Glass.

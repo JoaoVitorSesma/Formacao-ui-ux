@@ -6,7 +6,7 @@
 
 <a href="publicacao/Formacao_UI_UX_Volume_I.pdf"><img src="volume-1/editorial/do-esboco-ao-icone.png" width="300" alt="Abrir o Volume I em PDF — Do esboço ao ícone"></a>
 
-**Novidade no Volume I · Cores e contraste, páginas 211 a 227.** O verde indica que há vagas ou que a visita já está salva? Compare os horários na página 211, refaça a conta das páginas 219 e 220 e [teste a paleta no laboratório](laboratorio/17-cores-e-contraste.html). A edição de 227 páginas reúne os capítulos 1 a 17.
+**Novidade no Volume I · Iconografia e SF Symbols, páginas 228 a 245.** Um sinal de mais no mapa abre os horários ou adiciona a visita ao roteiro? Compare as duas propostas da página 228, meça o desenho na página 231 e [teste a estufa no laboratório](laboratorio/18-iconografia.html). A edição de 245 páginas reúne os capítulos 1 a 18.
 
 | Capítulo | Páginas | O que você vai praticar |
 |---|---|---|
@@ -27,8 +27,9 @@
 | 15 · Layout e espaçamentos | 178 a 193 | Calcular quando mudar de coluna e manter o portão da última visita visível ao rolar a agenda. |
 | 16 · Tipografia da Apple | 194 a 210 | Distinguir duas estufas, calcular a escala por estilo e manter os nomes legíveis com texto maior. |
 | 17 · Cores e contraste | 211 a 227 | Distinguir vagas de escolhas, medir o contraste e preservar a leitura quando o fundo muda. |
+| 18 · Iconografia e SF Symbols | 228 a 245 | Separar o símbolo do alvo, ajustar o peso e indicar qual setor do mapa já está disponível. |
 
-[Experimentar os 17 laboratórios](laboratorio/) · [Resolver as 68 atividades](volume-3/)
+[Experimentar os 18 laboratórios](laboratorio/) · [Resolver as 72 atividades](volume-3/)
 
 Formação independente em UI/UX, em português, com as *Human Interface Guidelines* da Apple como referência principal. O projeto acompanha a criação do **Dérive**, um aplicativo de viagens, para estudar como decisões de interface afetam tarefas como editar um evento, consultar um roteiro ou navegar por um mapa.
 
