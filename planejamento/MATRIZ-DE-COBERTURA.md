@@ -177,6 +177,18 @@ Fontes conferidas em 27 de dezembro de 2026. O [registro](../referencias/fontes.
 | IA responsável | HIG Generative AI e App Review 5.1.2(i) | Proteger o envio de dados pessoais a terceiros e conferir a sugestão antes de avisar o grupo. O erro é um contraexemplo escrito para a aula. |
 | Demonstração | W3C, WCAG 2.2, 1.4.3 e 4.1.3 | Conferir contraste e mensagens de estado. Permanecem pendentes testes com tecnologia assistiva e permissões em aparelho físico. |
 
+## Capítulo 12 · Processo de criação de interfaces
+
+[Fontes consultadas em 27 de dezembro de 2026](../referencias/fontes.csv). O diagnóstico da Etapa I usa uma oficina fictícia para fechar o nível de Fundamentos. As necessidades e os resultados da turma são exemplos de ensino, sem atribuição a viajantes reais.
+
+| Subtema | Fontes verificadas | Aplicação e limite |
+|---|---|---|
+| Problema e requisitos | Apple, Explore the app design cycle, e GOV.UK, necessidades e histórias de usuário | Separar pedido, hipótese, requisito e critério verificável. |
+| Arquitetura da informação | WWDC25 359, WWDC22 10001, HIG Toolbars e Lists and tables | Organizar a programação e os ingressos, prever o retorno e identificar cada sessão. |
+| Wireframes e protótipos | WWDC17 818, Develop in Swift, Build an interactive prototype, e GOV.UK, Making prototypes | Escolher o grau de detalhe necessário para testar uma mudança de cada vez. |
+| Conteúdo e acesso | HIG Feedback, Typography e VoiceOver, WCAG 2.2 | Explicar a ausência de uma cópia, adaptar linhas e conferir leitura e foco. A prova web não valida o app nativo. |
+| Iteração e diagnóstico | Develop in Swift, Iterate on your design, e GOV.UK, teste moderado | Separar primeira escolha, recuperação e apresentação. Manter o diagnóstico aberto a evidências contrárias. |
+
 ## Capítulo 14 · Curvas, arredondamentos e concentricidade
 
 Fontes conferidas em 25 e 26 de dezembro de 2026. O [registro](../referencias/fontes.csv) identifica seções, plataformas e datas por fonte. A revisão do capítulo é independente da verificação documental.
