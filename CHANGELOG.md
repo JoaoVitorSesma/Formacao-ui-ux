@@ -1,6 +1,13 @@
 # Histórico de alterações
 
-## Em preparação · Capítulo 15 · Layout e espaçamentos
+## Em preparação · Capítulo 16 · Tipografia da Apple
+
+- A edição de 210 páginas inclui o capítulo 16 nas páginas 194 a 210. Os capítulos 1 a 15 mantêm a paginação anterior.
+- Quatorze figuras comparam famílias, pesos, métricas, entrelinhas, tamanho óptico e ampliação por estilo. A página 198 aproxima estilos da Apple e do Material 3. A página 202 calcula as escalas de Dynamic Type.
+- O laboratório permite trocar a família, ampliar o texto, testar o espaçamento e contar linhas ao escolher a entrada de uma estufa do Jardim de Vidro.
+- O Volume III chega a 64 atividades com quatro novos exercícios e gabaritos sobre leitura, geometria das letras, escala e distribuição de fontes.
+
+## Capítulo 15 · Layout e espaçamentos · Integrado em 27 de dezembro de 2026
 
 - A edição de 193 páginas inclui o capítulo 15 nas páginas 178 a 193. Os capítulos 1 a 14 mantêm a paginação anterior.
 - Quatorze figuras comparam a grade de horários, o alinhamento dos portões, a área segura e a visibilidade da última opção. As páginas 186 e 187 separam o cálculo da rolagem do efeito visual na borda.

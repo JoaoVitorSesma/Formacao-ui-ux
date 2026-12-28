@@ -269,3 +269,22 @@ capitulo,titulo,url,data_consulta,versao,status,observacoes
 15,Understanding SC 1.3.4 Orientation,https://www.w3.org/WAI/WCAG22/Understanding/orientation.html,2026-12-27,W3C · WCAG 2.2 AA,verificado,Uso em diferentes orientações salvo quando uma delas for essencial
 15,Understanding SC 2.4.3 Focus Order,https://www.w3.org/WAI/WCAG22/Understanding/focus-order.html,2026-12-27,W3C · WCAG 2.2 A,verificado,Sequência de foco que preserva sentido e operação
 15,Understanding SC 2.4.11 Focus Not Obscured (Minimum),https://www.w3.org/WAI/WCAG22/Understanding/focus-not-obscured-minimum.html,2026-12-27,W3C · WCAG 2.2 AA,verificado,Evitar que conteúdo criado pelo autor esconda totalmente o componente ao receber foco
+16,Typography,https://developer.apple.com/design/human-interface-guidelines/typography,2026-12-28,Apple HIG · iOS e iPadOS,verificado,"Using system fonts e Specifications · estilos, entrelinha, tracking, Bold Text e tabelas Large, xxxLarge, AX1 e AX5"
+16,Fonts for Apple platforms,https://developer.apple.com/fonts/,2026-12-28,Apple Developer · SF Pro e New York,verificado,"Famílias, pesos, tamanhos ópticos e licença exibida para San Francisco · seção 2"
+16,The details of UI typography,https://developer.apple.com/videos/play/wwdc2020/10175/,2026-12-28,WWDC20 · sessão 10175,verificado,"Tamanhos ópticos, espaçamento entre pares e ajuste ao longo de um trecho"
+16,Get started with Dynamic Type,https://developer.apple.com/videos/play/wwdc2024/10074/,2026-12-28,WWDC24 · sessão 10074,verificado,Diagnóstico de truncamento e prévias no Xcode em tamanhos diferentes
+16,UIFont,https://developer.apple.com/documentation/uikit/uifont,2026-12-28,UIKit · iOS,verificado,"Métricas de glifos e relação entre corpo nominal, altura de x e linha de base"
+16,system(_:design:weight:),https://developer.apple.com/documentation/swiftui/font/system(_:design:weight:),2026-12-28,SwiftUI · iOS 16 ou posterior,verificado,Combinar papel semântico e desenho do sistema
+16,ViewThatFits,https://developer.apple.com/documentation/swiftui/viewthatfits,2026-12-28,SwiftUI · iOS 16 ou posterior,verificado,Escolher pelo tamanho ideal no eixo horizontal e pela ordem das alternativas
+16,Scaling fonts automatically,https://developer.apple.com/documentation/uikit/scaling-fonts-automatically,2026-12-28,UIKit · iOS,verificado,preferredFont e atualização ao mudar de categoria de tamanho
+16,numberOfLines,https://developer.apple.com/documentation/uikit/uilabel/numberoflines,2026-12-28,UIKit · UILabel,verificado,Permitir a quantidade de linhas necessária com valor zero
+16,custom(_:size:relativeTo:),https://developer.apple.com/documentation/swiftui/font/custom(_:size:relativeto:),2026-12-28,SwiftUI · iOS 14 ou posterior,verificado,Escalar uma fonte própria em relação ao estilo do texto
+16,UIFontMetrics,https://developer.apple.com/documentation/uikit/uifontmetrics,2026-12-28,UIKit · iOS 11 ou posterior,verificado,Escala de uma fonte própria a partir do estilo de referência
+16,Adding a custom font to your app,https://developer.apple.com/documentation/uikit/adding-a-custom-font-to-your-app,2026-12-28,Apple Developer · UIKit,verificado,Registro em UIAppFonts e identificação da fonte a usar
+16,Material Design 3 in Compose,https://developer.android.com/develop/ui/compose/designsystems/material3,2026-12-28,Android Developers · Jetpack Compose,verificado,Typography · escala padrão de bodyLarge e titleMedium
+16,Understanding SC 1.4.12 Text Spacing,https://www.w3.org/WAI/WCAG22/Understanding/text-spacing.html,2026-12-28,W3C · WCAG 2.2 AA,verificado,"Alterações simultâneas em linha, parágrafo, letras e palavras"
+16,Understanding SC 1.4.4 Resize Text,https://www.w3.org/WAI/WCAG22/Understanding/resize-text.html,2026-12-28,W3C · WCAG 2.2 AA,verificado,Ampliação até 200% e preservação de informação e função
+16,Understanding SC 1.4.10 Reflow,https://www.w3.org/WAI/WCAG22/Understanding/reflow.html,2026-12-28,W3C · WCAG 2.2 AA,verificado,Janela equivalente a 320 pixels CSS e rolagem vertical
+16,CSS Fonts Module Level 4,https://www.w3.org/TR/css-fonts-4/,2026-12-28,W3C · CSS Fonts 4,verificado,"Famílias genéricas, system-ui e ajuste óptico"
+16,Inter,https://github.com/rsms/inter,2026-12-28,Projeto Inter · rsms/inter,verificado,Licença da família alternativa para a interface e referência ao arquivo da licença
+16,SIL Open Font License Official Text,https://openfontlicense.org/open-font-license-official-text/,2026-12-28,SIL OFL 1.1 · 2007,verificado,Condições de distribuição de fontes junto a programas e avisos obrigatórios

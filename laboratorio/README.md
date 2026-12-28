@@ -223,13 +223,29 @@ A faixa de 20 px é uma ilustração. O exemplo web não consulta os recuos nati
 
 Trace um retângulo de 80 mm de altura na escala de 4 px por milímetro. Cubra os 21 mm inferiores com uma tira. Deslize outra folha por baixo dela até que a última opção termine 3 mm antes da tira. A base deve ficar a 56 mm do topo. O arquivo também oferece instruções com JavaScript desligado.
 
+## 16 · Duas estufas, dois portões
+
+Baixe [16-tipografia.html](16-tipografia.html) e abra o arquivo em um navegador. A tarefa é confirmar o Portão Sul da Estufa de Orquídeas às 16h30. O outro destino começa com as mesmas palavras. As duas visitas são fictícias.
+
+1. Anote o tamanho da fonte e a quantidade de linhas que cada nome ocupa. Acione **Fonte com serifa**. Compare a largura do texto e as quebras. A escolha entre `system-ui` e `serif` depende das fontes disponíveis no navegador.
+2. Restaure os valores. Use as setas no controle de tamanho para ampliar o texto de 100% a 200% em passos de 5 pontos percentuais. A ficha parte de 1,25 rem. A escala é uniforme e não reproduz as curvas de Dynamic Type da figura 16.9.
+3. Volte a 100% e marque **Espaçamento ampliado**. A ficha usa altura de linha de 1,5, vão de 2 em depois do nome, 0,12 em entre letras e 0,16 em entre palavras. Confira os nomes, o horário e a ação. Em outro ensaio, restaure e reduza a largura da janela a 320 px CSS.
+4. Entre no grupo de opções com Tab, confirme Bromélias com o botão e volte ao grupo com Shift e Tab. Avance com a seta para a direita. A confirmação antiga desaparece. Altere a família e confirme de novo. Confira se a resposta identifica Orquídeas, Portão Sul e 16h30.
+5. Use **Restaurar valores** e repita por toque. Registre se alguma palavra ficou encoberta. O exemplo não usa animação, não inclui arquivos de fonte e não envia nem armazena a escolha.
+
+A contagem divide a altura de cada bloco de nome pela altura de linha calculada pelo navegador. Os nomes têm uma única combinação de fonte, tamanho e entrelinha e os blocos não têm bordas nem preenchimento interno. O horário fica fora da contagem.
+
+### Alternativa no papel
+
+Escreva os dois nomes em tiras de mesma largura. Cubra a última palavra e tente escolher a estufa indicada. Inverta a ordem dos campos, aumente as letras e compare as quebras. Com JavaScript desligado, o arquivo também apresenta o roteiro de papel.
+
 ## Escopo dos laboratórios
 
 O código original segue a licença [MIT](../LICENSES/MIT.txt). Os exemplos funcionam sem servidor. A escolha dos arquivos locais não define a tecnologia do futuro site. Liquid Glass, rolagem e outras experiências serão estudados nos respectivos capítulos.
 
 ### Testes dos laboratórios
 
-A verificação dos pull requests usa Chrome no Ubuntu 24.04 e registra a versão no log. Para reproduzir com Chrome instalado, instale `playwright==1.56.0` em um ambiente Python separado. Na raiz, execute `python3 scripts/testar_cap01.py`, `python3 scripts/testar_cap02.py`, `python3 scripts/testar_cap03.py`, `python3 scripts/testar_cap04.py`, `python3 scripts/testar_cap05.py`, `python3 scripts/testar_cap06.py`, `python3 scripts/testar_cap07.py`, `python3 scripts/testar_cap08.py`, `python3 scripts/testar_cap09.py`, `python3 scripts/testar_cap10.py`, `python3 scripts/testar_cap11.py`, `python3 scripts/testar_cap12.py`, `python3 scripts/testar_cap13.py`, `python3 scripts/testar_cap14.py` e `python3 scripts/testar_cap15.py`.
+A verificação dos pull requests usa Chrome no Ubuntu 24.04 e registra a versão no log. Para reproduzir com Chrome instalado, instale `playwright==1.56.0` em um ambiente Python separado. Na raiz, execute `python3 scripts/testar_cap01.py`, `python3 scripts/testar_cap02.py`, `python3 scripts/testar_cap03.py`, `python3 scripts/testar_cap04.py`, `python3 scripts/testar_cap05.py`, `python3 scripts/testar_cap06.py`, `python3 scripts/testar_cap07.py`, `python3 scripts/testar_cap08.py`, `python3 scripts/testar_cap09.py`, `python3 scripts/testar_cap10.py`, `python3 scripts/testar_cap11.py`, `python3 scripts/testar_cap12.py`, `python3 scripts/testar_cap13.py`, `python3 scripts/testar_cap14.py`, `python3 scripts/testar_cap15.py` e `python3 scripts/testar_cap16.py`.
 
 - [Capítulo 1](../scripts/testar_cap01.py) — gravação, segundo acionamento, retorno ao roteiro, conservação do rascunho, nova tentativa e restauração durante a espera.
 - [Capítulo 2](../scripts/testar_cap02.py) — seleção, foco, marcador, convite, histórico, mapa oculto, retorno à edição e restauração com redução de movimento. Também verifica o estado final após a animação.
@@ -246,5 +262,6 @@ A verificação dos pull requests usa Chrome no Ubuntu 24.04 e registra a versã
 - [Capítulo 13](../scripts/testar_cap13.py) — triângulo nas dez posições, centroide, dimensões dos alvos, nomes das ações, foco e escala da ilustração.
 - [Capítulo 14](../scripts/testar_cap14.py) — controles de raio e recuo, exibição dos centros e restauração.
 - [Capítulo 15](../scripts/testar_cap15.py) — mudança de coluna em 347 e 348 px, escolha por setas, última opção visível, texto ampliado, mudança de orientação, confirmação e restauração.
+- [Capítulo 16](../scripts/testar_cap16.py) — contagem das linhas de texto, escala de 100% a 200%, espaçamentos, troca de família, manutenção da escolha e limpeza da resposta anterior.
 
 Os testes verificam funcionamento offline, teclado e foco em 1280 px, toque simulado em 320 e 390 px, ampliação de texto em 320 px e alternativa sem JavaScript. A preferência por movimento reduzido fica ativa durante os testes de interação. A simulação não substitui a leitura com VoiceOver nem o uso em telefone físico.

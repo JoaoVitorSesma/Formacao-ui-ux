@@ -138,3 +138,12 @@ Experimente os valores da segunda questão no [laboratório](../laboratorio/). P
 | [02 · Quatro colunas obrigam quatro visitas?](exercicios/cap15-q02.md) | Distinguir a grade da página dos grupos de informação. | [Gabarito 02](gabaritos/cap15-q02.md) |
 | [03 · Uma barra com duas linhas](exercicios/cap15-q03.md) | Calcular a rolagem sem reservar a barra duas vezes. | [Gabarito 03](gabaritos/cap15-q03.md) |
 | [04 · Onde ficou a seleção?](exercicios/cap15-q04.md) | Verificar a visita escolhida após mudanças de janela e de texto. | [Gabarito 04](gabaritos/cap15-q04.md) |
+
+## Capítulo 16 · Tipografia da Apple
+
+| Atividade | O que você vai praticar | Depois de resolver |
+|---|---|---|
+| [01 · O detalhe que distingue os portões](exercicios/cap16-q01.md) | Preservar a palavra decisiva na lista e na confirmação. | [Gabarito 01](gabaritos/cap16-q01.md) |
+| [02 · Quanto espaço há entre as letras?](exercicios/cap16-q02.md) | Separar ajuste de pares, espaçamento do trecho e entrelinha. | [Gabarito 02](gabaritos/cap16-q02.md) |
+| [03 · Um fator serve para todos os estilos?](exercicios/cap16-q03.md) | Calcular a ampliação por estilo e diagnosticar uma linha cortada. | [Gabarito 03](gabaritos/cap16-q03.md) |
+| [04 · Um cartão para o app e para a web](exercicios/cap16-q04.md) | Escolher a origem da fonte e testar mudanças de leitura. | [Gabarito 04](gabaritos/cap16-q04.md) |
