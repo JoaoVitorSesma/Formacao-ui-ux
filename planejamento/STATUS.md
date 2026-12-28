@@ -1,10 +1,10 @@
 # Estado da formação
 
-O [PR #16](https://github.com/JoaoVitorSesma/Formacao-ui-ux/pull/16) integrou o capítulo 11. A [publicação automática](https://github.com/JoaoVitorSesma/Formacao-ui-ux/actions/runs/52195917893) atualizou a edição anterior de 147 páginas. O capítulo **12 · Processo de criação de interfaces** encerra o módulo 3, Metodologia de projeto, e o nível Fundamentos.
+O [PR #17](https://github.com/JoaoVitorSesma/Formacao-ui-ux/pull/17) integrou o capítulo 12. A [publicação automática](https://github.com/JoaoVitorSesma/Formacao-ui-ux/actions/runs/52203881223) atualizou a edição de 163 páginas. O capítulo **13 · Geometria aplicada ao design** abre o nível Construção de interfaces e o módulo 4, Geometria e organização visual.
 
 ## Para estudar
 
-[Abra o Volume I](../publicacao/Formacao_UI_UX_Volume_I.pdf). As páginas 2 a 4 apresentam o plano dos 60 capítulos. A edição de 163 páginas inclui treze textos.
+[Abra o Volume I](../publicacao/Formacao_UI_UX_Volume_I.pdf). As páginas 2 a 4 apresentam o plano dos 60 capítulos. A edição de 177 páginas inclui os capítulos 1 a 14.
 
 | Capítulo | Páginas | Prática |
 |---|---|---|
@@ -20,16 +20,21 @@ O [PR #16](https://github.com/JoaoVitorSesma/Formacao-ui-ux/pull/16) integrou o 
 | 10 · Human Interface Guidelines | 111 a 124 | Consultar a documentação da Apple, decidir como fechar o editor de eventos e registrar o que testar. |
 | 11 · Privacidade, ética e confiança | 125 a 138 | Combinar um portão sem revelar a posição atual e conferir quem recebe o convite. |
 | 12 · Processo de criação de interfaces | 139 a 154 | Esboçar duas listas de ingressos, simular a falta de uma cópia e comparar a primeira escolha com o resultado. |
-| 14 · Curvas, arredondamentos e concentricidade | 155 a 163 | Comparar raios e perfis e adaptar o editor ao aumento do texto. |
+| 13 · Geometria aplicada ao design | 155 a 168 | Centralizar um triângulo, comparar escalas e preservar o farol ao recortar a ilustração. |
+| 14 · Curvas, arredondamentos e concentricidade | 169 a 177 | Comparar raios e perfis e adaptar o editor ao aumento do texto. |
 
 A [Etapa I do Dérive](../volume-4/01-diagnostico.md) reúne o diagnóstico da oficina e uma ficha para aplicar em outro fluxo. Cada capítulo disponível tem quatro [atividades com gabaritos separados](../volume-3/) e uma [demonstração offline](../laboratorio/). Consulte [como atualizar a cópia local](../volume-1/README.md) após a publicação.
 
 ## Para revisar
 
-Confira o [roteiro de revisão](../templates/REVISAO.md), a [matriz de fontes](MATRIZ-DE-COBERTURA.md) e o [estado por capítulo](capitulos.csv). O registro editorial mantém treze textos em revisão e 47 planejados. A aprovação cabe ao mantenedor.
+Confira o [roteiro de revisão](../templates/REVISAO.md), a [matriz de fontes](MATRIZ-DE-COBERTURA.md) e o [estado por capítulo](capitulos.csv). O registro editorial mantém 14 textos em revisão e 46 planejados. A aprovação cabe ao mantenedor.
 
-A oficina, as referências dos ingressos e as contagens são fictícias. O laboratório simula a recuperação de uma cópia. A entrada pelo roteiro e o aviso antecipado na lista são propostas para testar no papel. Faltam ensaios com participantes, validação nativa do documento, testes com VoiceOver, Dynamic Type e aparelhos físicos e conferência da impressão A4.
+O guia do Farol da Enseada é fictício. Os deslocamentos de 2 e 3 unidades são alternativas para teste. O laboratório é silencioso e simula os estados do botão. Ainda faltam avaliação perceptiva com participantes, VoiceOver, Dynamic Type, uso em aparelhos físicos e impressão A4.
+
+### Marco de Fundamentos
+
+A [edição integrada após o PR #17](https://github.com/JoaoVitorSesma/Formacao-ui-ux/blob/b96ab47e03b416a2d728035aece08b388a699ed1/publicacao/Formacao_UI_UX_Volume_I.pdf) reúne os capítulos 1 a 12 e o piloto do 14. O conteúdo previsto para [v0.4.0](FLUXO-GIT.md) está na base e a publicação passou nas verificações automáticas. Os doze capítulos de Fundamentos continuam marcados como **em revisão**. Antes de lançar a versão, registrar o resultado da revisão editorial e confirmar com o mantenedor a edição a distribuir.
 
 ## Próxima etapa
 
-Após a revisão e o merge, conferir a publicação da `main` e avaliar o [marco v0.4.0](FLUXO-GIT.md) de Fundamentos. O [capítulo 13 · Geometria aplicada ao design](SUMARIO.md) abre o nível Construção de interfaces e o módulo 4, Geometria e organização visual. A próxima comparação aborda alinhamento matemático e óptico.
+Depois do merge, conferir a publicação e a continuidade entre os capítulos 13 e 14. O piloto do 14 já aborda raios, curvas e concentricidade. O próximo texto inédito é o [capítulo 15 · Layout e espaçamentos](SUMARIO.md), sobre grades, margens, áreas seguras, densidade, rolagem e orientação.
