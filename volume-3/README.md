@@ -165,3 +165,12 @@ Experimente os valores da segunda questão no [laboratório](../laboratorio/). P
 | [02 · Duas barras e uma passagem](exercicios/cap18-q02.md) | Calcular um vão assimétrico e separar peso, largura e alvo. | [Gabarito 02](gabaritos/cap18-q02.md) |
 | [03 · Uma lanterna para o píer](exercicios/cap18-q03.md) | Escolher a renderização e validar um símbolo personalizado. | [Gabarito 03](gabaritos/cap18-q03.md) |
 | [04 · Qual parte do cais está pronta?](exercicios/cap18-q04.md) | Relacionar frações, falhas e movimento a um estado verificável. | [Gabarito 04](gabaritos/cap18-q04.md) |
+
+## Capítulo 19 · Identidade visual e recursos gráficos
+
+| Atividade | O que você vai praticar | Depois de resolver |
+|---|---|---|
+| [01 · A vela no cais](exercicios/cap19-q01.md) | Separar a identidade do aplicativo, o lugar e a ação. | [Gabarito 01](gabaritos/cap19-q01.md) |
+| [02 · Um píer em duas escalas](exercicios/cap19-q02.md) | Calcular dimensões de saída e testar um recorte. | [Gabarito 02](gabaritos/cap19-q02.md) |
+| [03 · A lua que saiu do lugar](exercicios/cap19-q03.md) | Diagnosticar a origem de uma camada e revisar o material. | [Gabarito 03](gabaritos/cap19-q03.md) |
+| [04 · Oito pessoas por proposta](exercicios/cap19-q04.md) | Interpretar ajuda, repetição e primeira ação. | [Gabarito 04](gabaritos/cap19-q04.md) |
