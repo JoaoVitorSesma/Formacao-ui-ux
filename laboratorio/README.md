@@ -207,6 +207,22 @@ O exemplo usa arcos circulares com o mesmo recuo nos dois eixos. As curvas cont�
 
 Em duas folhas quadriculadas, trace uma horizontal e uma vertical. Posicione o centro externo a 28 quadrículas de cada linha e desenhe o quarto de círculo. Recue as linhas em 12. Trace o arco interno com centro em (40, 40) e raio 28 na primeira folha, depois com centro em (28, 28) e raio 16 na segunda. Compare as interseções com a diagonal. Uma explicação textual permanece disponível no arquivo com JavaScript desligado.
 
+## 15 · Jardim de Vidro
+
+Baixe [15-jardim.html](15-jardim.html) e abra o arquivo no navegador. A agenda fictícia mantém a escolha atual enquanto a página está aberta. Adicionar a visita mostra uma confirmação local e não reserva ingresso.
+
+1. Com a fonte raiz em 16 px, use as setas no controle de largura para comparar 347 e 348 px **medidos**. A largura pedida vai de 320 a 480 px. A grade pode receber menos se a janela for estreita ou se a barra de rolagem ocupar largura.
+2. As margens medem 16 px cada e o intervalo é de 12 px. Duas opções de 9,5 rem exigem 32 + 12 + 304 = 348 px. Em uma janela menor que o mínimo da opção, a coluna usa o espaço interno disponível. A altura acompanha o nome do portão.
+3. Acione **Restaurar valores**. O foco volta ao ajuste de largura. Passe pelos ajustes e pelo botão de restauração com Tab. Entre no grupo às 9h e avance com a seta para a direita até 16h30. Confira se Portão Sul está visível. Tab leva à ação e Shift com Tab retorna à escolha.
+4. Marque **Janela baixa** e **Texto em dobro nas opções**. A lista passa de 15 para 10,5 rem de altura. O texto das visitas e o mínimo de coluna dobram. Desmarque a faixa inferior e compare a posição da última linha com a barra. A ação tem espaço próprio fora da lista. O fim do conteúdo inclui apenas a folga de 12 px.
+5. Adicione a visita ao roteiro simulado, confira a hora e o portão na resposta e restaure os valores. Repita por toque e gire a janela. Anote os resultados separados por dimensão, escala e forma de entrada.
+
+A faixa de 20 px é uma ilustração. O exemplo web não consulta os recuos nativos do sistema nem implementa Liquid Glass ou Dynamic Type. O fundo é sólido e o exemplo não usa animações.
+
+### Alternativa no papel
+
+Trace um retângulo de 80 mm de altura na escala de 4 px por milímetro. Cubra os 21 mm inferiores com uma tira. Deslize outra folha por baixo dela até que a última opção termine 3 mm antes da tira. A base deve ficar a 56 mm do topo. O arquivo também oferece instruções com JavaScript desligado.
+
 ## Escopo dos laboratórios
 
 O código original segue a licença [MIT](../LICENSES/MIT.txt). Os exemplos funcionam sem servidor. A escolha dos arquivos locais não define a tecnologia do futuro site. Liquid Glass, rolagem e outras experiências serão estudados nos respectivos capítulos.
