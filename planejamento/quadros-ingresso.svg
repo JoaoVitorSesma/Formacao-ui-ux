@@ -1,0 +1,266 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="536" viewBox="0 0 1200 536" role="img" aria-labelledby="titulo descricao">
+<title id="titulo">Do roteiro ao ingresso em cinco instantes</title>
+<desc id="descricao">O cartão das 15h na sala Sol cresce a partir do meio da lista. Na metade do tempo o título continua visível. Ao final, a cópia K82 está disponível e a ação permite voltar ao roteiro.</desc>
+<rect width="1200" height="536" rx="22" fill="#f0f5f3"/>
+<g font-family="DejaVu Sans, sans-serif" fill="#102638">
+  <text x="34" y="40" font-weight="bold" letter-spacing="2" font-size="15" fill="#10574e">DÉRIVE   /   ESTUDO 01</text>
+  <text x="34" y="84" font-weight="bold" font-size="32">O que permanece quando o cartão abre?</text>
+  <text x="1166" y="78" text-anchor="end" font-size="17" fill="#395764">Tempo decorrido</text>
+  <path d="M136 120H1064" stroke="#99bfb4" stroke-width="2"/>
+  <g transform="translate(36 0)">
+    <circle cx="100" cy="120" r="6.5" fill="#10574e"/>
+    <rect x="110" y="107" width="68" height="26" fill="#f0f5f3"/>
+    <text x="116" y="126" fill="#10574e" font-size="17" font-weight="bold">0%</text>
+    <g transform="translate(0 151)"><defs>
+    <clipPath id="passo0"><rect x="0" y="0" width="180" height="56" rx="16"/></clipPath>
+  </defs>
+  <rect x="0" y="0" width="200" height="288" rx="21" fill="white" stroke="#becdce" stroke-width="1.5"/>
+  <g font-family="DejaVu Sans, sans-serif" fill="#102638" font-size="13">
+    <g id="passo0-roteiro" opacity="1">
+    <text x="17" y="32" font-weight="bold" font-size="17">Roteiro</text>
+    <text x="17" y="51" fill="#43566a" font-size="12">18 de maio</text>
+    <path d="M16 64H184M16 228H184" stroke="#dbe4e3"/>
+    <text x="18" y="94" fill="#315364">10h</text><text x="62" y="94">Museu</text>
+    <text x="18" y="206" fill="#315364">17h</text><text x="62" y="206">Jardim</text>
+    <rect x="21" y="240" width="158" height="34" rx="17" fill="#e7efef"/>
+    <text x="100" y="262" text-anchor="middle" font-weight="bold" fill="#155446">Ver mapa</text>
+    </g>
+    <rect id="passo0-fundo" width="200" height="288" rx="21" fill="#0d2333" opacity="0"/>
+    <g id="passo0-folha" transform="translate(10 116)">
+      <g clip-path="url(#passo0)">
+        <rect x="0" y="0" width="192" height="280" fill="#10574e"/>
+        <text x="15" y="22" font-size="12" font-weight="bold" fill="#bbf1ce">15h · Sala Sol</text>
+        <text x="15" y="43" font-size="16" font-weight="bold" fill="#ffffff">Oficina</text>
+        <path id="passo0-seta" d="M157 22l6 6-6 6" fill="none" stroke="white" stroke-width="2.3" stroke-linecap="round" opacity="1"/>
+        <g id="passo0-detalhe" opacity="0">
+          <text x="16" y="67" font-size="13" fill="white">Oficina de azulejos</text>
+          <g transform="translate(14 80)">
+            <rect width="164" height="84" rx="10" fill="#93d7d4"/>
+            <circle cx="122" cy="27" r="17" fill="#ffe4a0"/>
+            <path d="M0 65Q26 38 58 56T116 58T164 61V74Q164 84 154 84H10Q0 84 0 74Z" fill="#459e98"/>
+            <path d="M17 84V35L56 12L94 35V84Z" fill="#ffe7bd"/>
+            <path d="M25 84V54a8 8 0 0 1 16 0V84M48 84V54a8 8 0 0 1 16 0V84M71 84V54a8 8 0 0 1 16 0V84" fill="#b84932"/>
+            <path d="M10 36L56 9L101 36Z" fill="#e07850"/>
+            <path d="M122 84V59M105 84V66" stroke="#164b42" stroke-width="3"/>
+            <ellipse cx="122" cy="58" rx="10" ry="18" fill="#164b42"/><circle cx="105" cy="67" r="8" fill="#164b42"/>
+          </g>
+          <path d="M0 179H192" stroke="#c0d8ce" stroke-dasharray="5 5"/>
+          <text x="15" y="203" fill="white" font-size="14" font-weight="bold">Ingresso K82</text>
+          <text x="15" y="222" fill="#d3f5d9" font-size="12">Cópia neste aparelho</text>
+        </g>
+        <g id="passo0-voltar" opacity="0">
+          <rect x="14" y="235" width="164" height="33" rx="16.5" fill="#ffffff"/>
+          <text font-size="12" font-weight="bold" x="96" text-anchor="middle" y="256" fill="#10574e">Voltar ao roteiro</text>
+        </g>
+      </g>
+    </g>
+  </g></g>
+    <text x="100" y="476" font-size="17" text-anchor="middle" font-weight="bold">Escolha</text>
+    <text x="100" y="502" font-size="15" text-anchor="middle" fill="#365562">15h · Sala Sol</text>
+  </g>
+  <g transform="translate(268 0)">
+    <circle cx="100" cy="120" r="6.5" fill="#10574e"/>
+    <rect x="110" y="107" width="68" height="26" fill="#f0f5f3"/>
+    <text x="116" y="126" fill="#10574e" font-size="17" font-weight="bold">25%</text>
+    <g transform="translate(0 151)"><defs>
+    <clipPath id="passo1"><rect x="0" y="0" width="181.875" height="91" rx="16"/></clipPath>
+  </defs>
+  <rect x="0" y="0" width="200" height="288" rx="21" fill="white" stroke="#becdce" stroke-width="1.5"/>
+  <g font-family="DejaVu Sans, sans-serif" fill="#102638" font-size="13">
+    <g id="passo1-roteiro" opacity="0.7829861111111112">
+    <text x="17" y="32" font-weight="bold" font-size="17">Roteiro</text>
+    <text x="17" y="51" fill="#43566a" font-size="12">18 de maio</text>
+    <path d="M16 64H184M16 228H184" stroke="#dbe4e3"/>
+    <text x="18" y="94" fill="#315364">10h</text><text x="62" y="94">Museu</text>
+    <text x="18" y="206" fill="#315364">17h</text><text x="62" y="206">Jardim</text>
+    <rect x="21" y="240" width="158" height="34" rx="17" fill="#e7efef"/>
+    <text x="100" y="262" text-anchor="middle" font-weight="bold" fill="#155446">Ver mapa</text>
+    </g>
+    <rect id="passo1-fundo" width="200" height="288" rx="21" fill="#0d2333" opacity="0.0390625"/>
+    <g id="passo1-folha" transform="translate(9.0625 98.5)">
+      <g clip-path="url(#passo1)">
+        <rect x="0" y="0" width="192" height="280" fill="#10574e"/>
+        <text x="15" y="22" font-size="12" font-weight="bold" fill="#bbf1ce">15h · Sala Sol</text>
+        <text x="15" y="43" font-size="16" font-weight="bold" fill="#ffffff">Oficina</text>
+        <path id="passo1-seta" d="M157 22l6 6-6 6" fill="none" stroke="white" stroke-width="2.3" stroke-linecap="round" opacity="1"/>
+        <g id="passo1-detalhe" opacity="0">
+          <text x="16" y="67" font-size="13" fill="white">Oficina de azulejos</text>
+          <g transform="translate(14 80)">
+            <rect width="164" height="84" rx="10" fill="#93d7d4"/>
+            <circle cx="122" cy="27" r="17" fill="#ffe4a0"/>
+            <path d="M0 65Q26 38 58 56T116 58T164 61V74Q164 84 154 84H10Q0 84 0 74Z" fill="#459e98"/>
+            <path d="M17 84V35L56 12L94 35V84Z" fill="#ffe7bd"/>
+            <path d="M25 84V54a8 8 0 0 1 16 0V84M48 84V54a8 8 0 0 1 16 0V84M71 84V54a8 8 0 0 1 16 0V84" fill="#b84932"/>
+            <path d="M10 36L56 9L101 36Z" fill="#e07850"/>
+            <path d="M122 84V59M105 84V66" stroke="#164b42" stroke-width="3"/>
+            <ellipse cx="122" cy="58" rx="10" ry="18" fill="#164b42"/><circle cx="105" cy="67" r="8" fill="#164b42"/>
+          </g>
+          <path d="M0 179H192" stroke="#c0d8ce" stroke-dasharray="5 5"/>
+          <text x="15" y="203" fill="white" font-size="14" font-weight="bold">Ingresso K82</text>
+          <text x="15" y="222" fill="#d3f5d9" font-size="12">Cópia neste aparelho</text>
+        </g>
+        <g id="passo1-voltar" opacity="0">
+          <rect x="14" y="235" width="164" height="33" rx="16.5" fill="#ffffff"/>
+          <text font-size="12" font-weight="bold" x="96" text-anchor="middle" y="256" fill="#10574e">Voltar ao roteiro</text>
+        </g>
+      </g>
+    </g>
+  </g></g>
+    <text x="100" y="476" font-size="17" text-anchor="middle" font-weight="bold">Abertura</text>
+    <text x="100" y="502" font-size="15" text-anchor="middle" fill="#365562">Origem visível</text>
+  </g>
+  <g transform="translate(500 0)">
+    <circle cx="100" cy="120" r="6.5" fill="#10574e"/>
+    <rect x="110" y="107" width="68" height="26" fill="#f0f5f3"/>
+    <text x="116" y="126" fill="#10574e" font-size="17" font-weight="bold">50%</text>
+    <g transform="translate(0 151)"><defs>
+    <clipPath id="passo2"><rect x="0" y="0" width="186" height="168" rx="16"/></clipPath>
+  </defs>
+  <rect x="0" y="0" width="200" height="288" rx="21" fill="white" stroke="#becdce" stroke-width="1.5"/>
+  <g font-family="DejaVu Sans, sans-serif" fill="#102638" font-size="13">
+    <g id="passo2-roteiro" opacity="0.3055555555555556">
+    <text x="17" y="32" font-weight="bold" font-size="17">Roteiro</text>
+    <text x="17" y="51" fill="#43566a" font-size="12">18 de maio</text>
+    <path d="M16 64H184M16 228H184" stroke="#dbe4e3"/>
+    <text x="18" y="94" fill="#315364">10h</text><text x="62" y="94">Museu</text>
+    <text x="18" y="206" fill="#315364">17h</text><text x="62" y="206">Jardim</text>
+    <rect x="21" y="240" width="158" height="34" rx="17" fill="#e7efef"/>
+    <text x="100" y="262" text-anchor="middle" font-weight="bold" fill="#155446">Ver mapa</text>
+    </g>
+    <rect id="passo2-fundo" width="200" height="288" rx="21" fill="#0d2333" opacity="0.125"/>
+    <g id="passo2-folha" transform="translate(7 60)">
+      <g clip-path="url(#passo2)">
+        <rect x="0" y="0" width="192" height="280" fill="#10574e"/>
+        <text x="15" y="22" font-size="12" font-weight="bold" fill="#bbf1ce">15h · Sala Sol</text>
+        <text x="15" y="43" font-size="16" font-weight="bold" fill="#ffffff">Oficina</text>
+        <path id="passo2-seta" d="M157 22l6 6-6 6" fill="none" stroke="white" stroke-width="2.3" stroke-linecap="round" opacity="0"/>
+        <g id="passo2-detalhe" opacity="1">
+          <text x="16" y="67" font-size="13" fill="white">Oficina de azulejos</text>
+          <g transform="translate(14 80)">
+            <rect width="164" height="84" rx="10" fill="#93d7d4"/>
+            <circle cx="122" cy="27" r="17" fill="#ffe4a0"/>
+            <path d="M0 65Q26 38 58 56T116 58T164 61V74Q164 84 154 84H10Q0 84 0 74Z" fill="#459e98"/>
+            <path d="M17 84V35L56 12L94 35V84Z" fill="#ffe7bd"/>
+            <path d="M25 84V54a8 8 0 0 1 16 0V84M48 84V54a8 8 0 0 1 16 0V84M71 84V54a8 8 0 0 1 16 0V84" fill="#b84932"/>
+            <path d="M10 36L56 9L101 36Z" fill="#e07850"/>
+            <path d="M122 84V59M105 84V66" stroke="#164b42" stroke-width="3"/>
+            <ellipse cx="122" cy="58" rx="10" ry="18" fill="#164b42"/><circle cx="105" cy="67" r="8" fill="#164b42"/>
+          </g>
+          <path d="M0 179H192" stroke="#c0d8ce" stroke-dasharray="5 5"/>
+          <text x="15" y="203" fill="white" font-size="14" font-weight="bold">Ingresso K82</text>
+          <text x="15" y="222" fill="#d3f5d9" font-size="12">Cópia neste aparelho</text>
+        </g>
+        <g id="passo2-voltar" opacity="0">
+          <rect x="14" y="235" width="164" height="33" rx="16.5" fill="#ffffff"/>
+          <text font-size="12" font-weight="bold" x="96" text-anchor="middle" y="256" fill="#10574e">Voltar ao roteiro</text>
+        </g>
+      </g>
+    </g>
+  </g></g>
+    <text x="100" y="476" font-size="17" text-anchor="middle" font-weight="bold">Expansão</text>
+    <text x="100" y="502" font-size="15" text-anchor="middle" fill="#365562">Título preservado</text>
+  </g>
+  <g transform="translate(732 0)">
+    <circle cx="100" cy="120" r="6.5" fill="#10574e"/>
+    <rect x="110" y="107" width="68" height="26" fill="#f0f5f3"/>
+    <text x="116" y="126" fill="#10574e" font-size="17" font-weight="bold">75%</text>
+    <g transform="translate(0 151)"><defs>
+    <clipPath id="passo3"><rect x="0" y="0" width="190.125" height="245" rx="16"/></clipPath>
+  </defs>
+  <rect x="0" y="0" width="200" height="288" rx="21" fill="white" stroke="#becdce" stroke-width="1.5"/>
+  <g font-family="DejaVu Sans, sans-serif" fill="#102638" font-size="13">
+    <g id="passo3-roteiro" opacity="0">
+    <text x="17" y="32" font-weight="bold" font-size="17">Roteiro</text>
+    <text x="17" y="51" fill="#43566a" font-size="12">18 de maio</text>
+    <path d="M16 64H184M16 228H184" stroke="#dbe4e3"/>
+    <text x="18" y="94" fill="#315364">10h</text><text x="62" y="94">Museu</text>
+    <text x="18" y="206" fill="#315364">17h</text><text x="62" y="206">Jardim</text>
+    <rect x="21" y="240" width="158" height="34" rx="17" fill="#e7efef"/>
+    <text x="100" y="262" text-anchor="middle" font-weight="bold" fill="#155446">Ver mapa</text>
+    </g>
+    <rect id="passo3-fundo" width="200" height="288" rx="21" fill="#0d2333" opacity="0.2109375"/>
+    <g id="passo3-folha" transform="translate(4.9375 21.5)">
+      <g clip-path="url(#passo3)">
+        <rect x="0" y="0" width="192" height="280" fill="#10574e"/>
+        <text x="15" y="22" font-size="12" font-weight="bold" fill="#bbf1ce">15h · Sala Sol</text>
+        <text x="15" y="43" font-size="16" font-weight="bold" fill="#ffffff">Oficina</text>
+        <path id="passo3-seta" d="M157 22l6 6-6 6" fill="none" stroke="white" stroke-width="2.3" stroke-linecap="round" opacity="0"/>
+        <g id="passo3-detalhe" opacity="1">
+          <text x="16" y="67" font-size="13" fill="white">Oficina de azulejos</text>
+          <g transform="translate(14 80)">
+            <rect width="164" height="84" rx="10" fill="#93d7d4"/>
+            <circle cx="122" cy="27" r="17" fill="#ffe4a0"/>
+            <path d="M0 65Q26 38 58 56T116 58T164 61V74Q164 84 154 84H10Q0 84 0 74Z" fill="#459e98"/>
+            <path d="M17 84V35L56 12L94 35V84Z" fill="#ffe7bd"/>
+            <path d="M25 84V54a8 8 0 0 1 16 0V84M48 84V54a8 8 0 0 1 16 0V84M71 84V54a8 8 0 0 1 16 0V84" fill="#b84932"/>
+            <path d="M10 36L56 9L101 36Z" fill="#e07850"/>
+            <path d="M122 84V59M105 84V66" stroke="#164b42" stroke-width="3"/>
+            <ellipse cx="122" cy="58" rx="10" ry="18" fill="#164b42"/><circle cx="105" cy="67" r="8" fill="#164b42"/>
+          </g>
+          <path d="M0 179H192" stroke="#c0d8ce" stroke-dasharray="5 5"/>
+          <text x="15" y="203" fill="white" font-size="14" font-weight="bold">Ingresso K82</text>
+          <text x="15" y="222" fill="#d3f5d9" font-size="12">Cópia neste aparelho</text>
+        </g>
+        <g id="passo3-voltar" opacity="0">
+          <rect x="14" y="235" width="164" height="33" rx="16.5" fill="#ffffff"/>
+          <text font-size="12" font-weight="bold" x="96" text-anchor="middle" y="256" fill="#10574e">Voltar ao roteiro</text>
+        </g>
+      </g>
+    </g>
+  </g></g>
+    <text x="100" y="476" font-size="17" text-anchor="middle" font-weight="bold">Detalhe</text>
+    <text x="100" y="502" font-size="15" text-anchor="middle" fill="#365562">Lista coberta</text>
+  </g>
+  <g transform="translate(964 0)">
+    <circle cx="100" cy="120" r="6.5" fill="#10574e"/>
+    <rect x="110" y="107" width="68" height="26" fill="#f0f5f3"/>
+    <text x="116" y="126" fill="#10574e" font-size="17" font-weight="bold">100%</text>
+    <g transform="translate(0 151)"><defs>
+    <clipPath id="passo4"><rect x="0" y="0" width="192" height="280" rx="16"/></clipPath>
+  </defs>
+  <rect x="0" y="0" width="200" height="288" rx="21" fill="white" stroke="#becdce" stroke-width="1.5"/>
+  <g font-family="DejaVu Sans, sans-serif" fill="#102638" font-size="13">
+    <g id="passo4-roteiro" opacity="0">
+    <text x="17" y="32" font-weight="bold" font-size="17">Roteiro</text>
+    <text x="17" y="51" fill="#43566a" font-size="12">18 de maio</text>
+    <path d="M16 64H184M16 228H184" stroke="#dbe4e3"/>
+    <text x="18" y="94" fill="#315364">10h</text><text x="62" y="94">Museu</text>
+    <text x="18" y="206" fill="#315364">17h</text><text x="62" y="206">Jardim</text>
+    <rect x="21" y="240" width="158" height="34" rx="17" fill="#e7efef"/>
+    <text x="100" y="262" text-anchor="middle" font-weight="bold" fill="#155446">Ver mapa</text>
+    </g>
+    <rect id="passo4-fundo" width="200" height="288" rx="21" fill="#0d2333" opacity="0.25"/>
+    <g id="passo4-folha" transform="translate(4 4)">
+      <g clip-path="url(#passo4)">
+        <rect x="0" y="0" width="192" height="280" fill="#10574e"/>
+        <text x="15" y="22" font-size="12" font-weight="bold" fill="#bbf1ce">15h · Sala Sol</text>
+        <text x="15" y="43" font-size="16" font-weight="bold" fill="#ffffff">Oficina</text>
+        <path id="passo4-seta" d="M157 22l6 6-6 6" fill="none" stroke="white" stroke-width="2.3" stroke-linecap="round" opacity="0"/>
+        <g id="passo4-detalhe" opacity="1">
+          <text x="16" y="67" font-size="13" fill="white">Oficina de azulejos</text>
+          <g transform="translate(14 80)">
+            <rect width="164" height="84" rx="10" fill="#93d7d4"/>
+            <circle cx="122" cy="27" r="17" fill="#ffe4a0"/>
+            <path d="M0 65Q26 38 58 56T116 58T164 61V74Q164 84 154 84H10Q0 84 0 74Z" fill="#459e98"/>
+            <path d="M17 84V35L56 12L94 35V84Z" fill="#ffe7bd"/>
+            <path d="M25 84V54a8 8 0 0 1 16 0V84M48 84V54a8 8 0 0 1 16 0V84M71 84V54a8 8 0 0 1 16 0V84" fill="#b84932"/>
+            <path d="M10 36L56 9L101 36Z" fill="#e07850"/>
+            <path d="M122 84V59M105 84V66" stroke="#164b42" stroke-width="3"/>
+            <ellipse cx="122" cy="58" rx="10" ry="18" fill="#164b42"/><circle cx="105" cy="67" r="8" fill="#164b42"/>
+          </g>
+          <path d="M0 179H192" stroke="#c0d8ce" stroke-dasharray="5 5"/>
+          <text x="15" y="203" fill="white" font-size="14" font-weight="bold">Ingresso K82</text>
+          <text x="15" y="222" fill="#d3f5d9" font-size="12">Cópia neste aparelho</text>
+        </g>
+        <g id="passo4-voltar" opacity="1">
+          <rect x="14" y="235" width="164" height="33" rx="16.5" fill="#ffffff"/>
+          <text font-size="12" font-weight="bold" x="96" text-anchor="middle" y="256" fill="#10574e">Voltar ao roteiro</text>
+        </g>
+      </g>
+    </g>
+  </g></g>
+    <text x="100" y="476" font-size="17" text-anchor="middle" font-weight="bold">Destino</text>
+    <text x="100" y="502" font-size="15" text-anchor="middle" fill="#365562">K82 · Cópia local</text>
+  </g>
+</g>
+</svg>

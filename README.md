@@ -43,6 +43,8 @@ Formação independente em UI/UX, em português, com as *Human Interface Guideli
 
 Os 12 módulos alternam teoria, comparações visuais e exercícios. As comparações com Material, Fluent, Carbon e GOV.UK partem da mesma tarefa para facilitar a análise das escolhas de cada sistema.
 
+Para acompanhar a parte de UX, comece pela [pesquisa do encontro](laboratorio/08-encontro.html) e pela [jornada do ingresso](volume-4/01-diagnostico.md). As [quatro oficinas do Dérive](planejamento/AUDITORIA-CURRICULAR.md) mostram onde a pesquisa orienta a interface, o movimento e a avaliação final.
+
 ## Materiais em desenvolvimento
 
 | Material | Como usar |

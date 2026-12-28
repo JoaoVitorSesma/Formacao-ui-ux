@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Do roteiro ao ingresso · Estudo de movimento · Dérive</title>
+<style>
+  :root { font: 100%/1.5 system-ui, sans-serif; color: #102638; background: #f0f5f3;
+          --verde: #10574e; --cinza: #365562; accent-color: var(--verde) }
+  * { box-sizing: border-box; min-width: 0 }
+  [hidden] { display: none !important }
+  body { margin: auto; max-width: 64rem; padding: clamp(14px,4vw,50px); overflow-wrap: anywhere }
+  h1,h2,p,figure { margin: 0 }
+  h1 { font-size: clamp(1.7rem,4vw,2.65rem); letter-spacing: -.03em; line-height: 1.12; margin-block: .5rem }
+  h2 { font-size: 1.15rem; line-height: 1.24 }
+  header { max-width: 45em; margin-bottom: 1.5rem }
+  .rotulo { font-size: .83rem; color: var(--verde); font-weight: 720; letter-spacing: .095em; text-transform: uppercase }
+  .dupla { display: grid; align-items: center; gap: clamp(18px,3vw,42px); grid-template-columns: minmax(0,2fr) minmax(0,3fr) }
+  figure { text-align: center }
+  figure svg { display: block; width: min(100%, 296px); margin-inline: auto }
+  figcaption, .nota, footer { color: var(--cinza); font-size: .935rem }
+  figcaption { margin: .6rem auto 0; max-width: 32ch }
+  section, noscript { display: block; padding: clamp(14px,3vw,32px); background: white; border-radius: 21px }
+  section > * + *, noscript p { margin-top: .8rem }
+  .linha { display: flex; gap: .5rem; flex-wrap: wrap; align-items: center; justify-content: space-between }
+  .linha > * { flex: 1 1 8rem }
+  .medidas { font-weight: 660; font-variant-numeric: tabular-nums; color: var(--verde) }
+  button, select { font: inherit; font-weight: 630; padding: .55rem .7rem; background: white;
+                   border: 1px solid #37695f; border-radius: 14px; color: var(--verde); max-width: 100% }
+  button, input, select { cursor: pointer; min-height: 44px }
+  :disabled { cursor: default }
+  button:disabled { color: #4c5f65; border-color: #c1cfce; background: #f1f4f3 }
+  #abrir:enabled { background: var(--verde); color: white }
+  button:enabled:active { background: #ddece6 }
+  input[type=range] { margin: 0; display: block; width: 100% }
+  .opcao { display: flex; gap: .65rem; min-height: 44px; align-items: center; cursor: pointer }
+  input[type=checkbox] { width: 22px; height: 22px; margin: 0; flex: none }
+  :focus-visible { outline: 3px solid #144aca; outline-offset: 3px }
+  #estado { padding-top: 1rem; border-top: 1px solid #cbdad6; font-weight: 580 }
+  footer { margin-top: 1.3rem }
+  @media (max-width: 44em) {
+    .dupla { grid-template-columns: 100% }
+    figure svg { width: min(92%, 224px) }
+  }
+  @media print { .controles { display:none } }
+</style>
+</head>
+<body>
+<header>
+  <p class="rotulo">Dérive · Oficina 3</p>
+  <h1>Do roteiro ao ingresso</h1>
+  <p>Siga a sessão das 15h na sala Sol. Interrompa a abertura antes de ver o número do ingresso. Ao voltar, qual item do roteiro você espera encontrar?</p>
+</header>
+<main class="dupla">
+  <figure>
+    <svg viewBox="-2 -2 204 292" role="img" aria-labelledby="titulo descricao" xmlns="http://www.w3.org/2000/svg">
+      <title id="titulo">Abertura do ingresso da Oficina de azulejos</title>
+      <desc id="descricao">O cartão das 15h na sala Sol cresce a partir do meio do roteiro. No detalhe aparece a cópia local K82. O movimento inverso recupera o cartão entre Museu e Jardim.</desc>
+      <defs>
+    <clipPath id="cena"><rect x="0" y="0" width="180" height="56" rx="16"/></clipPath>
+  </defs>
+  <rect x="0" y="0" width="200" height="288" rx="21" fill="white" stroke="#becdce" stroke-width="1.5"/>
+  <g font-family="DejaVu Sans, sans-serif" fill="#102638" font-size="13">
+    <g id="cena-roteiro" opacity="1">
+    <text x="17" y="32" font-weight="bold" font-size="17">Roteiro</text>
+    <text x="17" y="51" fill="#43566a" font-size="12">18 de maio</text>
+    <path d="M16 64H184M16 228H184" stroke="#dbe4e3"/>
+    <text x="18" y="94" fill="#315364">10h</text><text x="62" y="94">Museu</text>
+    <text x="18" y="206" fill="#315364">17h</text><text x="62" y="206">Jardim</text>
+    <rect x="21" y="240" width="158" height="34" rx="17" fill="#e7efef"/>
+    <text x="100" y="262" text-anchor="middle" font-weight="bold" fill="#155446">Ver mapa</text>
+    </g>
+    <rect id="cena-fundo" width="200" height="288" rx="21" fill="#0d2333" opacity="0"/>
+    <g id="cena-folha" transform="translate(10 116)">
+      <g clip-path="url(#cena)">
+        <rect x="0" y="0" width="192" height="280" fill="#10574e"/>
+        <text x="15" y="22" font-size="12" font-weight="bold" fill="#bbf1ce">15h · Sala Sol</text>
+        <text x="15" y="43" font-size="16" font-weight="bold" fill="#ffffff">Oficina</text>
+        <path id="cena-seta" d="M157 22l6 6-6 6" fill="none" stroke="white" stroke-width="2.3" stroke-linecap="round" opacity="1"/>
+        <g id="cena-detalhe" opacity="0">
+          <text x="16" y="67" font-size="13" fill="white">Oficina de azulejos</text>
+          <g transform="translate(14 80)">
+            <rect width="164" height="84" rx="10" fill="#93d7d4"/>
+            <circle cx="122" cy="27" r="17" fill="#ffe4a0"/>
+            <path d="M0 65Q26 38 58 56T116 58T164 61V74Q164 84 154 84H10Q0 84 0 74Z" fill="#459e98"/>
+            <path d="M17 84V35L56 12L94 35V84Z" fill="#ffe7bd"/>
+            <path d="M25 84V54a8 8 0 0 1 16 0V84M48 84V54a8 8 0 0 1 16 0V84M71 84V54a8 8 0 0 1 16 0V84" fill="#b84932"/>
+            <path d="M10 36L56 9L101 36Z" fill="#e07850"/>
+            <path d="M122 84V59M105 84V66" stroke="#164b42" stroke-width="3"/>
+            <ellipse cx="122" cy="58" rx="10" ry="18" fill="#164b42"/><circle cx="105" cy="67" r="8" fill="#164b42"/>
+          </g>
+          <path d="M0 179H192" stroke="#c0d8ce" stroke-dasharray="5 5"/>
+          <text x="15" y="203" fill="white" font-size="14" font-weight="bold">Ingresso K82</text>
+          <text x="15" y="222" fill="#d3f5d9" font-size="12">Cópia neste aparelho</text>
+        </g>
+        <g id="cena-voltar" opacity="0">
+          <rect x="14" y="235" width="164" height="33" rx="16.5" fill="#ffffff"/>
+          <text font-size="12" font-weight="bold" x="96" text-anchor="middle" y="256" fill="#10574e">Voltar ao roteiro</text>
+        </g>
+      </g>
+    </g>
+  </g>
+    </svg>
+    <figcaption>Ilustração da tela. Use os controles do estudo para mudar o quadro.</figcaption>
+  </figure>
+  <section id="ensaio" hidden aria-labelledby="ajustes">
+    <h2 id="ajustes">Explore a transição</h2>
+    <div class="controles">
+      <label for="tempo">Tempo decorrido na abertura</label>
+      <input type="range" min="0" max="100" step="1" value="0" id="tempo" aria-describedby="instrucao">
+      <p class="medidas" id="medidas"></p>
+      <p id="instrucao" class="nota">Arraste ou use as setas. Home e End levam aos extremos.</p>
+    </div>
+    <div class="linha controles">
+      <button type="button" id="abrir">Abrir ingresso</button>
+      <button type="button" id="voltar">Voltar à lista</button>
+    </div>
+    <div class="linha controles">
+      <button type="button" id="pausa" disabled>Pausar</button>
+      <button type="button" id="restaurar">Restaurar</button>
+    </div>
+    <div class="linha controles">
+      <label for="duracao">Duração do percurso</label>
+      <select id="duracao">
+        <option value="400">0,4 s</option>
+        <option value="1600" selected>1,6 s</option>
+        <option value="4000">4 s</option>
+      </select>
+    </div>
+    <label class="opcao controles"><input id="reduzir" type="checkbox">Reduzir movimento</label>
+    <p class="nota" id="preferencia"></p>
+    <p id="estado" role="status" aria-atomic="true"></p>
+  </section>
+  <noscript>
+    <h2>Ensaio em papel</h2>
+    <p>Copie as três visitas na ordem em que aparecem. Cubra a linha das 15h com um cartão maior que diga “Sala Sol · Oficina · K82 · Cópia neste aparelho”.</p>
+    <p>Remova o cartão. A mesma linha fica entre Museu e Jardim. Compare a sobreposição gradual com a troca direta. A qual sessão pertence o ingresso?</p>
+  </noscript>
+</main>
+<footer>
+  <p>As durações são didáticas. Na abertura, a borda superior percorre 112 unidades da ilustração. Com 25% do tempo ela percorreu cerca de 16% da distância. A volta refaz a curva em sentido inverso.</p>
+  <p>Este diagrama não compra ingressos, não armazena dados e não reproduz a física de uma mola ou o material nativo da Apple.</p>
+</footer>
+<script>
+  "use strict";
+  const el = id => document.getElementById(id);
+  const tempo = el("tempo"), duracao = el("duracao"), pausa = el("pausa");
+  const preferencia = matchMedia("(prefers-reduced-motion: reduce)");
+  const reduzir = el("reduzir"), estado = el("estado");
+  let t = 0, sentido = 1, quadro = null, ultimo = 0;
+
+  function restrito() {
+    return reduzir.checked || preferencia.matches;
+  }
+  function desenhar() {
+    // Curva cúbica didática com velocidade nula nas extremidades.
+    const p = t * t * (3 - 2 * t);
+    const limitar = x => Math.max(0, Math.min(1, x));
+    const detalhe = limitar((p - .16) / .32);
+    el("cena-folha").setAttribute("transform", "translate(" + (10-6*p) + " " + (116-112*p) + ")");
+    const janela = el("cena").firstElementChild;
+    janela.setAttribute("width", 180+12*p);
+    janela.setAttribute("height", 56+224*p);
+    el("cena-fundo").setAttribute("opacity", .25*p);
+    el("cena-roteiro").setAttribute("opacity", limitar(1-p/.72));
+    el("cena-seta").setAttribute("opacity", 1-detalhe);
+    el("cena-detalhe").setAttribute("opacity", detalhe);
+    el("cena-voltar").setAttribute("opacity", limitar((p-.86)/.14));
+    tempo.value = Math.round(100*t);
+    el("medidas").textContent = tempo.value + "% do tempo · " + Math.round(100*p) + "% do percurso";
+    tempo.setAttribute("aria-valuetext", el("medidas").textContent);
+    const pausaAtiva = document.activeElement === pausa;
+    pausa.disabled = restrito() || (quadro === null && (t === 0 || t === 1));
+    if (pausaAtiva && pausa.disabled) el(t === 1 ? "voltar" : "abrir").focus();
+    pausa.textContent = quadro === null && !pausa.disabled ? "Retomar" : "Pausar";
+  }
+  function parar() {
+    if (quadro !== null) cancelAnimationFrame(quadro);
+    quadro = null;
+  }
+  function concluir(destino) {
+    parar();
+    t = destino;
+    desenhar();
+    estado.textContent = t === 1 ? "Sala Sol, 15h. O ingresso K82 está neste aparelho."
+                                  : "Roteiro de 18 de maio. A oficina das 15h fica entre Museu e Jardim.";
+  }
+  function passo(agora) {
+    t += sentido * Math.max(0, agora - ultimo) / Number(duracao.value);
+    ultimo = agora;
+    if (t <= 0 && sentido < 0) return concluir(0);
+    if (t >= 1 && sentido > 0) return concluir(1);
+    quadro = requestAnimationFrame(passo);
+    desenhar();
+  }
+  function mover(direcao) {
+    parar();
+    sentido = direcao;
+    const destino = sentido > 0 ? 1 : 0;
+    if (restrito() || t === destino) return concluir(destino);
+    estado.textContent = sentido > 0 ? "Abrindo a sessão das 15h." : "Voltando à sessão das 15h.";
+    ultimo = performance.now();
+    quadro = requestAnimationFrame(passo);
+    desenhar();
+  }
+  function congelar() {
+    parar();
+    desenhar();
+    estado.textContent = "Quadro em pausa. A sessão continua sendo a das 15h, sala Sol.";
+  }
+  function adaptar() {
+    const semMovimento = restrito();
+    if (semMovimento && [tempo, duracao].includes(document.activeElement)) el("abrir").focus();
+    tempo.disabled = duracao.disabled = semMovimento;
+    el("instrucao").textContent = semMovimento ? "Ajustes de tempo indisponíveis. Use Abrir ingresso e Voltar à lista."
+                                             : "Arraste ou use as setas. Home e End levam aos extremos.";
+    el("preferencia").textContent = preferencia.matches
+      ? "O sistema solicita movimento reduzido. Abrir e voltar mostram apenas o destino."
+      : semMovimento ? "Troca direta entre roteiro e ingresso, sem quadros intermediários."
+                    : "Você pode inverter o sentido durante a transição. O diagrama preserva a posição e muda a direção imediatamente.";
+    if (semMovimento && t > 0 && t < 1) concluir(sentido > 0 ? 1 : 0);
+    else desenhar();
+  }
+  el("abrir").addEventListener("click", () => mover(1));
+  el("voltar").addEventListener("click", () => mover(-1));
+  pausa.addEventListener("click", () => quadro === null ? mover(sentido) : congelar());
+  tempo.addEventListener("input", () => {
+    const novo = tempo.valueAsNumber / 100;
+    sentido = novo < t ? -1 : 1;
+    t = novo;
+    if (t === 0 || t === 1) concluir(t);
+    else congelar();
+  });
+  reduzir.addEventListener("change", adaptar);
+  preferencia.addEventListener("change", adaptar);
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden && quadro !== null) congelar();
+  });
+  function inicio() {
+    reduzir.checked = false;
+    duracao.value = "1600";
+    sentido = 1;
+    concluir(0);
+    adaptar();
+  }
+  el("restaurar").addEventListener("click", () => {
+    inicio();
+    el("abrir").focus();
+  });
+  inicio();
+  el("ensaio").hidden = false;
+</script>
+</body>
+</html>

@@ -11,6 +11,10 @@ Esta é uma matriz de planejamento. Cada página e subtema deverá ser verificad
 | Technologies | 41, 56, apêndice E |
 | Temas de qualidade e auditoria | 57–59 |
 
+## Acompanhamento de UX e movimento
+
+A [auditoria curricular](AUDITORIA-CURRICULAR.md) compara conteúdo disponível e planejamento. As [fontes metodológicas e marcações dos vídeos](../referencias/auditoria-curricular.md) orientam as oficinas. Antes de indicar cobertura das HIG, conferir o conteúdo efetivamente produzido, a versão e o teste em cada capítulo.
+
 ## Registro a completar
 Para cada subtema: URL, título da página, versão, data de consulta, capítulo, prioridade, status (a verificar/verificado/coberto), restrições por plataforma e observações. Catalogar páginas especializadas de jogos, saúde, casa conectada, multimídia e outras tecnologias no apêndice E. Destacar mudanças e limitações por versão.
 

@@ -35,6 +35,12 @@ Confira o [roteiro de revisão](../templates/REVISAO.md), a [matriz de fontes](M
 
 A estufa e os horários são fictícios. Os desenhos do livro e do laboratório são autorais. O ensaio em HTML simula o recebimento de arquivos inteiros. Ainda faltam a validação de um símbolo personalizado no app SF Symbols, a execução dos trechos SwiftUI no Xcode, a leitura com VoiceOver, a conferência em aparelho físico, a leitura com participantes e a prova impressa em A4. As pendências dos capítulos anteriores permanecem nos respectivos PRs.
 
+### Revisão curricular · UI, UX e movimento
+
+A [auditoria](AUDITORIA-CURRICULAR.md) identifica as lacunas e propõe quatro oficinas. O [percurso do Dérive](PERCURSO-DERIVE.md) indica o exemplo e a evidência de aprendizagem dos capítulos 19 a 60. O [estudo do ingresso](../laboratorio/estudo-movimento.html) acompanha a terceira oficina e não entra na contagem de capítulos.
+
+Na preparação do 19, separar reconhecimento do aplicativo, identificação do lugar e ação de consultar horários. Na revisão dos Fundamentos, retomar as perguntas dos capítulos 8 e 12. O registro de estados continua no [CSV](capitulos.csv).
+
 ### Marco de Fundamentos
 
 A [edição integrada após o PR #17](https://github.com/JoaoVitorSesma/Formacao-ui-ux/blob/b96ab47e03b416a2d728035aece08b388a699ed1/publicacao/Formacao_UI_UX_Volume_I.pdf) reúne os capítulos 1 a 12 e o piloto do 14. O conteúdo previsto para [v0.4.0](FLUXO-GIT.md) está na base e a publicação passou nas verificações automáticas. Os doze capítulos de Fundamentos continuam marcados como **em revisão**. Antes de lançar a versão, registrar o resultado da revisão editorial e confirmar com o mantenedor a edição a distribuir.

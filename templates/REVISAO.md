@@ -23,6 +23,13 @@ No PR, identifique o capítulo e as páginas da edição avaliada. Para cada pro
 - [ ] Em materiais produzidos com IA, confira fatos, estados, rótulos, hierarquia e elementos redundantes.
 - [ ] Quando houver atividade, o enunciado funciona sem a solução. O mesmo ID leva a um gabarito que explica o erro provável e as alternativas válidas.
 
+## [UX] Verificar a decisão quando aplicável
+
+- [ ] A tarefa permite separar o que a pessoa fez do que o autor supõe que ela sentiu. Dados de exemplo, evidência observada e questões em aberto estão identificados.
+- [ ] A comparação indica o que levaria a descartar a hipótese. Inclui erros, ajuda ou desistência quando essas ocorrências mudam a conclusão.
+- [ ] Para uma transição, o texto identifica origem, destino, elemento de referência e resultado de interromper ou voltar. O foco e a possibilidade de concluir sem o efeito foram verificados ou registrados como pendentes.
+- [ ] A demonstração indica quais parâmetros são didáticos e quais comportamentos foram observados em cada plataforma. A leitura em papel explica o resultado.
+
 ## [PDF] Conferir a entrega
 
 - [ ] Execute o validador e compile as duas edições. Confira o título, a etiqueta, o número curricular, as referências e os avisos do LaTeX.

@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1150" height="726" viewBox="0 0 1150 726" role="img" aria-labelledby="titulo descricao">
+<title id="titulo">Cinco planos de leitura do ingresso do Dérive</title>
+<desc id="descricao">O esquema separa fundo, conteúdo, cartão, navegação e detalhe. Quando o ingresso está aberto só ele recebe ações. As linhas tracejadas alinham as posições antes da recomposição.</desc>
+<rect width="1150" height="726" rx="22" fill="#f0f5f3"/>
+<g font-family="DejaVu Sans, sans-serif" fill="#102638">
+  <text x="36" y="43" font-weight="bold" letter-spacing="2" font-size="15" fill="#10574e">DÉRIVE   /   ESTUDO 02</text>
+  <text x="36" y="89" font-weight="bold" font-size="33">Qual plano recebe o próximo toque?</text>
+  <g stroke-dasharray="5 6" stroke="#7c9d96" stroke-width="1.5">
+    <path d="M56 190v440M392 132.4v440M173 254.8v440M509 197.2v440" />
+  </g>
+  <g>
+    <g transform="matrix(1.05 -0.18 0.65 0.36 56 630)">
+      <rect x="0" y="6" width="320" height="180" rx="19" fill="#94afa7"/>
+      <rect x="0" y="0" width="320" height="180" rx="19" fill="#c4e6d5" stroke="#608d83" stroke-width="1.7"/>
+      <rect x="43" y="33" width="234" height="114" rx="11" stroke="#87b2a3" stroke-width="2" stroke-dasharray="6 5" fill="none"/>
+    </g>
+    <circle cx="484" cy="625" r="4" fill="#11604f"/>
+    <path d="M484 625h70" stroke="#11604f" fill="none" stroke-width="1.5"/>
+    <text x="576" y="606" font-size="19" fill="#10574e" font-weight="bold">01</text>
+    <text x="628" y="606" font-size="23" font-weight="bold">Fundo</text>
+    <text x="628" y="637" font-size="18" fill="#365562">Uma base opaca separa a interface</text>
+    <text x="628" y="663" font-size="18" fill="#365562">do ambiente sem adicionar controles.</text>
+  </g>
+  <g>
+    <g transform="matrix(1.05 -0.18 0.65 0.36 56 520)">
+      <rect x="0" y="6" width="320" height="180" rx="19" fill="#94afa7"/>
+      <rect x="0" y="0" width="320" height="180" rx="19" fill="#ffffff" stroke="#608d83" stroke-width="1.7"/>
+      <path d="M24 38H290 M24 90H290 M24 135H290" stroke="#a4bbb8" stroke-width="3"/>
+<path d="M38 24H94 M38 65H109 M38 111H95 M143 24H236 M143 65H270 M143 111H217" stroke="#334f64" stroke-width="9" stroke-linecap="round"/>
+    </g>
+    <circle cx="484" cy="515" r="4" fill="#11604f"/>
+    <path d="M484 515h70" stroke="#11604f" fill="none" stroke-width="1.5"/>
+    <text x="576" y="496" font-size="19" fill="#10574e" font-weight="bold">02</text>
+    <text x="628" y="496" font-size="23" font-weight="bold">Conteúdo</text>
+    <text x="628" y="527" font-size="18" fill="#365562">O dia, a sala e a ordem das visitas</text>
+    <text x="628" y="553" font-size="18" fill="#365562">permitem reconhecer o lugar na lista.</text>
+  </g>
+  <g>
+    <g transform="matrix(1.05 -0.18 0.65 0.36 56 410)">
+      <rect x="0" y="6" width="320" height="180" rx="19" fill="#94afa7"/>
+      <rect x="0" y="0" width="320" height="180" rx="19" fill="#ffffff" stroke="#608d83" stroke-width="1.7"/>
+      <rect x="29" y="51" width="262" height="62" rx="16" fill="#10574e"/>
+<circle cx="59" cy="82" r="14" fill="#bbf1ce"/>
+<path d="M90 73H176 M90 92H226" stroke="white" stroke-width="8" stroke-linecap="round"/><path d="M264 70l12 12-12 12" stroke="white" stroke-width="4" fill="none"/>
+    </g>
+    <circle cx="484" cy="405" r="4" fill="#11604f"/>
+    <path d="M484 405h70" stroke="#11604f" fill="none" stroke-width="1.5"/>
+    <text x="576" y="386" font-size="19" fill="#10574e" font-weight="bold">03</text>
+    <text x="628" y="386" font-size="23" font-weight="bold">Elemento de origem</text>
+    <text x="628" y="417" font-size="18" fill="#365562">A sessão das 15h dá origem ao detalhe.</text>
+    <text x="628" y="443" font-size="18" fill="#365562">A mesma sessão recebe o foco na volta.</text>
+  </g>
+  <g>
+    <g transform="matrix(1.05 -0.18 0.65 0.36 56 300)">
+      <rect x="0" y="6" width="320" height="180" rx="19" fill="#94afa7"/>
+      <rect x="0" y="0" width="320" height="180" rx="19" fill="#ffffff" stroke="#608d83" stroke-width="1.7"/>
+      <rect x="60" y="82" width="200" height="64" rx="32" fill="#203d56"/>
+<circle cx="93" cy="114" r="18" fill="#ecf5f3"/>
+<path d="M82 124L90 110L104 103L97 117Z" fill="#203d56"/>
+<path d="M133 114H231" stroke="white" stroke-width="9" stroke-linecap="round"/>
+    </g>
+    <circle cx="484" cy="295" r="4" fill="#11604f"/>
+    <path d="M484 295h70" stroke="#11604f" fill="none" stroke-width="1.5"/>
+    <text x="576" y="276" font-size="19" fill="#10574e" font-weight="bold">04</text>
+    <text x="628" y="276" font-size="23" font-weight="bold">Navegação</text>
+    <text x="628" y="307" font-size="18" fill="#365562">O controle do mapa pertence ao roteiro.</text>
+    <text x="628" y="333" font-size="18" fill="#365562">Ele reaparece quando o detalhe fecha.</text>
+  </g>
+  <g>
+    <g transform="matrix(1.05 -0.18 0.65 0.36 56 190)">
+      <rect x="0" y="6" width="320" height="180" rx="19" fill="#94afa7"/>
+      <rect x="0" y="0" width="320" height="180" rx="19" fill="#ffffff" stroke="#608d83" stroke-width="1.7"/>
+      <rect x="48" y="16" width="214" height="138" rx="17" fill="#10574e"/>
+<path d="M62 86H249" stroke="#b9dbc7" stroke-width="2" stroke-dasharray="7 6"/>
+<circle cx="81" cy="51" r="16" fill="#ffcf86"/><path d="M109 47H224M109 62H185" stroke="white" stroke-width="7" stroke-linecap="round"/>
+<rect x="97" y="108" width="116" height="27" rx="13.5" fill="white"/>
+    </g>
+    <circle cx="484" cy="185" r="4" fill="#11604f"/>
+    <path d="M484 185h70" stroke="#11604f" fill="none" stroke-width="1.5"/>
+    <text x="576" y="166" font-size="19" fill="#10574e" font-weight="bold">05</text>
+    <text x="628" y="166" font-size="23" font-weight="bold">Detalhe aberto</text>
+    <text x="628" y="197" font-size="18" fill="#365562">O ingresso e a volta estão ativos.</text>
+    <text x="628" y="223" font-size="18" fill="#365562">A lista abaixo deixa de receber ações.</text>
+  </g>
+</g></svg>

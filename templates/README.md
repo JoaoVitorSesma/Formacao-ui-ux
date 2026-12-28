@@ -36,6 +36,12 @@ O [estilo](../volume-1/editorial/capitulo.tex) mantém os dois desenhos e a lege
 
 Se o texto interno ficar pequeno, mostre o detalhe em uma nova figura. Identifique a diferença também por palavras, contornos ou marcas. Em capítulos de movimento, compare o início, a transição e o resultado. Mostre como concluir a mesma tarefa com menos movimento. Em estudos com IA, registre o pedido, o modelo, a data e as condições, e teste a tarefa no resultado produzido.
 
+## [UX] Leve a hipótese ao teste
+
+Consulte a [pauta de revisão dos textos existentes](../planejamento/AUDITORIA-CURRICULAR.md) ou o [percurso de produção](../planejamento/PERCURSO-DERIVE.md). Diga quem está tentando fazer o quê, qual pista muda entre A e B e qual resultado justificaria rever a proposta. Separe a conclusão com ajuda do acerto na primeira tentativa. Identifique exemplos inventados antes de apresentar resultados.
+
+Para movimento, escolha o que se precisa ver. Se o ritmo importa, marque os instantes, a posição e a curva. Se a dúvida é de profundidade, separe planos e recomponha a imagem. Confira o que ocorre se a pessoa parar ou voltar. Observe a tarefa com e sem efeitos. Os [quadros](../planejamento/quadros-ingresso.svg) e a [vista explodida](../planejamento/planos-ingresso.svg) são referências de método.
+
 ## [PRÁTICA] Feche a explicação
 
 Inclua uma pergunta para recuperar a ideia principal e outra situação em que seja preciso adaptá-la. Se houver atividade, mantenha o mesmo identificador nos dois arquivos do Volume III, como em [cap14-q01](../volume-3/exercicios/cap14-q01.md) e no [gabarito](../volume-3/gabaritos/cap14-q01.md). Explique como avaliar uma alternativa válida.

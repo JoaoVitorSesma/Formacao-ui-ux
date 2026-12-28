@@ -14,6 +14,12 @@
 - O laboratório 17 mede pares sRGB e simula a perda da última vaga sem apagar o horário salvo anteriormente.
 - Quatro exercícios com gabaritos comentados levam o Volume III a 68 atividades.
 
+## Planejamento · Revisão curricular de 28 de dezembro de 2026
+
+- A [auditoria de UI, UX e movimento](planejamento/AUDITORIA-CURRICULAR.md) reúne quatro oficinas, o diagnóstico dos textos disponíveis e as decisões a verificar em cada etapa.
+- O [percurso do Dérive](planejamento/PERCURSO-DERIVE.md) detalha a aplicação dos capítulos 19 a 60. O sumário e o CSV ganham 23 subtópicos distribuídos por 20 capítulos planejados. A numeração, os estados editoriais e o PDF permanecem iguais.
+- Dois diagramas e um [estudo complementar offline](laboratorio/estudo-movimento.html) mostram como a atividade das 15h se transforma no ingresso e retorna ao roteiro.
+
 ## Capítulo 16 · Tipografia da Apple · Integrado em 28 de dezembro de 2026
 
 - A edição de 210 páginas inclui o capítulo 16 nas páginas 194 a 210. Os capítulos 1 a 15 mantêm a paginação anterior.
