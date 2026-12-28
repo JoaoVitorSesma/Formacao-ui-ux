@@ -252,6 +252,17 @@ Baixe [17-cores-e-contraste.html](17-cores-e-contraste.html) e abra no navegador
 
 A medição usa luminância relativa e razão de contraste da WCAG 2.2 para duas cores sRGB opacas. A comparação usa o resultado completo. A opção sem cor atua sobre as pistas de estado e não simula uma condição visual. A simulação não emite ingresso nem grava arquivos.
 
+## 18 · Iconografia e SF Symbols
+
+Baixe [18-iconografia.html](18-iconografia.html) e abra no navegador. O ensaio usa desenhos originais em SVG e dados fictícios. Ele acompanha as páginas 228 a 245 do [Volume I](../publicacao/Formacao_UI_UX_Volume_I.pdf).
+
+1. Com o desenho de 20 px no alvo quadrado de 44 px CSS, calcule o recuo lateral até o eixo extremo. Ative **Mostrar guias**, passe para 28 px e compare os dois pesos. O recuo até a tinta varia com o traço. Observe a abertura da porta.
+2. Acione o marcador do mapa e feche a lista pelo botão **Ver horários**. Marque **Somente texto no botão abaixo**. O nome e a função do botão permanecem. Use Tab, espaço e Enter para repetir com o teclado.
+3. Avance dois setores. Compare 50% dos setores com 25% dos dados. Marque **Interromper o setor 3** e avance. Confira as medidas, o aviso e o foco no botão. Use **Retomar no setor 3**, termine o quarto e abra o mapa.
+4. Use **Restaurar ensaio** e repita com **Reduzir movimento**. O sistema também pode desativar a ênfase. A mensagem e a ação final devem continuar disponíveis.
+
+O ensaio simula a entrega de arquivos inteiros enquanto a página está aberta. A restauração devolve o foco à largura. Sem JavaScript, siga o roteiro em papel. Compare os tamanhos do mapa com os da [atividade 04](../volume-3/exercicios/cap18-q04.md).
+
 ## Escopo dos laboratórios
 
 O código original segue a licença [MIT](../LICENSES/MIT.txt). Os exemplos funcionam sem servidor. A escolha dos arquivos locais não define a tecnologia do futuro site. Liquid Glass, rolagem e outras experiências serão estudados nos respectivos capítulos.

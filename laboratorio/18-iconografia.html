@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Estufa de Orquídeas · Laboratório 18 · Formação em UI/UX</title>
+<style>
+  :root {
+    font: 100%/1.5 system-ui, sans-serif;
+    --tinta: #101b31;
+    --verde: #11584b;
+    --claro: #d7f0da;
+    --aviso: #a22d48;
+    --largura: 20px;
+    --traco: 2;
+    color: var(--tinta);
+    background: #f3f6f6;
+    accent-color: var(--verde);
+  }
+  * { box-sizing: border-box; min-width: 0 }
+  [hidden] { display: none !important }
+  body { margin: auto; width: min(100%, 70rem); padding: clamp(12px, 4vw, 50px); overflow-wrap: anywhere }
+  header { max-width: 45rem; margin-bottom: 1.6rem }
+  h1, h2, h3, p { margin: 0 0 .7rem }
+  h1 { font-size: clamp(1.9rem, 5vw, 3.5rem); line-height: 1.1; letter-spacing: -.035em }
+  h2 { line-height: 1.18; font-size: 1.45rem }
+  h3 { font-size: 1.05rem }
+  .rotulo { color: var(--verde); font-size: .83rem; font-weight: 740; letter-spacing: .08em; text-transform: uppercase }
+  .dupla { display: grid; gap: 20px; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start }
+  section, noscript { display: block; background: white; border-radius: 22px; padding: clamp(14px, 2.5vw, 30px) }
+  label, button { min-height: 44px; cursor: pointer; display: flex; gap: .6rem; align-items: center }
+  input[type=checkbox] { flex: none; width: 22px; height: 22px; margin: 0 }
+  input[type=range] { width: 100%; margin: 0; min-height: 44px; display: block; cursor: pointer }
+  button { font: inherit; font-weight: 640; border: 0; border-radius: 16px; background: var(--verde);
+           color: white; padding: .65rem .85rem; width: 100%; justify-content: center; flex-wrap: wrap }
+  button:active { background: var(--tinta); color: white }
+  :focus-visible { outline: 3px solid #1245cd; outline-offset: 3px }
+  .medida { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; font-weight: 650 }
+  .medida label { min-height: auto }
+  .plano { position: relative; display: grid; place-items: center; margin: 1.25rem 0 .75rem;
+           background: #e6f3e6; border-radius: 16px; min-height: 144px; isolation: isolate }
+  .plano > svg { position: absolute; width: 100%; height: 100%; z-index: -1; border-radius: inherit }
+  #pino { background: white; color: var(--verde); width: 44px; height: 44px; min-height: 44px; padding: 0;
+          border-radius: 11px; box-shadow: 0 2px 7px #101b3126; position: relative }
+  #pino[aria-expanded=true] { color: white; background: var(--verde) }
+  .guias #pino { border-radius: 0; box-shadow: 0 0 0 1px currentColor, 0 0 0 2px var(--tinta) }
+  .guias #pino::before { content: ""; position: absolute; width: var(--largura); height: 44px;
+                         box-sizing: content-box; border-inline: 1px dashed currentColor }
+  .casa { display: block; width: var(--largura); height: var(--largura); overflow: visible; flex: none;
+          fill: none; stroke: currentColor; stroke-width: var(--traco); stroke-linejoin: round }
+  .nota { font-size: .92rem; color: #405265 }
+  #medidas { margin: 0 0 1rem; color: var(--verde); font-weight: 650 }
+  #agenda, #mapa { margin-top: 1.2rem }
+  #agenda p { border-top: 1px solid #bbcbc5; padding: .5rem 0; margin: 0 }
+  .quadro { padding: 14px; margin-block: 1rem; border-radius: 16px; background: #f0f5f2; font-variant-numeric: tabular-nums }
+  #setores { display: grid; gap: 6px; grid-template-columns: repeat(4, minmax(0, 1fr)); margin-bottom: 1rem }
+  #setores span { border: 2px solid var(--verde); border-radius: 8px; text-align: center; padding: .35em 0;
+                  color: var(--verde); font-weight: 650; background: white }
+  #setores .pronto { background: var(--verde); color: white }
+  #setores .pendente { border: 2px dashed var(--aviso); color: var(--aviso) }
+  progress { display: block; width: 100%; height: 1.4rem }
+  #estado { min-height: 3.2em; font-weight: 650; color: var(--verde); margin: 1rem 0 }
+  #estado.erro { color: var(--aviso) }
+  #sinal { display: inline-grid; place-items: center; margin-right: .35em; width: 1.6em; height: 1.6em;
+           background: var(--claro); border-radius: 50% }
+  @media (prefers-reduced-motion: no-preference) {
+    #sinal.enfase { animation: confirmar .38s ease-out }
+    @keyframes confirmar { 45% { transform: scale(1.16) } }
+  }
+  #mapa svg { display: block; border-radius: 14px; width: 100%; margin-bottom: .6rem }
+  #restaurar { margin: 1.2rem auto; background: transparent; border: 1px solid var(--verde);
+               color: var(--verde); width: fit-content; max-width: 100% }
+  @media (max-width: 54em) { .dupla { grid-template-columns: minmax(0,1fr) } }
+  @media (forced-colors: active) { button { outline: 1px solid ButtonText } :focus-visible { outline: 3px solid Highlight } }
+</style>
+</head>
+<body>
+<header>
+  <p class="rotulo">Dérive · Laboratório 18</p>
+  <h1>Estufa de Orquídeas</h1>
+  <p>Você vai chegar depois das 16h. Consulte os horários e prepare o mapa do Jardim de Vidro para a visita.</p>
+</header>
+<main>
+<noscript>
+  <h2>Ensaio em papel</h2>
+  <p>Desenhe um quadrado de 44 mm e uma estufa central de 20 mm. Amplie a estufa para 28 mm. Meça o recuo até os eixos externos e descubra se a porta ainda aparece ao engrossar as linhas. Cubra a imagem. O botão “Ver horários” ainda faz sentido?</p>
+  <p>Em quatro cartões, escreva 1, 1, 2 e 4 MB. Vire dois. Você tem dois dos quatro setores e apenas dois dos oito MB. Faça o terceiro falhar sem virá-lo. Escreva uma instrução para continuar e confira quando poderá oferecer o mapa completo.</p>
+</noscript>
+<div id="estudo" hidden>
+  <div class="dupla">
+    <section aria-labelledby="titulo-alvo">
+      <p class="rotulo">01 · Símbolo e alvo</p>
+      <h2 id="titulo-alvo">O que muda com a largura?</h2>
+      <p>O botão no mapa mede 44 × 44 px CSS. Estime o espaço lateral antes de ligar as guias.</p>
+      <div class="plano">
+        <svg viewBox="0 0 400 144" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <path fill="#b0dfeb" d="M238 -12Q286 67 238 93T216 170H297Q268 137 303 88T314 -12Z"/>
+          <path fill="none" stroke="white" stroke-width="14" d="M-10 135L102 24L201 72L320 96L410 29M134 -8L102 24M201 72L129 160"/>
+          <g fill="#72aa92"><circle cx="46" cy="37" r="17"/><circle cx="68" cy="16" r="10"/><circle cx="338" cy="38" r="12"/><circle cx="370" cy="120" r="16"/><circle cx="343" cy="138" r="10"/><circle cx="87" cy="122" r="14"/></g>
+        </svg>
+        <button type="button" id="pino" aria-label="Ver horários da estufa" aria-expanded="false" aria-controls="agenda">
+          <svg class="casa" viewBox="0 0 20 20" aria-hidden="true">
+            <path vector-effect="non-scaling-stroke" d="M0 18V7L7 1L14 7L17 5L20 8V18H0ZM14 7V18M5 18V12H9V18"/>
+          </svg>
+        </button>
+      </div>
+      <div class="medida"><label for="largura">Largura entre eixos</label><span id="valor"></span></div>
+      <input type="range" id="largura" min="20" max="28" step="4" value="20">
+      <label><input type="checkbox" id="peso">Traço de 4 px em vez de 2 px</label>
+      <label><input type="checkbox" id="guias">Mostrar guias</label>
+      <p id="medidas" role="status"></p>
+      <label><input type="checkbox" id="texto">Somente texto no botão abaixo</label>
+      <button type="button" id="ver" aria-controls="agenda" aria-expanded="false"><span>Ver horários</span></button>
+      <div id="agenda" hidden>
+        <h3>Visitas de hoje · Portão Sul</h3>
+        <p>16h · Lotado</p><p>16h30 · Com vagas</p><p>17h · Com vagas</p>
+        <p class="nota">Consultar a lista não reserva uma vaga.</p>
+      </div>
+    </section>
+    <section aria-labelledby="titulo-progresso">
+      <p class="rotulo">02 · Progresso e resposta</p>
+      <h2 id="titulo-progresso">Quanto do mapa já chegou?</h2>
+      <p>Os quatro setores têm 1, 1, 2 e 4 MB. Cada avanço simula um arquivo inteiro. Compare o número de setores com a quantidade de dados.</p>
+      <div class="quadro">
+        <h3 id="contagem"></h3>
+        <div id="setores" aria-hidden="true"><span>1</span><span>2</span><span>3</span><span>4</span></div>
+        <h3 id="dados"></h3>
+        <progress id="barra" value="0" max="8" aria-label="Dados do mapa"></progress>
+      </div>
+      <label><input type="checkbox" id="falha">Interromper o setor 3</label>
+      <label><input type="checkbox" id="reduzir">Reduzir movimento</label>
+      <p id="estado" role="status" aria-atomic="true"><span id="sinal" aria-hidden="true" hidden>✓</span><span id="mensagem"></span></p>
+      <button id="avancar" type="button"></button>
+      <div id="mapa" hidden>
+        <h3>Jardim de Vidro · Setor 3</h3>
+        <svg viewBox="0 0 320 144" role="img" aria-label="Caminho do Portão Sul até a estufa, à esquerda do lago">
+          <rect width="320" height="144" fill="#d7f0da"/>
+          <path fill="#96d5e1" d="M224 0Q240 50 205 77T212 144H283Q240 113 279 77T292 0Z"/>
+          <path d="M0 107L98 53L320 66M162 144V98L98 53L42 0" stroke="white" fill="none" stroke-width="14"/>
+          <path d="M162 144V98L98 53" stroke="#11584b" stroke-width="4" fill="none" stroke-dasharray="6 4"/>
+          <circle cx="98" cy="53" r="26" fill="#11584b"/>
+          <path d="M84 65V49L94 40L104 49L108 46L112 50V65H84ZM104 49V65M91 65V56H97V65" stroke="white" stroke-width="2" fill="none"/>
+          <circle cx="162" cy="134" r="7" fill="#a22d48"/>
+        </svg>
+        <p>Do Portão Sul, siga até a bifurcação e vire à esquerda para a Estufa de Orquídeas.</p>
+      </div>
+      <p class="nota" style="margin-top:1rem">A marca de conclusão recebe uma ênfase breve quando o movimento é permitido. A preferência do sistema também vale.</p>
+    </section>
+  </div>
+  <button type="button" id="restaurar">Restaurar ensaio</button>
+</div>
+</main>
+<footer class="nota">Formação em UI/UX · Capítulo 18 · Simulação local com desenhos originais. Os horários são fictícios. Nenhum mapa é transferido ou gravado.</footer>
+<script>
+  "use strict";
+  const porId = id => document.getElementById(id);
+  const largura = porId("largura"), peso = porId("peso"), guias = porId("guias"), texto = porId("texto");
+  const pino = porId("pino"), ver = porId("ver"), agenda = porId("agenda");
+  const casa = pino.querySelector("svg").cloneNode(true);
+  ver.prepend(casa);
+
+  function medir() {
+    const desenho = largura.valueAsNumber;
+    const traco = peso.checked ? 4 : 2;
+    const recuo = (44 - desenho) / 2;
+    document.body.style.setProperty("--largura", desenho + "px");
+    document.body.style.setProperty("--traco", traco);
+    document.body.classList.toggle("guias", guias.checked);
+    porId("valor").textContent = desenho + " px";
+    largura.setAttribute("aria-valuetext", desenho + " pixels CSS");
+    porId("medidas").textContent = guias.checked
+      ? `De cada lado, ${recuo} px até o eixo e ${recuo - traco / 2} px até a tinta.` : "";
+    casa.style.display = texto.checked ? "none" : "";
+  }
+
+  function abrirAgenda(aberta) {
+    agenda.hidden = !aberta;
+    for (const alvo of [ver, pino]) alvo.setAttribute("aria-expanded", String(aberta));
+  }
+  for (const alvo of [ver, pino]) alvo.addEventListener("click", () => abrirAgenda(agenda.hidden));
+  for (const controle of [largura, peso, guias, texto]) controle.addEventListener("input", medir);
+
+  const falha = porId("falha"), reduzir = porId("reduzir"), sinal = porId("sinal");
+  const avancar = porId("avancar"), mapa = porId("mapa");
+  const tamanhos = [1, 1, 2, 4];
+  let prontos = 0, interrompido = false;
+  const percentual = fracao => (100 * fracao).toLocaleString("pt-BR") + "%";
+
+  function mostrarProgresso() {
+    const mb = tamanhos.slice(0, prontos).reduce((soma, valor) => soma + valor, 0);
+    const fim = prontos === tamanhos.length;
+    porId("contagem").textContent = `${prontos} de 4 setores · ${percentual(prontos / 4)}`;
+    porId("dados").textContent = `${mb} de 8 MB · ${percentual(mb / 8)}`;
+    porId("barra").value = mb;
+    [...porId("setores").children].forEach((setor, i) => {
+      setor.classList.toggle("pronto", i < prontos);
+      setor.classList.toggle("pendente", i === 2 && interrompido);
+    });
+    falha.disabled = interrompido || prontos >= 3;
+    if (falha.disabled) falha.checked = false;
+    porId("estado").classList.toggle("erro", interrompido);
+    sinal.hidden = !fim;
+    sinal.classList.toggle("enfase", fim && !reduzir.checked);
+    let mensagem = prontos ? `Setor ${prontos} pronto. ${mb} de 8 MB recebidos.` : "Comece pelo setor 1.";
+    if (interrompido) mensagem = "Setor 3 interrompido. Os dois primeiros setores foram mantidos.";
+    if (fim) mensagem = "Mapa disponível. 4 setores prontos e 8 MB recebidos.";
+    porId("mensagem").textContent = mensagem;
+    if (fim) {
+      avancar.setAttribute("aria-controls", "mapa");
+      avancar.setAttribute("aria-expanded", "false");
+      avancar.textContent = "Abrir mapa";
+    } else {
+      avancar.removeAttribute("aria-controls");
+      avancar.removeAttribute("aria-expanded");
+      avancar.textContent = interrompido ? "Retomar no setor 3" : "Avançar para o setor " + (prontos + 1);
+    }
+  }
+
+  avancar.addEventListener("click", () => {
+    if (prontos === tamanhos.length) {
+      mapa.hidden = !mapa.hidden;
+      avancar.setAttribute("aria-expanded", String(!mapa.hidden));
+      avancar.textContent = mapa.hidden ? "Abrir mapa" : "Fechar mapa";
+      return;
+    }
+    interrompido = prontos === 2 && falha.checked;
+    if (!interrompido) prontos++;
+    mostrarProgresso();
+  });
+  reduzir.addEventListener("change", () => sinal.classList.remove("enfase"));
+
+  function restaurar() {
+    largura.value = 20;
+    for (const opcao of [peso, guias, texto, falha, reduzir]) opcao.checked = false;
+    medir();
+    abrirAgenda(false);
+    prontos = 0;
+    interrompido = false;
+    mapa.hidden = true;
+    mostrarProgresso();
+  }
+  porId("restaurar").addEventListener("click", () => {
+    restaurar();
+    largura.focus();
+  });
+  restaurar();
+  porId("estudo").hidden = false;
+</script>
+</body>
+</html>
