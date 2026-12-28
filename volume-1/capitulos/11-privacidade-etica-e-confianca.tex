@@ -1,6 +1,299 @@
-% Capítulo 11: Privacidade, ética e confiança
-% Estado: planejado. Consulte planejamento/SUMARIO.md.
-% Produzir a partir do modelo em templates/capitulo.tex.
+% Estado: rascunho. Festival, convites, serviços e resultados fictícios.
 \chapter{Privacidade, ética e confiança}
 \label{cap:privacidade-etica-e-confianca}
-\emph{Capítulo planejado. Conteúdo e referências ainda serão desenvolvidos e validados.}
+\begingroup
+\input{figuras/cap11.tex}
+\newcommand{\paginaOnze}[3]{%
+  \clearpage\pdfbookmark[1]{#3}{priv-#1}%
+  \rotulo{#2}\par\vspace{2mm}\tituloPagina{#3}\vspace{3mm}}
+\newcommand{\relerOnze}[2]{\hyperlink{priv-#1.1}{\textcolor{Azul}{#2}}}
+\newcommand{\capOnze}[2]{\hyperref[cap:#1]{\textcolor{Azul}{#2}}}
+\abertura{Quatro amigos vão encontrar você às 18h no festival. Qual convite também revela onde você está agora?}
+
+\comparacao{fig:11-convite}
+  {Mesmo encontro fictício com e sem a posição de quem envia. Mapa sem escala.}
+  {\variante{\conviteOnze{1}}{Duas informações}{O grupo vê o destino e também onde a pessoa está agora.}}
+  {\variante{\conviteOnze{2}}{Um compromisso}{O grupo conhece o portão e a hora. Pode ir direto ao local.}}
+
+\intertitulo{O destino e o caminho até lá}
+Se você ainda estiver em casa, o primeiro convite pode revelar seu endereço. O segundo já resolve a tarefa. Ele também diz algo sobre você, pois os amigos passam a saber onde pretende estar às 18h.
+
+\intertitulo{O que vamos projetar}
+No Dérive, vamos separar três decisões. Você pode consultar a própria localização, escolher um portão e enviar o convite. Em cada passo, pergunte quem passa a saber o quê e se a pessoa consegue mudar de ideia.
+
+E se você se perder e quiser que um dos amigos venha buscá-lo?
+
+\vfill\nota{\fonteEstudo{https://developer.apple.com/design/human-interface-guidelines/privacy}{Apple · Privacy}\quad / \quad
+\fonteEstudo{\urlProjeto/tree/main/laboratorio}{Laboratório do encontro}\quad / \quad
+\capOnze{filosofia-de-design-da-apple}{Capítulo 2 · Ponto de encontro}}
+
+\paginaOnze{dados}{PRIVACIDADE\quad / \quad FINALIDADE}{Que dado faz falta?}
+\abertura{Risque a localização do projeto. Você ainda consegue combinar o encontro? Em qual das tarefas abaixo a retirada do dado muda o resultado?}
+
+\comparacao{fig:11-dados}
+  {Só a segunda tarefa envolve uma recomendação de proximidade.}
+  {\variante{\dadosOnze{1}}{Escolha manual}{Quem conhece o parque já sabe qual entrada prefere.}}
+  {\variante{\dadosOnze{2}}{Ajuda opcional}{O aparelho usa a posição para comparar as entradas. A pessoa ainda decide.}}
+
+\intertitulo{Faça o teste da retirada}
+Pratique a \textbf{minimização de dados}. O convite pede portão e hora. A sugestão de proximidade exige ainda uma referência de partida. Até uma placa escolhida na lista pode servir de referência.
+
+\intertitulo{Três perguntas diferentes}
+\textbf{Sistema.} O iPhone permite consultar a localização? \textbf{Produto.} A pessoa pediu uma sugestão ou já escolheu o que enviar? \textbf{Legislação.} Que hipótese autoriza o tratamento dos dados pessoais para essa finalidade?
+
+No Brasil, a LGPD inclui o consentimento entre as hipóteses do art. 7º. Quando ele se aplica, a manifestação precisa ser livre, informada, inequívoca e ter finalidade determinada. A revogação deve ser gratuita e facilitada. Um toque no alerta do sistema, isoladamente, não demonstra que esses requisitos foram atendidos.
+
+\vfill\nota{\fonteEstudo{https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709compilado.htm}{Brasil · LGPD · arts. 5º, XII, 6º, III e VI, 7º e 8º, §§ 4º e 5º}\par
+\fonteEstudo{https://developer.apple.com/design/human-interface-guidelines/privacy}{Apple · Privacy}\quad / \quad
+\fonteEstudo{https://developer.apple.com/app-store/review/guidelines/}{App Review · 5.1.1 e 5.1.5}}
+
+\paginaOnze{momento}{PERMISSÕES\quad / \quad CONTEXTO}{Quando pedir acesso?}
+\abertura{A pessoa abre o festival para conferir a hora do encontro. Até onde ela consegue ir sem responder a uma pergunta sobre localização?}
+
+\comparacao{fig:11-tempo}
+  {Percurso de quem depois pede ajuda. A faixa marca a primeira solicitação de acesso em cada proposta.}
+  {\variante{\tempoOnze{1}}{Na abertura}{O pedido alcança até quem só veio consultar o horário.}}
+  {\variante{\tempoOnze{3}}{Ao pedir sugestão}{A própria tarefa dá sentido à solicitação. A lista continua disponível.}}
+
+\intertitulo{Escreva o motivo que a pessoa vai ler}
+As HIG recomendam esperar pela função que precisa do recurso, salvo se o acesso for necessário ao funcionamento do app desde o início. Para o alerta padrão do iOS, o app fornece uma descrição de uso (\textit{purpose string}).
+
+Compare “Melhorar sua experiência” com “Usamos sua localização para sugerir o portão mais próximo do festival”. A segunda frase permite prever o benefício. Se o produto enviar a posição a outra empresa, essa descrição sozinha deixa uma parte importante de fora.
+
+\intertitulo{Outra opção da Apple}
+Para uma consulta pontual, avalie o \textit{Location Button}, apresentado no iOS 15. Sem autorização prévia definida, o botão pode conceder acesso temporário, como a opção de permitir uma vez. Verifique o estado existente. Um botão desenhado pelo app com a mesma aparência não concede essa autorização.
+
+\vfill\nota{\fonteEstudo{https://developer.apple.com/design/human-interface-guidelines/privacy}{HIG · Privacy · Requesting permission}\quad / \quad
+\fonteEstudo{https://developer.apple.com/videos/play/wwdc2021/10102/}{WWDC21 · Meet the Location Button}\par
+\fonteEstudo{https://developer.apple.com/app-store/review/guidelines/}{App Review · 5.1.5}\quad / \quad
+\capOnze{human-interface-guidelines}{Capítulo 10 · Conferir a fonte}}
+
+\paginaOnze{acesso}{CONTROLE\quad / \quad ESTADOS DO SISTEMA}{E se a sugestão não vier?}
+\abertura{Duas pessoas precisam escolher uma entrada. Uma está sem acesso à localização. A outra compartilhou uma área que contém as duas entradas. Leia a primeira linha de cada explicação.}
+
+\comparacao{fig:11-acesso}
+  {Mesmas opções de portão. A explicação reflete o que o sistema permite concluir em cada caso.}
+  {\variante{\acessoOnze{1}}{Sem acesso}{A pessoa consegue continuar. A tela evita atribuir a ela a causa do bloqueio.}}
+  {\variante{\acessoOnze{2}}{Com pouca precisão}{Uma área ampla pode ser útil para localizar o parque e insuficiente para distinguir as entradas.}}
+
+\intertitulo{Verifique duas condições}
+No Core Location, \texttt{notDetermined} indica que ainda não houve escolha. O estado \texttt{denied} também pode ocorrer com os serviços de localização desligados no aparelho. Por isso, “Você recusou” pode ser uma acusação falsa.
+
+O acesso pode ter precisão reduzida (\texttt{reducedAccuracy}). No Mapas apresentado na WWDC20, a equipe mostrou a área aproximada e retirou cálculos que exigiam mais precisão. Que indicação você retiraria do Dérive?
+
+\intertitulo{Dê continuidade à tarefa}
+No Dérive, toque em \textbf{Portão Sol} nos dois casos. A prévia deve abrir sem insistir na permissão. Se já havia um portão escolhido, uma falha ao atualizar a posição deve preservar essa escolha.
+
+\vfill\nota{\fonteEstudo{https://developer.apple.com/documentation/corelocation/clauthorizationstatus}{Core Location · CLAuthorizationStatus}\quad / \quad
+\fonteEstudo{https://developer.apple.com/documentation/corelocation/claccuracyauthorization/reducedaccuracy}{Precisão reduzida}\par
+\fonteEstudo{https://developer.apple.com/videos/play/wwdc2020/10162/}{WWDC20 · Design for location privacy}\quad / \quad
+\fonteEstudo{https://developer.apple.com/app-store/review/guidelines/}{App Review · 5.1.1(iv)}}
+
+\paginaOnze{distancia}{EXEMPLO RESOLVIDO\quad / \quad INCERTEZA}{Qual portão fica mais perto?}
+\abertura{Imagine uma alameda reta de 300 metros. O Portão Lago fica no início e o Sol no fim. Para esta conta, suponha que a posição possa variar até 40 metros para cada lado.}
+
+\comparacao{fig:11-reta}
+  {Escala linear em metros. As barras representam os intervalos de posições admitidos no exercício.}
+  {\variante{\retaOnze{90}}{Toda a faixa antes da metade}{A posição mais distante do Lago fica a 130 m dele e a 170 m do Sol.}}
+  {\variante{\retaOnze{140}}{Faixa dividida pelo meio}{Aos 100 m, o Lago fica mais perto. Aos 180 m, o Sol fica mais perto.}}
+
+\intertitulo{Resolva primeiro o empate}
+A metade da alameda fica a \(300/2 = 150\) m de cada entrada. Se até o extremo direito da faixa ficar antes de 150 m, o Lago vence em todas as posições possíveis. Se o extremo esquerdo passar de 150 m, o Sol vence. Se a faixa incluir o meio, existe pelo menos um empate possível.
+
+Em A, \(90 + 40 = 130\) m. Podemos sugerir o Lago. Em B, a estimativa central de 140 m favorece o Lago, mas \(140 + 40 = 180\) m. A indicação muda dentro da faixa. Mostre as duas entradas e deixe a pessoa escolher.
+
+\intertitulo{Onde a conta deixa de valer}
+A margem fixa é uma hipótese da aula. O iOS não promete esse limite. Em um parque real, obras, aclives e caminhos acessíveis podem mudar a melhor escolha mesmo com uma posição exata.
+
+\vfill\nota{\fonteEstudo{https://developer.apple.com/videos/play/wwdc2020/10162/}{WWDC20 · Mapas e distância}\quad / \quad
+\fonteEstudo{https://developer.apple.com/documentation/corelocation/claccuracyauthorization/reducedaccuracy}{Core Location · Precisão}\quad / \quad
+\fonteEstudo{\urlProjeto/tree/main/volume-3}{Atividade 11.1}}
+
+\paginaOnze{padrao}{ÉTICA\quad / \quad PADRÕES MANIPULATIVOS}{Quem marcou a caixa?}
+\abertura{Você pediu ajuda para escolher o portão e agora vai revisar o convite. Sem tocar na caixa, o que será levado à próxima tela em cada versão?}
+
+\comparacao{fig:11-padrao}
+  {A única diferença é o valor inicial da opção. O compartilhamento da posição seria opcional nas duas propostas.}
+  {\variante{\padraoOnze{1}}{Marcada de início}{Quem seguir sem conferir a caixa leva a posição junto com o convite.}}
+  {\variante{\padraoOnze{2}}{Desmarcada de início}{A posição só entra na prévia se a pessoa marcar a opção.}}
+
+\intertitulo{Procure a pressão embutida na escolha}
+Um padrão manipulativo (\textit{dark pattern}) conduz alguém a uma decisão que pode contrariar sua intenção. A FTC descreve casos em que configurações iniciais favorecem a divulgação de dados. Na figura, basta seguir o caminho mais curto para incluir algo que a pessoa talvez quisesse manter privado.
+
+Outras pistas são uma recusa como “Prefiro deixar meus amigos perdidos” ou uma opção manual escondida em Ajustes. A primeira usa culpa. A segunda torna a recusa mais trabalhosa.
+
+\intertitulo{Teste a compreensão}
+Antes de revelar a prévia, pergunte “O que seus amigos vão ver?”. Registre a previsão e depois compare com a mensagem. Uma taxa de aceitação alta, sozinha, não indica uma escolha informada. Para este encontro, o Dérive pode retirar a caixa inteira. Ninguém pediu para mandar a própria posição.
+
+\vfill\nota{\fonteEstudo{https://www.ftc.gov/news-events/news/press-releases/2022/09/ftc-report-shows-rise-sophisticated-dark-patterns-designed-trick-trap-consumers}{FTC · Compartilhamento induzido · 2022}\quad / \quad
+\fonteEstudo{https://developer.apple.com/app-store/review/guidelines/}{App Review · 5.1.1(iv)}\par
+\capOnze{pesquisa-e-experiencia-do-usuario}{Capítulo 8 · Observar uma escolha}}
+
+\paginaOnze{previa}{AUTONOMIA\quad / \quad DESTINATÁRIOS}{Quando o grupo fica sabendo?}
+\abertura{Depois de escolher o Lago, você descobre que um dos amigos está perto do Sol. Em qual destas etapas ainda dá para mudar de lugar sem corrigir uma mensagem já entregue?}
+
+\comparacao{fig:11-previa}
+  {A hora, o grupo e o lugar são idênticos. A passagem entre os estados exige uma ação explícita de envio.}
+  {\variante{\previaOnze{1}}{Antes de enviar}{Voltar e trocar o portão altera o rascunho local. Os amigos ainda não receberam a mensagem.}}
+  {\variante{\previaOnze{2}}{Após a entrega}{O grupo já pode ter lido o convite. Uma mudança de plano merece um novo aviso.}}
+
+\intertitulo{Defina o que sai do aparelho}
+No exemplo, a comparação dos portões ocorre no aparelho. A prévia identifica o Grupo Trilha, os quatro destinatários e a frase a enviar. A mensagem contém o portão e a hora. O serviço de entrega também precisa saber a que grupo encaminhar o texto e pode identificar o remetente.
+
+\intertitulo{O que muda ao retirar o acesso?}
+Se a pessoa desativar a localização nos Ajustes, o Dérive deve rever o acesso antes de fazer outra consulta. O portão selecionado manualmente continua válido. O grupo ainda pode ler o que recebeu.
+
+Separe os controles de localização, edição e envio. Apagar a cópia do remetente não alcança uma captura de tela feita por um amigo.
+
+\vfill\nota{\fonteEstudo{https://developer.apple.com/documentation/corelocation/clauthorizationstatus}{Core Location · Autorização}\quad / \quad
+\fonteEstudo{https://developer.apple.com/app-store/app-privacy-details/}{Apple · App Privacy Details}\quad / \quad
+\fonteEstudo{https://developer.apple.com/design/human-interface-guidelines/privacy}{HIG · Privacy}}
+
+\paginaOnze{apagar}{AÇÕES DESTRUTIVAS\quad / \quad RECUPERAÇÃO}{O que significa apagar?}
+\abertura{A pessoa tocou na lixeira. Para decidir entre permitir desfazer e interromper com uma pergunta, identifique o objeto, quem será afetado e o que pode ser recuperado.}
+
+\comparacao{fig:11-apagar}
+  {Dois contratos de remoção para o mesmo convite. As telas representam momentos diferentes da ação.}
+  {\variante{\apagarOnze{1}}{Depois de apagar}{O rascunho local ainda pode voltar. A ação oferecida recupera o conteúdo.}}
+  {\variante{\apagarOnze{2}}{Antes de apagar}{A remoção local será definitiva. O botão delimita a cópia afetada.}}
+
+\intertitulo{Faça a promessa caber no mecanismo}
+Em A, o app guarda uma cópia temporária. A ação \textbf{Desfazer} deve recuperar o portão, a hora e o grupo. Defina quando essa cópia será eliminada. Se a pessoa solicitou o apagamento imediato de um dado sensível, guardar outra cópia pode contrariar a finalidade da ação.
+
+Em B, a pergunta ajuda a evitar uma surpresa. “Apagar para mim” informa mais do que “OK”. Ao cancelar, a conversa deve permanecer como estava.
+
+\intertitulo{Escolha onde interromper}
+As HIG orientam a usar alertas com parcimônia e a tornar previsível o efeito de desfazer. Se o serviço puder retirar uma mensagem para todos, indique os limites dessa opção. Mesmo uma retirada bem-sucedida não garante que ninguém tenha lido o conteúdo.
+
+\vfill\nota{\fonteEstudo{https://developer.apple.com/design/human-interface-guidelines/undo-and-redo}{Apple · Undo and redo}\quad / \quad
+\fonteEstudo{https://developer.apple.com/design/human-interface-guidelines/alerts}{Alerts}\quad / \quad
+\capOnze{principios-de-usabilidade}{Capítulo 6 · Recuperação}}
+
+\paginaOnze{conta}{APP STORE\quad / \quad EXCLUSÃO DE CONTA}{A conta ainda existe?}
+\abertura{O Dérive deste exemplo permite criar uma conta. Imagine que uma pessoa queira encerrar esse vínculo de forma definitiva. Onde ela começaria?}
+
+\comparacao{fig:11-conta}
+  {Mesma página de configurações. A última linha abre o fluxo indicado. Nenhum dado é apagado neste toque.}
+  {\variante{\contaOnze{1}}{Pausa de acesso}{Desativar pode conservar o cadastro para uma volta futura. Sair encerra a sessão.}}
+  {\variante{\contaOnze{2}}{Início da exclusão}{A ação é fácil de localizar e permite verificar as consequências antes de prosseguir.}}
+
+\intertitulo{O requisito de distribuição}
+A regra 5.1.1(v) da App Store exige que apps com criação de conta permitam iniciar a exclusão dentro do app. Oferecer apenas desativação é insuficiente. Se a pessoa precisar concluir na web, o link deve abrir diretamente a página de exclusão.
+
+\intertitulo{Escreva os estados que vêm depois}
+\textbf{Antes.} Explique o que será apagado, inclusive dados associados à conta, e o que a lei exigir conservar. Confirme identidade e intenção de modo proporcional. Evite obrigar a pessoa a negociar com o suporte.
+
+\textbf{Durante.} Se houver processamento, informe o prazo previsto e exiba “Pedido recebido”. \textbf{Depois.} Confirme o término quando o serviço o comprovar. Verifique separadamente as assinaturas e explique como cancelar a cobrança, se houver.
+
+\vfill\nota{\fonteEstudo{https://developer.apple.com/app-store/review/guidelines/}{App Review · 5.1.1(v)}\quad / \quad
+\fonteEstudo{https://developer.apple.com/help/app-review/guideline-reference/5-1-1-account-deletion/}{Apple · Offering account deletion in your app}}
+
+\paginaOnze{externo}{IA RESPONSÁVEL\quad / \quad DESTINO DOS DADOS}{Quem vai ler o pedido?}
+\abertura{Você quer uma frase curta para o grupo. O rascunho inclui o nome de um amigo e o endereço da hospedagem. Quem teria acesso ao texto antes de o grupo receber o convite?}
+
+\comparacao{fig:11-externo}
+  {A tarefa é redigir a frase. Compare o percurso dos dados antes da revisão final. Brisa é um serviço inventado.}
+  {\variante{\externoOnze{1}}{Frase montada no aparelho}{O modelo fixo combina os campos. A etapa de redação funciona sem rede.}}
+  {\variante{\externoOnze{2}}{Reescrita externa}{A redação depende de outra empresa. É preciso decidir o que ela receberá.}}
+
+\intertitulo{Duas autorizações em momentos distintos}
+A regra 5.1.2(i) da App Store exige clareza sobre o destino de dados pessoais e permissão explícita antes de compartilhá-los com terceiros, inclusive serviços de IA. Se o texto já saiu para ser reescrito, pedir autorização só na hora de avisar o grupo chega tarde.
+
+\intertitulo{Reduza o pedido antes de enviá-lo}
+Remova o nome e o endereço. Para estudar o tom da frase, experimente substituir até lugar e hora por campos a preencher no aparelho. Revise também os identificadores que acompanham a solicitação.
+
+Mostre o serviço, o texto a enviar e a finalidade. Se a pessoa recusar, preserve o rascunho e permita escrever à mão. Para esta frase de duas informações, o Dérive adota a opção A.
+
+\vfill\nota{\fonteEstudo{https://developer.apple.com/design/human-interface-guidelines/generative-ai}{HIG · Generative AI}\quad / \quad
+\fonteEstudo{https://developer.apple.com/app-store/review/guidelines/}{App Review · 5.1.2(i)}\quad / \quad
+\fonteEstudo{https://developer.apple.com/app-store/app-privacy-details/}{App Privacy Details}}
+
+\paginaOnze{erro}{IA RESPONSÁVEL\quad / \quad VERIFICAÇÃO}{A frase parece certa. Está?}
+\abertura{Leia primeiro os campos confirmados e depois a frase inteira. Qual palavra obrigaria os quatro amigos a atravessar o parque?}
+
+\comparacao{fig:11-erro}
+  {Erro inventado para a aula. A instrução hipotética é reescrever o convite em tom informal, preservando lugar e hora.}
+  {\variante{\erroOnze{1}}{Texto fluente}{A hora sobreviveu à reescrita, mas a sugestão trocou o portão.}}
+  {\variante{\erroOnze{2}}{Correção conferida}{A frase volta a corresponder aos dois campos. O envio continua pendente.}}
+
+\intertitulo{Proteja os campos que não podem mudar}
+Uma estratégia é deixar o modelo sugerir apenas a saudação. O aplicativo acrescenta o portão e a hora usando os dados confirmados. Ainda é preciso ler o conjunto. Uma saudação como “Nos vemos de manhã” entraria em conflito com as 18h.
+
+\intertitulo{Torne o erro corrigível}
+Identifique a sugestão como gerada por IA. Mostre a referência perto do texto, deixe a pessoa editar ou rejeitar a sugestão e mantenha o original disponível. Se a geração falhar, permita retomar o convite simples.
+
+Aqui o erro foi escrito de propósito. Para avaliar um modelo de verdade, registre nome, versão, data, instrução, dados fictícios e condições de cada tentativa. Conte separadamente trocas de portão, mudanças de hora e informações inventadas. Um exemplo isolado não mede a frequência de falha.
+
+\vfill\nota{\fonteEstudo{https://developer.apple.com/design/human-interface-guidelines/generative-ai}{Apple · Generative AI}\quad / \quad
+\fonteEstudo{\urlProjeto/tree/main/volume-3}{Volume III · Atividade 11.4}}
+
+\paginaOnze{registro}{REVISÃO PROFISSIONAL\quad / \quad EVIDÊNCIA}{A posição ficou no aparelho?}
+\abertura{As duas telas dizem que o cálculo é local. Agora procure o que acontece entre o pedido de sugestão e a exibição do resultado. Qual registro muda a sua avaliação?}
+
+\comparacao{fig:11-registro}
+  {Registros fictícios da mesma etapa. A conexão adicional em B leva a posição para um serviço de diagnóstico.}
+  {\variante{\registroOnze{1}}{Sem envio observado}{O resultado é compatível com a promessa nesse trecho do percurso.}}
+  {\variante{\registroOnze{2}}{Diagnóstico com posição}{A sugestão continua sendo calculada no aparelho. O dado também sai dele.}}
+
+\intertitulo{Separe a operação do registro}
+Para a declaração de privacidade da App Store, um dado processado somente no aparelho fica fora da definição de coleta usada no formulário. Se algo derivado dele sair do dispositivo, avalie o resultado separadamente. Inclua no exame os serviços integrados ao app.
+
+\intertitulo{Transforme uma suspeita em verificação}
+Em ambiente de teste, use posições fictícias. Observe a abertura, a recusa, a sugestão e o envio. Confira destinos, campos, registros locais e tarefas adiadas. Reconecte a rede para verificar se havia uma fila de transmissão.
+
+Em B, retire a posição do diagnóstico e repita o ensaio. Em A, registre a janela observada. Uma captura sem tráfego durante alguns segundos não demonstra o comportamento de todas as versões do app.
+
+\vfill\nota{\fonteEstudo{https://developer.apple.com/app-store/app-privacy-details/}{Apple · App Privacy Details · Examples}\quad / \quad
+\fonteEstudo{https://developer.apple.com/app-store/review/guidelines/}{App Review · 5.1.1}\quad / \quad
+\capOnze{human-interface-guidelines}{Capítulo 10 · Evidência}}
+
+\paginaOnze{ensaio}{LABORATÓRIO\quad / \quad PONTO DE ENCONTRO}{O grupo recebeu alguma coisa?}
+\abertura{Abra o laboratório 11 e mantenha a vista do grupo ao lado do seu rascunho. Antes de cada toque, preveja o que vai mudar para as quatro pessoas.}
+
+\intertitulo{01\quad Comece pela lista}
+Escolha \textbf{Portão Lago} sem pedir sugestão. Confira se o contador de consultas continua em zero. Abra a prévia e volte. Mude para o Sol. O grupo ainda deve estar sem convite. Restaure o exemplo.
+
+\intertitulo{02\quad Recuse e prossiga}
+Selecione \textbf{Sem acesso} e acione \textbf{Simular consulta}. Escolha o Lago pela lista. Abra a prévia. Procure o portão, a hora e os destinatários. Simule o envio. O único texto na vista do grupo deve ser o convite, sem a posição de quem envia.
+
+\intertitulo{03\quad Mude de ideia}
+Escolha o Sol sem enviar. Confira se o grupo ainda vê o Lago. Apague o rascunho e desfaça. Reabra a prévia e simule o envio. Agora o grupo deve ver a nova mensagem e também a anterior.
+
+\intertitulo{04\quad Varie a incerteza}
+Restaure os valores e teste as estimativas de 90 e 140 m. Em qual caso aparece uma sugestão? O laboratório nunca escolhe por você. Verifique se é possível concluir com teclado e texto ampliado.
+
+O HTML usa dados inventados, sem consultar o GPS, acionar IA ou enviar mensagens. No papel, use duas colunas, “Meu rascunho” e “Grupo”. Só copie uma frase para a segunda coluna quando alguém confirmar o envio.
+
+\vfill\nota{\fonteEstudo{\urlProjeto/tree/main/laboratorio}{Laboratório · Ponto de encontro}\quad / \quad
+\fonteEstudo{https://www.w3.org/WAI/WCAG22/Understanding/status-messages.html}{WCAG · Mensagens de estado}\quad / \quad
+\fonteEstudo{https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html}{Contraste}\par
+\relerOnze{distancia}{Rever a conta}\quad / \quad
+\capOnze{pesquisa-e-experiencia-do-usuario}{Capítulo 8 · Conduzir um teste}}
+
+\paginaOnze{revisao}{REVISÃO\quad / \quad TRANSFERÊNCIA}{E se alguém pedir ajuda?}
+\abertura{Um amigo se perdeu entre os palcos e pede que você vá buscá-lo. Ele quer mostrar onde está apenas para você. Como o convite do festival teria de mudar?}
+
+\intertitulo{01\quad Comece pela finalidade}
+Uma foto da placa, um ponto escolhido no mapa ou a posição atual resolveriam a tarefa? Avalie se uma atualização contínua teria utilidade. Que alternativa funciona se a permissão estiver indisponível?
+
+\nota{\relerOnze{dados}{Necessidade}\quad / \quad \relerOnze{momento}{Momento}\quad / \quad \relerOnze{acesso}{Acesso}\quad / \quad \relerOnze{distancia}{Incerteza}}
+
+\intertitulo{02\quad Proteja a escolha}
+Esboce uma prévia com um destinatário. Se a posição mudar em tempo real, como a pessoa sabe que o envio está ativo, quando termina e onde pode interrompê-lo? O que o amigo ainda pode ter guardado?
+
+\nota{\relerOnze{padrao}{Escolha inicial}\quad / \quad \relerOnze{previa}{Destinatários}\quad / \quad \relerOnze{apagar}{Remoção}\quad / \quad \relerOnze{conta}{Conta}}
+
+\intertitulo{03\quad Questione a automação}
+Uma IA teria de receber a posição para melhorar a frase? Que risco surge se o texto mandar o amigo para outra entrada? Descreva uma versão que funcione sem o serviço externo.
+
+\nota{\relerOnze{externo}{Terceiros}\quad / \quad \relerOnze{erro}{Verificação da frase}}
+
+\intertitulo{04\quad Apresente uma prova}
+Escreva uma promessa de privacidade que você conseguiria testar. Registre a ação, o dado, o destinatário e o resultado esperado. Qual observação faria você suspender a publicação dessa promessa?
+
+\nota{\relerOnze{registro}{Registros}\quad / \quad \relerOnze{ensaio}{Laboratório}}
+
+\vfill\nota{\fonteEstudo{\urlProjeto/tree/main/volume-3}{Volume III · Atividades e gabaritos}\quad / \quad
+\fonteEstudo{\urlProjeto/tree/main/laboratorio}{Laboratório do encontro}}
+\voltarAoPlano
+\endgroup
