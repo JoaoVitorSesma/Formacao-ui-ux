@@ -1,0 +1,190 @@
+% Ilustrações originais. Oficina, ingressos e dados de teste fictícios.
+\definecolor{AnilDoze}{HTML}{18468D}
+\definecolor{EsmalteDoze}{HTML}{A4DCDF}
+\definecolor{FlorDoze}{HTML}{FFBA6C}
+\definecolor{MusgoDoze}{HTML}{086058}
+\tikzset{quadroDoze/.style={x=1mm,y=1mm,inner sep=0pt,line cap=round,line join=round,
+ text=Tinta,font=\tipo{11}{13}}, nomeDoze/.style={font=\bfseries\tipo{12.5}{15}},
+ notaDoze/.style={font=\tipo{10.5}{12},text=Secundaria},
+ acaoDoze/.style={font=\bfseries\tipo{11}{13},text=Azul}}
+\newcommand{\baseDoze}[1]{\fill[Nevoa,rounded corners=3mm] (0,0) rectangle (79,#1);}
+\newcommand{\caixaDoze}[2]{\fill[white,rounded corners=2mm] (4,#1) rectangle (75,#2);}
+\newcommand{\azulejoDoze}[2]{%
+ \begin{scope}[shift={(#1,#2)}]
+ \fill[AnilDoze,rounded corners=.6mm] (-6,-6) rectangle (6,6);
+ \foreach \a in {0,90,180,270}{
+  \begin{scope}[rotate=\a]
+   \fill[white] (0,0) .. controls (-2.7,2) and (-1.3,4.3) .. (0,5.5)
+    .. controls (1.3,4.3) and (2.7,2) .. (0,0);
+   \fill[EsmalteDoze] (1.6,1.6) .. controls (2,4.5) and (4.8,4) .. (5.3,5.3)
+    .. controls (4,4.8) and (4.5,2) .. (1.6,1.6);
+  \end{scope}}
+ \fill[FlorDoze] (0,0) circle (1.5);
+ \end{scope}}
+\newcommand{\filaDoze}[4]{%
+ \azulejoDoze{14}{#1}
+ \node[anchor=west,font=\bfseries\tipo{11.3}{13}] at (23,#1+3) {Oficina de azulejos};
+ \node[notaDoze,anchor=west] at (23,#1-3) {\ifnum#2=2\textbf{#3} · \fi Sala #4};
+ \draw[Secundaria,line width=1.2pt] (69,#1+1.5)--(70.5,#1)--(69,#1-1.5);}
+\newcommand{\listaDoze}[1]{%
+ \begin{tikzpicture}[quadroDoze]
+ \baseDoze{61}
+ \node[nomeDoze,anchor=west] at (5,54) {Ingressos};
+ \node[notaDoze,anchor=east] at (74,54) {18 de maio};
+ \caixaDoze{5}{47}
+ \filaDoze{36.5}{#1}{10h}{Mar}
+ \draw[Linha] (23,26)--(75,26);
+ \filaDoze{15.5}{#1}{15h}{Sol}
+ \end{tikzpicture}}
+\newcommand{\notasDoze}[6]{%
+ \begin{tikzpicture}[quadroDoze]
+ \baseDoze{57}
+ \node[nomeDoze,anchor=west] at (6,50) {#1};
+ \caixaDoze{15}{43}
+ \node[notaDoze,anchor=west] at (8,38) {#2};
+ \node[anchor=west] at (8,32) {#3};
+ \draw[Linha] (8,28.5)--(71,28.5);
+ \node[notaDoze,anchor=west] at (8,24) {#4};
+ \node[anchor=west] at (8,18.7) {#5};
+ \node[acaoDoze] at (39.5,8) {#6};
+ \end{tikzpicture}}
+\newcommand{\problemaDoze}[1]{%
+ \ifnum#1=1\notasDoze{Pedido inicial}{Mudança sugerida}{Aumentar o ícone}{O que seria medido}{Tamanho do desenho}{E se o símbolo já for visível?}%
+ \else\notasDoze{Pergunta de projeto}{Tarefa}{Achar a sessão das 15h}{O que seria medido}{Primeira escolha na lista}{Que pista ajuda a escolher?}\fi}
+\newcommand{\pistaDoze}[1]{%
+ \begin{tikzpicture}[quadroDoze]
+ \baseDoze{53}
+ \node[notaDoze,anchor=west] at (6,46) {Mensagem recebida};
+ \fill[AnilDoze,rounded corners=3mm] (5,30) rectangle (74,40);
+ \node[font=\bfseries\tipo{11}{13},text=white] at (39.5,35)
+  {Nos vemos \ifnum#1=1 às 15h!\else na Sala Sol!\fi};
+ \caixaDoze{4}{26}
+ \node[notaDoze,anchor=west] at (9,20.5) {O que procurar};
+ \node[nomeDoze,anchor=west] at (9,11) {\ifnum#1=1 Horário\else Nome da sala\fi};
+ \end{tikzpicture}}
+\newcommand{\criterioDoze}[1]{%
+ \ifnum#1=1\notasDoze{Condição de partida}{Rede}{Sem sinal}{Ingresso das 15h}{Cópia no aparelho}{Mostrar os dados da sessão}%
+ \else\notasDoze{Condição de partida}{Rede}{Sem sinal}{Ingresso das 15h}{Sem cópia no aparelho}{Explicar como recuperar}\fi}
+\newcommand{\arvoreDoze}[1]{%
+ \begin{tikzpicture}[quadroDoze]
+ \baseDoze{59}
+ \node[nomeDoze,anchor=west] at (6,52) {Viagem};
+ \draw[Secundaria,line width=.85pt] (9,47)--(9,14)--(15,14) (9,36)--(15,36);
+ \foreach \y in {36,14}{\fill[white,rounded corners=2mm] (15,\y-9) rectangle (75,\y+9);}
+ \node[acaoDoze,anchor=west] at (19,39) {\ifnum#1=1 Arquivos\else Ingressos\fi};
+ \node[anchor=west] at (19,32) {Entradas das oficinas};
+ \node[acaoDoze,anchor=west] at (19,17) {\ifnum#1=1 Datas\else Roteiro\fi};
+ \node[anchor=west] at (19,10) {Agenda e lembretes};
+ \end{tikzpicture}}
+\newcommand{\rotaDoze}[1]{%
+ \begin{tikzpicture}[quadroDoze]
+ \baseDoze{58}
+ \foreach \y in {47,29,11}{\fill[white,rounded corners=2mm] (5,\y-7) rectangle (74,\y+7);}
+ \node[nomeDoze] at (39.5,47) {\ifnum#1=1 Ingressos\else Roteiro\fi};
+ \node at (39.5,29) {\ifnum#1=1 Linha das 15h\else Oficina das 15h\fi};
+ \node[acaoDoze] at (39.5,11) {Ingresso · K82};
+ \foreach \y in {47,29}{
+  \draw[Azul,line width=1pt,->] (9,\y)--(9,\y-18);
+  \draw[MusgoDoze,line width=1pt,->] (70,\y-18)--(70,\y);}
+ \end{tikzpicture}}
+\newcommand{\esbocoDoze}[1]{%
+ \begin{tikzpicture}[quadroDoze]
+ \baseDoze{52}\caixaDoze{5}{47}
+ \foreach \y/\h/\s in {36/10h/Mar,16/15h/Sol}{
+  \draw[Secundaria] (8,\y-5) rectangle (18,\y+5)
+   (8,\y-5)--(18,\y+5) (8,\y+5)--(18,\y-5);
+  \ifnum#1=1
+   \fill[Secundaria] (22,\y+1) rectangle (60,\y+4);
+   \fill[Linha] (22,\y-5) rectangle (46,\y-2);
+  \else
+   \node[anchor=west] at (22,\y+3) {Oficina de azulejos};
+   \node[notaDoze,anchor=west] at (22,\y-3) {\h{} · Sala \s};
+  \fi
+  \draw[Secundaria,line width=1.1pt] (69,\y+1.5)--(70.5,\y)--(69,\y-1.5);}
+ \draw[Linha] (8,26)--(71,26);
+ \end{tikzpicture}}
+\newcommand{\bilheteDoze}[1]{%
+ \begin{tikzpicture}[quadroDoze]
+ \baseDoze{62}\caixaDoze{4}{58}
+ \node[notaDoze,anchor=west] at (8,51) {18 de maio · Ingresso fictício};
+ \node[nomeDoze,anchor=west] at (8,42.5) {Oficina de azulejos};
+ \azulejoDoze{64}{30}
+ \node[anchor=west,font=\bfseries\tipo{19}{22}] at (8,30)
+  {\ifnum#1=1 10h\else 15h\fi};
+ \node[anchor=west] at (26,30) {Sala \ifnum#1=1 Mar\else Sol\fi};
+ \draw[Linha,dashed] (4,19)--(75,19);
+ \foreach \x in {4,75}{\fill[Nevoa] (\x,19) circle (2);}
+ \node[acaoDoze,anchor=west] at (8,11.5) {Referência};
+ \node[nomeDoze,anchor=east] at (71,11.5) {\ifnum#1=1 R41\else K82\fi};
+ \end{tikzpicture}}
+\newcommand{\redeDoze}[1]{%
+ \begin{tikzpicture}[quadroDoze]
+ \baseDoze{55}\caixaDoze{4}{51}
+ \node[nomeDoze,anchor=west] at (8,44) {Oficina de azulejos};
+ \node[notaDoze,anchor=west] at (8,37) {15h · Sala Sol};
+ \draw[Linha] (8,31)--(71,31);
+ \node[anchor=west] at (8,25) {\ifnum#1=1 Algo deu errado.\else Sem cópia neste aparelho.\fi};
+ \node[anchor=west] at (8,19) {\ifnum#1=1 Erro 24.\else Conecte-se para baixar.\fi};
+ \node[acaoDoze,anchor=west] at (8,10) {\ifnum#1=1 OK\else Voltar aos ingressos\fi};
+ \end{tikzpicture}}
+\newcommand{\ampliarDoze}[1]{%
+ \begin{tikzpicture}[quadroDoze]
+ \baseDoze{55}\caixaDoze{5}{50}
+ \azulejoDoze{15}{37}
+ \ifnum#1=1
+  \node[anchor=west,font=\bfseries\tipo{17}{20}] at (25,38) {Oficina de\ldots};
+  \node[anchor=west,font=\tipo{15}{18}] at (25,26) {15h · Sala\ldots};
+ \else
+  \node[anchor=west,font=\bfseries\tipo{17}{20}] at (25,41) {Oficina de};
+  \node[anchor=west,font=\bfseries\tipo{17}{20}] at (25,33) {azulejos};
+  \node[anchor=west,font=\tipo{15}{18}] at (9,17) {15h · Sala Sol};
+ \fi
+ \draw[Secundaria,line width=1pt] (69,38)--(70.5,36.5)--(69,35);
+ \end{tikzpicture}}
+\newcommand{\tarefaDoze}[1]{%
+ \begin{tikzpicture}[quadroDoze]
+ \baseDoze{51}
+ \node[notaDoze,anchor=west] at (6,44) {Instrução para o ensaio};
+ \caixaDoze{5}{37}
+ \node[align=left,text width=60mm] at (39.5,21)
+  {\ifnum#1=1 Toque na segunda linha e apresente o ingresso da oficina das 15h.%
+   \else Você chegou à oficina das 15h. Mostre o ingresso ao atendente.\fi};
+ \end{tikzpicture}}
+\newcommand{\amostraDoze}[1]{%
+ \begin{tikzpicture}[quadroDoze]
+ \baseDoze{62}
+ \node[notaDoze,anchor=west] at (6,55) {Versão \ifnum#1=1 A · sala\else B · horário e sala\fi};
+ \caixaDoze{13}{48}
+ \node[notaDoze,anchor=west] at (8,42) {Primeira escolha correta};
+ \node[nomeDoze,anchor=east] at (71,42) {\ifnum#1=1 2/5\else 4/5\fi};
+ \foreach \i in {1,...,5}{
+  \ifnum\i>\numexpr#1*2\relax
+   \draw[Secundaria,rounded corners=.8mm,line width=.8pt] (12*\i-2,32) rectangle ++(10,5);
+  \else
+   \fill[AnilDoze,rounded corners=.8mm] (12*\i-2,32) rectangle ++(10,5);
+  \fi}
+ \node[notaDoze,anchor=west] at (8,25.5) {Apresentação correta};
+ \node[nomeDoze,anchor=east] at (71,25.5) {4/5};
+ \foreach \i in {1,...,4}{\fill[MusgoDoze,rounded corners=.8mm] (12*\i-2,16) rectangle ++(10,5);}
+ \draw[Secundaria,rounded corners=.8mm,line width=.8pt] (58,16) rectangle ++(10,5);
+ \node[acaoDoze] at (39.5,6.5) {Dados inventados para a conta};
+ \end{tikzpicture}}
+\newcommand{\revisarDoze}[1]{%
+ \begin{tikzpicture}[quadroDoze]
+ \baseDoze{56}
+ \node[nomeDoze,anchor=west] at (5,49) {Ingressos};
+ \node[notaDoze,anchor=east] at (74,49) {18 de maio};
+ \caixaDoze{5}{42}
+ \node[nomeDoze,anchor=west] at (9,35) {Oficina de azulejos};
+ \node[anchor=west] at (9,27) {15h · Sala Sol};
+ \ifnum#1=1
+  \node[acaoDoze,anchor=west] at (9,14) {Ver detalhes};
+ \else
+  \node[notaDoze,anchor=west] at (9,19.5) {Sem cópia neste aparelho};
+  \node[acaoDoze,anchor=west] at (9,11) {Ver detalhes};
+ \fi
+ \draw[Secundaria,line width=1.1pt] (69,29)--(70.5,27.5)--(69,26);
+ \end{tikzpicture}}
+\newcommand{\diagDoze}[1]{%
+ \ifnum#1=1\notasDoze{Risco na lista}{Sinal observável}{O horário não aparece}{Hipótese}{Escolha por tentativa}{Variar a pista na linha}%
+ \else\notasDoze{Risco no detalhe}{Sinal observável}{Falta uma cópia local}{Hipótese}{Descoberta tarde demais}{Testar o aviso antes de sair}\fi}
