@@ -1,6 +1,370 @@
-% Capítulo 16: Tipografia da Apple
-% Estado: planejado. Consulte planejamento/SUMARIO.md.
-% Produzir a partir do modelo em templates/capitulo.tex.
+% Estado: rascunho. Visitas fictícias e amostras nas fontes editoriais do livro.
 \chapter{Tipografia da Apple}
 \label{cap:tipografia-da-apple}
-\emph{Capítulo planejado. Conteúdo e referências ainda serão desenvolvidos e validados.}
+\begingroup
+\input{figuras/cap16.tex}
+\newcommand{\paginaDezesseis}[3]{%
+  \clearpage\pdfbookmark[1]{#3}{tipo-#1}%
+  \rotulo{#2}\par\vspace{2mm}\tituloPagina{#3}\vspace{3mm}}
+\newcommand{\relerDezesseis}[2]{\hyperlink{tipo-#1.1}{\textcolor{Azul}{#2}}}
+\newcommand{\capDezesseis}[2]{\hyperref[cap:#1]{\textcolor{Azul}{#2}}}
+\abertura{O grupo combinou a visita das 16h30 à Estufa de Orquídeas. Há duas entradas pelo sul do jardim. Cubra o desenho B e tente escolher o ponto de encontro.}
+
+\comparacao{fig:16-destino}
+  {Dérive · Dois destinos fictícios na mesma largura e com o mesmo tamanho de letra.}
+  {\variante{\destinoD{1}}{Só uma linha}{Os dois nomes terminam em reticências. A parte visível serve para as duas entradas.}}
+  {\variante{\destinoD{2}}{Espaço para o nome}{A segunda linha distingue as estufas. Agora dá para escolher a opção de baixo.}}
+
+\intertitulo{A palavra que decide a visita}
+No capítulo 15 bastava distinguir Norte de Sul. Na figura~\ref{fig:16-destino}, até a palavra “Estufa” se repete. Se você anotar apenas “Portão Sul”, o problema volta a aparecer quando o roteiro for consultado.
+
+\intertitulo{Antes de escolher uma fonte}
+Sublinhe o trecho que muda a decisão. Leia o nome em voz alta, aumente as letras e tente reconhecer o destino de novo. Uma boa solução preserva essa pista tanto na lista quanto na confirmação.
+
+Vamos comparar famílias e pesos, medir a distância entre linhas e descobrir como a Apple adapta o texto. Para acompanhar os cálculos, basta dividir uma medida pela outra.
+
+\vfill\nota{\fonteEstudo{https://developer.apple.com/design/human-interface-guidelines/typography}{Apple HIG · Typography}\quad / \quad
+\capDezesseis{layout-e-espacamentos}{Capítulo 15 · Layout}\quad / \quad
+\fonteEstudo{\urlProjeto/tree/main/laboratorio}{Laboratório 16}}
+
+\paginaDezesseis{familia}{APPLE\quad / \quad FAMÍLIAS}{Onde usar uma serifa?}
+\abertura{Olhe para os pés do “r” e para as extremidades do “í”. Depois leia a instrução sob o título. O título parece pertencer a um guia ou a uma lista de horários?}
+
+\comparacao{fig:16-familia}
+  {Experimento editorial com fontes do livro. Para ver SF e NY, abra as amostras da Apple no rodapé.}
+  {\variante{\familiaD{1}}{Nimbus Sans}{O título e a instrução usam a mesma família sem serifa. O tamanho separa suas funções.}}
+  {\variante{\familiaD{2}}{Latin Modern Roman}{Só o título muda de família. Repare nos pequenos remates das hastes e na largura da palavra.}}
+
+\intertitulo{San Francisco e New York}
+Uma \textbf{família} reúne desenhos de letras relacionados. A família sem serifa San Francisco inclui SF Pro, usada na interface do iPhone, e SF Compact, usada no Apple Watch. New York é a família serifada da Apple. Pode aparecer sozinha ou junto de SF.
+
+\intertitulo{Decisão para o Dérive}
+Na lista de portões, eu usaria a fonte padrão do sistema para as duas opções. Na abertura de um guia sobre as flores, experimentaria New York no título e manteria as instruções em SF. A serifa ajuda a marcar a passagem para um texto de leitura longa? Confira se as pessoas ainda encontram rapidamente a hora. Se o tamanho já resolver a hierarquia, uma família pode bastar.
+
+\vfill\nota{\fonteEstudo{https://developer.apple.com/fonts/}{Apple · Amostras de SF Pro e New York}\quad / \quad
+\fonteEstudo{https://developer.apple.com/design/human-interface-guidelines/typography}{HIG · Using system fonts}}
+
+\paginaDezesseis{metrica}{MEDIÇÃO\quad / \quad LETRAS}{O mesmo corpo parece igual?}
+\abertura{Compare o topo dos dois “x”. Os desenhos foram compostos no mesmo tamanho. Use as guias para descobrir o que os olhos estão comparando.}
+
+\comparacao{fig:16-metrica}
+  {Corpo de 39 pontos TeX. As guias usam as alturas de H e x medidas em cada fonte do PDF.}
+  {\variante{\metricaD{1}}{Sem serifa}{O x de Nimbus Sans ocupa uma fração maior da altura do H. Veja onde a curva do p começa.}}
+  {\variante{\metricaD{2}}{Com serifa}{Em Latin Modern Roman, sobra mais espaço entre a linha rosa e a guia superior.}}
+
+\intertitulo{Três referências para ler o desenho}
+A \textbf{linha de base} apoia o H. A \textbf{altura de x} vai dessa linha ao topo do x minúsculo. A altura das maiúsculas pode ser observada no H. As partes do p e do g que descem abaixo da base são descendentes. Um acento também pode ultrapassar a guia superior.
+
+\intertitulo{O que o número mede}
+O corpo é o tamanho nominal pedido à fonte. A altura visível de cada letra depende do desenho. No UIKit, compare \texttt{pointSize}, \texttt{xHeight} e \texttt{capHeight}. Para avaliar uma alternativa, componha “Orquídeas”, “Bromélias” e “São João”. Confira minúsculas, acentos e quebras no tamanho real de leitura.
+
+\vfill\nota{\fonteEstudo{https://developer.apple.com/documentation/uikit/uifont}{UIKit · UIFont}\quad / \quad
+\relerDezesseis{familia}{Famílias}\quad / \quad
+\fonteEstudo{https://developer.apple.com/design/human-interface-guidelines/typography}{HIG · Legibilidade}}
+
+\paginaDezesseis{peso}{HIERARQUIA\quad / \quad PESO}{Qual linha você leu primeiro?}
+\abertura{Imagine que os portões ficam lado a lado. Você já chegou ao jardim e precisa localizar o nome escrito na placa. Compare a primeira linha das duas fichas.}
+
+\comparacao{fig:16-peso}
+  {Tamanho, cor e posição constantes. O primeiro campo ganha peso na segunda ficha.}
+  {\variante{\pesoD{1}}{Mesmo peso}{As três linhas têm o mesmo tratamento. A posição é a pista para encontrar o nome.}}
+  {\variante{\pesoD{2}}{Ênfase no destino}{A espessura dos traços muda. A estufa ganha destaque sem aumentar o corpo.}}
+
+\intertitulo{Duas funções com 17 pontos}
+O \textbf{peso} descreve a espessura relativa dos traços. No iOS e no iPadOS, na categoria padrão \textit{Large}, os estilos \textit{Body} e \textit{Headline} usam corpo de 17 pt e entrelinha de 22 pt. A diferença está no peso, regular para o primeiro e seminegrito para o segundo. A figura usa os pesos disponíveis no livro.
+
+\intertitulo{A tarefa pode inverter a hierarquia}
+Na véspera, talvez importe mais a hora. Faça um terceiro esboço com “Hoje, às 16h30” em destaque. Teste a busca pela hora e depois pela estufa. Ative Texto em Negrito no aparelho. Se as três linhas ficarem parecidas, mantenha o nome em posição previsível e preserve o agrupamento.
+
+\vfill\nota{\fonteEstudo{https://developer.apple.com/design/human-interface-guidelines/typography}{HIG · Specifications}\quad / \quad
+\capDezesseis{composicao-e-hierarquia-visual}{Capítulo 9 · Hierarquia}\quad / \quad
+\relerDezesseis{metrica}{Métricas}}
+
+\paginaDezesseis{papel}{COMPARAÇÃO\quad / \quad ESTILOS}{O que viaja entre plataformas?}
+\abertura{Para levar o cartão ao Android, comece cobrindo os números. Quais palavras identificam a visita? Qual frase explica o que fazer?}
+
+\comparacao{fig:16-papel}
+  {Mesma tarefa. As anotações indicam corpo e entrelinha em cada sistema.}
+  {\variante{\papelD{1}}{Apple · iOS e iPadOS}{Na categoria Large, o nome recebe Headline e a instrução recebe Body.}}
+  {\variante{\papelD{2}}{Google · Material 3}{Na escala padrão do Compose, escolhemos titleMedium para o nome e bodyLarge para a instrução.}}
+
+\intertitulo{Estilo é um conjunto de decisões}
+Um \textbf{estilo de texto} associa uma função a tamanho, peso e entrelinha. No exemplo do Material 3, o título usa Roboto Medium e o texto usa Roboto regular. O papel das duas linhas se conserva. A fonte, as métricas e a unidade mudam.
+
+\intertitulo{Entregue a intenção à equipe}
+Registre “nome da estufa” e “instrução de entrada” como funções. Em cada plataforma, escolha os estilos e teste o nome mais longo. Pontos de interface da Apple e \textit{sp} do Android pertencem a escalas diferentes. Uma igualdade numérica entre elas não garante a mesma largura nem a mesma quebra.
+
+Na comparação, repita a tarefa com as preferências de leitura de cada sistema.
+
+\vfill\nota{\fonteEstudo{https://developer.apple.com/design/human-interface-guidelines/typography}{Apple HIG · Large}\quad / \quad
+\fonteEstudo{https://developer.android.com/develop/ui/compose/designsystems/material3}{Material 3 · Typography}\quad / \quad
+\capDezesseis{sistemas-de-design-de-referencia}{Capítulo 4 · Sistemas}}
+
+\paginaDezesseis{linhas}{RITMO\quad / \quad ENTRELINHA}{Volte ao início da próxima linha}
+\abertura{Leia até “estufa” e passe à linha seguinte sem acompanhar com o dedo. Em qual composição você reencontra “Aguarde” com mais facilidade?}
+
+\comparacao{fig:16-linhas}
+  {O corpo é igual. A distância entre linhas de base muda no desenho impresso.}
+  {\variante{\linhasD{1}}{Passo de 5 mm}{A primeira e a terceira linhas de base ficam a 10 mm uma da outra. Há dois intervalos.}}
+  {\variante{\linhasD{2}}{Passo de 8 mm}{As mesmas bases ficam a 16 mm de distância. O texto ocupa mais altura no cartão.}}
+
+\intertitulo{Meça de base a base}
+Neste exemplo, \textbf{entrelinha} é o passo vertical entre duas linhas de base consecutivas. Para \(n\) linhas com passo constante \(p\), a distância da primeira à última base é \((n-1)p\). Em B, \((3-1)\times8=16\) mm.
+
+Para obter a altura do bloco ainda faltam o espaço acima da primeira base, o que desce abaixo da última e as folgas internas. Recortar a caixa em 16 mm cortaria letras.
+
+\intertitulo{Quando abrir o espaço}
+Em colunas largas, abrir o espaço pode facilitar a volta à esquerda. Para trechos de três ou mais linhas, as HIG desaconselham a entrelinha apertada. Se a leitura começar a parecer uma lista de frases soltas, experimente um passo intermediário.
+
+\vfill\nota{\fonteEstudo{https://developer.apple.com/design/human-interface-guidelines/typography}{Apple HIG · Leading}\quad / \quad
+\fonteEstudo{https://developer.apple.com/videos/play/wwdc2020/10175/}{WWDC20 · Tipografia}\quad / \quad
+\relerDezesseis{metrica}{Linha de base}}
+
+\paginaDezesseis{pares}{RITMO\quad / \quad ESPAÇO HORIZONTAL}{O que se move depois do V?}
+\abertura{Em uma placa da trilha das aves, o espaço entre A e V incomoda. Siga as guias verticais até os pontos da segunda linha. Quanto cada letra andou?}
+
+\comparacao{fig:16-pares}
+  {Experimento com origens de letras em intervalos de 11 mm. Deslocamentos exagerados para estudo.}
+  {\variante{\paresD{1}}{Ajuste de um par}{V, E e S andam juntos 2 mm à esquerda. Só o primeiro intervalo passa de 11 para 9 mm.}}
+  {\variante{\paresD{2}}{Ajuste do trecho}{V anda 2 mm, E anda 4 mm e S anda 6 mm. Os três intervalos passam a medir 9 mm.}}
+
+\intertitulo{Duas correções distintas}
+O \textit{kerning} ajusta a relação entre um par de caracteres. As diagonais de A e V podem produzir um vazio que depende desse par. Já o \textit{tracking} altera o espaçamento ao longo do trecho. Entre quatro origens há três intervalos. Tirar 2 mm de cada um aproxima a última origem da primeira em 6 mm.
+
+\intertitulo{Quando deixar a fonte trabalhar}
+Na interface em execução, o sistema da Apple ajusta o espaçamento da fonte do sistema conforme o corpo. Em um esboço, confira se a ferramenta respeita essas métricas. Antes de apertar todas as letras para encaixar “Orquídeas”, teste uma segunda linha.
+
+\vfill\nota{\fonteEstudo{https://developer.apple.com/videos/play/wwdc2020/10175/}{WWDC20 · Tracking e kerning}\quad / \quad
+\fonteEstudo{https://developer.apple.com/design/human-interface-guidelines/typography}{HIG · Tracking values}\quad / \quad
+\capDezesseis{tipografia-da-apple}{Encontro}}
+
+\paginaDezesseis{optico}{DESENHO\quad / \quad TAMANHO ÓPTICO}{O ponto ainda aparece?}
+\abertura{Comece pelos menores desenhos à direita de cada quadro. Volte à ampliação. O que aconteceu com o espaço em branco abaixo do ponto?}
+
+\comparacao{fig:16-optico}
+  {Letra i construída para o exercício. As reduções em cada painel mantêm o desenho daquele painel.}
+  {\variante{\opticoD{1}}{Vão curto}{O ponto está perto da haste. Em redução, a separação pode desaparecer.}}
+  {\variante{\opticoD{2}}{Vão aberto}{O ponto está maior e a haste termina mais abaixo. Confira a separação no menor desenho.}}
+
+\intertitulo{Desenhar para um tamanho}
+Uma redução geométrica encolhe também os vãos e os traços finos. Um desenho preparado para leitura pequena pode reforçar esses traços e abrir espaços internos. \textbf{Tamanho óptico} descreve essa adaptação do desenho à escala de uso.
+
+\intertitulo{Como conferir}
+SF Pro e New York oferecem tamanhos ópticos variáveis. Na fonte variável, um eixo permite passar por desenhos intermediários. Em uma ferramenta que exponha o eixo \texttt{opsz}, mantenha corpo e peso constantes e varie só esse eixo. Observe “trilha”, depois compare no corpo de destino.
+
+A figura altera duas partes de propósito. Para investigar qual delas ajudou, desenhe uma terceira versão com o ponto de A e a haste de B.
+
+\vfill\nota{\fonteEstudo{https://developer.apple.com/fonts/}{Apple · Fontes}\quad / \quad
+\fonteEstudo{https://developer.apple.com/videos/play/wwdc2020/10175/}{WWDC20 · Optical sizes}\quad / \quad
+\fonteEstudo{https://www.w3.org/TR/css-fonts-4/}{CSS Fonts · 8.1}}
+
+\paginaDezesseis{escala}{APPLE\quad / \quad DYNAMIC TYPE}{Quanto cresce cada estilo?}
+\abertura{Uma pessoa escolhe o maior texto de acessibilidade no iPhone. Se você triplicar todos os textos de um esboço, o que vai acontecer com o título?}
+
+\comparacao{fig:16-escala}
+  {Corpo em pontos para iOS e iPadOS. As duas escalas vão de 0 a 60 pt.}
+  {\variante{\escalaD{1}}{Large · Padrão}{O título grande mede 34 pt e o corpo, 17 pt. Aqui a proporção é de dois para um.}}
+  {\variante{\escalaD{2}}{AX5 · Acessibilidade}{O título grande chega a 60 pt e o corpo a 53 pt. A diferença diminui para 7 pt.}}
+
+\intertitulo{Cada estilo percorre sua própria escala}
+Com \textbf{Dynamic Type}, a pessoa escolhe uma categoria de tamanho. Cada estilo responde segundo sua escala. Divida o corpo final pelo inicial para prever a ampliação de Large a AX5 na figura~\ref{fig:16-escala}.
+\[
+ \mathrm{Body}:\quad 53/17\approx3{,}12
+ \qquad\qquad
+ \mathrm{Large\ Title}:\quad60/34\approx1{,}76
+\]
+Triplicar o título daria 102 pt. Esse erro poderia empurrar o nome da estufa para fora da primeira tela.
+
+\intertitulo{Projete também o meio do caminho}
+Para \textit{Body}, as duplas corpo/entrelinha passam por 17/22 em Large, 23/29 em xxxLarge, 28/34 em AX1 e 53/62 em AX5. Registre onde a primeira quebra aparece. Preserve a hierarquia por peso, posição e agrupamento.
+
+\vfill\nota{\fonteEstudo{https://developer.apple.com/design/human-interface-guidelines/typography}{HIG · Tabelas de iOS e iPadOS}\quad / \quad
+\fonteEstudo{https://developer.apple.com/videos/play/wwdc2024/10074/}{WWDC24 · Dynamic Type}\quad / \quad
+\relerDezesseis{peso}{Peso}}
+
+\paginaDezesseis{amplia}{DÉRIVE\quad / \quad ADAPTAÇÃO}{O tamanho mudou. E a caixa?}
+\abertura{Você recebe uma captura em que todas as letras visíveis são grandes e nítidas. Consegue saber se a entrada escolhida é mesmo a das orquídeas?}
+
+\comparacao{fig:16-amplia}
+  {Mesmo corpo ampliado e mesma largura. A altura acompanha o conteúdo apenas em B.}
+  {\variante{\ampliaD{1}}{Uma linha para o portão}{A opção conserva a altura compacta. O final do nome desaparece.}}
+  {\variante{\ampliaD{2}}{Altura flexível}{O texto usa três linhas e mantém a estufa junto do portão. A opção seguinte precisa descer.}}
+
+\intertitulo{Três operações diferentes}
+O tamanho óptico adapta o desenho das letras. Dynamic Type adapta os estilos à preferência de leitura. A \textbf{reorganização do layout} abre espaço para que o conteúdo ampliado continue disponível. As três decisões atuam juntas.
+
+\intertitulo{Proteja o trecho que diferencia as opções}
+No Dérive, deixe a opção crescer, mova a hora para cima e permita rolar até a ação. Teste também uma versão que começa por “Estufa de Orquídeas” e deixa “Portão Sul” para a linha seguinte. Se houver duas entradas na mesma estufa, preserve os dois campos.
+
+Repita a leitura na tela de confirmação. O texto pode estar completo na lista e voltar a ser cortado no resumo.
+
+\vfill\nota{\fonteEstudo{https://developer.apple.com/design/human-interface-guidelines/typography}{HIG · Dynamic Type}\quad / \quad
+\fonteEstudo{https://developer.apple.com/videos/play/wwdc2024/10074/}{WWDC24 · Layout}\quad / \quad
+\capDezesseis{layout-e-espacamentos}{Capítulo 15 · Rolagem}}
+
+\paginaDezesseis{arranjo}{IMPLEMENTAÇÃO\quad / \quad SWIFTUI}{Quando empilhar a hora?}
+\abertura{A hora está ao lado do nome em uma janela larga. O que deveria fazer o cartão mudar de arranjo em uma janela estreita?}
+
+\comparacao{fig:16-arranjo}
+  {Estudo do trecho interno do cartão. O rótulo e a hora mantêm a ordem de leitura.}
+  {\variante{\arranjoD{1}}{Na mesma linha}{A largura ideal da primeira composição inclui os dois textos e o espaço entre eles.}}
+  {\variante{\arranjoD{2}}{Um abaixo do outro}{A hora ganha uma linha e o nome pode ocupar mais de uma. A altura precisa ficar livre.}}
+
+\intertitulo{Duas propostas na ordem de preferência}
+No corpo de uma vista SwiftUI para iOS 16 ou posterior, o exemplo constrói os dois textos uma vez. \texttt{ViewThatFits} procura a primeira opção cujo tamanho ideal caiba no eixo horizontal.
+\begin{verbatim}
+let hora = Text("16h30").font(.headline)
+let nome = Text("Estufa de Orquídeas").font(.body)
+ViewThatFits(in: .horizontal) {
+    HStack { hora; nome }
+    VStack(alignment: .leading) { hora; nome }
+}
+\end{verbatim}
+Para testar New York no título do guia, experimente esta linha em outra vista.
+\begin{verbatim}
+Text("Orquídeas").font(.system(.title, design: .serif))
+\end{verbatim}
+Mantenha a instrução em \texttt{.body} e confira se o cartão aceita a nova altura.
+
+\vfill\nota{\fonteEstudo{https://developer.apple.com/documentation/swiftui/viewthatfits}{SwiftUI · ViewThatFits}\quad / \quad
+\fonteEstudo{https://developer.apple.com/documentation/swiftui/font/system(\_:design:weight:)}{Font.system}\quad / \quad
+\fonteEstudo{https://developer.apple.com/design/human-interface-guidelines/typography}{HIG · Fontes do sistema}}
+
+\paginaDezesseis{altura}{IMPLEMENTAÇÃO\quad / \quad UIKIT}{A letra cresceu dentro do recorte}
+\abertura{As duas vistas recebem o mesmo texto em três linhas. Em A, procure as reticências. O que indica que o problema pode estar no contêiner?}
+
+\comparacao{fig:16-altura}
+  {Corte esquemático de uma vista que oculta o que fica além da linha tracejada.}
+  {\variante{\alturaD{1}}{Limite fixo}{A terceira linha está fora da área visível. O leitor pode nem suspeitar que falta uma palavra.}}
+  {\variante{\alturaD{2}}{Altura disponível}{A caixa acompanha o texto. Todas as linhas ficam acima da borda.}}
+
+\intertitulo{Um rótulo que acompanha a preferência}
+No UIKit, suponha que \texttt{entrada} seja um \texttt{UILabel}. Peça o estilo de leitura, habilite a atualização quando a categoria mudar e permita tantas linhas quanto forem necessárias.
+\begin{verbatim}
+entrada.font = UIFont.preferredFont(forTextStyle: .body)
+entrada.adjustsFontForContentSizeCategory = true
+entrada.numberOfLines = 0
+\end{verbatim}
+
+\intertitulo{Siga o limite até a origem}
+Defina a largura para que o rótulo possa quebrar. Confira as restrições verticais do cartão, da célula e da lista. O valor zero remove o máximo de linhas do rótulo. Uma altura fixa na célula ainda pode cortar a terceira linha. Mude a categoria com a tela aberta e confira se os elementos abaixo descem.
+
+\vfill\nota{\fonteEstudo{https://developer.apple.com/documentation/uikit/scaling-fonts-automatically}{UIKit · Escala automática}\quad / \quad
+\fonteEstudo{https://developer.apple.com/documentation/uikit/uilabel/numberoflines}{UILabel · numberOfLines}\quad / \quad
+\relerDezesseis{amplia}{Recorte}}
+
+\paginaDezesseis{origem}{DISTRIBUIÇÃO\quad / \quad FONTES}{Qual arquivo vai no aplicativo?}
+\abertura{A equipe quer publicar o projeto e o material de estudo. Antes de copiar uma fonte para o repositório, identifique quem fornece o arquivo ao dispositivo.}
+
+\comparacao{fig:16-origem}
+  {Dois caminhos para compor uma instrução no iOS. A licença depende da fonte e do uso.}
+  {\variante{\origemD{1}}{Fonte da plataforma}{O app solicita um estilo. O sistema fornece a fonte instalada.}}
+  {\variante{\origemD{2}}{Alternativa com arquivo}{Para distribuir Inter com o app, confira a versão escolhida, os avisos e a licença do pacote.}}
+
+\intertitulo{San Francisco e New York}
+A Apple orienta acessar as famílias do sistema pelas APIs. A licença de San Francisco exibida na página de fontes delimita a criação de modelos de interface e restringe a incorporação do arquivo em produtos. Antes de usar qualquer download, leia o acordo daquela família e versão. O PDF usa Nimbus Sans e Latin Modern.
+
+\intertitulo{Se o projeto adotar Inter}
+Inter é uma alternativa sem serifa sob SIL OFL 1.1. Se distribuir a família original no app, inclua o aviso de direitos autorais e a licença. No iOS, registre o arquivo em \texttt{UIAppFonts}. Confira o nome interno da fonte. Ele pode ser diferente do nome do arquivo. Teste a escala na página sobre validação nativa.
+
+\vfill\nota{\fonteEstudo{https://developer.apple.com/fonts/}{Apple · Termos}\quad / \quad
+\fonteEstudo{https://github.com/rsms/inter}{Inter}\quad / \quad
+\fonteEstudo{https://openfontlicense.org/open-font-license-official-text/}{SIL OFL · Condições}\quad / \quad
+\fonteEstudo{https://developer.apple.com/documentation/uikit/adding-a-custom-font-to-your-app}{UIKit · Registro}}
+
+\paginaDezesseis{ajuste}{WEB\quad / \quad ACESSIBILIDADE}{E se o leitor mudar os espaços?}
+\abertura{Compare o fim da primeira linha e localize o horário. O que deve acontecer com a altura da opção quando os espaços aumentam juntos?}
+
+\comparacao{fig:16-ajuste}
+  {Ilustração do efeito combinado. Os valores exatos do ensaio web são aplicados no laboratório.}
+  {\variante{\ajusteD{1}}{Composição inicial}{O nome ocupa duas linhas. A instrução vem no parágrafo seguinte.}}
+  {\variante{\ajusteD{2}}{Espaçamento ampliado}{Mudam os espaços dentro das linhas, entre elas e depois do parágrafo. A ordem continua igual.}}
+
+\intertitulo{Um teste de resistência do conteúdo}
+Para este texto em português, o critério 1.4.12 da WCAG 2.2 pede preservar conteúdo e função quando o leitor aplica simultaneamente os ajustes abaixo, sem alterar outras propriedades. São condições de teste. O estilo inicial pode usar outros valores.
+
+Use altura de linha de pelo menos \(1{,}5\) vez o corpo, espaço após parágrafo de \(2\) vezes, entre letras de \(0{,}12\) e entre palavras de \(0{,}16\) vez o corpo. Com 20 px, os valores são 30, 40, 2,4 e 3,2 px, respectivamente.
+
+\intertitulo{Isole as causas}
+Em ensaios separados, amplie o texto até 200\% e use uma janela de 320 px CSS. Procure palavras cortadas, rolagem lateral e controles inacessíveis. A agenda pode rolar verticalmente.
+
+\vfill\nota{\fonteEstudo{https://www.w3.org/WAI/WCAG22/Understanding/text-spacing.html}{WCAG · 1.4.12}\quad / \quad
+\fonteEstudo{https://www.w3.org/WAI/WCAG22/Understanding/resize-text.html}{1.4.4}\quad / \quad
+\fonteEstudo{https://www.w3.org/WAI/WCAG22/Understanding/reflow.html}{1.4.10}\quad / \quad
+\fonteEstudo{\urlProjeto/tree/main/laboratorio}{Laboratório 16}}
+
+\paginaDezesseis{ensaio}{LABORATÓRIO\quad / \quad DÉRIVE}{Escolha a estufa pelo nome}
+\abertura{Abra o laboratório 16. Imagine que uma mensagem do grupo pede o Portão Sul da Estufa de Orquídeas, às 16h30. Escolha a entrada e confira a confirmação.}
+
+\intertitulo{01\quad Descubra o que a fonte muda}
+Com o texto em 100\%, conte as linhas de cada opção. Ative \textbf{Fonte com serifa} e compare a mesma frase. O laboratório usa famílias disponíveis no navegador. A fonte efetiva varia com o ambiente. Registre navegador, largura e escala antes de comparar resultados com outra pessoa.
+
+\intertitulo{02\quad Observe a quebra}
+Volte aos valores iniciais. Aumente o texto aos poucos até 200\%. Anote o primeiro tamanho em que o nome passa a ocupar outra linha. Se nada mudar, experimente uma janela mais estreita. Em outro ensaio, use 100\% e ative \textbf{Espaçamento ampliado}. Compare a altura da opção e procure o horário.
+
+\intertitulo{03\quad Confira a escolha}
+Confirme a visita a Bromélias. Leia a resposta e selecione Orquídeas. A confirmação anterior deve desaparecer. Mude a tipografia e confirme outra vez. Confira nome, portão e hora. Use Tab, setas e Enter, depois repita por toque.
+
+\intertitulo{Em papel}
+Em uma tira, escreva “Portão Sul da Estufa de”. Faça mais duas tiras, uma com cada nome. Cubra a segunda linha e peça a alguém para apontar Orquídeas. Tente outra ordem das palavras e anote qual parte ainda precisa caber.
+
+\vfill\nota{\fonteEstudo{\urlProjeto/tree/main/laboratorio}{Laboratório 16 · Tipografia}\quad / \quad
+\fonteEstudo{https://www.w3.org/TR/css-fonts-4/}{CSS · system-ui}\quad / \quad
+\relerDezesseis{ajuste}{Espaçamento}}
+
+\paginaDezesseis{nativo}{VALIDAÇÃO\quad / \quad APLICATIVO}{A tela se adapta no iPhone?}
+\abertura{Uma captura com letras maiores comprova que a fonte mudou naquele instante. Para verificar a leitura, acompanhe a escolha da lista até a confirmação.}
+
+\intertitulo{01\quad Confira a fonte realmente usada}
+Ao testar uma família própria, confirme que o nome registrado resolve para a fonte esperada. Em SwiftUI, para uma fonte disponível com o nome interno indicado, a declaração abaixo usa o estilo de corpo como referência para a escala.
+\begin{verbatim}
+Text("Portão Sul da Estufa de Orquídeas")
+    .font(.custom("Inter-Regular", size: 17, relativeTo: .body))
+\end{verbatim}
+No UIKit, use a fonte de referência \texttt{base} sem aplicar a escala duas vezes.
+\begin{verbatim}
+let metricas = UIFontMetrics(forTextStyle: .body)
+entrada.font = metricas.scaledFont(for: base)
+entrada.adjustsFontForContentSizeCategory = true
+\end{verbatim}
+
+\intertitulo{02\quad Procure a primeira falha}
+Nas prévias do Xcode, percorra as categorias de Dynamic Type. Compare Large, xxxLarge, AX1 e AX5 e inspecione também os tamanhos intermediários. Registre a primeira categoria que esconde uma palavra ou causa sobreposição. Ative Texto em Negrito separadamente e verifique se há uma versão com peso adequado.
+
+\intertitulo{03\quad Valide no aparelho}
+Com Orquídeas selecionada, altere o tamanho de leitura e volte à agenda. Com VoiceOver, confira o nome completo e o estado de seleção. Passe à ação e escute a confirmação. Registre modelo, sistema, orientação, tamanho, resultado esperado e o que ocorreu.
+
+A ampliação do navegador no laboratório é um ensaio separado. A validação nativa exige executar a interface no ambiente correspondente.
+
+\vfill\nota{\fonteEstudo{https://developer.apple.com/documentation/swiftui/font/custom(\_:size:relativeto:)}{SwiftUI · custom}\quad / \quad
+\fonteEstudo{https://developer.apple.com/documentation/uikit/uifontmetrics}{UIKit · UIFontMetrics}\quad / \quad
+\fonteEstudo{https://developer.apple.com/videos/play/wwdc2024/10074/}{WWDC24 · Prévias}\quad / \quad
+\fonteEstudo{https://developer.apple.com/design/human-interface-guidelines/typography}{HIG}}
+
+\paginaDezesseis{sintese}{REVISÃO\quad / \quad TRANSFERÊNCIA}{A visita mudou de horário}
+\abertura{Duas visitas saem do mesmo portão. Uma começa às 16h e outra às 16h30. Se a pessoa já conhece a estufa, qual parte da opção você protegeria primeiro?}
+
+\intertitulo{01\quad Mude a prioridade}
+Faça dois esboços. No primeiro, destaque a estufa. No segundo, destaque a hora. Mantenha o mesmo corpo. Como poderia saber se uma diferença de peso basta para a nova tarefa?
+
+\nota{\relerDezesseis{familia}{Famílias}\quad / \quad \relerDezesseis{metrica}{Métricas}\quad / \quad \relerDezesseis{peso}{Peso}\quad / \quad \relerDezesseis{papel}{Estilos}}
+
+\intertitulo{02\quad Separe as medidas}
+Quantos intervalos separam a primeira e a última base de quatro linhas? O que muda se você aproximar só as letras A e V? Explique por que o ponto do i pode precisar de outro desenho quando a letra diminui.
+
+\nota{\relerDezesseis{linhas}{Entrelinha}\quad / \quad \relerDezesseis{pares}{Pares}\quad / \quad \relerDezesseis{optico}{Tamanho óptico}\quad / \quad \relerDezesseis{escala}{Escala}}
+
+\intertitulo{03\quad Entregue um teste reproduzível}
+Registre a primeira configuração que esconde “30” em “16h30”. Se nenhuma falhar, descreva os limites testados. Indique o que precisa crescer, qual fonte foi usada e qual verificação ainda depende de um aparelho.
+
+\nota{\relerDezesseis{amplia}{Altura}\quad / \quad \relerDezesseis{arranjo}{SwiftUI}\quad / \quad \relerDezesseis{altura}{UIKit}\quad / \quad \relerDezesseis{origem}{Licença}\quad / \quad \relerDezesseis{ajuste}{Web}\quad / \quad \relerDezesseis{ensaio}{Ensaio}\quad / \quad \relerDezesseis{nativo}{Teste nativo}}
+
+\intertitulo{Da forma à cor}
+E se a única pista da escolha fosse a hora em verde? No capítulo 17, vamos conferir o contraste e investigar como reconhecer um estado quando a cor deixa de ajudar.
+
+\vfill\nota{\fonteEstudo{\urlProjeto/tree/main/volume-3}{Volume III · Exercícios}\quad / \quad
+\fonteEstudo{\urlProjeto/tree/main/laboratorio}{Laboratório 16 · Tipografia}\quad / \quad
+\capDezesseis{tipografia-da-apple}{Início do capítulo}}
+
+\voltarAoPlano
+\endgroup
