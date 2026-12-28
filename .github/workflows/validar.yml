@@ -22,7 +22,7 @@ jobs:
       - run: python3 scripts/validar.py
 
   laboratorio:
-    name: Interação nos laboratórios 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17 e 18
+    name: Interação nos laboratórios 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18 e 19
     if: github.event_name == 'pull_request'
     needs: estrutura
     runs-on: ubuntu-24.04
@@ -54,6 +54,7 @@ jobs:
           "$RUNNER_TEMP/teste/bin/python" scripts/testar_cap16.py
           "$RUNNER_TEMP/teste/bin/python" scripts/testar_cap17.py
           "$RUNNER_TEMP/teste/bin/python" scripts/testar_cap18.py
+          "$RUNNER_TEMP/teste/bin/python" scripts/testar_cap19.py
 
   apostila:
     name: Compilação do Volume I
