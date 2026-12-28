@@ -6,7 +6,7 @@
 
 <a href="publicacao/Formacao_UI_UX_Volume_I.pdf"><img src="volume-1/editorial/do-esboco-ao-icone.png" width="300" alt="Abrir o Volume I em PDF — Do esboço ao ícone"></a>
 
-**Novidade no Volume I · Processo de criação de interfaces, páginas 139 a 154.** Você sabe que a oficina começa às 15h, mas os ingressos só mostram as salas. Qual você abriria? Compare as listas da página 139, faça os três percursos do [laboratório](laboratorio/12-ingressos.html) e preencha o [diagnóstico do Dérive](volume-4/01-diagnostico.md). Esta edição de 163 páginas reúne os doze capítulos de Fundamentos e o piloto do capítulo 14.
+**Novidade no Volume I · Geometria aplicada ao design, páginas 155 a 168.** Qual botão parece mais centralizado? Compare os triângulos antes de ver as medidas, confira a conta na página 157 e teste o [guia do Farol da Enseada](laboratorio/13-geometria.html). A edição de 177 páginas reúne os capítulos 1 a 14 em sequência.
 
 | Capítulo | Páginas | O que você vai praticar |
 |---|---|---|
@@ -22,9 +22,10 @@
 | 10 · Human Interface Guidelines | 111 a 124 | Consultar a documentação da Apple, decidir como fechar o editor de eventos e registrar o que testar. |
 | 11 · Privacidade, ética e confiança | 125 a 138 | Combinar um portão sem revelar a posição atual e conferir quem recebe o convite. |
 | 12 · Processo de criação de interfaces | 139 a 154 | Esboçar duas listas de ingressos, simular a falta de uma cópia e comparar a primeira escolha com o resultado. |
-| 14 · Curvas, arredondamentos e concentricidade | 155 a 163 | Comparar a geometria de cartões e botões com texto ampliado. |
+| 13 · Geometria aplicada ao design | 155 a 168 | Centralizar um triângulo, comparar escalas e preservar o farol ao recortar a ilustração. |
+| 14 · Curvas, arredondamentos e concentricidade | 169 a 177 | Comparar a geometria de cartões e botões com texto ampliado. |
 
-[Experimentar os treze laboratórios](laboratorio/) · [Resolver as 52 atividades](volume-3/)
+[Experimentar os 14 laboratórios](laboratorio/) · [Resolver as 56 atividades](volume-3/)
 
 Formação independente em UI/UX, em português, com as *Human Interface Guidelines* da Apple como referência principal. O projeto acompanha a criação do **Dérive**, um aplicativo de viagens, para estudar como decisões de interface afetam tarefas como editar um evento, consultar um roteiro ou navegar por um mapa.
 

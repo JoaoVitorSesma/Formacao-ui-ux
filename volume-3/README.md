@@ -110,6 +110,15 @@ Use o [Volume I](../publicacao/Formacao_UI_UX_Volume_I.pdf) como referência. Ab
 | [03 · Quatro acertos escondem percursos diferentes](exercicios/cap12-q03.md) | Calcular acertos iniciais, recuperações e resultados finais. | [Gabarito 03](gabaritos/cap12-q03.md) |
 | [04 · Antes de sair do hotel](exercicios/cap12-q04.md) | Projetar uma nova rodada e prever quando a proposta falha. | [Gabarito 04](gabaritos/cap12-q04.md) |
 
+## Capítulo 13 · Geometria aplicada ao design
+
+| Atividade | O que você vai praticar | Depois de resolver |
+|---|---|---|
+| [01 · Uma seta na direção oposta](exercicios/cap13-q01.md) | Localizar o centroide e prever a direção do ajuste. | [Gabarito 01](gabaritos/cap13-q01.md) |
+| [02 · O círculo cabe na faixa?](exercicios/cap13-q02.md) | Conciliar área preenchida, limite de altura e peso visual. | [Gabarito 02](gabaritos/cap13-q02.md) |
+| [03 · A antena e as pedras](exercicios/cap13-q03.md) | Prever o recorte em dois formatos de imagem. | [Gabarito 03](gabaritos/cap13-q03.md) |
+| [04 · Dois guias com o mesmo começo](exercicios/cap13-q04.md) | Testar texto ampliado, região de toque e troca de ação. | [Gabarito 04](gabaritos/cap13-q04.md) |
+
 ## Capítulo 14 · Curvas, arredondamentos e concentricidade
 
 | Atividade | O que você vai praticar | Depois de resolver |

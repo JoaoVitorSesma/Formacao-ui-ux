@@ -169,6 +169,19 @@ Use Tab para percorrer os controles, as setas para escolher a versão, espaço p
 
 Sem JavaScript, siga o ensaio em papel. Use as figuras 12.1 e 12.8 do [Volume I](../publicacao/Formacao_UI_UX_Volume_I.pdf) e guarde a primeira abertura, as voltas e o desfecho na [ficha do Dérive](../volume-4/01-diagnostico.md). A entrada pelo roteiro e o aviso de cópia ausente na lista são propostas para testar no papel.
 
+## 13 · Geometria do guia de áudio
+
+Baixe [13-geometria.html](13-geometria.html) e abra o arquivo no navegador. Compare a posição do triângulo dentro do disco. As versões simulam o mesmo guia do Farol da Enseada. Nenhum som é reproduzido.
+
+1. Antes de revelar as medidas, escolha A, B ou “não vejo diferença”. Mova **Deslocamento de B** entre −3 e +6 unidades de desenho. A começa com a caixa centralizada e B com um deslocamento de +3.
+2. Marque **Mostrar guias**. Compare os alvos de 48 por 48 pixels CSS com as ampliações. O controle deslizante muda o triângulo de B em passos de 1 unidade. As duas folgas somadas à largura de 18 devem dar 48. O ponto marca o centroide da figura preenchida.
+3. Acione um botão. Os dois passam a oferecer pausa. As barras são simétricas e conservam a posição original mesmo quando o controle deslizante muda. Ao pausar, o triângulo de B volta com o ajuste escolhido.
+4. Alterne **Ajustar** e **Preencher e cortar**. Verifique onde a antena desaparece. **Restaurar valores** repõe o enquadramento integral, o deslocamento de +3, as guias ocultas e o estado inicial, com foco em A.
+
+Use Tab para percorrer os controles, espaço para marcar a caixa, setas para alterar o deslocamento ou o enquadramento e Enter para acionar os botões. O protótipo estuda posições, sem reprodução real, interface nativa ou identificação da preferência de quem o usa.
+
+Sem JavaScript, consulte o ensaio em papel. Desenhe os triângulos das figuras 13.2 e 13.3 numa grade, mude a posição de B uma casa por vez e confira o recorte com a figura 13.8 do [Volume I](../publicacao/Formacao_UI_UX_Volume_I.pdf).
+
 ## 14 · Quanto mede a faixa no canto?
 
 Baixe [14-concentricidade.html](14-concentricidade.html) pelo botão de download do arquivo no GitHub ou abra a cópia da pasta clonada em um navegador. Tudo funciona localmente. O exercício acompanha as figuras 14.1 e 14.2 do [Volume I](../publicacao/Formacao_UI_UX_Volume_I.pdf) e a [atividade 02](../volume-3/exercicios/cap14-q02.md).
@@ -200,7 +213,7 @@ O código original segue a licença [MIT](../LICENSES/MIT.txt). Os exemplos func
 
 ### Testes dos laboratórios
 
-A verificação dos pull requests usa Chrome no Ubuntu 24.04 e registra a versão no log. Para reproduzir com Chrome instalado, instale `playwright==1.56.0` em um ambiente Python separado. Na raiz, execute `python3 scripts/testar_cap01.py`, `python3 scripts/testar_cap02.py`, `python3 scripts/testar_cap03.py`, `python3 scripts/testar_cap04.py`, `python3 scripts/testar_cap05.py`, `python3 scripts/testar_cap06.py`, `python3 scripts/testar_cap07.py`, `python3 scripts/testar_cap08.py`, `python3 scripts/testar_cap09.py`, `python3 scripts/testar_cap10.py`, `python3 scripts/testar_cap11.py`, `python3 scripts/testar_cap12.py` e `python3 scripts/testar_cap14.py`.
+A verificação dos pull requests usa Chrome no Ubuntu 24.04 e registra a versão no log. Para reproduzir com Chrome instalado, instale `playwright==1.56.0` em um ambiente Python separado. Na raiz, execute `python3 scripts/testar_cap01.py`, `python3 scripts/testar_cap02.py`, `python3 scripts/testar_cap03.py`, `python3 scripts/testar_cap04.py`, `python3 scripts/testar_cap05.py`, `python3 scripts/testar_cap06.py`, `python3 scripts/testar_cap07.py`, `python3 scripts/testar_cap08.py`, `python3 scripts/testar_cap09.py`, `python3 scripts/testar_cap10.py`, `python3 scripts/testar_cap11.py`, `python3 scripts/testar_cap12.py`, `python3 scripts/testar_cap13.py` e `python3 scripts/testar_cap14.py`.
 
 - [Capítulo 1](../scripts/testar_cap01.py) — gravação, segundo acionamento, retorno ao roteiro, conservação do rascunho, nova tentativa e restauração durante a espera.
 - [Capítulo 2](../scripts/testar_cap02.py) — seleção, foco, marcador, convite, histórico, mapa oculto, retorno à edição e restauração com redução de movimento. Também verifica o estado final após a animação.
@@ -214,6 +227,7 @@ A verificação dos pull requests usa Chrome no Ubuntu 24.04 e registra a versã
 - [Capítulo 10](../scripts/testar_cap10.py) — pedido de saída, foco dos diálogos, reversão, descarte, gravação com falha, nova tentativa e histórico temporário.
 - [Capítulo 11](../scripts/testar_cap11.py) — recusa, sugestão de portão, convite, envio, descarte e ausência de requisição de localização.
 - [Capítulo 12](../scripts/testar_cap12.py) — duas listas, inversão da ordem, retorno à origem, cópia ausente, recuperação e registro do desfecho.
+- [Capítulo 13](../scripts/testar_cap13.py) — triângulo nas dez posições, centroide, dimensões dos alvos, nomes das ações, foco e escala da ilustração.
 - [Capítulo 14](../scripts/testar_cap14.py) — controles de raio e recuo, exibição dos centros e restauração.
 
 Os testes verificam funcionamento offline, teclado e foco em 1280 px, toque simulado em 320 e 390 px, ampliação de texto em 320 px e alternativa sem JavaScript. A preferência por movimento reduzido fica ativa durante os testes de interação. A simulação não substitui a leitura com VoiceOver nem o uso em telefone físico.

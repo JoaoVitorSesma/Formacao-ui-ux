@@ -228,6 +228,22 @@ capitulo,titulo,url,data_consulta,versao,status,observacoes
 12,Understanding SC 2.4.3 Focus Order,https://www.w3.org/WAI/WCAG22/Understanding/focus-order.html,2026-12-27,W3C · WCAG 2.2,verificado,Manter a ordem de foco compatível com a tarefa
 12,Understanding SC 4.1.3 Status Messages,https://www.w3.org/WAI/WCAG22/Understanding/status-messages.html,2026-12-27,W3C · WCAG 2.2,verificado,Comunicar mudanças de estado que não deslocam o foco
 12,Understanding SC 1.4.3 Contrast (Minimum),https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html,2026-12-27,W3C · WCAG 2.2,verificado,Contraste dos textos da versão web
+13,Icons,https://developer.apple.com/design/human-interface-guidelines/icons,2026-12-27,Apple HIG · Interface icons,verificado,Best practices · alinhar um ícone assimétrico com ajuste óptico das margens
+13,SF Symbols,https://developer.apple.com/design/human-interface-guidelines/sf-symbols,2026-12-27,Apple HIG · símbolos personalizados,verificado,Custom symbols · peso óptico e margens laterais em variantes com elementos adicionais
+13,What’s new in SF Symbols,https://developer.apple.com/videos/play/wwdc2021/10097/,2026-12-27,WWDC21 · sessão 10097,verificado,Escalas e alinhamento vertical com a altura de maiúsculas · referência histórica
+13,Layout,https://developer.apple.com/design/human-interface-guidelines/layout,2026-12-27,Apple HIG · plataformas Apple,verificado,Best practices · alinhar itens relacionados para favorecer a leitura
+13,Images,https://developer.apple.com/design/human-interface-guidelines/images,2026-12-27,Apple HIG · iOS,verificado,Image resolution · diferenciar pontos de pixels nas escalas 2x e 3x
+13,Fitting images into available space,https://developer.apple.com/documentation/swiftui/fitting-images-into-available-space,2026-12-27,SwiftUI,verificado,Ajuste proporcional com aspectRatio e corte explícito com clipped
+13,Buttons,https://developer.apple.com/design/human-interface-guidelines/buttons,2026-12-27,Apple HIG · iOS,verificado,Best practices · recomendação geral para a região de interação de um botão
+13,VoiceOver,https://developer.apple.com/design/human-interface-guidelines/voiceover,2026-12-27,Apple HIG,verificado,Best practices · nomes acessíveis para os controles
+13,Typography,https://developer.apple.com/design/human-interface-guidelines/typography,2026-12-27,Apple HIG · iOS e iPadOS,verificado,Text styles · Dynamic Type e crescimento de ícones que comunicam informações
+13,Triangle Centroid,https://mathworld.wolfram.com/TriangleCentroid.html,2026-12-27,Wolfram MathWorld,verificado,Interseção das medianas e pesos iguais dos três vértices · não modela percepção
+13,Circle,https://mathworld.wolfram.com/Circle.html,2026-12-27,Wolfram MathWorld,verificado,Área do disco de raio conhecido · comparação de formas preenchidas
+13,"Coordinate Systems, Transformations and Units",https://www.w3.org/TR/SVG2/coords.html,2026-12-27,W3C · SVG 2,verificado,viewBox e preserveAspectRatio · escalas uniformes meet e slice
+13,CSS Values and Units Module Level 4,https://www.w3.org/TR/css-values-4/,2026-12-27,W3C · CSS Values 4,verificado,Absolute lengths · unidade px e pixel de referência
+13,Understanding SC 2.5.8 Target Size (Minimum),https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html,2026-12-27,W3C · WCAG 2.2 AA,verificado,Dimensões em pixels CSS e exceções aplicáveis a alvos de ponteiro
+13,Understanding SC 1.4.10 Reflow,https://www.w3.org/WAI/WCAG22/Understanding/reflow.html,2026-12-27,W3C · WCAG 2.2 AA,verificado,Conteúdo de rolagem vertical em largura equivalente a 320 pixels CSS e exceções
+13,Button Pattern,https://www.w3.org/WAI/ARIA/apg/patterns/button/,2026-12-27,W3C · ARIA APG,verificado,Nome da ação que muda e alternativa de botão com estado pressionado
 14,Get to know the new design system,https://developer.apple.com/videos/play/wwdc2025/356/,2026-12-25,WWDC25 · sessão 356,verificado,Design Language · raio fixo · cápsulas · ajuste ao contêiner
 14,RoundedCornerStyle,https://developer.apple.com/documentation/swiftui/roundedcornerstyle,2026-12-25,SwiftUI,verificado,Getting corner styles · circular e continuous
 14,concentric,https://developer.apple.com/documentation/swiftui/edge/corner/style/concentric,2026-12-25,SwiftUI · Edge.Corner.Style,verificado,Discussion · centro comum e distância entre os cantos

@@ -189,6 +189,19 @@ Fontes conferidas em 27 de dezembro de 2026. O [registro](../referencias/fontes.
 | Conteúdo e acesso | HIG Feedback, Typography e VoiceOver, WCAG 2.2 | Explicar a ausência de uma cópia, adaptar linhas e conferir leitura e foco. A prova web não valida o app nativo. |
 | Iteração e diagnóstico | Develop in Swift, Iterate on your design, e GOV.UK, teste moderado | Separar primeira escolha, recuperação e apresentação. Manter o diagnóstico aberto a evidências contrárias. |
 
+## Capítulo 13 · Geometria aplicada ao design
+
+[Fontes consultadas](../referencias/fontes.csv) em 27 de dezembro de 2026. O guia de áudio do Farol da Enseada é fictício. As dimensões e os deslocamentos do estudo são autorais.
+
+| Subtema | Base consultada | Aplicação e limite |
+|---|---|---|
+| Proporções e formas | SwiftUI, Fitting images into available space, e SVG 2 | Calcular a escala da ilustração e conferir o conteúdo que o recorte remove. |
+| Simetria e assimetria | Apple HIG, Layout e Icons | Separar o eixo de cada forma da organização do conjunto. |
+| Equilíbrio | MathWorld, Triangle Centroid e Circle, e HIG Icons | Comparar áreas e centroides. A percepção precisa de verificação visual. |
+| Alinhamento matemático e óptico | HIG Icons e SF Symbols, WWDC21 10097 | Comparar o botão de reprodução, a pausa e a relação com maiúsculas. Evitar estender o deslocamento do desenho a todo símbolo. |
+| Unidades e medições | HIG Images e Buttons, CSS Values 4 e WCAG 2.2 | Distinguir unidade de desenho, ponto da plataforma, pixel de imagem e pixel CSS. |
+| Estados e acesso | HIG VoiceOver e Typography, ARIA APG e WCAG 2.2 | Manter o controle no lugar ao alternar ações e conferir ampliação, foco e nome. O laboratório não reproduz áudio. |
+
 ## Capítulo 14 · Curvas, arredondamentos e concentricidade
 
 Fontes conferidas em 25 e 26 de dezembro de 2026. O [registro](../referencias/fontes.csv) identifica seções, plataformas e datas por fonte. A revisão do capítulo é independente da verificação documental.

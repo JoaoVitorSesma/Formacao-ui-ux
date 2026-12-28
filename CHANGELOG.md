@@ -1,6 +1,13 @@
 # Histórico de alterações
 
-## Em preparação · Capítulo 12 · Processo de criação de interfaces
+## Em preparação · Capítulo 13 · Geometria aplicada ao design
+
+- O Volume I reúne os capítulos 1 a 14 em sequência. O capítulo 13 ocupa as páginas 155 a 168. O piloto do capítulo 14 passa às páginas 169 a 177.
+- Doze comparações visuais mostram como medir o botão de um guia de áudio, distinguir peso visual de área, enquadrar uma paisagem e adaptar os controles a textos maiores.
+- O laboratório do Farol da Enseada sobrepõe guias ao desenho, permite variar o deslocamento do triângulo e simula a troca de estado sem som. Também permite conferir o corte da ilustração.
+- Quatro novas atividades com gabaritos completam 56 no Volume III. Os problemas incluem uma seta espelhada, um limite de altura, um recorte quadrado e dois títulos parecidos.
+
+## Capítulo 12 · Processo de criação de interfaces · Integrado em 27 de dezembro de 2026
 
 - A edição de 163 páginas reúne os doze capítulos de Fundamentos. O capítulo 12 ocupa as páginas 139 a 154 e o capítulo 14 passa às páginas 155 a 163.
 - Quatorze figuras acompanham a escolha de um ingresso, dos primeiros esboços à leitura dos resultados. A página 150 mostra como uma primeira escolha incorreta pode desaparecer da contagem final.
