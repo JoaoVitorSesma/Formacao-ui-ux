@@ -252,3 +252,16 @@ Fontes conferidas em 25 e 26 de dezembro de 2026. O [registro](../referencias/fo
 | Paleta própria | Xcode, Accessibility Inspector, SwiftUI e HIG | Definir quatro pares por aparência e contraste, manter texto e forma e planejar os testes no aparelho. |
 | Comparação entre sistemas | UIKit, Material 3 em Compose e Carbon | Mapear o papel do texto sobre a mesma superfície sem tratar os valores como intercambiáveis. |
 | Fundos variáveis | HIG Materials e Color, Compositing and Blending 1 | Calcular uma sobreposição plana e distinguir esse modelo da adaptação do Liquid Glass. |
+
+## Capítulo 18 · Iconografia e SF Symbols
+
+[Fontes verificadas](../referencias/fontes.csv) em 28 de dezembro de 2026. A pessoa consulta a agenda da estufa e prepara um mapa para uso offline. A apostila e o laboratório usam desenhos originais. O leitor consulta os glifos de sistema no aplicativo SF Symbols.
+
+| Subtema | Base consultada | Aplicação e limite |
+|---|---|---|
+| Significado e desenho | HIG Icons, Buttons e Right to left | Separar o lugar da ação, ajustar a silhueta e distinguir navegação de direção física. |
+| Peso, escala e alinhamento | HIG SF Symbols e Accessibility, UIKit e WCAG 2.2 | Comparar símbolo, texto e área acionável. As medidas do laboratório são ensaios em pixels CSS. |
+| Variantes e renderização | SwiftUI SymbolVariants, UIKit e Material Symbols | Comparar preenchimento e modos de cor sem presumir equivalência entre eixos e escalas. |
+| Variabilidade e animação | WWDC23 10197, WWDC25 337, ProgressView e técnica C39 | Separar valor, evento e duração. A sequência do mapa é uma simulação controlada, com alternativa estática. |
+| Personalização e direitos | Creating custom SF Symbols, HIG SF Symbols e App icons | Conferir os caminhos, as guias e as restrições do símbolo antes da exportação. Os diagramas não são modelos de importação. |
+| Disponibilidade e resposta | UIImage, SwiftUI Label, HIG Feedback, APG e WCAG 4.1.3 | Preservar o nome da ação sem a imagem e o progresso após uma interrupção. Validar no sistema de destino. |

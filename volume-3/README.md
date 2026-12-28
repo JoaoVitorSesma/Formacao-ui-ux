@@ -156,3 +156,12 @@ Experimente os valores da segunda questão no [laboratório](../laboratorio/). P
 | [02 · O anel e a palavra](exercicios/cap17-q02.md) | Escolher o critério para cada detalhe e calcular o contraste. | [Gabarito 02](gabaritos/cap17-q02.md) |
 | [03 · Quando a foto muda](exercicios/cap17-q03.md) | Calcular o efeito de uma camada e propor um teste de rolagem. | [Gabarito 03](gabaritos/cap17-q03.md) |
 | [04 · O mesmo verde em três sistemas](exercicios/cap17-q04.md) | Especificar papéis e conferir uma paleta em contextos diferentes. | [Gabarito 04](gabaritos/cap17-q04.md) |
+
+## Capítulo 18 · Iconografia e SF Symbols
+
+| Atividade | O que você vai praticar | Depois de resolver |
+|---|---|---|
+| [01 · Quando a seta vira?](exercicios/cap18-q01.md) | Distinguir o lugar, a ação e o sentido do percurso. | [Gabarito 01](gabaritos/cap18-q01.md) |
+| [02 · Duas barras e uma passagem](exercicios/cap18-q02.md) | Calcular um vão assimétrico e separar peso, largura e alvo. | [Gabarito 02](gabaritos/cap18-q02.md) |
+| [03 · Uma lanterna para o píer](exercicios/cap18-q03.md) | Escolher a renderização e validar um símbolo personalizado. | [Gabarito 03](gabaritos/cap18-q03.md) |
+| [04 · Qual parte do cais está pronta?](exercicios/cap18-q04.md) | Relacionar frações, falhas e movimento a um estado verificável. | [Gabarito 04](gabaritos/cap18-q04.md) |

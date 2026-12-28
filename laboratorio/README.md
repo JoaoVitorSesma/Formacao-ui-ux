@@ -252,13 +252,24 @@ Baixe [17-cores-e-contraste.html](17-cores-e-contraste.html) e abra no navegador
 
 A medição usa luminância relativa e razão de contraste da WCAG 2.2 para duas cores sRGB opacas. A comparação usa o resultado completo. A opção sem cor atua sobre as pistas de estado e não simula uma condição visual. A simulação não emite ingresso nem grava arquivos.
 
+## 18 · Iconografia e SF Symbols
+
+Baixe [18-iconografia.html](18-iconografia.html) e abra no navegador. O ensaio usa desenhos originais em SVG e dados fictícios. Ele acompanha as páginas 228 a 245 do [Volume I](../publicacao/Formacao_UI_UX_Volume_I.pdf).
+
+1. Com o desenho de 20 px no alvo quadrado de 44 px CSS, calcule o recuo lateral até o eixo extremo. Ative **Mostrar guias**, passe para 28 px e compare os dois pesos. O recuo até a tinta varia com o traço. Observe a abertura da porta.
+2. Acione o marcador do mapa e feche a lista pelo botão **Ver horários**. Marque **Somente texto no botão abaixo**. O nome e a função do botão permanecem. Use Tab, espaço e Enter para repetir com o teclado.
+3. Avance dois setores. Compare 50% dos setores com 25% dos dados. Marque **Interromper o setor 3** e avance. Confira as medidas, o aviso e o foco no botão. Use **Retomar no setor 3**, termine o quarto e abra o mapa.
+4. Use **Restaurar ensaio** e repita com **Reduzir movimento**. O sistema também pode desativar a ênfase. A mensagem e a ação final devem continuar disponíveis.
+
+O ensaio simula a entrega de arquivos inteiros enquanto a página está aberta. A restauração devolve o foco à largura. Sem JavaScript, siga o roteiro em papel. Compare os tamanhos do mapa com os da [atividade 04](../volume-3/exercicios/cap18-q04.md).
+
 ## Escopo dos laboratórios
 
 O código original segue a licença [MIT](../LICENSES/MIT.txt). Os exemplos funcionam sem servidor. A escolha dos arquivos locais não define a tecnologia do futuro site. Liquid Glass, rolagem e outras experiências serão estudados nos respectivos capítulos.
 
 ### Testes dos laboratórios
 
-A verificação dos pull requests usa Chrome no Ubuntu 24.04 e registra a versão no log. Para reproduzir com Chrome instalado, instale `playwright==1.56.0` em um ambiente Python separado. Na raiz, execute `python3 scripts/testar_cap01.py`, `python3 scripts/testar_cap02.py`, `python3 scripts/testar_cap03.py`, `python3 scripts/testar_cap04.py`, `python3 scripts/testar_cap05.py`, `python3 scripts/testar_cap06.py`, `python3 scripts/testar_cap07.py`, `python3 scripts/testar_cap08.py`, `python3 scripts/testar_cap09.py`, `python3 scripts/testar_cap10.py`, `python3 scripts/testar_cap11.py`, `python3 scripts/testar_cap12.py`, `python3 scripts/testar_cap13.py`, `python3 scripts/testar_cap14.py`, `python3 scripts/testar_cap15.py`, `python3 scripts/testar_cap16.py` e `python3 scripts/testar_cap17.py`.
+A verificação dos pull requests usa Chrome no Ubuntu 24.04 e registra a versão no log. Para reproduzir com Chrome instalado, instale `playwright==1.56.0` em um ambiente Python separado. Na raiz, execute `python3 scripts/testar_cap01.py`, `python3 scripts/testar_cap02.py`, `python3 scripts/testar_cap03.py`, `python3 scripts/testar_cap04.py`, `python3 scripts/testar_cap05.py`, `python3 scripts/testar_cap06.py`, `python3 scripts/testar_cap07.py`, `python3 scripts/testar_cap08.py`, `python3 scripts/testar_cap09.py`, `python3 scripts/testar_cap10.py`, `python3 scripts/testar_cap11.py`, `python3 scripts/testar_cap12.py`, `python3 scripts/testar_cap13.py`, `python3 scripts/testar_cap14.py`, `python3 scripts/testar_cap15.py`, `python3 scripts/testar_cap16.py`, `python3 scripts/testar_cap17.py` e `python3 scripts/testar_cap18.py`.
 
 - [Capítulo 1](../scripts/testar_cap01.py) — gravação, segundo acionamento, retorno ao roteiro, conservação do rascunho, nova tentativa e restauração durante a espera.
 - [Capítulo 2](../scripts/testar_cap02.py) — seleção, foco, marcador, convite, histórico, mapa oculto, retorno à edição e restauração com redução de movimento. Também verifica o estado final após a animação.
@@ -277,5 +288,6 @@ A verificação dos pull requests usa Chrome no Ubuntu 24.04 e registra a versã
 - [Capítulo 15](../scripts/testar_cap15.py) — mudança de coluna em 347 e 348 px, escolha por setas, última opção visível, texto ampliado, mudança de orientação, confirmação e restauração.
 - [Capítulo 16](../scripts/testar_cap16.py) — contagem das linhas de texto, escala de 100% a 200%, espaçamentos, troca de família, manutenção da escolha e limpeza da resposta anterior.
 - [Capítulo 17](../scripts/testar_cap17.py) — limites de contraste, inversão, erro no código, quatro pares do jardim, foco, disponibilidade e manutenção do horário anterior após falha.
+- [Capítulo 18](../scripts/testar_cap18.py) — largura e peso dentro de um alvo fixo, horários com e sem imagem, contagem por setores e dados, falha, retomada e fim com e sem movimento.
 
-Os testes verificam funcionamento offline, teclado e foco em 1280 px, toque simulado em 320 e 390 px, ampliação de texto em 320 px e alternativa sem JavaScript. A preferência por movimento reduzido fica ativa durante os testes de interação. A simulação não substitui a leitura com VoiceOver nem o uso em telefone físico.
+Os testes verificam funcionamento offline, teclado e foco em 1280 px, toque simulado em 320 e 390 px, ampliação de texto em 320 px e alternativa sem JavaScript. Os testes iniciam com movimento reduzido. O capítulo 18 também verifica a ênfase com movimento permitido e a opção local para desativá-la. A simulação não substitui a leitura com VoiceOver nem o uso em telefone físico.
