@@ -1,0 +1,236 @@
+% Figuras originais do capítulo 16. Coordenadas em mm, corpos editoriais em pontos TeX.
+% As amostras usam as fontes já presentes no livro. As tabelas citam medidas nativas.
+\definecolor{FlorD}{HTML}{78285B}
+\definecolor{FolhaD}{HTML}{116054}
+\definecolor{RosaD}{HTML}{F9E9F0}
+\definecolor{PetalaD}{HTML}{D9699C}
+\definecolor{MentaD}{HTML}{C7EBE1}
+\tikzset{tipoD/.style={x=1mm,y=1mm,inner sep=0pt,line join=round,line cap=round,
+    font=\tipo{12}{15},text=Tinta},
+  rotD/.style={font=\bfseries\tipo{10}{12},text=FlorD},
+  infoD/.style={font=\tipo{10.5}{13},text=Secundaria},
+  nomeD/.style={font=\bfseries\tipo{13}{16}},
+  eixoD/.style={draw=Secundaria,dash pattern=on 1mm off 0.8mm,line width=.5pt}}
+\newcommand{\baseD}[1]{\fill[Nevoa,rounded corners=3mm] (0,0) rectangle (79,#1);}
+\newcommand{\folhaD}[2]{\fill[white,rounded corners=2mm] (4,#1) rectangle (75,#2);}
+\newcommand{\florD}{%
+  \begin{scope}
+    \clip[rounded corners=2mm] (4,0) rectangle (75,20);
+    \fill[MentaD] (4,0) rectangle (75,20);
+    \fill[white] (14,0) .. controls (30,20) and (48,19) .. (60,0) -- cycle;
+    \foreach \x in {12,37,62}{
+      \draw[white,line width=1pt] (\x,-6) arc (180:60:16);}
+    \fill[FolhaD] (4,0) -- (4,12) .. controls (13,12) and (17,3) .. (21,0)
+      .. controls (29,9) and (42,8) .. (49,0) -- cycle;
+    \fill[FolhaD] (41,0) .. controls (44,8) and (55,10) .. (62,1)
+      .. controls (63,14) and (70,16) .. (75,17) -- (75,0) -- cycle;
+    \draw[FolhaD,line width=1.1pt] (48,0) .. controls (49,6) and (53,10) .. (62,12);
+    \foreach \xx/\yy/\k in {62/12/1,51/7/0.8,69/4/.55}{
+      \begin{scope}[shift={(\xx,\yy)},scale=\k]
+        \foreach \a in {0,72,144,216,288}{
+          \fill[PetalaD,rotate=\a] (0,3.25) ellipse (3.05 and 4.15);
+          \fill[RosaD,rotate=\a] (0,1.85) ellipse (1.55 and 2.45);}
+        \fill[FlorD] (0,0) circle (2.15);
+        \fill[yellow!55!orange] (0,.6) circle (.85);
+      \end{scope}}
+  \end{scope}}
+\newcommand{\destinoD}[1]{%
+  \begin{tikzpicture}[tipoD]
+    \baseD{65}
+    \begin{scope}[yshift=41mm]\florD\end{scope}
+    \node[nomeD,right] at (5,36) {Jardim de Vidro};
+    \node[infoD,left] at (74,36) {16h30};
+    \foreach \y/\planta in {24/Bromélias,10/Orquídeas}{
+      \fill[white,rounded corners=2mm] (4,\y-6) rectangle (75,\y+6);
+      \draw[Secundaria,line width=.8pt] (10,\y) circle (2.05);
+      \ifnum#1=1
+        \node[right] at (16,\y) {Portão Sul da Estufa de\ldots};
+      \else
+        \node[right] at (16,\y+2.5) {Portão Sul da Estufa de};
+        \node[right,font=\tipo{12}{15}] at (16,\y-2.5) {\planta};
+      \fi}
+  \end{tikzpicture}}
+\newcommand{\familiaD}[1]{%
+  \begin{tikzpicture}[tipoD]
+    \baseD{53}\folhaD{4}{49}
+    \node[rotD,right] at (9,42) {JARDIM DE VIDRO};
+    \ifnum#1=1
+      \node[right,font=\sffamily\tipo{23}{27}] at (9,32) {Orquídeas};
+    \else
+      \node[right,font=\rmfamily\tipo{23}{27}] at (9,32) {Orquídeas};
+    \fi
+    \draw[Linha] (9,25) -- (70,25);
+    \node[right] at (9,19) {Entre pelo Portão Sul.};
+    \node[right] at (9,12) {A visita começa às 16h30.};
+  \end{tikzpicture}}
+% As guias usam as alturas de H e x efetivamente medidas pelo TeX.
+\newcommand{\metricaD}[1]{%
+  \def\amostraD{\ifnum#1=1\sffamily\else\rmfamily\fi\tipo{39}{43}}%
+  \setbox0=\hbox{\amostraD x}\edef\alturaX{\the\ht0}%
+  \setbox0=\hbox{\amostraD H}\edef\alturaH{\the\ht0}%
+  \begin{tikzpicture}[tipoD]
+    \baseD{49}\folhaD{4}{45}
+    \begin{scope}
+      \draw[eixoD] (8,18) -- (71,18);
+      \draw[FlorD] ([yshift=\alturaX]8,18) -- ([yshift=\alturaX]71,18);
+      \draw[eixoD] ([yshift=\alturaH]8,18) -- ([yshift=\alturaH]71,18);
+      \node[anchor=base west,font=\amostraD] at (9,18) {Hxpg};
+      \node[infoD,anchor=south east] at ([yshift=\alturaH]71,18.8) {Topo do H};
+      \node[rotD,anchor=north east] at ([yshift=\alturaX]71,17.6) {Altura de x};
+      \node[infoD,anchor=north east] at (71,16.7) {Linha de base};
+    \end{scope}
+  \end{tikzpicture}}
+\newcommand{\pesoD}[1]{%
+  \begin{tikzpicture}[tipoD]
+    \baseD{49}\folhaD{4}{45}
+    \node[right,rotD] at (9,38) {ENCONTRO};
+    \ifnum#1=1
+      \node[right,font=\tipo{14}{17}] at (9,29) {Estufa de Orquídeas};
+    \else
+      \node[right,font=\bfseries\tipo{14}{17}] at (9,29) {Estufa de Orquídeas};
+    \fi
+    \node[right,font=\tipo{14}{17}] at (9,21) {Portão Sul};
+    \node[right,font=\tipo{14}{17}] at (9,13) {Hoje, às 16h30};
+  \end{tikzpicture}}
+\newcommand{\papelD}[1]{%
+  \begin{tikzpicture}[tipoD]
+    \baseD{55}
+    \ifnum#1=1
+      \node[nomeD] at (39.5,48) {iOS · Large};
+      \def\Dum{Headline · 17/22 pt}\def\Ddois{Body · 17/22 pt}
+    \else
+      \node[nomeD] at (39.5,48) {Material 3 · Compose};
+      \def\Dum{titleMedium · 16/24 sp}\def\Ddois{bodyLarge · 16/24 sp}
+    \fi
+    \folhaD{24}{42}\folhaD{4}{22}
+    \node[nomeD,right] at (9,36) {Estufa de Orquídeas};
+    \node[rotD,right] at (9,29) {\Dum};
+    \node[right] at (9,16) {Entre pelo Portão Sul.};
+    \node[rotD,right] at (9,9) {\Ddois};
+  \end{tikzpicture}}
+\newcommand{\linhasD}[1]{%
+  \begin{tikzpicture}[tipoD]
+    \baseD{45}\folhaD{4}{41}
+    \ifnum#1=1\def\passoD{5}\else\def\passoD{8}\fi
+    \foreach \i/\frase in {0/Entre pelo Portão Sul.,1/Siga a trilha até a estufa.,2/Aguarde junto ao lago.}{
+      \draw[Linha] (9,{32-\i*\passoD}) -- (62,{32-\i*\passoD});
+      \node[anchor=base west] at (9,{32-\i*\passoD}) {\frase};}
+    \draw[FlorD,|-|] (66,32) -- (66,{32-2*\passoD});
+    \draw[FlorD] (65,{32-\passoD}) -- (67,{32-\passoD});
+    \node[rotD] at (39.5,9) {Passo de \passoD\ mm};
+  \end{tikzpicture}}
+\newcommand{\paresD}[1]{%
+  \begin{tikzpicture}[tipoD]
+    \baseD{48}\folhaD{4}{44}
+    \node[infoD,right] at (9,37) {Posição de partida};
+    \foreach \i/\letra in {0/A,1/V,2/E,3/S}{
+      \node[anchor=base west,font=\tipo{23}{26}] at ({15+\i*11},26) {\letra};
+      \ifnum#1=1\pgfmathsetmacro{\posD}{15+\i*11-min(\i,1)*2}
+      \else\pgfmathsetmacro{\posD}{15+\i*9}\fi
+      \draw[Linha] ({15+\i*11},24) -- ({15+\i*11},9);
+      \node[anchor=base west,font=\tipo{23}{26},text=FlorD] at (\posD,12) {\letra};
+      \fill[FlorD] (\posD,9) circle (.65);
+    }
+  \end{tikzpicture}}
+\newcommand{\opticoD}[1]{%
+  \begin{tikzpicture}[tipoD]
+    \baseD{48}\folhaD{4}{44}
+    \ifnum#1=1\def\topoD{29}\def\raioD{2.7}\else\def\topoD{26}\def\raioD{3.3}\fi
+    \fill[Tinta] (18,10) rectangle (24,\topoD);
+    \fill[Tinta] (21,34) circle (\raioD);
+    \draw[FlorD,|-|] (30,\topoD) -- (30,{34-\raioD});
+    \draw[eixoD] (24,{\topoD}) -- (32,\topoD);
+    \draw[eixoD] (21,{34-\raioD}) -- (32,{34-\raioD});
+    \node[infoD] at (53,34) {Mesma forma};
+    \foreach \x/\k in {46/.46,56/.24,64/.13}{
+      \begin{scope}[shift={(\x,13)},scale=\k]
+        \fill[Tinta] (-3,0) rectangle (3,\topoD-10);
+        \fill[Tinta] (0,24) circle (\raioD);
+      \end{scope}}
+    \node[rotD] at (54,8) {Em redução};
+  \end{tikzpicture}}
+\newcommand{\escalaD}[1]{%
+  \begin{tikzpicture}[tipoD]
+    \baseD{56}\folhaD{4}{52}
+    \ifnum#1=1
+      \def\catD{Large}\def\tituloD{34}\def\corpoD{17}
+    \else
+      \def\catD{AX5}\def\tituloD{60}\def\corpoD{53}
+    \fi
+    \node[nomeD,right] at (9,45) {\catD};
+    \foreach \y/\estilo/\valor/\tom in {35/Large Title/\tituloD/FlorD,19/Body/\corpoD/FolhaD}{
+      \node[right] at (9,\y) {\estilo};
+      \node[left,font=\bfseries\tipo{11}{13},text=\tom] at (69,\y) {\valor\ pt};
+      \fill[Nevoa] (9,\y-8) rectangle (69,\y-3);
+      \fill[\tom] (9,\y-8) rectangle ({9+\valor},\y-3);}
+  \end{tikzpicture}}
+\newcommand{\ampliaD}[1]{%
+  \begin{tikzpicture}[tipoD]
+    \baseD{57}
+    \ifnum#1=1
+      \folhaD{29}{53}
+      \node[right,nomeD] at (9,46) {16h30};
+      \node[right,font=\tipo{17}{20}] at (9,36) {Portão Sul da Estufa\ldots};
+    \else
+      \folhaD{4}{53}
+      \node[right,nomeD] at (9,46) {16h30};
+      \node[right,font=\tipo{17}{20}] at (9,36) {Portão Sul da};
+      \node[right,font=\tipo{17}{20}] at (9,28) {Estufa de};
+      \node[right,font=\tipo{17}{20}] at (9,20) {Orquídeas};
+    \fi
+  \end{tikzpicture}}
+\newcommand{\arranjoD}[1]{%
+  \begin{tikzpicture}[tipoD]
+    \baseD{43}
+    \ifnum#1=1
+      \folhaD{10}{33}
+      \node[right,nomeD] at (8,21.5) {16h30};
+      \node[right] at (26,21.5) {Estufa de Orquídeas};
+    \else
+      \fill[white,rounded corners=2mm] (14,5) rectangle (65,38);
+      \node[right,nomeD] at (19,30) {16h30};
+      \node[right] at (19,22) {Estufa de};
+      \node[right] at (19,15) {Orquídeas};
+    \fi
+  \end{tikzpicture}}
+\newcommand{\alturaD}[1]{%
+  \begin{tikzpicture}[tipoD]
+    \baseD{46}
+    \ifnum#1=1\def\fimD{23}\else\def\fimD{10}\fi
+    \folhaD{\fimD}{41}
+    \begin{scope}
+      \clip (5,\fimD) rectangle (74,40);
+      \node[anchor=base west,font=\tipo{14}{16}] at (9,32) {Portão Sul da};
+      \node[anchor=base west,font=\tipo{14}{16}] at (9,25) {Estufa de};
+      \node[anchor=base west,font=\tipo{14}{16}] at (9,18) {Orquídeas};
+    \end{scope}
+    \draw[FlorD,dashed] (5,\fimD) -- (74,\fimD);
+    \node[rotD] at (39.5,\fimD-4) {Limite da vista};
+  \end{tikzpicture}}
+\newcommand{\origemD}[1]{%
+  \begin{tikzpicture}[tipoD]
+    \baseD{51}\folhaD{4}{47}
+    \ifnum#1=1
+      \node[nomeD] at (39.5,40) {Fonte do sistema};
+      \node[infoD] at (39.5,25) {Estilo solicitado ao iOS};
+      \node[rotD] at (39.5,11) {Sem arquivo de fonte no app};
+    \else
+      \node[nomeD] at (39.5,40) {Inter incluída no app};
+      \node[infoD] at (39.5,25) {Arquivo + licença + avisos};
+      \node[rotD] at (39.5,11) {Registro da fonte no iOS};
+    \fi
+    \foreach \y in {36,21}{\draw[FolhaD,->,line width=.85pt] (39.5,\y)--(39.5,\y-6);}
+  \end{tikzpicture}}
+\newcommand{\ajusteD}[1]{%
+  \begin{tikzpicture}[tipoD]
+    \baseD{49}\folhaD{4}{45}
+    \ifnum#1=1
+      \node[right] at (9,37) {Portão Sul da Estufa de};
+      \node[right] at (9,31) {Orquídeas};
+      \node[right] at (9,20) {Encontro às 16h30.};
+    \else
+      \node[right] at (9,37) {P\,o\,r\,t\,ã\,o\quad S\,u\,l\quad d\,a};
+      \node[right] at (9,29) {E\,s\,t\,u\,f\,a\quad d\,e\quad O\,r\,q\,u\,í\,d\,e\,a\,s};
+      \node[right] at (9,11) {E\,n\,c\,o\,n\,t\,r\,o\quad à\,s\quad 1\,6\,h\,3\,0.};
+    \fi
+  \end{tikzpicture}}
