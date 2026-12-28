@@ -147,3 +147,12 @@ Experimente os valores da segunda questão no [laboratório](../laboratorio/). P
 | [02 · Quanto espaço há entre as letras?](exercicios/cap16-q02.md) | Separar ajuste de pares, espaçamento do trecho e entrelinha. | [Gabarito 02](gabaritos/cap16-q02.md) |
 | [03 · Um fator serve para todos os estilos?](exercicios/cap16-q03.md) | Calcular a ampliação por estilo e diagnosticar uma linha cortada. | [Gabarito 03](gabaritos/cap16-q03.md) |
 | [04 · Um cartão para o app e para a web](exercicios/cap16-q04.md) | Escolher a origem da fonte e testar mudanças de leitura. | [Gabarito 04](gabaritos/cap16-q04.md) |
+
+## Capítulo 17 · Cores e contraste
+
+| Atividade | O que você vai praticar | Depois de resolver |
+|---|---|---|
+| [01 · O que foi salvo?](exercicios/cap17-q01.md) | Separar disponibilidade, foco, seleção e confirmação. | [Gabarito 01](gabaritos/cap17-q01.md) |
+| [02 · O anel e a palavra](exercicios/cap17-q02.md) | Escolher o critério para cada detalhe e calcular o contraste. | [Gabarito 02](gabaritos/cap17-q02.md) |
+| [03 · Quando a foto muda](exercicios/cap17-q03.md) | Calcular o efeito de uma camada e propor um teste de rolagem. | [Gabarito 03](gabaritos/cap17-q03.md) |
+| [04 · O mesmo verde em três sistemas](exercicios/cap17-q04.md) | Especificar papéis e conferir uma paleta em contextos diferentes. | [Gabarito 04](gabaritos/cap17-q04.md) |
