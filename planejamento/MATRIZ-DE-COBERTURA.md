@@ -239,3 +239,16 @@ Fontes conferidas em 25 e 26 de dezembro de 2026. O [registro](../referencias/fo
 | Dynamic Type | WWDC24 10074, SwiftUI, UIKit e HIG | Calcular variações por estilo, reorganizar texto e conferir cortes. Os exemplos nativos exigem validação no Xcode. |
 | Licenças e alternativas | Apple Fonts, projeto Inter, SIL OFL 1.1 e APIs de escala | Distinguir consulta ao sistema de inclusão de arquivo com licença própria. Nenhuma fonte da Apple é distribuída. |
 | Leitura na web | WCAG 2.2, critérios 1.4.4, 1.4.10 e 1.4.12 | Ampliar, reorganizar e alterar espaçamentos sem perder o nome do portão ou a ação de confirmar. |
+
+## Capítulo 17 · Cores e contraste
+
+[Fontes verificadas](../referencias/fontes.csv) em 28 de dezembro de 2026. A tarefa é distinguir qual visita ainda tem vaga e qual foi escolhida. Os valores do Dérive são pares didáticos em sRGB. As orientações da Apple e os critérios de conformidade da web têm escopos distintos.
+
+| Subtema | Base consultada | Aplicação e limite |
+|---|---|---|
+| Modelos e espaços | CSS Color 4 e HIG Color | Comparar matizes com a mesma luminosidade HSL e localizar as primárias de sRGB e Display P3 em coordenadas xy. A impressão mostra a geometria. |
+| Cores de sistema | HIG Color e Dark Mode, UIKit e SwiftUI | Escolher cores por função, separar destaque de estado e verificar a resolução em cada ambiente. |
+| Estados e contraste | HIG Accessibility, WCAG 2.2 e WWDC25 224 | Distinguir lotação, foco e escolha, calcular a razão sem arredondar o limite e testar a pista necessária contra o entorno. |
+| Paleta própria | Xcode, Accessibility Inspector, SwiftUI e HIG | Definir quatro pares por aparência e contraste, manter texto e forma e planejar os testes no aparelho. |
+| Comparação entre sistemas | UIKit, Material 3 em Compose e Carbon | Mapear o papel do texto sobre a mesma superfície sem tratar os valores como intercambiáveis. |
+| Fundos variáveis | HIG Materials e Color, Compositing and Blending 1 | Calcular uma sobreposição plana e distinguir esse modelo da adaptação do Liquid Glass. |

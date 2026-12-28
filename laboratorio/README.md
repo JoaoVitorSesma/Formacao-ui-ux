@@ -239,13 +239,26 @@ A contagem divide a altura de cada bloco de nome pela altura de linha calculada 
 
 Escreva os dois nomes em tiras de mesma largura. Cubra a última palavra e tente escolher a estufa indicada. Inverta a ordem dos campos, aumente as letras e compare as quebras. Com JavaScript desligado, o arquivo também apresenta o roteiro de papel.
 
+## 17 · Cores e contraste
+
+Baixe [17-cores-e-contraste.html](17-cores-e-contraste.html) e abra no navegador. A primeira parte mede o contraste da amostra. A segunda permite escolher uma visita ao Jardim de Vidro. Os botões permanecem legíveis mesmo quando você escolhe uma tinta igual ao fundo da amostra.
+
+1. Compare a medida inicial de `#777777` sobre branco com a de `#767676`. Use **Medir par**. Verifique qual resultado mudou e inverta as cores. Um campo inválido mantém o último par medido e recebe o foco.
+2. Escolha **Clara**, substitua o fundo por `#101B31` e meça. Em seguida aplique **Escura** e **Escura aumentada**. Compare com a figura 17.6 do [Volume I](../publicacao/Formacao_UI_UX_Volume_I.pdf).
+3. Escolha **16h30**. Use Tab para levar o foco a **17h**. Sem ativar esse botão, marque **Retirar as cores dos estados** e **Simular última vaga ocupada ao salvar**. Salve no roteiro. A visita das 16h30 deve aparecer lotada e o roteiro deve continuar vazio.
+4. Escolha **17h** e salve. Para testar a permanência de uma escolha anterior, restaure o ensaio, salve 17h, selecione 16h30 e simule a lotação ao trocar. Confira se 17h continua no roteiro.
+
+**Restaurar ensaio** repõe as duas partes e leva o foco à tinta. Sem JavaScript, use o ensaio em papel. Compare os cálculos com a [atividade 02](../volume-3/exercicios/cap17-q02.md) e teste a camada da [atividade 03](../volume-3/exercicios/cap17-q03.md) depois de calcular a cor composta.
+
+A medição usa luminância relativa e razão de contraste da WCAG 2.2 para duas cores sRGB opacas. A comparação usa o resultado completo. A opção sem cor atua sobre as pistas de estado e não simula uma condição visual. A simulação não emite ingresso nem grava arquivos.
+
 ## Escopo dos laboratórios
 
 O código original segue a licença [MIT](../LICENSES/MIT.txt). Os exemplos funcionam sem servidor. A escolha dos arquivos locais não define a tecnologia do futuro site. Liquid Glass, rolagem e outras experiências serão estudados nos respectivos capítulos.
 
 ### Testes dos laboratórios
 
-A verificação dos pull requests usa Chrome no Ubuntu 24.04 e registra a versão no log. Para reproduzir com Chrome instalado, instale `playwright==1.56.0` em um ambiente Python separado. Na raiz, execute `python3 scripts/testar_cap01.py`, `python3 scripts/testar_cap02.py`, `python3 scripts/testar_cap03.py`, `python3 scripts/testar_cap04.py`, `python3 scripts/testar_cap05.py`, `python3 scripts/testar_cap06.py`, `python3 scripts/testar_cap07.py`, `python3 scripts/testar_cap08.py`, `python3 scripts/testar_cap09.py`, `python3 scripts/testar_cap10.py`, `python3 scripts/testar_cap11.py`, `python3 scripts/testar_cap12.py`, `python3 scripts/testar_cap13.py`, `python3 scripts/testar_cap14.py`, `python3 scripts/testar_cap15.py` e `python3 scripts/testar_cap16.py`.
+A verificação dos pull requests usa Chrome no Ubuntu 24.04 e registra a versão no log. Para reproduzir com Chrome instalado, instale `playwright==1.56.0` em um ambiente Python separado. Na raiz, execute `python3 scripts/testar_cap01.py`, `python3 scripts/testar_cap02.py`, `python3 scripts/testar_cap03.py`, `python3 scripts/testar_cap04.py`, `python3 scripts/testar_cap05.py`, `python3 scripts/testar_cap06.py`, `python3 scripts/testar_cap07.py`, `python3 scripts/testar_cap08.py`, `python3 scripts/testar_cap09.py`, `python3 scripts/testar_cap10.py`, `python3 scripts/testar_cap11.py`, `python3 scripts/testar_cap12.py`, `python3 scripts/testar_cap13.py`, `python3 scripts/testar_cap14.py`, `python3 scripts/testar_cap15.py`, `python3 scripts/testar_cap16.py` e `python3 scripts/testar_cap17.py`.
 
 - [Capítulo 1](../scripts/testar_cap01.py) — gravação, segundo acionamento, retorno ao roteiro, conservação do rascunho, nova tentativa e restauração durante a espera.
 - [Capítulo 2](../scripts/testar_cap02.py) — seleção, foco, marcador, convite, histórico, mapa oculto, retorno à edição e restauração com redução de movimento. Também verifica o estado final após a animação.
@@ -263,5 +276,6 @@ A verificação dos pull requests usa Chrome no Ubuntu 24.04 e registra a versã
 - [Capítulo 14](../scripts/testar_cap14.py) — controles de raio e recuo, exibição dos centros e restauração.
 - [Capítulo 15](../scripts/testar_cap15.py) — mudança de coluna em 347 e 348 px, escolha por setas, última opção visível, texto ampliado, mudança de orientação, confirmação e restauração.
 - [Capítulo 16](../scripts/testar_cap16.py) — contagem das linhas de texto, escala de 100% a 200%, espaçamentos, troca de família, manutenção da escolha e limpeza da resposta anterior.
+- [Capítulo 17](../scripts/testar_cap17.py) — limites de contraste, inversão, erro no código, quatro pares do jardim, foco, disponibilidade e manutenção do horário anterior após falha.
 
 Os testes verificam funcionamento offline, teclado e foco em 1280 px, toque simulado em 320 e 390 px, ampliação de texto em 320 px e alternativa sem JavaScript. A preferência por movimento reduzido fica ativa durante os testes de interação. A simulação não substitui a leitura com VoiceOver nem o uso em telefone físico.

@@ -1,0 +1,294 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cores e contraste · Laboratório 17 · Dérive</title>
+<style>
+  * { box-sizing:border-box }
+  [hidden] { display:none !important }
+  :root { color-scheme:light; font:100%/1.5 system-ui,sans-serif; color:#101b31;
+    --verde:#116054; --vinho:#8e2544; --sec:#47566d; --linha:#c4d4cf }
+  body { margin:0; background:#f3f7f5; overflow-wrap:anywhere }
+  main, footer { width:min(68rem,93%); margin:auto }
+  header { padding:clamp(1.2rem,4vw,2.6rem) 0 1.45rem }
+  h1, h2, p { margin:0 }
+  h1 { font-size:clamp(2rem,5vw,3.2rem); line-height:1.1; letter-spacing:-.04em; margin:.35rem 0 .6rem }
+  h2 { font-size:1.5rem; line-height:1.18; letter-spacing:-.025em; margin-bottom:.65rem }
+  .sec, footer { color:var(--sec) }
+  .tag { color:var(--verde); font-size:.83rem; font-weight:750; letter-spacing:.085em; text-transform:uppercase }
+  .dupla { display:grid; grid-template-columns:minmax(0,1.22fr) minmax(0,1fr); gap:1.25rem; align-items:start }
+  .folha { border-radius:1.5rem; border:1px solid #d5e2dd; background:white; padding:clamp(1rem,2.8vw,1.75rem); min-width:0 }
+  .passo { display:block; margin-bottom:.4rem }
+  form,p + p, .linha, .campos, #amostra, .relatorio, .lista, .acoes { margin-top:1rem }
+  .campos, .linha, .acoes { display:flex; flex-wrap:wrap; gap:.65rem }
+  .campos label { flex:1 1 10rem; font-weight:600; min-width:0 }
+  input, button { font:inherit; color:inherit }
+  input[type=text], button { min-height:2.8rem; border:1px solid #71857e; border-radius:.9rem; background:white; max-width:100% }
+  input[type=text] { padding:.5rem .75rem; display:block; margin-top:.25rem; width:100%; font-family:ui-monospace,monospace; font-weight:500 }
+  input[aria-invalid=true] { border:2px solid var(--vinho) }
+  button { cursor:pointer; padding:.55rem .9rem; font-weight:620; color:var(--verde); overflow-wrap:anywhere }
+  button:hover:not(:disabled) { background:#e1f1eb }
+  .principal { color:white; background:var(--verde); border-color:var(--verde) }
+  .principal:hover:not(:disabled) { background:#004236 }
+  .linha button, .acoes button { flex:1 1 auto }
+  .paletas { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.5rem; margin-top:.6rem }
+  .paletas button { display:flex; align-items:center; gap:.65rem; padding:.45rem .65rem; text-align:left; font-size:.95rem }
+  .paletas button::before { content:""; width:1.45rem; height:1.45rem; border-radius:50%; flex:none;
+    border:1px solid #71857e; background:linear-gradient(120deg,var(--tinta) 50%,var(--base) 50%) }
+  :focus-visible { outline:3px solid #214fca; outline-offset:3px }
+  #erro, .lotado, .opcao:disabled { color:var(--vinho); opacity:1 }
+  #erro:not(:empty) { margin-top:.7rem; font-weight:650 }
+  .ajuda { font-size:.94rem; color:var(--sec); margin-top:.9rem }
+  #amostra { padding:1.4rem .5rem; text-align:center; border-radius:1rem; border:1px solid var(--linha);
+    background:var(--base); color:var(--tinta); font:400 16px/1.6 system-ui,sans-serif }
+  .relatorio { font-variant-numeric:tabular-nums }
+  #razao { display:block; font-size:1.8rem; font-weight:720; letter-spacing:-.02em; color:var(--verde) }
+  dl { margin:.65rem 0 0 }
+  dl div { border-top:1px solid var(--linha); display:flex; flex-wrap:wrap; justify-content:space-between; gap:0 1rem; padding:.42rem 0 }
+  dd { margin:0; font-weight:650 }
+  details { margin-top:.8rem; color:var(--sec) }
+  summary { cursor:pointer; padding:.5rem 0; font-weight:600 }
+  svg { display:block; width:100%; height:auto; border-radius:1rem; margin-bottom:1rem }
+  .opcao, .lotado { display:flex; justify-content:space-between; align-items:center; gap:.45rem; flex-wrap:wrap; width:100%; padding:.8rem }
+  .opcao { margin-top:.6rem; min-height:3.8rem }
+  .opcao[aria-pressed=true] { background:#e0f4ee; border-color:var(--verde) }
+  .opcao:disabled { border-color:var(--linha); cursor:default }
+  .opcao b, .lotado b { display:flex; gap:.65rem; align-items:center }
+  .opcao b::before { content:""; border-radius:50%; width:.95rem; height:.95rem; border:2px solid currentColor; flex:none }
+  .opcao[aria-pressed=true] b::before { background:currentColor; box-shadow:inset 0 0 0 3px white }
+  .opcao:disabled b::before, .lotado b::before { content:"−"; width:1.2rem; height:auto; border:0; font-weight:bold }
+  .ajuste { display:flex; align-items:center; gap:.6rem; min-height:2.8rem; cursor:pointer; padding:.25rem 0 }
+  input[type=checkbox] { width:1.25rem; height:1.25rem; margin:0; flex:none; accent-color:var(--verde) }
+  #estados.semcor { --verde:#171717; --vinho:#171717 }
+  .semcor .opcao { border-color:#555; background:white }
+  .semcor .opcao[aria-pressed=true] { background:#eee; border-color:#171717 }
+  #avisos { padding:1rem; background:#f1f5f4; border-radius:1rem; margin-top:1rem }
+  .semcor #avisos { background:#eee; color:#171717 }
+  #resposta { font-weight:620 }
+  #resposta[data-erro] { color:var(--vinho) }
+  #roteiro { margin-top:.5rem }
+  footer { padding:1.6rem 0 2.4rem }
+  @media (max-width:54em) { .dupla { grid-template-columns:100% } }
+  @media (max-width:30em) { .paletas { grid-template-columns:100% } }
+  @media (forced-colors:active) { #amostra { forced-color-adjust:none } :focus-visible { outline-color:Highlight } }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <div class="tag">Laboratório 17 · Dérive</div>
+    <h1>Cores e contraste</h1>
+    <p class="sec">Meça duas cores. Depois encontre uma vaga sem depender do verde.</p>
+  </header>
+  <noscript>
+    <section class="folha">
+      <h2>Ensaio em papel</h2>
+      <p>Sobre branco, compare as tintas #777777 e #767676. Use as luminâncias 0,184475 e 0,181164. Divida 1,05 por cada luminância acrescida de 0,05. Qual razão alcança 4,5?</p>
+      <p>Desenhe em preto e branco três horários da Estufa de Orquídeas. Às 16h a visita está lotada, 16h30 está escolhido e 17h tem vagas. Mostre o que fazer se a última vaga das 16h30 acabar antes de salvar.</p>
+    </section>
+  </noscript>
+  <div class="dupla" id="estudo" hidden>
+    <section class="folha" aria-labelledby="titulo-par">
+      <span class="tag passo">01 · Medir</span>
+      <h2 id="titulo-par">Texto sobre fundo sólido</h2>
+      <p id="dica" class="sec">Use # e seis dígitos hexadecimais. Troque a tinta por #767676 e compare com a medida inicial.</p>
+      <form id="medidor" novalidate>
+        <div class="campos">
+          <label>Tinta<input id="tinta" type="text" value="#777777" aria-describedby="dica erro" autocapitalize="characters" spellcheck="false" autocomplete="off"></label>
+          <label>Fundo<input id="base" type="text" value="#FFFFFF" aria-describedby="dica erro" autocapitalize="characters" spellcheck="false" autocomplete="off"></label>
+        </div>
+        <p id="erro" role="alert"></p>
+        <div class="linha">
+          <button class="principal" type="submit">Medir par</button>
+          <button id="inverter" type="button">Inverter cores</button>
+        </div>
+      </form>
+      <p class="ajuda">Ou aplique um par do jardim</p>
+      <div class="paletas" id="pares"></div>
+      <div id="amostra" aria-hidden="true">16h30 · Com vagas</div>
+      <div class="relatorio" role="status" aria-atomic="true">
+        <p id="usado" class="sec"></p>
+        <span id="razao"></span>
+        <dl>
+          <div><dt>Texto comum AA · 4,5</dt><dd id="comum"></dd></div>
+          <div><dt>Texto grande AA · 3</dt><dd id="grande"></dd></div>
+          <div><dt>Marca essencial AA · 3</dt><dd id="marca"></dd></div>
+          <div><dt>Texto comum AAA · 7</dt><dd id="ampliado"></dd></div>
+        </dl>
+      </div>
+      <details>
+        <summary>Conferir a conta</summary>
+        <p id="conta"></p>
+        <p>Some 0,05 a cada luminância. Divida a maior soma pela menor. Os limites usam o valor completo. Só a exibição é arredondada.</p>
+      </details>
+      <p class="ajuda">WCAG 2.2 · Pares sRGB opacos. A amostra de 16 px pode ter contraste baixo. A avaliação de uma marca só vale se o fundo escolhido tocar essa marca. A razão sozinha não avalia a tela inteira.</p>
+    </section>
+    <section class="folha" aria-labelledby="titulo-jardim">
+      <span class="tag passo">02 · Escolher</span>
+      <h2 id="titulo-jardim">Estufa de Orquídeas</h2>
+      <svg viewBox="0 0 420 130" aria-hidden="true">
+        <defs>
+          <g id="folha">
+            <path fill="#116054" d="M0 0Q-48-38 0-102Q52-34 0 0"/>
+            <path stroke="#83ccb6" stroke-width="2" fill="none" d="M0 0V-85M0-42L17-61M0-23L-15-42"/>
+          </g>
+          <g id="flor">
+            <path fill="#8e2544" d="M0-4C-27-38 24-43 7-6C35-26 41 12 8 4C38 25 1 42 1 10C-7 45-40 19-9 5C-41 15-32-28 0-4"/>
+            <circle fill="white" r="6"/>
+          </g>
+        </defs>
+        <path fill="#c7ebe1" d="M0 0H420V130H0z"/>
+        <path fill="white" d="M90 130a120 110 0 0 1 240 0"/>
+        <path fill="none" stroke="#83ccb6" stroke-width="2" d="M109 130a101 93 0 0 1 202 0M157 130a53 93 0 0 1 106 0M210 37v93M122 85h176"/>
+        <use href="#folha" transform="translate(45 144) rotate(-26) scale(1.5)"/>
+        <use href="#folha" transform="translate(68 143) rotate(12) scale(1.3)"/>
+        <use href="#folha" transform="translate(82 147) rotate(37)"/>
+        <use href="#folha" transform="translate(310 148) rotate(-27)"/>
+        <use href="#folha" transform="translate(357 140) rotate(-10) scale(1.4)"/>
+        <use href="#folha" transform="translate(370 157) rotate(31) scale(1.65)"/>
+        <use href="#flor" transform="translate(52 68)"/>
+        <use href="#flor" transform="translate(106 92) scale(.65)"/>
+        <use href="#flor" transform="translate(328 52) rotate(25)"/>
+        <use href="#flor" transform="translate(382 86) scale(.76)"/>
+      </svg>
+      <p>Portão Sul · Escolha um horário. Salvar no roteiro não emite ingresso.</p>
+      <div id="estados">
+        <div class="lista" role="group" aria-label="Horários da visita">
+          <div class="lotado"><b>16h</b><span>Lotado</span></div>
+          <button class="opcao" data-hora="16h30" aria-pressed="false" aria-describedby="v1630"><b>16h30</b><span aria-hidden="true" id="v1630">Com vagas</span></button>
+          <button class="opcao" data-hora="17h" aria-pressed="false" aria-describedby="v1700"><b>17h</b><span aria-hidden="true" id="v1700">Com vagas</span></button>
+        </div>
+        <div class="linha"><button class="principal" id="salvar">Salvar no roteiro</button></div>
+        <div id="avisos" role="status" aria-atomic="true">
+          <p id="resposta"></p><p id="roteiro"></p>
+        </div>
+      </div>
+      <div class="lista">
+        <label class="ajuste"><input id="semcor" type="checkbox">Retirar as cores dos estados</label>
+        <label class="ajuste"><input id="falha" type="checkbox">Simular última vaga ocupada ao salvar</label>
+      </div>
+      <p class="ajuda">Use Tab entre botões e Enter ou espaço para escolher. Ative outra vez para retirar a escolha. A simulação de lotação vale para a próxima tentativa de salvar um novo horário.</p>
+      <div class="acoes"><button id="restaurar">Restaurar ensaio</button></div>
+    </section>
+  </div>
+</main>
+<footer>Jardim fictício · Ensaio local, sem envio de dados. As cores da amostra não alteram a agenda.</footer>
+<script>
+"use strict";
+const el = id => document.getElementById(id);
+const tinta = el("tinta"), base = el("base");
+const campos = [tinta, base];
+const pares = [
+  ["Clara", "#116054", "#FFFFFF"], ["Clara aumentada", "#004236", "#FFFFFF"],
+  ["Escura", "#C7EBE1", "#101B31"], ["Escura aumentada", "#FFFFFF", "#101B31"]
+];
+const opcoes = Array.from(document.querySelectorAll(".opcao"));
+let escolha = null, salvo = null;
+
+function luminancia(hex) {
+  const canais = hex.slice(1).match(/../g).map(par => {
+    const c = parseInt(par, 16) / 255;
+    return c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
+  });
+  return 0.2126 * canais[0] + 0.7152 * canais[1] + 0.0722 * canais[2];
+}
+function decimal(valor, casas) {
+  return valor.toFixed(casas).replace(".", ",");
+}
+function limparErro() {
+  el("erro").textContent = "";
+  for (const campo of campos) campo.removeAttribute("aria-invalid");
+}
+function medir(inverter = false) {
+  limparErro();
+  const cores = campos.map(campo => campo.value.trim().toUpperCase());
+  for (const [i, cor] of cores.entries()) {
+    if (!/^#[0-9A-F]{6}$/.test(cor)) {
+      const nome = i === 0 ? "Tinta" : "Fundo";
+      el("erro").textContent = nome + " precisa de # e seis dígitos de 0 a 9 ou de A a F. A última medida foi mantida.";
+      campos[i].setAttribute("aria-invalid", "true");
+      campos[i].focus();
+      return;
+    }
+  }
+  if (inverter) cores.reverse();
+  [tinta.value, base.value] = cores;
+  const [lt, lf] = cores.map(luminancia);
+  const razao = (Math.max(lt, lf) + 0.05) / (Math.min(lt, lf) + 0.05);
+  el("amostra").style.setProperty("--tinta", cores[0]);
+  el("amostra").style.setProperty("--base", cores[1]);
+  el("usado").textContent = "Último par medido · " + cores[0] + " sobre " + cores[1];
+  el("razao").textContent = decimal(razao, 4) + " para 1";
+  el("conta").textContent = "Luminância da tinta ≈ " + decimal(lt, 6) + ". Luminância do fundo ≈ " + decimal(lf, 6) + ".";
+  for (const [id, limite] of [["comum",4.5], ["grande",3], ["marca",3], ["ampliado",7]]) {
+    el(id).textContent = razao >= limite ? "Atinge" : "Abaixo";
+  }
+}
+for (const [titulo, frente, fundo] of pares) {
+  const b = document.createElement("button");
+  b.textContent = titulo;
+  b.style.setProperty("--tinta", frente);
+  b.style.setProperty("--base", fundo);
+  b.addEventListener("click", () => {
+    tinta.value = frente;
+    base.value = fundo;
+    medir();
+  });
+  el("pares").append(b);
+}
+el("medidor").addEventListener("submit", evento => { evento.preventDefault(); medir(); });
+el("inverter").addEventListener("click", () => medir(true));
+for (const campo of campos) campo.addEventListener("input", limparErro);
+
+function mostrar(mensagem, erro = false) {
+  for (const b of opcoes) {
+    const ativo = b === escolha;
+    b.setAttribute("aria-pressed", String(ativo));
+    b.querySelector("span").textContent = b.disabled ? "Lotado" : ativo ? "Escolhido" : "Com vagas";
+  }
+  el("resposta").textContent = mensagem;
+  el("resposta").toggleAttribute("data-erro", erro);
+  el("roteiro").textContent = salvo ? "No roteiro · Orquídeas às " + salvo.dataset.hora + ", Portão Sul." : "Seu roteiro está vazio.";
+}
+for (const b of opcoes) {
+  b.addEventListener("click", () => {
+    escolha = escolha === b ? null : b;
+    mostrar(escolha ? "Escolha atual · " + b.dataset.hora + "." : "Escolha retirada.");
+  });
+}
+el("semcor").addEventListener("change", () => {
+  el("estados").classList.toggle("semcor", el("semcor").checked);
+});
+el("salvar").addEventListener("click", () => {
+  if (!escolha) return mostrar("Escolha um horário disponível antes de salvar.", true);
+  if (escolha === salvo) return mostrar("Esse horário já está no roteiro.");
+  const hora = escolha.dataset.hora;
+  if (el("falha").checked) {
+    el("falha").checked = false;
+    escolha.disabled = true;
+    escolha = null;
+    const outra = opcoes.some(b => !b.disabled && b !== salvo);
+    const acao = outra ? "Escolha outro horário." : "Não há outras vagas.";
+    mostrar("A visita das " + hora + " lotou. O roteiro continua igual. " + acao, true);
+    return;
+  }
+  salvo = escolha;
+  mostrar("Visita das " + hora + " salva no roteiro.");
+});
+function restaurar() {
+  el("medidor").reset();
+  medir();
+  document.querySelector("details").open = false;
+  escolha = salvo = null;
+  for (const b of opcoes) b.disabled = false;
+  el("semcor").checked = el("falha").checked = false;
+  el("estados").classList.remove("semcor");
+  mostrar("Escolha uma das visitas com vagas.");
+}
+el("restaurar").addEventListener("click", () => { restaurar(); tinta.focus(); });
+restaurar();
+el("estudo").hidden = false;
+</script>
+</body>
+</html>

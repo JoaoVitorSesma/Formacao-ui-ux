@@ -6,7 +6,7 @@
 
 <a href="publicacao/Formacao_UI_UX_Volume_I.pdf"><img src="volume-1/editorial/do-esboco-ao-icone.png" width="300" alt="Abrir o Volume I em PDF — Do esboço ao ícone"></a>
 
-**Novidade no Volume I · Tipografia da Apple, páginas 194 a 210.** Qual palavra permite escolher o portão certo? Compare as opções na página 194, confira as escalas de Dynamic Type na página 202 e experimente a [leitura dos nomes das estufas](laboratorio/16-tipografia.html). A edição de 210 páginas reúne os capítulos 1 a 16.
+**Novidade no Volume I · Cores e contraste, páginas 211 a 227.** O verde indica que há vagas ou que a visita já está salva? Compare os horários na página 211, refaça a conta das páginas 219 e 220 e [teste a paleta no laboratório](laboratorio/17-cores-e-contraste.html). A edição de 227 páginas reúne os capítulos 1 a 17.
 
 | Capítulo | Páginas | O que você vai praticar |
 |---|---|---|
@@ -26,8 +26,9 @@
 | 14 · Curvas, arredondamentos e concentricidade | 169 a 177 | Comparar a geometria de cartões e botões com texto ampliado. |
 | 15 · Layout e espaçamentos | 178 a 193 | Calcular quando mudar de coluna e manter o portão da última visita visível ao rolar a agenda. |
 | 16 · Tipografia da Apple | 194 a 210 | Distinguir duas estufas, calcular a escala por estilo e manter os nomes legíveis com texto maior. |
+| 17 · Cores e contraste | 211 a 227 | Distinguir vagas de escolhas, medir o contraste e preservar a leitura quando o fundo muda. |
 
-[Experimentar os 16 laboratórios](laboratorio/) · [Resolver as 64 atividades](volume-3/)
+[Experimentar os 17 laboratórios](laboratorio/) · [Resolver as 68 atividades](volume-3/)
 
 Formação independente em UI/UX, em português, com as *Human Interface Guidelines* da Apple como referência principal. O projeto acompanha a criação do **Dérive**, um aplicativo de viagens, para estudar como decisões de interface afetam tarefas como editar um evento, consultar um roteiro ou navegar por um mapa.
 

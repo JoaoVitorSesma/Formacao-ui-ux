@@ -1,0 +1,232 @@
+% Figuras originais. Coordenadas em milímetros, salvo no plano de cromaticidade.
+% Os HEX são valores sRGB de estudo. Não representam as cores oficiais dos sistemas.
+\definecolor{AmareloC}{HTML}{FFFF00}
+\definecolor{AzulVivoC}{HTML}{0000FF}
+\definecolor{BosqueC}{HTML}{116054}
+\definecolor{MusgoC}{HTML}{004236}
+\definecolor{MentaC}{HTML}{C7EBE1}
+\definecolor{BrotoC}{HTML}{83CCB6}
+\definecolor{VinhoC}{HTML}{8E2544}
+\definecolor{BlocoC}{HTML}{777777}
+\definecolor{TextoC}{HTML}{767676}
+\definecolor{SombraC}{HTML}{0A3A32}
+\definecolor{SolC}{HTML}{70A098}
+\tikzset{corC/.style={x=1mm,y=1mm,inner sep=0pt,line cap=round,line join=round,
+  font=\tipo{12}{15},text=Tinta},
+  grandeC/.style={font=\bfseries\tipo{15}{18}},
+  notaC/.style={font=\tipo{10.5}{13},text=Secundaria},
+  monoC/.style={font=\ttfamily\tipo{11}{13}},
+  forteC/.style={font=\bfseries\tipo{12}{15}}}
+\newcommand{\baseC}[1]{\fill[Nevoa,rounded corners=3mm] (0,0) rectangle (79,#1);}
+\newcommand{\okC}[3]{\draw[#3,line width=1.7pt] (#1-2.3,#2) -- (#1-.7,#2-1.6) -- (#1+2.4,#2+1.8);}
+\newcommand{\jardimC}{%
+  \begin{scope}
+    \clip[rounded corners=2mm] (4,0) rectangle (75,20);
+    \fill[MentaC] (4,0) rectangle (75,20);
+    \fill[white] (20,0) arc (180:0:18) -- cycle;
+    \draw[BrotoC,line width=.9pt] (24,0) arc (180:0:14) (31,0) arc (180:0:7 and 14)
+      (38,0) -- (38,14) (26,7) -- (50,7);
+    \foreach \x/\y/\ang in {8/-1/24,12/0/-28,18/-2/-29,55/-2/25,63/1/-5,72/0/-34}{
+      \begin{scope}[shift={(\x,\y)},rotate=\ang]
+        \fill[BosqueC] (0,0) .. controls (-6,4) and (-3,11) .. (0,15)
+          .. controls (3,11) and (6,4) .. (0,0);
+        \draw[MentaC,line width=.6pt] (0,0) -- (0,11);
+      \end{scope}}
+    \foreach \x/\y in {60/13,69/8,16/9}{
+      \begin{scope}[shift={(\x,\y)}]
+        \foreach \ang in {0,72,144,216,288}{\fill[VinhoC,rotate=\ang] (0,1.7) ellipse (1.7 and 2.5);}
+        \fill[white] (0,0) circle (1.2);
+      \end{scope}}
+  \end{scope}}
+\newcommand{\vagaC}[1]{%
+  \begin{tikzpicture}[corC]
+    \baseC{66}
+    \begin{scope}[yshift=42mm]\jardimC\end{scope}
+    \node[forteC,anchor=west] at (5,36.5) {Estufa de Orquídeas};
+    \foreach \y/\hora/\tinta in {24/16h/VinhoC,10/16h30/BosqueC}{
+      \fill[white,rounded corners=2mm] (4,\y-6) rectangle (75,\y+6);
+      \node[forteC,anchor=west] at (10,\y) {\hora};
+      \fill[\tinta] (66,\y) circle (3.2);}
+    \ifnum#1=2
+      \draw[white,line width=1.6pt] (64,24) -- (68,24);
+      \draw[white,line width=1.6pt] (64,10) -- (68,10) (66,8) -- (66,12);
+      \node[text=VinhoC,anchor=east] at (59,24) {Lotado};
+      \node[text=BosqueC,anchor=east] at (59,10) {Com vagas};
+    \fi
+  \end{tikzpicture}}
+\newcommand{\matizC}[1]{%
+  \begin{tikzpicture}[corC]
+    \baseC{52}
+    \fill[white,rounded corners=2mm] (4,4) rectangle (75,48);
+    \ifnum#1=1
+      \fill[AzulVivoC] (39.5,31) circle (12);
+      \node[monoC] at (39.5,11) {240° \quad 100\% \quad 50\%};
+    \else
+      \fill[AmareloC] (39.5,31) circle (12);
+      \node[monoC] at (39.5,11) {60° \quad 100\% \quad 50\%};
+    \fi
+  \end{tikzpicture}}
+\newcommand{\gamaC}[1]{%
+  \begin{tikzpicture}[corC]
+    \baseC{65}
+    \begin{scope}[shift={(15,9)},x=68mm,y=68mm]
+      \foreach \i/\t in {.2/{0,2},.4/{0,4},.6/{0,6}}{
+        \draw[Linha,line width=.5pt] (\i,0) -- (\i,.73) (0,\i) -- (.76,\i);
+        \node[notaC] at (\i,-.055) {\t};
+        \node[notaC] at (-.072,\i) {\t};}
+      \draw[Secundaria,->] (0,0) -- (.785,0) node[right=2mm] {\(x\)};
+      \draw[Secundaria,->] (0,0) -- (0,.735) node[left=2mm] {\(y\)};
+      \ifnum#1=1
+        \coordinate (r) at (.64,.33);\coordinate (g) at (.30,.60);
+      \else
+        \coordinate (r) at (.68,.32);\coordinate (g) at (.265,.69);
+        \draw[Secundaria,dashed,line width=.95pt] (.15,.06)--(.64,.33)--(.30,.60)--cycle;
+      \fi
+      \coordinate (b) at (.15,.06);
+      \draw[BosqueC,line width=1.7pt] (b)--(r)--(g)--cycle;
+      \fill[VinhoC] (r) circle [radius=1.45mm] node[right=3mm,forteC] {R};
+      \fill[BosqueC] (g) circle [radius=1.45mm] node[right=3mm,forteC] {G};
+      \fill[Azul] (b) circle [radius=1.45mm] node[left=3mm,forteC] {B};
+    \end{scope}
+  \end{tikzpicture}}
+\newcommand{\papelC}[1]{%
+  \begin{tikzpicture}[corC]
+    \baseC{56}
+    \ifnum#1=1\def\fundo{white}\def\letra{Tinta}\def\dado{Secundaria}\def\estado{BosqueC}
+    \else\def\fundo{Tinta}\def\letra{white}\def\dado{Linha}\def\estado{MentaC}\fi
+    \fill[\fundo,rounded corners=2mm] (4,4) rectangle (75,52);
+    \node[forteC,text=\letra,anchor=west] at (9,43) {Estufa de Orquídeas};
+    \node[text=\dado,anchor=west] at (9,34) {Portão Sul};
+    \draw[draw=\dado,line width=.45pt] (9,26) -- (70,26);
+    \node[grandeC,text=\letra,anchor=west] at (9,15) {16h30};
+    \node[forteC,text=\estado,anchor=east] at (70,15) {Com vagas};
+  \end{tikzpicture}}
+\newcommand{\sistemaC}[1]{%
+  \begin{tikzpicture}[corC]
+    \baseC{56}
+    \fill[white,rounded corners=2mm] (4,24) rectangle (75,52);
+    \node[forteC,anchor=west] at (9,44) {Estufa de Orquídeas};
+    \node[grandeC,anchor=west] at (9,32) {16h30};
+    \node[forteC,anchor=east] at (70,32) {Com vagas};
+    \node[notaC,anchor=west] at (5,16) {Texto};
+    \node[notaC,anchor=west] at (5,7) {Fundo};
+    \node[monoC,anchor=east] at (74,16) {\ifnum#1=1 label\else onSurface\fi};
+    \node[monoC,anchor=east] at (74,7) {\ifnum#1=1 systemBackground\else surface\fi};
+  \end{tikzpicture}}
+\newcommand{\paletaC}[1]{%
+  \begin{tikzpicture}[corC]
+    \baseC{59}
+    \ifnum#1=1
+      \def\fundo{white}\def\a{BosqueC}\def\b{MusgoC}\def\ca{116054}\def\cb{004236}
+    \else
+      \def\fundo{Tinta}\def\a{MentaC}\def\b{white}\def\ca{C7EBE1}\def\cb{FFFFFF}
+    \fi
+    \foreach \y/\tinta/\codigo/\nome in {43/\a/\ca/Padrão,16/\b/\cb/Aumentado}{
+      \fill[\fundo,rounded corners=2mm] (4,\y-12) rectangle (75,\y+12);
+      \node[text=\tinta,forteC,anchor=west] at (9,\y+4) {Com vagas};
+      \fill[\tinta,rounded corners=1mm] (58,\y+1) rectangle (70,\y+8);
+      \node[notaC,text=\tinta,anchor=west] at (9,\y-5) {\nome};
+      \node[text=\tinta,monoC,anchor=east] at (70,\y-5) {\#\codigo};}
+  \end{tikzpicture}}
+\newcommand{\focoC}[1]{%
+  \begin{tikzpicture}[corC]
+    \baseC{57}
+    \fill[white,rounded corners=2mm] (4,4) rectangle (75,53);
+    \foreach \y/\h in {40/16h30,17/17h}{
+      \draw[Secundaria,line width=1.1pt] (14,\y) circle (3.25);
+      \node[forteC,anchor=west] at (21,\y) {\h};}
+    \fill[BosqueC] (14,40) circle (1.95);
+    \node[notaC,anchor=east] at (66,40) {Escolhido};
+    \node[notaC,anchor=east] at (66,17) {Com vagas};
+    \ifnum#1=1\def\p{40}\else\def\p{17}\fi
+    \draw[Azul,line width=1.65pt,rounded corners=2mm] (8,\p-9) rectangle (71,\p+9);
+  \end{tikzpicture}}
+\newcommand{\corpoC}[1]{%
+  \begin{tikzpicture}[corC]
+    \baseC{47}
+    \fill[white,rounded corners=2mm] (4,4) rectangle (75,43);
+    \node[text=BlocoC] at (39.5,29) {\ifnum#1=1\tipo{12}{15}\else\tipo{18}{22}\fi Com vagas};
+    \node[monoC] at (39.5,13) {\ifnum#1=1 16\else 24\fi\ px CSS};
+  \end{tikzpicture}}
+\newcommand{\luzC}[1]{%
+  \begin{tikzpicture}[corC]
+    \baseC{57}
+    \ifnum#1=1\def\dados{44/R/17/8.5,28/G/96/48,12/B/84/42}
+    \else\def\dados{44/R/{0,0056}/2.24,28/G/{0,1170}/46.8,12/B/{0,0887}/35.46}\fi
+    \foreach \y/\canal/\n/\w in \dados{
+      \node[forteC] at (7,\y) {\canal};
+      \fill[white] (13,\y-3.5) rectangle (63,\y+3.5);
+      \fill[BosqueC] (13,\y-3.5) rectangle (13+\w,\y+3.5);
+      \node[notaC,anchor=east] at (77,\y) {\n};}
+  \end{tikzpicture}}
+\newcommand{\limiarC}[1]{%
+  \begin{tikzpicture}[corC]
+    \baseC{50}
+    \ifnum#1=1\def\tinta{BlocoC}\def\codigo{777777}\def\razao{4,4781}
+    \else\def\tinta{TextoC}\def\codigo{767676}\def\razao{4,5422}\fi
+    \fill[white,rounded corners=2mm] (4,18) rectangle (75,46);
+    \node[text=\tinta] at (39.5,32) {16h30 · Com vagas};
+    \node[monoC,anchor=west] at (5,9) {\#\codigo};
+    \node[forteC,anchor=east] at (74,9) {\razao\,{:}\,1};
+  \end{tikzpicture}}
+\newcommand{\marcaC}[1]{%
+  \begin{tikzpicture}[corC]
+    \baseC{52}
+    \ifnum#1=1\def\traco{BrotoC}\else\def\traco{BosqueC}\fi
+    \fill[white,rounded corners=2mm] (4,4) rectangle (75,48);
+    \foreach \y/\h in {36/16h30,16/17h}{
+      \draw[\traco,line width=1.45pt] (16,\y) circle (4.2);
+      \node[forteC,anchor=west] at (26,\y) {\h};
+      \node[notaC,anchor=east] at (69,\y) {Com vagas};}
+    \fill[\traco] (16,36) circle (2.45);
+  \end{tikzpicture}}
+\newcommand{\alfaC}[1]{%
+  \begin{tikzpicture}[corC]
+    \baseC{55}
+    \ifnum#1=1\def\base{black}\def\mistura{SombraC}\def\codigo{0A3A32}
+    \else\def\base{white}\def\mistura{SolC}\def\codigo{70A098}\fi
+    \fill[\base,rounded corners=2mm] (4,4) rectangle (75,51);
+    \fill[\mistura,rounded corners=2mm] (11,12) rectangle (68,43);
+    \node[text=white,forteC] at (39.5,32) {Ver horários};
+    \node[text=white,monoC] at (39.5,22) {\#\codigo};
+  \end{tikzpicture}}
+\newcommand{\fundoC}[1]{%
+  \begin{tikzpicture}[corC]
+    \baseC{62}
+    \begin{scope}
+      \clip[rounded corners=2mm] (4,4) rectangle (75,58);
+      \fill[MentaC] (4,4) rectangle (75,58);
+      \fill[white] (20,9) arc (180:0:25) -- cycle;
+      \foreach \x in {25,34,45,56,65}{\draw[MentaC] (\x,10) -- (\x,23);}
+      \fill[BosqueC] (4,4) -- (4,49) .. controls (30,45) and (27,11) .. (58,6)
+        -- (77,7) -- (77,4) -- cycle;
+      \foreach \x/\y/\a in {67/44/-23,58/48/35,14/35/20,71/34/-60}{
+        \begin{scope}[shift={(\x,\y)},rotate=\a]
+          \fill[BosqueC] (0,-3) .. controls (-9,6) and (-5,13) .. (0,18)
+            .. controls (5,9) and (6,1) .. (0,-3);
+          \draw[MentaC] (0,-3) -- (0,13);
+        \end{scope}}
+      \ifnum#1=2
+        \fill[Tinta,rounded corners=2.5mm] (9,11) rectangle (70,32);
+      \fi
+      \node[grandeC,text=white] at (39.5,21.5) {Ver horários};
+    \end{scope}
+  \end{tikzpicture}}
+\newcommand{\salvarC}[1]{%
+  \begin{tikzpicture}[corC]
+    \baseC{64}
+    \fill[white,rounded corners=2mm] (4,4) rectangle (75,60);
+    \node[forteC,anchor=west] at (9,52) {Estufa de Orquídeas};
+    \node[grandeC,anchor=west] at (9,40) {16h30};
+    \draw[Linha] (9,33) -- (70,33);
+    \ifnum#1=1
+      \node[text=VinhoC,forteC,anchor=west] at (9,25) {Horário esgotado};
+      \node[anchor=west,notaC] at (9,17) {O roteiro continua igual.};
+      \node[anchor=west,forteC,text=Azul] at (9,9.5) {Escolher outro horário};
+    \else
+      \okC{12}{25}{BosqueC}
+      \node[text=BosqueC,forteC,anchor=west] at (18,25) {Salvo no roteiro};
+      \node[anchor=west,notaC] at (9,17) {Encontro no Portão Sul.};
+      \node[anchor=west,forteC,text=Azul] at (9,9.5) {Ver roteiro};
+    \fi
+  \end{tikzpicture}}
