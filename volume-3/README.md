@@ -174,3 +174,12 @@ Experimente os valores da segunda questão no [laboratório](../laboratorio/). P
 | [02 · Um píer em duas escalas](exercicios/cap19-q02.md) | Calcular dimensões de saída e testar um recorte. | [Gabarito 02](gabaritos/cap19-q02.md) |
 | [03 · A lua que saiu do lugar](exercicios/cap19-q03.md) | Diagnosticar a origem de uma camada e revisar o material. | [Gabarito 03](gabaritos/cap19-q03.md) |
 | [04 · Oito pessoas por proposta](exercicios/cap19-q04.md) | Interpretar ajuda, repetição e primeira ação. | [Gabarito 04](gabaritos/cap19-q04.md) |
+
+## Capítulo 20 · Light Mode e Dark Mode
+
+| Atividade | O que você vai praticar | Depois de resolver |
+|---|---|---|
+| [01 · O lembrete da Sala Sol](exercicios/cap20-q01.md) | Separar uma edição da reserva e do último valor gravado. | [Gabarito 01](gabaritos/cap20-q01.md) |
+| [02 · O rótulo no painel elevado](exercicios/cap20-q02.md) | Avaliar contraste no fundo que realmente toca o texto. | [Gabarito 02](gabaritos/cap20-q02.md) |
+| [03 · A troca fora do centro](exercicios/cap20-q03.md) | Encontrar uma perda de contraste entre os quadros de controle. | [Gabarito 03](gabaritos/cap20-q03.md) |
+| [04 · Uma falha entre oito configurações](exercicios/cap20-q04.md) | Planejar um teste que separe aparência, contraste, transparência e estado. | [Gabarito 04](gabaritos/cap20-q04.md) |
