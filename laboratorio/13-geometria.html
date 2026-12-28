@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<title>Geometria do guia de áudio · Laboratório 13 · Formação em UI/UX</title>
+<style>
+:root {
+  color-scheme:light;
+  font:100%/1.5 system-ui,sans-serif;
+  --tinta:#101b31; --azul:#214fca; --mar:#065c6c; --texto:#43536c;
+  --nevoa:#eff4fc; --linha:#c7d3e2; --foco:#80391c;
+  color:var(--tinta); background:#fff
+}
+* { box-sizing:border-box; min-width:0 }
+[hidden] { display:none !important }
+body { max-width:74rem; margin:auto; padding:0 5% 2.4rem; overflow-wrap:anywhere }
+header,footer,.topo { display:flex; align-items:center; flex-wrap:wrap; justify-content:space-between; gap:.5rem }
+header { color:var(--azul); padding:1rem 0; border-bottom:1px solid var(--linha) }
+footer { margin-top:2rem; padding-top:1rem; border-top:1px solid var(--linha) }
+h1,h2,h3,p,figure,fieldset,ol { margin:0 }
+h1,h2,h3 { line-height:1.16; letter-spacing:-.035em }
+h1 { font-size:clamp(2rem,5vw,3.4rem); margin:1.6rem 0 .7rem }
+h2 { font-size:1.5rem }
+h3 { font-size:1.2rem }
+p,footer,ol,figcaption { color:var(--texto) }
+ol { padding-left:1.35em }
+.intro { font-size:1.1rem; max-width:65ch }
+main { margin-top:1.8rem }
+#estudo { display:grid; gap:2rem 6%; grid-template-columns:minmax(0,1.1fr) minmax(0,1fr) }
+section,aside { display:grid; align-content:start; gap:1rem }
+.pares { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.6rem }
+.amostra { padding:1rem .4rem; border-radius:1.2rem; text-align:center; display:grid;
+  justify-items:center; align-content:start; gap:.85rem; background:var(--nevoa) }
+.amostra strong { font-size:1.05rem; font-weight:650 }
+button,label { cursor:pointer; font:inherit; min-height:46px; max-width:100%; overflow-wrap:anywhere }
+button { color:var(--azul); background:white; border:1px solid currentColor;
+  font-weight:650; padding:.6rem 1rem; border-radius:.9rem }
+button.tocar { display:block; width:48px; height:48px; padding:0; border:0; background:transparent; border-radius:0 }
+.tocar svg { display:block; width:48px; height:48px }
+.lupa { display:block; width:144px; max-width:100%; height:auto; aspect-ratio:1 }
+#estudo:not(.guias) .medida, #estudo:not(.guias) .lupa { display:none }
+.medida { font-size:.95rem; font-variant-numeric:tabular-nums; max-width:100% }
+#estado { color:var(--mar); font-weight:650 }
+#legenda { padding:.8rem 1rem; border-left:3px solid var(--mar) }
+fieldset { padding:0; border:0; display:grid; gap:.55rem }
+legend { max-width:100%; font-weight:700; padding:0 0 .6rem }
+label { display:flex; align-items:center; gap:.6rem; line-height:1.35 }
+input { margin:0; accent-color:var(--azul); cursor:pointer }
+input:not([type="range"]) { width:1.22rem; height:1.22rem; flex:none }
+input[type="range"] { width:100%; height:44px }
+output { font-weight:bold; font-variant-numeric:tabular-nums; color:var(--azul) }
+#opcoes { display:flex; gap:.4rem; flex-wrap:wrap }
+#opcoes label { padding:.6rem .75rem; border:1px solid #677890; border-radius:.85rem; flex:1 1 10rem }
+#opcoes label:has(:checked) { background:var(--nevoa); box-shadow:inset 0 0 0 1px var(--azul);
+  border-color:var(--azul); color:var(--azul) }
+:focus-visible { outline:3px solid var(--foco); outline-offset:4px }
+#quadro { display:block; width:100%; aspect-ratio:2/1; height:auto; overflow:hidden;
+  background:white; outline:1px solid #677890; border-radius:.75rem }
+figcaption { padding-top:.8rem }
+@media (hover:hover) {
+  button:hover { background:var(--nevoa) }
+  button.tocar:hover { background:transparent; outline:2px solid var(--foco); outline-offset:4px }
+  #opcoes label:hover { border-color:var(--azul) }
+}
+@media (max-width:52rem) { #estudo { grid-template-columns:minmax(0,1fr) } }
+@media (max-width:25rem) {
+  .guias .pares { grid-template-columns:minmax(0,1fr) }
+  .amostra { padding:.75rem .25rem }
+  .amostra strong { font-size:1rem }
+}
+</style>
+</head>
+<body>
+<header><strong>Formação em UI/UX</strong><span>Laboratório 13</span></header>
+<h1>Farol da Enseada</h1>
+<p class="intro">Qual triângulo parece mais centralizado? Compare os botões antes de mostrar as guias. Os dois controlam a mesma reprodução simulada, sem som.</p>
+<main>
+  <noscript>
+    <h2>Ensaio em papel</h2>
+    <ol>
+      <li>Desenhe dois círculos de diâmetro 48 em uma grade. Coloque a base vertical de um triângulo em x = 15, de y = 12 até y = 36. A ponta fica em (33, 24).</li>
+      <li>Na segunda versão desloque apenas o triângulo 3 casas para a direita. Cubra a grade e compare. Sobreponha duas barras simétricas para simular a pausa.</li>
+      <li>Compare as ilustrações da figura 13.8. Localize a antena e as faixas laterais em cada uma.</li>
+    </ol>
+  </noscript>
+  <div id="estudo" hidden>
+    <section aria-labelledby="controle">
+      <h2 id="controle">Posição do triângulo</h2>
+      <div class="pares">
+        <div class="amostra">
+          <strong>Versão A</strong>
+          <button class="tocar" id="a"></button>
+          <svg class="lupa" aria-hidden="true" viewBox="0 0 48 48"></svg>
+          <p class="medida" id="dadosA"></p>
+        </div>
+        <div class="amostra">
+          <strong>Versão B</strong>
+          <button class="tocar" id="b"></button>
+          <svg class="lupa" aria-hidden="true" viewBox="0 0 48 48"></svg>
+          <p class="medida" id="dadosB"></p>
+        </div>
+      </div>
+      <p id="estado" role="status">Guia em pausa</p>
+      <div>
+        <div class="topo">
+          <label for="ajuste"><strong>Deslocamento de B</strong></label>
+          <output id="valor" for="ajuste"></output>
+        </div>
+        <input id="ajuste" type="range" min="-3" max="6" step="1" value="3" aria-describedby="unidade">
+        <p id="unidade">Cada passo move o triângulo em uma unidade de desenho. As barras de pausa permanecem no eixo.</p>
+      </div>
+      <label><input id="mostrar" type="checkbox">Mostrar guias</label>
+      <p id="legenda" hidden>Na ampliação, o tracejado marca a caixa. O ponto indica o centroide e os dois traços externos marcam o eixo em 24. As folgas estão em unidades de desenho, da esquerda para a direita.</p>
+    </section>
+    <aside aria-labelledby="paisagem">
+      <h2 id="paisagem">Enquadramento</h2>
+      <figure>
+        <svg id="quadro" role="img" aria-labelledby="cena" viewBox="0 0 120 80" preserveAspectRatio="xMidYMid meet">
+          <title id="cena">Farol branco e vermelho na costa, com sol à direita.</title>
+          <path fill="#a3dde4" d="M0 0h120v80H0Z"/>
+          <circle cx="87" cy="29" r="14" fill="#ffca70"/>
+          <path fill="white" d="M13 21v-3h5v-2h10v2h7v3zM98 43v-2h15v2z"/>
+          <path fill="#42929a" d="M0 43l20 8 34-6 28 9 38-7v33H0Z"/>
+          <path fill="#065c6c" d="M0 55h120v25H0Z"/>
+          <path fill="#143957" d="M0 80V68l19-3 15-6h22l10 7 18 2 8 12z"/>
+          <path fill="white" d="M32 62l6-39h14l6 39z"/>
+          <path fill="#b74328" d="M37.08 29h15.84l1.54 10H35.54Z"/>
+          <path fill="#143957" d="M41 62V50h8v12ZM34 25v-3h22v3zM37 22v-8h16v8zM44 10V3h2v7z"/>
+          <path fill="#ffca70" d="M40 21v-6h4v6zM46 21v-6h4v6z"/>
+          <path fill="#b74328" d="M34 14l11-8 11 8z"/>
+          <path fill="#a3dde4" d="M75 60v-1.5h16V60zM87 64v-1.5h21V64zM98 72v-1.5h17V72zM9 61v-1.5h12V61z"/>
+          <path fill="none" stroke="#143957" stroke-width=".6" d="M61 18l4 2 4-2"/>
+        </svg>
+        <figcaption id="recorte" role="status"></figcaption>
+      </figure>
+      <fieldset>
+        <legend>Original de 120 × 80 em quadro de 120 × 60</legend>
+        <div id="opcoes">
+          <label><input id="ajustar" name="modo" type="radio" checked>Ajustar</label>
+          <label><input id="cortar" name="modo" type="radio">Preencher e cortar</label>
+        </div>
+      </fieldset>
+      <p>Procure a ponta da antena e a base das pedras. Se o guia tratar das rochas, qual parte da cena você protegeria?</p>
+      <button id="restaurar">Restaurar valores</button>
+    </aside>
+  </div>
+</main>
+<footer>Dérive · Estudo fictício do capítulo 13. Funciona offline e não salva as escolhas.</footer>
+<script>
+"use strict";
+const el = id => document.getElementById(id);
+let emCurso = false;
+
+function desenhar(botao, deslocamento) {
+  const versao = botao.id.toUpperCase();
+  const regiao = botao.parentElement;
+  const x = emCurso ? 15 : 15 + deslocamento;
+  const centro = emCurso ? 24 : x + 6;
+  const glifo = emCurso
+    ? '<path fill="white" d="M15 12h6v24h-6zM27 12h6v24h-6z"/>'
+    : `<polygon fill="white" points="${x},12 ${x},36 ${x+18},24"/>`;
+  const disco = '<circle cx="24" cy="24" r="24" fill="#214fca"/>' + glifo;
+  const acao = emCurso ? "Pausar" : "Reproduzir";
+  botao.setAttribute("aria-label", acao + " guia do Farol da Enseada · Versão " + versao);
+  botao.innerHTML = `<svg aria-hidden="true" viewBox="0 0 48 48">${disco}</svg>`;
+  regiao.querySelector(".lupa").innerHTML = disco + `
+    <path d="M24 0v8M24 48v-8" stroke="white" stroke-width=".65"/>
+    <rect x="${x}" y="12" width="18" height="24" fill="none" stroke="#101b31" stroke-width="1.35" stroke-dasharray="1.4 1"/>
+    <rect x="${x}" y="12" width="18" height="24" fill="none"
+          stroke="#ffa832" stroke-width=".9" stroke-dasharray="1.4 1"/>
+    <circle cx="${centro}" cy="24" r="1.45" stroke="white" stroke-width=".45" fill="#a33422"/>`;
+  el("dados" + versao).textContent =
+    `Folgas de ${x} e ${30-x}. Centroide em ${centro}.`;
+}
+
+function atualizar() {
+  const valor = Number(el("ajuste").value);
+  const rotulo = (valor > 0 ? "+" : "") + valor;
+  el("valor").textContent = rotulo + " u";
+  el("ajuste").setAttribute("aria-valuetext", rotulo + (Math.abs(valor) === 1 ? " unidade" : " unidades"));
+  desenhar(el("a"), 0);
+  desenhar(el("b"), valor);
+}
+
+function alternar() {
+  emCurso = !emCurso;
+  el("estado").textContent = emCurso ? "Reprodução simulada em curso" : "Guia em pausa";
+  atualizar();
+}
+
+function guias() {
+  el("estudo").classList.toggle("guias", el("mostrar").checked);
+  el("legenda").hidden = !el("mostrar").checked;
+}
+
+function enquadrar() {
+  const cortar = el("cortar").checked;
+  el("quadro").setAttribute("preserveAspectRatio", cortar ? "xMidYMid slice" : "xMidYMid meet");
+  el("recorte").textContent = cortar
+    ? "Escala 1. O quadro corta 10 unidades no topo e 10 na base. A antena ficou fora."
+    : "Escala 0,75. A imagem inteira cabe. Sobram 15 unidades de cada lado e a antena aparece.";
+}
+
+function restaurar() {
+  emCurso = false;
+  el("estado").textContent = "Guia em pausa";
+  el("ajuste").value = 3;
+  el("mostrar").checked = false;
+  el("ajustar").checked = true;
+  atualizar();
+  guias();
+  enquadrar();
+}
+
+el("a").onclick = el("b").onclick = alternar;
+el("ajuste").oninput = atualizar;
+el("mostrar").onchange = guias;
+el("cortar").onchange = el("ajustar").onchange = enquadrar;
+el("restaurar").onclick = () => {
+  restaurar();
+  el("a").focus();
+};
+restaurar();
+el("estudo").hidden = false;
+</script>
+</body>
+</html>

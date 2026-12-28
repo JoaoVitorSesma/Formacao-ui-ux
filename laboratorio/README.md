@@ -169,6 +169,19 @@ Use Tab para percorrer os controles, as setas para escolher a versão, espaço p
 
 Sem JavaScript, siga o ensaio em papel. Use as figuras 12.1 e 12.8 do [Volume I](../publicacao/Formacao_UI_UX_Volume_I.pdf) e guarde a primeira abertura, as voltas e o desfecho na [ficha do Dérive](../volume-4/01-diagnostico.md). A entrada pelo roteiro e o aviso de cópia ausente na lista são propostas para testar no papel.
 
+## 13 · Geometria do guia de áudio
+
+Baixe [13-geometria.html](13-geometria.html) e abra o arquivo no navegador. Compare a posição do triângulo dentro do disco. As versões simulam o mesmo guia do Farol da Enseada. Nenhum som é reproduzido.
+
+1. Antes de revelar as medidas, escolha A, B ou “não vejo diferença”. Mova **Deslocamento de B** entre −3 e +6 unidades de desenho. A começa com a caixa centralizada e B com um deslocamento de +3.
+2. Marque **Mostrar guias**. Compare os alvos de 48 por 48 pixels CSS com as ampliações. O controle deslizante muda o triângulo de B em passos de 1 unidade. As duas folgas somadas à largura de 18 devem dar 48. O ponto marca o centroide da figura preenchida.
+3. Acione um botão. Os dois passam a oferecer pausa. As barras são simétricas e conservam a posição original mesmo quando o controle deslizante muda. Ao pausar, o triângulo de B volta com o ajuste escolhido.
+4. Alterne **Ajustar** e **Preencher e cortar**. Verifique onde a antena desaparece. **Restaurar valores** repõe o enquadramento integral, o deslocamento de +3, as guias ocultas e o estado inicial, com foco em A.
+
+Use Tab para percorrer os controles, espaço para marcar a caixa, setas para alterar o deslocamento ou o enquadramento e Enter para acionar os botões. O protótipo estuda posições, sem reprodução real, interface nativa ou identificação da preferência de quem o usa.
+
+Sem JavaScript, consulte o ensaio em papel. Desenhe os triângulos das figuras 13.2 e 13.3 numa grade, mude a posição de B uma casa por vez e confira o recorte com a figura 13.8 do [Volume I](../publicacao/Formacao_UI_UX_Volume_I.pdf).
+
 ## 14 · Quanto mede a faixa no canto?
 
 Baixe [14-concentricidade.html](14-concentricidade.html) pelo botão de download do arquivo no GitHub ou abra a cópia da pasta clonada em um navegador. Tudo funciona localmente. O exercício acompanha as figuras 14.1 e 14.2 do [Volume I](../publicacao/Formacao_UI_UX_Volume_I.pdf) e a [atividade 02](../volume-3/exercicios/cap14-q02.md).
