@@ -1,6 +1,357 @@
-% Capítulo 17: Cores e contraste
-% Estado: planejado. Consulte planejamento/SUMARIO.md.
-% Produzir a partir do modelo em templates/capitulo.tex.
+% Estado: rascunho. Jardim fictício e pares didáticos em sRGB.
 \chapter{Cores e contraste}
 \label{cap:cores-e-contraste}
-\emph{Capítulo planejado. Conteúdo e referências ainda serão desenvolvidos e validados.}
+\begingroup
+\input{figuras/cap17.tex}
+\newcommand{\pagCor}[3]{%
+  \clearpage\pdfbookmark[1]{#3}{cor-#1}%
+  \rotulo{#2}\par\vspace{2mm}\tituloPagina{#3}\vspace{3mm}}
+\newcommand{\relerCor}[2]{\hyperlink{cor-#1.1}{\textcolor{Azul}{#2}}}
+\newcommand{\capCor}[2]{\hyperref[cap:#1]{\textcolor{Azul}{#2}}}
+\newcommand{\hexC}[1]{\texttt{\##1}}
+\newcommand{\sepC}{\quad / \quad}
+\abertura{Você já encontrou a Estufa de Orquídeas. Agora precisa escolher uma visita que ainda tenha vaga. Cubra o lado B. Qual horário você acrescentaria ao roteiro?}
+
+\comparacao{fig:17-vaga}
+  {Dérive · A disponibilidade é igual nos dois desenhos. A visita das 16h está lotada.}
+  {\variante{\vagaC{1}}{Duas cores}{Um ponto pode indicar uma vaga, a entrada escolhida ou a cor do grupo. Falta a legenda.}}
+  {\variante{\vagaC{2}}{Um estado por escrito}{Os sinais têm formas distintas. “Com vagas” explica o que o sinal de mais quer dizer.}}
+
+\intertitulo{A dúvida que o verde deixa}
+Na figura~\ref{fig:17-vaga}, a visita das 16h30 está disponível. Já está no seu roteiro? Nenhuma das telas diz que foi salva. Se o mesmo verde indicar vaga e confirmação, uma pessoa pode sair da tela sem terminar a tarefa.
+
+\intertitulo{Dois testes diferentes}
+Primeiro, cubra as marcas coloridas e tente explicar o estado de cada horário. Depois, descubra se as palavras têm contraste suficiente com o fundo. Uma frase pode ser precisa e ainda assim ficar difícil de ler.
+
+Vamos escolher cores por função, calcular o contraste de um par e testar o que acontece quando o fundo muda. Para acompanhar a parte numérica, use uma calculadora com potência.
+
+\vfill\nota{\fonteEstudo{https://developer.apple.com/design/human-interface-guidelines/color}{Apple HIG · Color}\sepC \fonteEstudo{https://www.w3.org/WAI/WCAG22/Understanding/use-of-color.html}{WCAG · Uso da cor}\sepC
+\capCor{tipografia-da-apple}{Capítulo 16 · Tipografia}\sepC
+\fonteEstudo{\urlProjeto/tree/main/laboratorio}{Laboratório 17}}
+
+\pagCor{matiz}{FUNDAMENTOS\quad / \quad HSL}{O que os 50\% medem?}
+\abertura{Qual círculo parece mais claro? Leia os três números sob cada amostra. Só o primeiro mudou.}
+
+\comparacao{fig:17-matiz}
+  {Amostras sRGB sobre branco. Abaixo de cada círculo, leia matiz, saturação e luminosidade HSL.}
+  {\variante{\matizC{1}}{Azul · \hexC{0000FF}}{A separação entre o azul e o fundo é forte. A razão de contraste é de cerca de \(8{,}59{:}1\).}}
+  {\variante{\matizC{2}}{Amarelo · \hexC{FFFF00}}{A superfície é mais clara. A razão com o mesmo fundo cai para \(1{,}07{:}1\).}}
+
+\intertitulo{Como ler o seletor}
+No modelo HSL, o \textbf{matiz} (\emph{hue}) é uma posição angular. O vermelho fica em \(0^\circ\), o verde em \(120^\circ\) e o azul em \(240^\circ\). A \textbf{saturação} vai do cinza até a cor mais saturada para aquele matiz e luminosidade. Leve-a a zero e os dois círculos ficam com o mesmo cinza.
+
+A \textbf{luminosidade} (\emph{lightness}) é a média dos valores extremos de RGB na escala de 0 a 1. Azul puro tem canais \((0,0,1)\) e amarelo puro, \((1,1,0)\). Nos dois casos, \((1+0)/2=0{,}5\).
+
+\intertitulo{Uma previsão que falha}
+O seletor ajuda a explorar variações. A figura~\ref{fig:17-matiz} mostra por que manter o valor de L ao trocar de matiz pode apagar um sinal sobre branco. Para prever o contraste, vamos usar outra medida, a \textbf{luminância relativa}, que dá pesos diferentes aos canais.
+
+\vfill\nota{\fonteEstudo{https://www.w3.org/TR/css-color-4/}{W3C · CSS Color 4 · HSL}\sepC \fonteEstudo{https://www.w3.org/TR/WCAG22/}{WCAG 2.2 · Luminância relativa}\sepC \relerCor{luz}{Ver a conta}}
+
+\pagCor{gama}{FUNDAMENTOS\quad / \quad ESPAÇOS DE COR}{Onde termina o verde?}
+\abertura{Siga o vértice G do primeiro triângulo até o segundo. O que precisaria acontecer para uma tela sRGB mostrar o verde extremo de Display P3?}
+
+\comparacao{fig:17-gama}
+  {Cromaticidade CIE \(xy\) das primárias R, G e B. Mesma escala nos dois eixos. O tracejado repete sRGB.}
+  {\variante{\gamaC{1}}{sRGB}{O vértice verde está em \(x=0{,}300\) e \(y=0{,}600\). O azul fica em \(0{,}150\) e \(0{,}060\).}}
+  {\variante{\gamaC{2}}{Display P3}{O verde vai a \(0{,}265\) e \(0{,}690\). O vermelho também se desloca. O azul permanece.}}
+
+\intertitulo{Três números precisam de um espaço}
+RGB descreve quantidades de vermelho, verde e azul. O \textbf{espaço de cor} define como interpretar esses valores. A \textbf{gama} (\emph{gamut}) é o conjunto de cores que se consegue representar. Os triângulos da figura~\ref{fig:17-gama} mostram o alcance em cromaticidade, sem o eixo da luminância. A área do desenho não mede a quantidade de cores percebidas.
+
+\intertitulo{Da tela para o guia do jardim}
+A coordenada do verde de P3 cai fora do triângulo sRGB. Para reproduzi-lo em sRGB, é preciso escolher outra cor dentro da gama. Trocar só o nome do perfil pode alterar a aparência até de uma cor que caberia nas duas gamas.
+
+Para o guia, guarde a origem com o perfil e confira a conversão na tela de destino. Na web, um HEX de seis dígitos representa sRGB. Este livro usa esse recorte. Os traços do gráfico localizam os vértices mesmo em uma impressora sem cor.
+
+\vfill\nota{\fonteEstudo{https://www.w3.org/TR/css-color-4/}{CSS Color 4 · sRGB e Display P3}\sepC \fonteEstudo{https://developer.apple.com/design/human-interface-guidelines/color}{HIG · Gerenciamento de cor}\sepC \relerCor{matiz}{Voltar ao HSL}}
+
+\pagCor{papel}{APPLE\quad / \quad CORES SEMÂNTICAS}{O que deve permanecer igual?}
+\abertura{Encontre o nome, o portão e a disponibilidade nas duas aparências. Se o nome conservasse a tinta escura de A, onde ele desapareceria?}
+
+\comparacao{fig:17-papel}
+  {Estudo do Dérive. Os valores são da paleta da apostila. A função de cada linha permanece.}
+  {\variante{\papelC{1}}{Aparência clara}{O título e o horário dominam. O portão ocupa o segundo nível porque já foi escolhido.}}
+  {\variante{\papelC{2}}{Aparência escura}{O fundo recebe a cor antes usada no título. Para preservar a leitura, o primeiro plano muda.}}
+
+\intertitulo{A diferença entre nome e função}
+No UIKit, \texttt{systemGreen} identifica um verde do sistema que pode variar conforme o contexto. A cor semântica \texttt{label} identifica o texto principal. Uma descreve uma família de cores. A outra diz para que o app precisa da cor.
+
+Na figura~\ref{fig:17-papel}, usaria \texttt{label} para a hora e \texttt{secondaryLabel} para o portão. A superfície principal receberia \texttt{systemBackground}. Se a tarefa voltar a ser encontrar o portão, eu devolveria destaque a essa linha.
+
+\intertitulo{Por que evitar uma amostra fixa}
+No modo escuro, o sistema pode elevar visualmente uma superfície ao apresentá-la sobre outra. Copiar um valor de uma captura congela uma condição. Confira a lista na tela principal e depois numa folha sobreposta. Verifique se ainda dá para separar o conteúdo da folha do que ficou atrás.
+
+\vfill\nota{\fonteEstudo{https://developer.apple.com/documentation/uikit/ui-element-colors}{UIKit · Elementos}\sepC \fonteEstudo{https://developer.apple.com/documentation/uikit/standard-colors}{Cores padrão}\sepC \fonteEstudo{https://developer.apple.com/design/human-interface-guidelines/dark-mode}{Apple HIG · Dark Mode}\sepC \fonteEstudo{https://developer.apple.com/design/human-interface-guidelines/color}{Color}}
+
+\pagCor{sistema}{COMPARAÇÃO\quad / \quad MESMA TAREFA}{Que cor vai sobre a superfície?}
+\abertura{Leia o horário sobre o fundo da tela. Mantenha o desenho e mude só o vocabulário usado para especificar essa relação.}
+
+\comparacao{fig:17-sistema}
+  {O desenho é intencionalmente igual nos dois lados. As anotações indicam os papéis a investigar em cada API.}
+  {\variante{\sistemaC{1}}{Apple · UIKit}{O conteúdo primário pede a cor de rótulo. O fundo corresponde à superfície principal.}}
+  {\variante{\sistemaC{2}}{Material 3 · Compose}{O prefixo \texttt{on} ajuda a localizar a cor de conteúdo destinada à superfície indicada.}}
+
+\intertitulo{Um par tem duas responsabilidades}
+Na figura~\ref{fig:17-sistema}, a associação de \texttt{label} a \texttt{onSurface} vale para o texto principal neste fundo. Se “16h30” passar para dentro de um botão preenchido com \texttt{primary} no Material 3, investigue \texttt{onPrimary}. O texto é o mesmo, mas ganhou outro vizinho.
+
+No sistema da Apple, use o estilo de botão apropriado e confira como o sistema resolve o conteúdo sobre o preenchimento. Não há garantia de que um valor copiado da lista funcione no botão.
+
+\intertitulo{Como escrever a especificação}
+O Carbon da IBM nomeia funções com termos como \texttt{\$text-primary}. Um nome que representa uma decisão reutilizável é chamado de \emph{token}. No Dérive, anote a função, a superfície prevista e as variações a testar. “Texto do horário sobre o fundo da agenda” dá à equipe uma relação que sobrevive à troca de plataforma.
+
+\vfill\nota{\fonteEstudo{https://developer.apple.com/documentation/uikit/ui-element-colors}{UIKit · UI element colors}\sepC \fonteEstudo{https://developer.android.com/reference/kotlin/androidx/compose/material3/ColorScheme}{Material 3 · ColorScheme}\sepC \fonteEstudo{https://www.carbondesignsystem.com/building-blocks/foundations/color/overview}{Carbon · Color}\sepC
+\capCor{sistemas-de-design-de-referencia}{Capítulo 4}}
+
+\pagCor{paleta}{DÉRIVE\quad / \quad PALETA PRÓPRIA}{Quatro versões de “Com vagas”}
+\abertura{Mantenha o fundo de cada coluna. Qual mudança afasta mais as letras do fundo quando alguém ativa Aumentar Contraste?}
+
+\comparacao{fig:17-paleta}
+  {Paleta didática para o texto de disponibilidade. Os códigos identificam a tinta de cada linha.}
+  {\variante{\paletaC{1}}{Sobre branco · \hexC{FFFFFF}}{A tinta mais escura aumenta a razão de \(7{,}43{:}1\) para \(11{,}46{:}1\).}}
+  {\variante{\paletaC{2}}{Sobre azul profundo · \hexC{101B31}}{A tinta mais clara eleva a razão de \(13{,}41{:}1\) para \(17{,}17{:}1\).}}
+
+\intertitulo{Comece pelo papel}
+Se a cor de sistema já comunica o estado, mantenha-a. Para explorar a identidade do jardim, escolhemos um verde das folhas como ponto de partida. Com o nome \texttt{VagaTexto}, a equipe pode alterar os valores sem renomear a função.
+
+\intertitulo{Teste a combinação que faltou}
+Experimente manter o verde \hexC{116054} da coluna A no fundo da coluna B. A razão cai para \(2{,}31{:}1\). A escolha que funcionava no claro precisa de revisão. A figura~\ref{fig:17-paleta} mostra quatro pares possíveis, com variantes de contraste aumentado para ambas as aparências, como orientam as HIG.
+
+\intertitulo{Defina também o limite de uso}
+Documente que a paleta vale para esses dois fundos sólidos. O destaque geral do app (\emph{accent color}) também pode colorir controles. Se assumir o verde de disponibilidade, uma ação como “Excluir visita” pode acabar parecendo uma vaga livre.
+
+\vfill\nota{\fonteEstudo{https://developer.apple.com/design/human-interface-guidelines/color}{HIG · Cores próprias}\sepC \fonteEstudo{https://developer.apple.com/documentation/xcode/specifying-your-apps-color-scheme}{Xcode · Accent color}\sepC \relerCor{nativo}{Aplicar no app}}
+
+\pagCor{foco}{INTERAÇÃO\quad / \quad ESTADOS}{O contorno mudou a escolha?}
+\abertura{Às 16h não há mais vagas. Nas duas opções restantes, a pessoa escolheu 16h30. Agora ela quer consultar a visita das 17h sem perder essa escolha.}
+
+\comparacao{fig:17-foco}
+  {Dois botões de escolha em um protótipo no qual a seleção exige ativação. O contorno externo indica foco.}
+  {\variante{\focoC{1}}{Foco na escolha atual}{Ponto interno e contorno externo estão no mesmo horário. Os dois sinais parecem redundantes.}}
+  {\variante{\focoC{2}}{Foco na outra opção}{O contorno aponta onde a próxima ativação terá efeito. O ponto continua em 16h30.}}
+
+\intertitulo{Separe três perguntas}
+\textbf{Posso escolher?} A disponibilidade responde. Se o horário estiver lotado, mostre a razão junto dele. No laboratório, esse horário aparece como informação e fica fora das ações.
+
+\textbf{Onde estou?} O foco indica qual controle recebe a interação pelo teclado. Na figura~\ref{fig:17-foco}, Tab leva ao próximo botão. Mantenha o indicador visível mesmo quando a pessoa já escolheu uma opção.
+
+\textbf{O que escolhi?} A seleção persiste quando o foco segue para outro controle. Uma mudança de aparência também precisa preservar o horário.
+
+\intertitulo{Observe o controle real}
+Em um grupo de opções da web, fora de uma barra de ferramentas, as setas podem mover o foco e alterar a seleção no mesmo gesto. A sequência ilustrada usa botões separados. Registre o comportamento esperado para o componente do seu projeto antes de testar.
+
+\vfill\nota{\fonteEstudo{https://www.w3.org/WAI/WCAG22/Understanding/focus-visible.html}{WCAG · Foco visível}\sepC \fonteEstudo{https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html}{Contraste não textual}\sepC \fonteEstudo{https://www.w3.org/WAI/ARIA/apg/patterns/radio/}{APG · Grupos de opções}}
+
+\pagCor{corpo}{ACESSIBILIDADE\quad / \quad TEXTO}{Quando o tamanho muda a meta}
+\abertura{Os dois rótulos têm contraste de \(4{,}478{:}1\). Um fica abaixo do mínimo da WCAG 2.2 AA para este caso. Antes de conferir, escolha qual deles.}
+
+\comparacao{fig:17-corpo}
+  {Simulação proporcional para a web. Peso regular, texto \hexC{777777} e fundo branco. As medidas são do projeto CSS.}
+  {\variante{\corpoC{1}}{Texto comum}{O mínimo é \(4{,}5{:}1\). O resultado fica abaixo do limite, mesmo que a diferença pareça pequena.}}
+  {\variante{\corpoC{2}}{Texto grande}{A \(24\) px CSS, o exemplo atinge o tamanho grande. A razão ultrapassa o mínimo de \(3{:}1\).}}
+
+\intertitulo{Como classificar na web}
+Para texto latino, o critério 1.4.3 considera grande o equivalente a pelo menos 18 pontos regulares ou 14 em negrito. Na web, \(1\) pt equivale a \(4/3\) px CSS. Os cortes são \(24\) e aproximadamente \(18{,}67\) px CSS. A figura~\ref{fig:17-corpo} muda a categoria mantendo a mesma razão.
+
+A meta AAA do critério 1.4.6 sobe para \(7{:}1\) em texto comum e \(4{,}5{:}1\) em texto grande. Nenhum dos dois rótulos a alcança. Logotipos e texto de controles inativos estão entre as exceções. Um horário informativo continua precisando ser lido.
+
+\intertitulo{No app da Apple}
+As HIG mostram a referência usada pelo Accessibility Inspector. Para peso regular, indicam \(4{,}5{:}1\) até 17 pt e \(3{:}1\) a 18 pt. Há uma linha própria de \(3{:}1\) para negrito. Use a referência da plataforma ao inspecionar o app. No site, avalie o tamanho e o peso conforme a WCAG.
+
+\vfill\nota{\fonteEstudo{https://developer.apple.com/design/human-interface-guidelines/accessibility}{Apple HIG · Accessibility}\sepC \fonteEstudo{https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html}{WCAG · AA}\sepC \fonteEstudo{https://www.w3.org/WAI/WCAG22/Understanding/contrast-enhanced.html}{AAA}\sepC \fonteEstudo{https://www.w3.org/TR/WCAG22/}{Texto grande}}
+
+\pagCor{luz}{CÁLCULO\quad / \quad sRGB}{Do código à luminância}
+\abertura{O verde do jardim é \hexC{116054}. Separe os pares 11, 60 e 54. Eles representam, em hexadecimal, os valores 17, 96 e 84. Qual canal pesa mais na leitura?}
+
+\comparacao{fig:17-luz}
+  {Amostras do mesmo verde. Cada gráfico começa em zero e usa a escala indicada abaixo.}
+  {\variante{\luzC{1}}{Canais codificados · 0 a 100}{Os números de 8 bits vão até 255. Ampliamos o primeiro trecho da escala para ler o exemplo.}}
+  {\variante{\luzC{2}}{Canais lineares · 0 a 0,125}{A transformação reduz a participação relativa do vermelho. Os pesos ainda não foram aplicados.}}
+
+\intertitulo{01\quad Retire a codificação de cada canal}
+Para cada valor \(n\), calcule \(c=n/255\). Se \(c\leq 0{,}04045\), use \(c/12{,}92\). Acima disso, use a potência abaixo. Para o canal verde da figura~\ref{fig:17-luz},
+\[
+ G=\left(\frac{96/255+0{,}055}{1{,}055}\right)^{2{,}4}\simeq 0{,}116971.
+\]
+
+\intertitulo{02\quad Pondere a contribuição de luz}
+Os valores lineares permitem calcular a luminância relativa \(L\) entre o preto (0) e o branco (1). Na definição sRGB da WCAG,
+\[
+ L=0{,}2126R+0{,}7152G+0{,}0722B\simeq 0{,}091250.
+\]
+O verde tem o maior canal linear e recebe o maior peso. Se a cor for um cinza neutro, os três canais ficam iguais. Como os pesos somam 1, basta linearizar um deles. Use os valores completos na calculadora e arredonde só para mostrar o resultado.
+
+\vfill\nota{\fonteEstudo{https://www.w3.org/TR/WCAG22/}{WCAG 2.2 · Luminância relativa}\sepC \capCor{historia-e-evolucao-do-design}{Capítulo 3 · Cinzas}\sepC \relerCor{limiar}{Próximo passo}}
+
+\pagCor{limiar}{CÁLCULO\quad / \quad LIMITES}{Um nível de cinza decide}
+\abertura{Subtraia uma unidade de cada canal. A diferença visual é discreta. Para texto comum na web, o que acontece se o relatório guardar apenas uma casa decimal?}
+
+\comparacao{fig:17-limiar}
+  {Amostras sRGB de texto comum sobre branco. Os três canais passam de 119 para 118.}
+  {\variante{\limiarC{1}}{Abaixo de \(4{,}5{:}1\)}{A luminância de \hexC{777777} é cerca de \(0{,}184475\). A razão arredondada a uma casa engana.}}
+  {\variante{\limiarC{2}}{Acima de \(4{,}5{:}1\)}{Em \hexC{767676}, a luminância cai para \(0{,}181164\). A razão aumenta o suficiente.}}
+
+\intertitulo{03\quad Compare claro e escuro}
+Chame a maior luminância de \(L_1\) e a menor de \(L_2\). Para o verde da página anterior sobre branco, a razão de contraste \(C\) vale
+\[
+ C=\frac{L_1+0{,}05}{L_2+0{,}05}
+ \simeq\frac{1{,}05}{0{,}091250+0{,}05}\simeq 7{,}43.
+\]
+Trocar a tinta pelo fundo mantém a razão, porque o valor mais claro continua no numerador. A experiência de leitura pode mudar.
+
+\intertitulo{04\quad Descubra o limite pelo caminho inverso}
+Sobre branco, para obter \(C\geq 4{,}5\), a tinta deve ter \(L_2\leq 1{,}05/4{,}5-0{,}05\), ou \(0{,}18333\ldots\) Compare esse teto com as luminâncias da figura~\ref{fig:17-limiar}. Só B passa. Com uma casa, os dois resultados apareceriam como \(4{,}5\).
+
+No Dérive, vale manter folga. O verde dá mais margem que o cinza B. Ao mudar o fundo, refaça a divisão completa.
+
+\vfill\nota{\fonteEstudo{https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html}{WCAG · Limite sem arredondamento}\sepC \fonteEstudo{https://www.w3.org/TR/WCAG22/}{Razão de contraste}\sepC \relerCor{luz}{Canais}}
+
+\pagCor{marca}{ACESSIBILIDADE\quad / \quad CONTROLES}{Qual detalhe exige contraste?}
+\abertura{Desta vez, os dois horários dizem “Com vagas”. Qual deles está escolhido? Cubra apenas o interior dos círculos e tente responder de novo.}
+
+\comparacao{fig:17-marca}
+  {Mesmo tamanho e mesma posição. O círculo identifica a opção. O ponto interno é a única pista da seleção.}
+  {\variante{\marcaC{1}}{Marca clara · \hexC{83CCB6}}{A razão da marca com o branco é \(1{,}86{:}1\). O texto ao lado continua fácil de ler.}}
+  {\variante{\marcaC{2}}{Marca escura · \hexC{116054}}{A razão passa a \(7{,}43{:}1\). O anel e o ponto tocam o fundo branco, com um intervalo entre si.}}
+
+\intertitulo{Identifique a pista necessária}
+A WCAG 2.2 AA, critério 1.4.11, pede \(3{:}1\) contra as cores adjacentes para a informação visual necessária à identificação de um controle ou estado. Na figura~\ref{fig:17-marca}, meça o anel contra o branco e, separadamente, o ponto contra o branco. A cor das letras sozinha não responde à pergunta.
+
+\intertitulo{Evite medir os vizinhos errados}
+Comparar a cor da versão A com a da versão B não testa nenhuma das telas. Se a opção escolhida ganhar um preenchimento, o ponto passa a tocar essa nova cor. Repita a conta. Sobre \hexC{C7EBE1}, o ponto de B ainda alcança \(5{,}80{:}1\).
+
+\intertitulo{O que fica de fora}
+Um divisor decorativo pode ser dispensável. O critério também prevê exceções para componentes inativos e para a aparência determinada pelo navegador sem modificação do autor. Avalie à parte a legibilidade do texto que explica a indisponibilidade.
+
+\vfill\nota{\fonteEstudo{https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html}{WCAG · 1.4.11}\sepC \fonteEstudo{https://www.w3.org/WAI/WCAG22/Understanding/use-of-color.html}{1.4.1}\sepC \relerCor{foco}{Foco e seleção}\sepC \relerCor{limiar}{Refazer a conta}}
+
+\pagCor{alfa}{CÁLCULO\quad / \quad TRANSPARÊNCIA}{Quanto do fundo aparece?}
+\abertura{O painel verde tem a mesma opacidade nos dois desenhos. O texto é branco opaco. Faça uma previsão para o momento em que o painel passar sobre uma área clara.}
+
+\comparacao{fig:17-alfa}
+  {Modelo plano em canais sRGB codificados. O código dentro do painel identifica a cor resultante.}
+  {\variante{\alfaC{1}}{Base preta}{Verde a 60\% sobre preto resulta em \hexC{0A3A32}. O texto branco chega a \(12{,}62{:}1\).}}
+  {\variante{\alfaC{2}}{Base branca}{O mesmo verde a 60\% resulta em \hexC{70A098}. O contraste cai para \(2{,}93{:}1\).}}
+
+\intertitulo{Primeiro componha os canais}
+Na figura~\ref{fig:17-alfa}, a camada da frente tem cor \hexC{116054} e opacidade \(\alpha=0{,}60\). Para cada canal, use o modelo de composição simples sobre fundo opaco,
+\[
+ n_{\rm final}=\alpha\,n_{\rm frente}+(1-\alpha)\,n_{\rm fundo}.
+\]
+No vermelho de B, \(0{,}60\times17+0{,}40\times255=112{,}2\). Para simular uma saída de 8 bits, arredonde cada canal ao inteiro mais próximo. B vira \((112,160,152)\).
+
+\intertitulo{Só depois calcule a luminância}
+Linearize o resultado e compare com branco. É o painel composto que toca as letras. Aplicar a opacidade ao grupo inteiro também alteraria as letras e invalidaria essa conta.
+
+A escolha do espaço de composição muda o resultado. Este modelo ignora desfoque, reflexos e adaptação do sistema. Observe o que foi efetivamente desenhado no aparelho.
+
+\vfill\nota{\fonteEstudo{https://www.w3.org/TR/compositing-1/}{W3C · Composição}\sepC \fonteEstudo{https://www.w3.org/TR/css-color-4/}{CSS Color 4}\sepC \relerCor{luz}{Linearizar}\sepC \relerCor{fundo}{Testar o fundo}}
+
+\pagCor{fundo}{APPLE\quad / \quad LIQUID GLASS}{A imagem passa sob a ação}
+\abertura{Leia “Ver horários” da esquerda para a direita. Em qual parte da estufa as letras somem? O que aconteceria se você avaliasse só o início da frase?}
+
+\comparacao{fig:17-fundo}
+  {Duas montagens estáticas do mesmo recorte. Em A parte do texto branco desaparece de propósito.}
+  {\variante{\fundoC{1}}{Direto na ilustração}{Sobre a folhagem o texto chega a \(7{,}43{:}1\). Sobre a estrutura branca ele cai a \(1{:}1\).}}
+  {\variante{\fundoC{2}}{Superfície opaca}{O painel \hexC{101B31} isola o texto do jardim. A razão com branco é \(17{,}17{:}1\).}}
+
+\intertitulo{Onde entra o material da Apple}
+A figura~\ref{fig:17-fundo} fornece uma referência opaca para comparação. Ao construir o app, comece com os controles de sistema. O Liquid Glass pode reagir ao conteúdo atrás dele. Uma cor de destaque ajuda a indicar a ação principal, mas aplicar a mesma ênfase a todas as ações elimina essa pista.
+
+Se precisar de um componente próprio, comece pela variante \emph{regular}. As HIG reservam a variante \emph{clear} para fundos visualmente ricos. Confira se a área precisa de uma camada de escurecimento e se os elementos continuam legíveis.
+
+\intertitulo{Faça a imagem percorrer o controle}
+No aparelho, role até colocar folhas, pétalas e a região branca sob as letras. Pare em cada trecho. Repita com as duas aparências, Aumentar Contraste e Reduzir Transparência. Se a ação continuar ambígua, mude a posição ou reserve uma superfície estável.
+
+\vfill\nota{\fonteEstudo{https://developer.apple.com/design/human-interface-guidelines/materials}{HIG · Materials}\sepC \fonteEstudo{https://developer.apple.com/design/human-interface-guidelines/color}{Liquid Glass e cor}\sepC \relerCor{alfa}{Modelo plano}}
+
+\pagCor{salvar}{DÉRIVE\quad / \quad RESPOSTA}{A vaga acabou enquanto eu lia}
+\abertura{Você escolheu 16h30. Outra pessoa pode ocupar a última vaga antes de você salvar. O que deve aparecer na agenda em cada caso?}
+
+\comparacao{fig:17-salvar}
+  {Duas respostas à mesma tentativa. O roteiro começou vazio. Salvar não emite ingresso.}
+  {\variante{\salvarC{1}}{Sem vagas}{O aviso preserva a hora e oferece um caminho para escolher outra visita.}}
+  {\variante{\salvarC{2}}{O horário foi salvo}{A resposta indica onde consultar a visita e lembra o ponto de encontro.}}
+
+\intertitulo{Escolha, tentativa e resultado}
+Na figura~\ref{fig:17-salvar}, só B permite reencontrar a visita no roteiro. Durante uma gravação real, mostre o andamento e evite envios repetidos. Se a vaga acabar, retire a opção das escolhas possíveis, ofereça outro horário e espere a pessoa decidir.
+
+\intertitulo{Como a mensagem chega}
+Exiba o resultado em texto e confira o anúncio com um leitor de tela. Quem está revendo a seleção precisa saber qual horário falhou, o que foi mantido e como seguir. Se o sistema ainda não respondeu, uma demora por si só não permite dizer “Horário esgotado”.
+
+\intertitulo{Teste de compreensão}
+Mostre a figura em preto e branco. Pergunte qual roteiro contém a visita e o que fazer depois. Anote as palavras que orientaram a escolha.
+
+\vfill\nota{\fonteEstudo{https://www.w3.org/WAI/WCAG22/Understanding/use-of-color.html}{WCAG · Cor}\sepC \fonteEstudo{https://developer.apple.com/documentation/swiftui/environmentvalues/accessibilitydifferentiatewithoutcolor}{SwiftUI · Diferenciar sem cor}\sepC \relerCor{foco}{Ver a seleção}}
+
+\pagCor{nativo}{APLICAÇÃO\quad / \quad APPLE}{Da paleta para o aplicativo}
+\abertura{Você recebeu quatro pares para o estado “Com vagas”. Como permitir que o sistema escolha a variante certa sem espalhar os códigos pela interface?}
+
+\intertitulo{01\quad Dê um nome à decisão}
+No catálogo de recursos do projeto, prepare uma cor chamada \texttt{VagaTexto}. Forneça as variantes para aparência clara, escura e para contraste aumentado em ambas. Configure também os fundos correspondentes. O exemplo a seguir pressupõe esse recurso no app e uma propriedade booleana \texttt{disponivel} na vista.
+
+\begin{verbatim}
+VStack(alignment: .leading) {
+    Text("16h30").foregroundStyle(.primary)
+    if disponivel {
+        Text("Com vagas").foregroundStyle(Color("VagaTexto"))
+    } else {
+        Text("Lotado").foregroundStyle(.primary)
+    }
+}
+\end{verbatim}
+
+\intertitulo{02\quad Confira a combinação real}
+O SwiftUI resolve a cor no ambiente de uso. O trecho ilustra só a leitura do estado. Se a vista entrar em uma lista com outro fundo, a conta anterior pode deixar de valer. Use o Accessibility Inspector para inspecionar a interface e registre o par que de fato aparece.
+
+A propriedade \texttt{accessibilityDifferentiateWithoutColor} indica se a pessoa ativou Diferenciar sem Cor. Reforce os sinais visuais nessa condição. Na apresentação padrão, preserve os textos que identificam cada estado.
+
+\intertitulo{03\quad Acompanhe a tarefa}
+Alterne aparência e contraste com 16h30 selecionado. Ative Diferenciar sem Cor e amplie o texto. Com VoiceOver, ouça o horário, a disponibilidade e o resultado após salvar. Verifique o percurso no aparelho antes de afirmar que o recurso é compatível.
+
+\vfill\nota{\fonteEstudo{https://developer.apple.com/documentation/swiftui/color}{SwiftUI · Color}\sepC \fonteEstudo{https://developer.apple.com/documentation/accessibility/accessibility-inspector}{Accessibility Inspector}\sepC \fonteEstudo{https://developer.apple.com/videos/play/wwdc2025/224/}{WWDC25 · 224}\sepC \relerCor{paleta}{Os quatro pares}}
+
+\pagCor{ensaio}{LABORATÓRIO\quad / \quad WEB}{Qual par você publicaria?}
+\abertura{Abra o laboratório 17 em um navegador. A amostra de texto pode ficar ilegível durante o estudo. Os controles e a leitura do resultado ficam fora dela.}
+
+\intertitulo{01\quad Descubra o menor ajuste}
+Comece com \hexC{777777} sobre branco. Anote a razão, o resultado para texto comum AA e o resultado para uma marca essencial. Mude a tinta para \hexC{767676} e acione \textbf{Medir par}. Qual avaliação mudou? Inverta as cores e confira a previsão da página sobre limites.
+
+\intertitulo{02\quad Experimente o fundo errado}
+Aplique a paleta clara. Altere apenas o fundo para \hexC{101B31} e meça. Agora escolha a paleta escura. Compare com a variante escura de contraste aumentado. A razão mede aquele par sRGB opaco. Ainda é preciso testar a tela toda.
+
+\intertitulo{03\quad Separe o foco da escolha}
+Escolha 16h30 e avance com Tab até 17h. Antes de apertar outra tecla, diga qual horário será salvo. Ative a opção de retirar as cores dos estados. Marque a simulação de última vaga ocupada, salve e leia a mensagem. Escolha 17h e tente de novo. Verifique o horário que permaneceu no roteiro.
+
+Os botões do ensaio mantêm o nome e expõem a seleção com \texttt{aria-pressed}. A simulação de lotação acontece uma única vez por marcação. Use \textbf{Restaurar ensaio} para recomeçar.
+
+\intertitulo{Em papel}
+Copie as amostras de cinza, substitua os canais na fórmula e compare as razões sem arredondar. Em outra folha, use lápis para desenhar os dois desfechos da visita. Peça a alguém que indique a próxima ação sem ver a versão em cores.
+
+\vfill\nota{\fonteEstudo{\urlProjeto/blob/main/laboratorio/17-cores-e-contraste.html}{Laboratório 17 · Baixar HTML}\sepC \fonteEstudo{https://www.w3.org/WAI/ARIA/apg/patterns/button/}{APG · Botões}\sepC \relerCor{marca}{Marca essencial}\sepC \relerCor{salvar}{Desfechos}}
+
+\pagCor{sintese}{REVISÃO\quad / \quad TRANSFERÊNCIA}{E se o horário ganhar um ícone?}
+\abertura{No mapa do jardim há espaço para uma marca por estufa. Uma tem vagas, a outra está lotada. Faça o primeiro esboço usando somente um lápis.}
+
+\intertitulo{01\quad Identifique o que precisa sobreviver}
+Se uma pessoa confundir “com vagas” com “já está no roteiro”, qual pista faltou? Teste a sua legenda e a forma dos símbolos. Depois escolha as cores e explique por que o verde de uma ilustração pode não servir para uma marca sobre branco.
+
+\nota{\capCor{cores-e-contraste}{Abertura}\sepC \relerCor{matiz}{HSL}\sepC \relerCor{gama}{Espaços}\sepC \relerCor{papel}{Funções}\sepC \relerCor{sistema}{Sistemas}\sepC \relerCor{paleta}{Paleta}}
+
+\intertitulo{02\quad Escolha as medidas}
+Desenhe um anel que represente a seleção. O que toca suas bordas? Escreva dois pares de cores, um para o anel e outro para o texto da legenda. Calcule as razões, escolha o critério de cada caso e diga se a conclusão mudaria com uma base translúcida.
+
+\nota{\relerCor{foco}{Foco}\sepC \relerCor{corpo}{Texto}\sepC \relerCor{luz}{Luminância}\sepC \relerCor{limiar}{Limites}\sepC \relerCor{marca}{Marca}\sepC \relerCor{alfa}{Opacidade}}
+
+\intertitulo{03\quad Entregue evidência}
+Mostre o trecho do mapa mais difícil de ler e os passos para reproduzi-la. Inclua aparência, contraste, fundo e resultado da tentativa de salvar. Separe o que foi calculado, o que você observou e o que ainda exige teste.
+
+\nota{\relerCor{fundo}{Fundo móvel}\sepC \relerCor{salvar}{Resposta}\sepC \relerCor{nativo}{App}\sepC \relerCor{ensaio}{Laboratório}}
+
+\intertitulo{Da cor ao símbolo}
+Mesmo com contraste suficiente, um sinal de mais pode sugerir tanto uma vaga como a ação de adicionar. No capítulo 18, vamos comparar desenho, peso e alinhamento de símbolos e investigar quando o texto precisa acompanhá-los.
+
+\vfill\nota{\fonteEstudo{\urlProjeto/tree/main/volume-3}{Volume III · Exercícios}\sepC
+\fonteEstudo{\urlProjeto/tree/main/laboratorio}{Laboratório 17 · Cores e contraste}\sepC \capCor{cores-e-contraste}{Início do capítulo}}
+
+\voltarAoPlano
+\endgroup

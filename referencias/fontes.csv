@@ -309,3 +309,5 @@ capitulo,titulo,url,data_consulta,versao,status,observacoes
 17,Understanding SC 2.4.7 Focus Visible,https://www.w3.org/WAI/WCAG22/Understanding/focus-visible.html,2026-12-28,W3C · WCAG 2.2 AA,verificado,"Indicador de foco na navegação por teclado"
 17,ColorScheme,https://developer.android.com/reference/kotlin/androidx/compose/material3/ColorScheme,2026-12-28,Google · Material 3 · Compose,verificado,"Pares surface e onSurface, primary e onPrimary"
 17,Color,https://www.carbondesignsystem.com/building-blocks/foundations/color/overview,2026-12-28,IBM · Carbon Design System,verificado,"Partes do nome de um token e papel de text-primary"
+17,Radio Group Pattern,https://www.w3.org/WAI/ARIA/apg/patterns/radio/,2026-12-28,W3C · ARIA APG,verificado,"Deslocamento do foco e escolha pelas setas fora de barras de ferramentas"
+17,Button Pattern,https://www.w3.org/WAI/ARIA/apg/patterns/button/,2026-12-28,W3C · ARIA APG,verificado,"Nome estável e estado aria-pressed de botões de alternância"
