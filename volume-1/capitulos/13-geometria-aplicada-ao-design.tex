@@ -1,6 +1,312 @@
-% Capítulo 13: Geometria aplicada ao design
-% Estado: planejado. Consulte planejamento/SUMARIO.md.
-% Produzir a partir do modelo em templates/capitulo.tex.
+% Estado: rascunho. Guia e ilustrações fictícios. Medidas didáticas.
 \chapter{Geometria aplicada ao design}
 \label{cap:geometria-aplicada-ao-design}
-\emph{Capítulo planejado. Conteúdo e referências ainda serão desenvolvidos e validados.}
+\begingroup
+\input{figuras/cap13.tex}
+\newcommand{\paginaTreze}[3]{%
+  \clearpage\pdfbookmark[1]{#3}{geometria-#1}%
+  \rotulo{#2}\par\vspace{2mm}\tituloPagina{#3}\vspace{3mm}}
+\newcommand{\relerTreze}[2]{\hyperlink{geometria-#1.1}{\textcolor{Azul}{#2}}}
+\newcommand{\capTreze}[2]{\hyperref[cap:#1]{\textcolor{Azul}{#2}}}
+\abertura{Antes de tocar, olhe para a forma branca dentro de cada botão. Qual parece mais centralizada? Agora tente prever em qual delas as folgas dos dois lados são iguais.}
+
+\comparacao{fig:13-guia}
+  {Guia fictício do Dérive. Mesma ilustração, mesmo botão. Só o triângulo muda de lugar.}
+  {\variante{\cartaoTreze{0}}{Primeira posição}{Compare a distância da base esquerda à borda com a da ponta à borda direita.}}
+  {\variante{\cartaoTreze{3}}{Segunda posição}{Olhe de novo em tamanho pequeno. Sua escolha mudou quando o botão diminuiu?}}
+
+\intertitulo{Uma decisão antes da régua}
+Anote A, B ou “não percebo diferença”. Ao fim da comparação, você terá uma medida para conferir e uma preferência para investigar. Elas podem apontar para versões diferentes.
+
+\intertitulo{Do esboço ao controle}
+No capítulo 12, o esboço ajudou a testar a escolha de um ingresso. Agora vamos construir o botão de um guia de áudio. Ao tocar, a pessoa precisa reconhecer a mudança de reproduzir para pausar e reencontrar o controle no mesmo lugar.
+
+Você vai medir a forma, ajustar sua posição e conferir a área que responde ao toque. Para acompanhar, basta saber tirar uma média e medir a largura de um retângulo. As figuras usam unidades de desenho, abreviadas por \textbf{u}.
+
+\vfill\nota{\fonteEstudo{https://developer.apple.com/design/human-interface-guidelines/icons}{Apple HIG · Icons}\quad / \quad
+\capTreze{processo-de-criacao-de-interfaces}{Capítulo 12 · Protótipo}\quad / \quad
+\fonteEstudo{\urlProjeto/tree/main/laboratorio}{Laboratório 13}}
+
+\paginaTreze{caixa}{MEDIÇÃO\quad / \quad LIMITES}{O que a régua centralizou?}
+\abertura{Siga a linha horizontal pelo meio do disco. Compare os espaços entre a circunferência e o menor retângulo que contém o triângulo.}
+
+\comparacao{fig:13-caixa}
+  {Ampliação da figura 13.1. As distâncias horizontais são medidas sobre o diâmetro, em u.}
+  {\variante{\medidaTreze{0}}{Folgas iguais}{A caixa tem 18 u de largura e sobram 15 u de cada lado.}}
+  {\variante{\medidaTreze{3}}{Caixa deslocada}{A largura continua em 18 u. Agora sobram 18 u à esquerda e 12 u à direita.}}
+
+\intertitulo{Escolha uma referência}
+A \textbf{caixa delimitadora} (\textit{bounding box}) é o menor retângulo que envolve o desenho com os lados paralelos aos eixos da tela. Inclui também os espaços vazios acima e abaixo da ponta. A caixa tem centro bem definido, mesmo que a tinta se concentre mais de um lado.
+
+Considere a esquerda do disco como zero. O eixo passa por \(48/2=24\). Para centralizar a caixa de largura 18, divida o espaço restante em duas partes.
+\[
+  \textstyle (48-18)/2=15 \qquad 15+18=33
+\]
+Em A, a caixa começa em 15 e termina em 33. Seu meio é 24. Em B, somamos 3 às duas coordenadas. O novo intervalo vai de 18 a 36, com meio em 27.
+
+\intertitulo{Um teste rápido}
+Some as duas folgas e a largura da caixa. O total deve continuar em 48. Se mudou, você pode ter redimensionado o desenho ao tentar apenas movê-lo.
+
+\vfill\nota{\fonteEstudo{https://developer.apple.com/design/human-interface-guidelines/icons}{HIG · Alinhamento óptico}\quad / \quad
+\relerTreze{guia}{Voltar aos cartões}}
+
+\paginaTreze{centro}{GEOMETRIA\quad / \quad CENTROIDE}{Onde se concentra a forma?}
+\abertura{Imagine o triângulo recortado em papel uniforme. Onde apoiá-lo na ponta de um lápis para que fique em equilíbrio? O tracejado é o eixo do botão.}
+
+\comparacao{fig:13-centro}
+  {As três medianas se encontram no ponto marcado. Os números nas laterais indicam posições horizontais.}
+  {\variante{\centroTreze{0}}{Caixa no eixo}{O centroide fica em 21, três unidades à esquerda do eixo do botão.}}
+  {\variante{\centroTreze{3}}{Centroide no eixo}{Uma translação de 3 u leva o ponto a 24. O meio da caixa passa a 27.}}
+
+\intertitulo{Encontre o ponto de equilíbrio}
+Uma \textbf{mediana} liga um vértice ao meio do lado oposto. As três se cruzam no centroide, ou baricentro. No triângulo uniforme, esse ponto é o centro de massa. Bastam duas medianas para localizá-lo.
+
+Tire a média das posições horizontais dos três vértices. Em A, dois estão em 15 e a ponta em 33. Em B, todos avançam 3 u.
+\[
+  x_A=\frac{15+15+33}{3}=21
+  \qquad
+  x_B=\frac{18+18+36}{3}=24
+\]
+\intertitulo{Quando parar de calcular}
+O centroide indica onde apoiar o papel. Para avaliar o \textbf{alinhamento óptico}, olhe o ícone em uso. Teste também um ajuste de 2 u sem guias. A Apple orienta ajustar ícones próprios quando necessário. O valor de 3 u vem deste triângulo.
+
+\vfill\nota{\fonteEstudo{https://mathworld.wolfram.com/TriangleCentroid.html}{MathWorld · Triangle Centroid}\quad / \quad
+\fonteEstudo{https://developer.apple.com/design/human-interface-guidelines/icons}{Apple HIG · Icons}\quad / \quad
+\fonteEstudo{\urlProjeto/tree/main/volume-3}{Atividade 13.1}}
+
+\paginaTreze{pausa}{SIMETRIA\quad / \quad ESTADOS}{O ajuste vale para a pausa?}
+\abertura{Nos dois pares, o primeiro desenho indica reproduzir e o segundo indica pausar. Observe as barras em relação ao eixo tracejado. O que parece saltar na troca?}
+
+\comparacao{fig:13-pausa}
+  {Dois estados sucessivos, lado a lado para comparação. Só muda a posição das barras de pausa.}
+  {\variante{\trocaTreze{3}}{Mesmo ajuste nas duas formas}{O par de barras acompanha o deslocamento de 3 u aplicado ao triângulo.}}
+  {\variante{\trocaTreze{0}}{Ajuste por forma}{A pausa recupera o eixo do disco. As duas barras têm a mesma distância até ele.}}
+
+\intertitulo{Dobre o desenho pelo eixo}
+Uma forma tem simetria de reflexão quando as partes coincidem ao dobrar o desenho sobre uma reta. A seta de reprodução coincide ao dobrar na horizontal. Na vertical, a ponta cai sobre a base. Já as barras idênticas de B se sobrepõem ao dobrar pelo eixo vertical do disco.
+
+\intertitulo{Conserve o ponto de toque}
+No Dérive, o botão continua no mesmo lugar. Dentro dele, cada desenho tem suas próprias margens. Para conferir, coloque as duas versões uma sobre a outra e oculte a de cima. Primeiro verifique a borda do botão. Depois veja se as barras parecem equilibradas.
+
+Troque também o nome da ação. Quando o guia está em reprodução, o botão oferece \textbf{Pausar}. Se o desenho mudar e o nome continuar “Reproduzir”, quem usa um leitor de tela recebe uma indicação contraditória.
+
+\vfill\nota{\fonteEstudo{https://developer.apple.com/design/human-interface-guidelines/voiceover}{HIG · VoiceOver}\quad / \quad
+\fonteEstudo{https://www.w3.org/WAI/ARIA/apg/patterns/button/}{W3C · Button Pattern}\quad / \quad
+\fonteEstudo{\urlProjeto/tree/main/laboratorio}{Laboratório 13}}
+
+\paginaTreze{arranjo}{COMPOSIÇÃO\quad / \quad EQUILÍBRIO}{Qual eixo ajuda a procurar?}
+\abertura{Você vai abrir um guia em destaque ou procurar o Farol da Enseada numa lista de vinte locais. Em qual arranjo seria mais fácil percorrer os nomes com os olhos?}
+
+\comparacao{fig:13-arranjo}
+  {Título, descrição e botão mantêm os tamanhos. A comparação troca a organização dos três elementos.}
+  {\variante{\arranjoTreze{1}}{Composição axial}{Título, descrição e controle compartilham o eixo do cartão.}}
+  {\variante{\arranjoTreze{2}}{Composição assimétrica}{Os textos começam na mesma margem. A ação ocupa a extremidade oposta.}}
+
+\intertitulo{Leia o conjunto}
+Em A, a posição das caixas estabelece um eixo comum. As letras e a seta continuam tendo formas próprias. Em B, uma coluna de texto e um disco de alto contraste podem se equilibrar apesar de terem larguras diferentes.
+
+O \textbf{peso visual} descreve quanto um elemento atrai o olhar na composição. Tamanho, contraste, posição e espaços ao redor interferem nessa impressão. Experimente cobrir o botão e observar para onde o olhar volta.
+
+\intertitulo{Repita antes de escolher}
+Faça duas cópias de cada cartão. Use “Cais” e “Museu da Navegação” como títulos nas cópias. Em qual conjunto o início dos títulos permanece na mesma posição?
+
+As HIG recomendam alinhar itens para facilitar a leitura. Para uma lista do Dérive em português, começamos testando B. Para uma única parada em destaque, vale testar A. O tempo para localizar o farol ainda precisa ser observado.
+
+\vfill\nota{\fonteEstudo{https://developer.apple.com/design/human-interface-guidelines/layout}{Apple HIG · Layout}\quad / \quad
+\capTreze{composicao-e-hierarquia-visual}{Capítulo 9 · Hierarquia}\quad / \quad
+\fonteEstudo{\urlProjeto/tree/main/volume-3}{Atividade 13.2}}
+
+\paginaTreze{area}{FORMAS\quad / \quad PESO VISUAL}{Mesma altura, mesmo peso?}
+\abertura{Observe os símbolos sem contar os espaços. Em qual par o disco e o quadrado parecem ter o mesmo peso? Repare nas pontas que o disco deixa vazias.}
+
+\comparacao{fig:13-area}
+  {Formas preenchidas com a mesma cor. O quadrado fica fixo. As guias marcam sua altura. Medidas em u.}
+  {\variante{\areaTreze{12}}{Mesma altura}{O disco toca as duas guias e ocupa menos área que o quadrado.}}
+  {\variante{\areaTreze{13.54}}{Áreas semelhantes}{Para cobrir uma área próxima à do quadrado, o disco ultrapassa as guias.}}
+
+\intertitulo{Calcule a diferença}
+O quadrado de lado 24 ocupa \(24^2=576\) unidades quadradas. O disco de diâmetro 24 tem raio 12 e ocupa \(\pi\cdot12^2\approx452{,}4\). É cerca de 79\% da área do quadrado.
+
+Para igualar a área, resolva \(\pi r^2=576\) e duplique o raio para obter o diâmetro.
+\[
+    d=2\sqrt{576/\pi}\approx27{,}1\ \mathrm{u}
+\]
+\intertitulo{A conta produz outra opção}
+Se o centro ficar fixo, o disco maior avança cerca de 1,55 u acima e abaixo das guias. Compare essa opção com um diâmetro intermediário. Teste no tamanho em que o símbolo vai aparecer.
+
+A área serve como referência para duas silhuetas sólidas. Se uma delas virar apenas um contorno, a espessura da linha passa a importar. Não aplique a razão calculada a uma coleção inteira de ícones.
+
+\vfill\nota{\fonteEstudo{https://mathworld.wolfram.com/Circle.html}{MathWorld · Circle}\quad / \quad
+\fonteEstudo{https://developer.apple.com/design/human-interface-guidelines/icons}{HIG · Peso visual}\quad / \quad
+\fonteEstudo{\urlProjeto/tree/main/volume-3}{Atividade 13.2}}
+
+\paginaTreze{proporcao}{IMAGENS\quad / \quad PROPORÇÃO}{Por que o sol virou uma elipse?}
+\abertura{O espaço da ilustração perdeu altura. Antes de comparar as medidas, procure um elemento da cena cuja forma você conheça. O que aconteceu com o sol e com o farol?}
+
+\comparacao{fig:13-proporcao}
+  {A largura permanece em 120 u. O quadro original tem 80 u de altura. O novo tem 60 u.}
+  {\variante{\quadroTreze{0}}{Imagem de origem}{A largura dividida pela altura é 1,5. O sol circular mede 28 u nos dois eixos.}}
+  {\variante{\quadroTreze{1}}{Escalas independentes}{A largura se mantém. A altura cai para 75\% da original, inclusive no sol.}}
+
+\intertitulo{Meça a proporção}
+A razão entre largura e altura é a \textbf{proporção} (\textit{aspect ratio}). A ilustração original tem razão \(120/80=3/2\). O destino tem razão \(120/60=2\). Usar todo o destino com a cena inteira exige aqui uma deformação.
+
+Calcule o fator aplicado em cada eixo. Na horizontal, \(120/120=1\). Na vertical, \(60/80=0{,}75\). Um diâmetro de 28 passa a medir \(28\times0{,}75=21\) na vertical. Na horizontal, permanece em 28.
+
+\intertitulo{O que precisa sobreviver?}
+Num mapa, uma deformação pode alterar a direção aparente de um trajeto. No guia, a silhueta do farol ajuda a reconhecer a parada. Para manter as formas, use o mesmo fator nos dois eixos. Falta decidir se a cena inteira precisa caber ou se podemos perder parte dela.
+
+\vfill\nota{\fonteEstudo{https://developer.apple.com/documentation/swiftui/fitting-images-into-available-space}{SwiftUI · Ajuste de imagens}\quad / \quad
+\fonteEstudo{https://www.w3.org/TR/SVG2/coords.html}{W3C · SVG 2}\quad / \quad
+\relerTreze{guia}{Voltar ao guia}}
+
+\paginaTreze{recorte}{IMAGENS\quad / \quad ENQUADRAMENTO}{O que pode ficar fora do quadro?}
+\abertura{Encontre a ponta da antena e a base das pedras. Qual versão você usaria se a antena distinguisse este farol de outro no mesmo passeio?}
+
+\comparacao{fig:13-recorte}
+  {Mesma ilustração de 120 por 80 u dentro de uma janela de 120 por 60 u com alinhamento central.}
+  {\variante{\quadroTreze{2}}{Ajustar · fit}{A imagem inteira ocupa 90 por 60 u. Sobram duas faixas de 15 u nas laterais.}}
+  {\variante{\quadroTreze{3}}{Preencher · fill e recortar}{A cena ocupa 120 por 80 u. A janela esconde 10 u no topo e 10 u na base.}}
+
+\intertitulo{Use o menor ou o maior fator}
+Retome os fatores 1 e 0,75. Para \textbf{caber}, aplique o menor aos dois eixos. A altura chega ao limite e a largura encolhe para 90. O espaço lateral é \((120-90)/2=15\) de cada lado.
+
+Para \textbf{cobrir}, aplique o maior. A largura chega ao limite, mas sobram \(80-60=20\) na vertical. Ao recortar pelo centro, perdemos metade dessa sobra em cada extremidade.
+
+\intertitulo{Preencher e cortar são decisões distintas}
+Em SwiftUI, numa imagem redimensionável, o modo \texttt{.fill} pode deixar parte do desenho passar da moldura. Aplique \texttt{.clipped()} após definir a moldura para cortar a sobra. O laboratório usa \texttt{meet} e \texttt{slice} em SVG, com a área visível limitada ao quadro.
+
+Se a antena for essencial, escolha A ou desloque a janela de B para o topo e aceite perder mais pedras. Confira a cena antes de decidir.
+
+\vfill\nota{\fonteEstudo{https://developer.apple.com/documentation/swiftui/fitting-images-into-available-space}{SwiftUI · Fitting images}\quad / \quad
+\fonteEstudo{https://www.w3.org/TR/SVG2/coords.html}{SVG · preserveAspectRatio}\quad / \quad
+\fonteEstudo{\urlProjeto/tree/main/volume-3}{Atividade 13.3}}
+
+\paginaTreze{unidades}{MEDIÇÃO\quad / \quad RESOLUÇÃO}{Quanto mede um ponto?}
+\abertura{Os quadrados abaixo ocupam o mesmo espaço de 3 por 3 pontos na interface. Conte as divisões finas dentro de cada célula maior. Qual arquivo contém mais pixels?}
+
+\comparacao{fig:13-unidades}
+  {Ampliação de uma amostra de imagem. A grade grossa representa pontos de interface e a fina representa pixels.}
+  {\variante{\escalaTreze{6}}{Escala 2x}{Cada ponto de largura corresponde a dois pixels de imagem. A amostra tem 36 pixels.}}
+  {\variante{\escalaTreze{9}}{Escala 3x}{Cada ponto de largura corresponde a três pixels de imagem. A amostra tem 81 pixels.}}
+
+\intertitulo{Sempre anote a unidade}
+No iOS, o ponto (\textbf{pt}) é uma unidade lógica de interface. Para uma imagem raster de 48 por 48 pt, a versão em escala 2x mede 96 por 96 pixels. Na escala 3x, mede 144 por 144. O espaço previsto na interface continua em 48 por 48 pt.
+
+Na web, o \textbf{pixel CSS} é uma unidade de layout. O navegador faz a correspondência com a tela. Uma captura sozinha pode omitir a escala e o zoom. Peça essas informações antes de converter medidas.
+
+\intertitulo{E as 48 unidades do desenho?}
+No laboratório, o desenho tem 48 u de lado. Se a visualização ocupar 144 pixels CSS de largura, cada u vale \(144/48=3\) pixels CSS nessa visualização. Um deslocamento de 3 u aparece como 9 pixels CSS. A ampliação serve para inspecionar a forma.
+
+\vfill\nota{\fonteEstudo{https://developer.apple.com/design/human-interface-guidelines/images}{HIG · Images}\quad / \quad
+\fonteEstudo{https://www.w3.org/TR/css-values-4/}{W3C · Pixel de referência}\quad / \quad
+\fonteEstudo{https://www.w3.org/TR/SVG2/coords.html}{SVG · viewBox}}
+
+\paginaTreze{toque}{INTERAÇÃO\quad / \quad ÁREA ATIVA}{O toque na cruz funciona?}
+\abertura{O disco visível é idêntico nos dois casos. A linha tracejada delimita a área que responde. Onde um toque à esquerda do triângulo ainda consegue iniciar o guia?}
+
+\comparacao{fig:13-toque}
+  {A cruz marca a mesma posição. O exemplo adota alvos retangulares e usa unidades de desenho.}
+  {\variante{\alvoTreze{1}}{Só a caixa do desenho}{O toque cai dentro do disco e fora do retângulo ativo. A ação falha.}}
+  {\variante{\alvoTreze{2}}{Caixa do controle}{O toque cai dentro do alvo maior. O desenho pode mudar sem mover o alvo.}}
+
+\intertitulo{Nomeie as três medidas}
+O triângulo é o \textbf{glifo}, a forma que comunica a ação. O disco forma o fundo visível. A região que recebe o toque é o \textbf{alvo}. Podem ter tamanhos e formas diferentes. Desloque apenas o glifo ao ajustar a aparência.
+
+\intertitulo{Confira a plataforma}
+Para um botão no iOS, as HIG dão como orientação geral uma área de interação de pelo menos \(44\times44\) pt. Na web, o critério 2.5.8 das WCAG 2.2, nível AA, trata de alvos de pelo menos \(24\times24\) pixels CSS e prevê exceções, como a de espaçamento.
+
+Essas referências usam unidades e critérios diferentes. Se o alvo de B ocupar \(48\times48\) pixels CSS no navegador, ele supera a dimensão de 24 em cada direção. Ainda é preciso conferir o foco, o nome, a distância dos controles vizinhos e o comportamento real.
+
+\vfill\nota{\fonteEstudo{https://developer.apple.com/design/human-interface-guidelines/buttons}{HIG · Buttons}\quad / \quad
+\fonteEstudo{https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html}{WCAG · Tamanho do alvo}\quad / \quad
+\capTreze{ergonomia-e-interacao-humano-computador}{Capítulo 7 · Toque}}
+
+\paginaTreze{letra}{TIPOGRAFIA\quad / \quad ALINHAMENTO}{Qual linha orienta o ícone?}
+\abertura{Cubra a legenda “Guia de áudio”. Compare a altura do disco com a letra F. Depois revele a legenda. A qual parte do texto o botão parece pertencer?}
+
+\comparacao{fig:13-letra}
+  {A linha superior acompanha a altura da maiúscula e a inferior indica a linha de base. Só a posição vertical do ícone muda.}
+  {\variante{\tipoTreze{24}}{Meio do bloco}{O disco acompanha o conjunto formado pelo título e pela linha de apoio.}}
+  {\variante{\tipoTreze{28.925}}{Meio da maiúscula}{O centro do disco se aproxima do meio da altura da letra F.}}
+
+\intertitulo{Escolha o elemento relacionado}
+Se o controle acompanha todo o cartão, A pode reforçar a relação com o conjunto. Para um símbolo que acompanha uma palavra, B fornece uma referência mais próxima. A altura das maiúsculas (\textit{cap height}) vai da linha de base ao topo de uma maiúscula plana, como F.
+
+\intertitulo{Como a Apple trata seus símbolos}
+Na WWDC21, a Apple explicou o alinhamento vertical de SF Symbols em relação à altura das maiúsculas da fonte San Francisco. As escalas permitem mudar o tamanho relativo do símbolo. As margens laterais também ajudam a compensar detalhes assimétricos.
+
+Os desenhos acima usam a fonte da apostila e um ícone autoral. Ao usar um símbolo do sistema, confira primeiro a composição que ele já oferece. Um ajuste manual adicional pode duplicar uma compensação existente.
+
+\vfill\nota{\fonteEstudo{https://developer.apple.com/videos/play/wwdc2021/10097/}{WWDC21 · SF Symbols}\quad / \quad
+\fonteEstudo{https://developer.apple.com/design/human-interface-guidelines/sf-symbols}{HIG · SF Symbols}\quad / \quad
+\fonteEstudo{https://developer.apple.com/design/human-interface-guidelines/typography}{HIG · Typography}}
+
+\paginaTreze{largura}{DÉRIVE\quad / \quad ADAPTAÇÃO}{Qual dos dois faróis?}
+\abertura{Há um Farol da Enseada do Norte e outro do Sul. Com texto ampliado, é possível confirmar qual dos dois guias vai tocar? Procure primeiro o trecho que diferencia os títulos.}
+
+\comparacao{fig:13-largura}
+  {Mesma largura e mesmo tamanho de texto. A posição do botão muda para devolver espaço ao título.}
+  {\variante{\longoTreze{1}}{Linha fixa}{O fim do nome desaparece. O texto que resta também poderia indicar o outro farol.}}
+  {\variante{\longoTreze{2}}{Botão em outra linha}{A altura cresce e o título fica completo. A ação continua próxima da informação.}}
+
+\intertitulo{Calcule o espaço que resta}
+Em uma linha de 320 pixels CSS, reserve 16 de margem em cada lado, 48 para o botão e 12 de intervalo. Para o texto sobram \(320-32-48-12=228\). Com o botão em outra linha, passam a sobrar 288. Meça o nome na fonte em uso antes de prever quantas linhas serão necessárias.
+
+\intertitulo{Volte à tarefa}
+No Dérive, o requisito é distinguir a parada antes de ouvir o guia. Permita que o título quebre e teste tamanhos maiores com Dynamic Type no iPhone. Confira se o nome acessível do botão identifica o farol e se o foco acompanha a ordem de leitura.
+
+No navegador, verifique a reorganização em 320 pixels CSS de largura e experimente ampliar o texto. São ensaios complementares. Um resultado no navegador deixa em aberto a experiência no aparelho.
+
+\vfill\nota{\fonteEstudo{https://developer.apple.com/design/human-interface-guidelines/typography}{HIG · Typography}\quad / \quad
+\fonteEstudo{https://developer.apple.com/design/human-interface-guidelines/voiceover}{HIG · VoiceOver}\quad / \quad
+\fonteEstudo{https://www.w3.org/WAI/WCAG22/Understanding/reflow.html}{WCAG · Reflow}\quad / \quad
+\fonteEstudo{\urlProjeto/tree/main/volume-3}{Atividade 13.4}}
+
+\paginaTreze{ensaio}{LABORATÓRIO\quad / \quad GUIA DE ÁUDIO}{Três testes com o farol}
+\abertura{Abra o laboratório 13. A versão A mantém a caixa centralizada. A versão B começa com deslocamento de 3 u. As duas simulam a troca de estado sem emitir som.}
+
+\intertitulo{01\quad Faça uma escolha sem guias}
+Olhe os dois botões em tamanho de uso. Anote qual parece mais equilibrado ou se não há diferença. Mude o deslocamento de B para 2 u. Compare outra vez. Só depois marque \textbf{Mostrar guias} e confira a ampliação. O ponto representa o centroide e o tracejado marca a caixa.
+
+Ajuste B até encontrar uma posição que você consiga justificar. Com o controle de deslocamento em foco, use as setas do teclado. O valor varia de \(-3\) a \(+6\) u em passos de 1 u.
+
+\intertitulo{02\quad Troque o estado}
+Acione um botão. Compare as barras de pausa nas duas versões. O ajuste horizontal pertence apenas ao triângulo. Acione de novo para recuperar a escolha. Confira também se o foco permanece no botão acionado pelo teclado.
+
+\intertitulo{03\quad Mude o quadro}
+Alterne entre \textbf{Ajustar} e \textbf{Preencher e cortar}. Procure a antena, confira o que sobrou nas laterais e explique a mudança sem usar os números. Depois selecione \textbf{Restaurar valores}.
+
+\intertitulo{Sem navegador}
+Recorte um triângulo de base vertical 24 e largura 18 em papel quadriculado. Marque o eixo de um círculo de diâmetro 48 em outra folha. Mova o recorte uma quadrícula de cada vez e compare com as figuras 13.2 e 13.3.
+
+\vfill\nota{\fonteEstudo{\urlProjeto/tree/main/laboratorio}{Laboratório 13 · Geometria}\quad / \quad
+\relerTreze{centro}{Centroides}\quad / \quad
+\relerTreze{recorte}{Recorte}}
+
+\paginaTreze{sintese}{REVISÃO\quad / \quad TRANSFERÊNCIA}{E se a seta mudar de direção?}
+\abertura{Um guia anterior será indicado por outro triângulo, espelhado. A equipe quer reutilizar o ajuste de 3 u para a direita. O que você pediria para conferir?}
+
+\intertitulo{01\quad Preveja antes de desenhar}
+Espelhe o triângulo de caixa centralizada em relação ao eixo 24. Se o centroide estava em 21, em qual posição fica? Qual translação o levaria de volta ao eixo? Como escolheria a posição final sem confundir uma construção geométrica com a percepção?
+
+\nota{\relerTreze{caixa}{Caixa}\quad / \quad \relerTreze{centro}{Centroide}\quad / \quad \relerTreze{pausa}{Simetria}\quad / \quad \relerTreze{area}{Peso visual}}
+
+\intertitulo{02\quad Justifique o enquadramento}
+O novo guia é sobre as rochas na base do farol. Ainda vale proteger o topo da imagem? Registre a largura, a altura, a unidade, a escala adotada e qual detalhe precisa continuar à vista.
+
+\nota{\relerTreze{arranjo}{Composição}\quad / \quad \relerTreze{proporcao}{Proporção}\quad / \quad \relerTreze{recorte}{Ajuste}\quad / \quad \relerTreze{unidades}{Unidades}}
+
+\intertitulo{03\quad Entregue duas versões do controle}
+Anexe uma ampliação com medidas e uma vista no tamanho de uso. Mostre onde tocar, qual nome será lido e o que acontece quando o título cresce. Descreva um teste que faria você abandonar sua opção.
+
+\nota{\relerTreze{toque}{Área ativa}\quad / \quad \relerTreze{letra}{Texto}\quad / \quad \relerTreze{largura}{Adaptação}\quad / \quad \relerTreze{ensaio}{Laboratório}}
+
+\intertitulo{Do centro à borda}
+Na pausa, usamos um eixo comum para alinhar duas barras. No capítulo 14, o desafio será encontrar um centro comum para dois arcos e manter a espessura da moldura ao longo de uma curva.
+
+\vfill\nota{\fonteEstudo{\urlProjeto/tree/main/volume-3}{Volume III · Exercícios}\quad / \quad
+\capTreze{curvas-arredondamentos-e-concentricidade}{Capítulo 14 · Concentricidade}}
+
+\voltarAoPlano
+\endgroup
