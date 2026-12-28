@@ -251,3 +251,21 @@ capitulo,titulo,url,data_consulta,versao,status,observacoes
 14,Layout,https://developer.apple.com/design/human-interface-guidelines/layout,2026-12-26,Apple HIG,verificado,Be prepared for text-size changes · adaptar o layout a texto ampliado
 14,Superellipse,https://mathworld.wolfram.com/Superellipse.html,2026-12-26,Wolfram MathWorld,verificado,Equações 1 a 3 · família de Lamé e casos de expoentes 2 e 4
 14,CSS Backgrounds and Borders Module Level 3,https://www.w3.org/TR/css-backgrounds-3/,2026-12-26,W3C · nível 3,verificado,Seções 4.2 e 4.5 · arestas internas e redução de raios sobrepostos
+15,Layout,https://developer.apple.com/design/human-interface-guidelines/layout,2026-12-27,Apple HIG · iOS e iPadOS,verificado,Guides and safe areas · alinhamento e adaptação ao tamanho disponível na janela
+15,Collections,https://developer.apple.com/design/human-interface-guidelines/collections,2026-12-27,Apple HIG,verificado,Best practices · layouts familiares em linha ou grade
+15,Scroll views,https://developer.apple.com/design/human-interface-guidelines/scroll-views,2026-12-27,Apple HIG · iOS e iPadOS,verificado,Scroll edge effects · separação visual junto a elementos flutuantes e uso do estilo automático
+15,Typography,https://developer.apple.com/design/human-interface-guidelines/typography,2026-12-27,Apple HIG · iOS e iPadOS,verificado,Adaptação a texto maior · reduzir colunas e truncamentos
+15,Buttons,https://developer.apple.com/design/human-interface-guidelines/buttons,2026-12-27,Apple HIG · iOS,verificado,Best practices · região de toque e diferenciação da ação
+15,safeAreaInset(edge:alignment:spacing:content:),https://developer.apple.com/documentation/swiftui/view/safeareainset(edge:alignment:spacing:content:)-4s51l,2026-12-27,SwiftUI · VerticalEdge,verificado,Discussion · reservar a altura da vista na borda vertical escolhida
+15,Meet Liquid Glass,https://developer.apple.com/videos/play/wwdc2025/219/,2026-12-27,WWDC25 · sessão 219,verificado,Scroll edge effects · manter controles legíveis sobre conteúdo em movimento
+15,2x Grid,https://www.carbondesignsystem.com/building-blocks/foundations/2x-grid/overview,2026-12-27,IBM Carbon Design System,verificado,Anatomy e breakpoints · colunas da grade estrutural e intervalos
+15,Spacing,https://www.carbondesignsystem.com/building-blocks/foundations/spacing/overview,2026-12-27,IBM Carbon Design System,verificado,Spacing scale · valores dos tokens e aplicação em componentes
+15,CSS Grid Layout Module Level 2,https://www.w3.org/TR/css-grid-2/,2026-12-27,W3C · CSS Grid 2,verificado,Seção 7.2.3.2 · repetição automática de colunas e intervalos
+15,CSS Box Model Module Level 3,https://www.w3.org/TR/css-box-3/,2026-12-27,W3C · CSS Box 3,verificado,Margem e preenchimento interno em relação às bordas
+15,CSS Box Sizing Module Level 3,https://www.w3.org/TR/css-sizing-3/,2026-12-27,W3C · CSS Sizing 3,verificado,Box sizing · dimensões internas com border-box
+15,CSS Values and Units Module Level 4,https://www.w3.org/TR/css-values-4/,2026-12-27,W3C · CSS Values 4,verificado,Font-relative lengths · relação de rem com a fonte da raiz
+15,Understanding SC 1.4.10 Reflow,https://www.w3.org/WAI/WCAG22/Understanding/reflow.html,2026-12-27,W3C · WCAG 2.2 AA,verificado,Reorganização em largura equivalente a 320 pixels CSS e exceções
+15,Understanding SC 1.4.4 Resize Text,https://www.w3.org/WAI/WCAG22/Understanding/resize-text.html,2026-12-27,W3C · WCAG 2.2 AA,verificado,Redimensionar texto até 200% sem perder conteúdo nem função e considerar exceções
+15,Understanding SC 1.3.4 Orientation,https://www.w3.org/WAI/WCAG22/Understanding/orientation.html,2026-12-27,W3C · WCAG 2.2 AA,verificado,Uso em diferentes orientações salvo quando uma delas for essencial
+15,Understanding SC 2.4.3 Focus Order,https://www.w3.org/WAI/WCAG22/Understanding/focus-order.html,2026-12-27,W3C · WCAG 2.2 A,verificado,Sequência de foco que preserva sentido e operação
+15,Understanding SC 2.4.11 Focus Not Obscured (Minimum),https://www.w3.org/WAI/WCAG22/Understanding/focus-not-obscured-minimum.html,2026-12-27,W3C · WCAG 2.2 AA,verificado,Evitar que conteúdo criado pelo autor esconda totalmente o componente ao receber foco

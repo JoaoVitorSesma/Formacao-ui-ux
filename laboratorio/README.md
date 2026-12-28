@@ -207,13 +207,29 @@ O exemplo usa arcos circulares com o mesmo recuo nos dois eixos. As curvas cont�
 
 Em duas folhas quadriculadas, trace uma horizontal e uma vertical. Posicione o centro externo a 28 quadrículas de cada linha e desenhe o quarto de círculo. Recue as linhas em 12. Trace o arco interno com centro em (40, 40) e raio 28 na primeira folha, depois com centro em (28, 28) e raio 16 na segunda. Compare as interseções com a diagonal. Uma explicação textual permanece disponível no arquivo com JavaScript desligado.
 
+## 15 · Jardim de Vidro
+
+Baixe [15-jardim.html](15-jardim.html) e abra o arquivo no navegador. A agenda fictícia mantém a escolha atual enquanto a página está aberta. Adicionar a visita mostra uma confirmação local e não reserva ingresso.
+
+1. Com a fonte raiz em 16 px, use as setas no controle de largura para comparar 347 e 348 px **medidos**. A largura pedida vai de 320 a 480 px. A grade pode receber menos se a janela for estreita ou se a barra de rolagem ocupar largura.
+2. As margens medem 16 px cada e o intervalo é de 12 px. Duas opções de 9,5 rem exigem 32 + 12 + 304 = 348 px. Em uma janela menor que o mínimo da opção, a coluna usa o espaço interno disponível. A altura acompanha o nome do portão.
+3. Acione **Restaurar valores**. O foco volta ao ajuste de largura. Passe pelos ajustes e pelo botão de restauração com Tab. Entre no grupo às 9h e avance com a seta para a direita até 16h30. Confira se Portão Sul está visível. Tab leva à ação e Shift com Tab retorna à escolha.
+4. Marque **Janela baixa** e **Texto em dobro nas opções**. A lista passa de 15 para 10,5 rem de altura. O texto das visitas e o mínimo de coluna dobram. Desmarque a faixa inferior e compare a posição da última linha com a barra. A ação tem espaço próprio fora da lista. O fim do conteúdo inclui apenas a folga de 12 px.
+5. Adicione a visita ao roteiro simulado, confira a hora e o portão na resposta e restaure os valores. Repita por toque e gire a janela. Anote os resultados separados por dimensão, escala e forma de entrada.
+
+A faixa de 20 px é uma ilustração. O exemplo web não consulta os recuos nativos do sistema nem implementa Liquid Glass ou Dynamic Type. O fundo é sólido e o exemplo não usa animações.
+
+### Alternativa no papel
+
+Trace um retângulo de 80 mm de altura na escala de 4 px por milímetro. Cubra os 21 mm inferiores com uma tira. Deslize outra folha por baixo dela até que a última opção termine 3 mm antes da tira. A base deve ficar a 56 mm do topo. O arquivo também oferece instruções com JavaScript desligado.
+
 ## Escopo dos laboratórios
 
 O código original segue a licença [MIT](../LICENSES/MIT.txt). Os exemplos funcionam sem servidor. A escolha dos arquivos locais não define a tecnologia do futuro site. Liquid Glass, rolagem e outras experiências serão estudados nos respectivos capítulos.
 
 ### Testes dos laboratórios
 
-A verificação dos pull requests usa Chrome no Ubuntu 24.04 e registra a versão no log. Para reproduzir com Chrome instalado, instale `playwright==1.56.0` em um ambiente Python separado. Na raiz, execute `python3 scripts/testar_cap01.py`, `python3 scripts/testar_cap02.py`, `python3 scripts/testar_cap03.py`, `python3 scripts/testar_cap04.py`, `python3 scripts/testar_cap05.py`, `python3 scripts/testar_cap06.py`, `python3 scripts/testar_cap07.py`, `python3 scripts/testar_cap08.py`, `python3 scripts/testar_cap09.py`, `python3 scripts/testar_cap10.py`, `python3 scripts/testar_cap11.py`, `python3 scripts/testar_cap12.py`, `python3 scripts/testar_cap13.py` e `python3 scripts/testar_cap14.py`.
+A verificação dos pull requests usa Chrome no Ubuntu 24.04 e registra a versão no log. Para reproduzir com Chrome instalado, instale `playwright==1.56.0` em um ambiente Python separado. Na raiz, execute `python3 scripts/testar_cap01.py`, `python3 scripts/testar_cap02.py`, `python3 scripts/testar_cap03.py`, `python3 scripts/testar_cap04.py`, `python3 scripts/testar_cap05.py`, `python3 scripts/testar_cap06.py`, `python3 scripts/testar_cap07.py`, `python3 scripts/testar_cap08.py`, `python3 scripts/testar_cap09.py`, `python3 scripts/testar_cap10.py`, `python3 scripts/testar_cap11.py`, `python3 scripts/testar_cap12.py`, `python3 scripts/testar_cap13.py`, `python3 scripts/testar_cap14.py` e `python3 scripts/testar_cap15.py`.
 
 - [Capítulo 1](../scripts/testar_cap01.py) — gravação, segundo acionamento, retorno ao roteiro, conservação do rascunho, nova tentativa e restauração durante a espera.
 - [Capítulo 2](../scripts/testar_cap02.py) — seleção, foco, marcador, convite, histórico, mapa oculto, retorno à edição e restauração com redução de movimento. Também verifica o estado final após a animação.
@@ -229,5 +245,6 @@ A verificação dos pull requests usa Chrome no Ubuntu 24.04 e registra a versã
 - [Capítulo 12](../scripts/testar_cap12.py) — duas listas, inversão da ordem, retorno à origem, cópia ausente, recuperação e registro do desfecho.
 - [Capítulo 13](../scripts/testar_cap13.py) — triângulo nas dez posições, centroide, dimensões dos alvos, nomes das ações, foco e escala da ilustração.
 - [Capítulo 14](../scripts/testar_cap14.py) — controles de raio e recuo, exibição dos centros e restauração.
+- [Capítulo 15](../scripts/testar_cap15.py) — mudança de coluna em 347 e 348 px, escolha por setas, última opção visível, texto ampliado, mudança de orientação, confirmação e restauração.
 
 Os testes verificam funcionamento offline, teclado e foco em 1280 px, toque simulado em 320 e 390 px, ampliação de texto em 320 px e alternativa sem JavaScript. A preferência por movimento reduzido fica ativa durante os testes de interação. A simulação não substitui a leitura com VoiceOver nem o uso em telefone físico.

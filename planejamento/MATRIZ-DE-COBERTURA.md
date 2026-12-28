@@ -214,3 +214,15 @@ Fontes conferidas em 25 e 26 de dezembro de 2026. O [registro](../referencias/fo
 | Cápsulas | WWDC25, sessão 356, e SwiftUI, `Capsule`. Considerar a menor dimensão. | Verificado |
 | Espaçamento | W3C, CSS Backgrounds and Borders 3, seções 4.2 e 4.5. A borda de uma caixa e um componente filho são casos distintos. | Verificado |
 | Dérive | Apple HIG, Layout. Preservar leitura com texto ampliado. O editor é um estudo autoral. A validação em aplicativo nativo segue pendente. | Diretriz verificada |
+
+## Capítulo 15 · Layout e espaçamentos
+
+[Fontes verificadas](../referencias/fontes.csv) em 27 de dezembro de 2026. A agenda do Jardim de Vidro é um exemplo autoral. As dimensões do exercício servem para reproduzir a comparação na web.
+
+| Subtema | Base consultada | Aplicação e limite |
+|---|---|---|
+| Grades, margens e preenchimento | HIG Layout e Collections, CSS Grid 2, Box Model e Box Sizing | Medir uma coluna, calcular o espaço para o rótulo e justificar o ponto de mudança da grade. |
+| Densidade e alinhamento | HIG Layout e Buttons, Carbon 2x Grid e Spacing | Comparar a distribuição de intervalos e a escala de um sistema de referência sem transferir regras entre plataformas. |
+| Área segura | HIG Layout e SwiftUI, safeAreaInset na borda inferior | Separar a margem do projeto, a proteção do sistema e a altura da ação. A faixa do laboratório é simulada. |
+| Rolagem e bordas | HIG Scroll views, WWDC25 219, WCAG 2.2 sobre foco e sequência | Conferir o último item e distinguir espaço para rolar de separação visual. O exemplo web não implementa Liquid Glass. |
+| Orientação e ampliação | HIG Typography e Layout, CSS Values 4 e WCAG 2.2 | Reorganizar horários com a largura disponível, testar texto a 200% e manter a escolha ao mudar de formato. |

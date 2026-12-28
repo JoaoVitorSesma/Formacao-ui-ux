@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<title>Jardim de Vidro · Laboratório 15 · Formação em UI/UX</title>
+<style>
+:root {
+  font:100%/1.5 system-ui,sans-serif; color-scheme:light;
+  --tinta:#101b31; --texto:#43536c; --azul:#214fca; --mata:#08574b;
+  --nevoa:#eff4fc; --linha:#c7d3e2; --foco:#923914;
+  color:var(--tinta); background:white; accent-color:var(--mata)
+}
+* { box-sizing:border-box; min-width:0 }
+[hidden] { display:none !important }
+body { max-width:74rem; margin:auto; padding:0 5% 2rem; overflow-wrap:anywhere }
+header,footer,.linha { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:.5rem }
+header { padding:1rem 0; color:var(--azul); border-bottom:1px solid var(--linha) }
+footer { padding-top:1rem; border-top:1px solid var(--linha); color:var(--texto) }
+h1,h2,p,ol { margin:0 }
+h1,h2 { letter-spacing:-.035em; line-height:1.12 }
+h1 { font-size:clamp(1.85rem,4vw,3.4rem); margin:1.5rem 0 .8rem }
+h2 { font-size:1.4rem }
+main > p { font-size:1.1rem; color:var(--texto); max-width:60ch }
+#estudo { display:grid; gap:2rem; align-items:start; grid-template-columns:minmax(0,1fr) minmax(480px,1fr); margin:2rem 0 }
+#ajustes { display:grid; gap:.85rem }
+label,button,input { cursor:pointer }
+button,input { font:inherit }
+button { min-height:46px; color:var(--azul); background:white; border:1px solid currentColor; border-radius:1.5rem; padding:.65em 1em; font-weight:650 }
+button:hover { background:var(--nevoa) }
+:focus-visible { outline:3px solid var(--foco); outline-offset:3px }
+input[type=range] { width:100%; height:44px; margin:0 }
+input[type=checkbox],input[type=radio] { width:1.2rem; height:1.2rem; margin:0; flex:none }
+.ajuste { display:flex; min-height:46px; gap:.75rem; align-items:center; border-bottom:1px solid var(--linha) }
+#medidas { border-left:4px solid var(--mata); padding-left:1rem; color:var(--mata); font-weight:650 }
+.ajuda { font-size:.95rem; color:var(--texto) }
+#janela { width:360px; max-width:100%; margin:auto; border-radius:22px; background:var(--nevoa); box-shadow:0 0 0 1px var(--linha) }
+svg { display:block; width:100%; height:auto; border-radius:22px 22px 0 0 }
+#titulo { margin:16px }
+#lista { height:15rem; overflow-y:auto; scroll-padding-block:12px }
+#janela.baixa #lista { height:10.5rem }
+#grade {
+  display:grid; padding:12px 16px; gap:12px; --minimo:9.5rem;
+  grid-template-columns:repeat(auto-fit,minmax(min(100%,var(--minimo)),1fr))
+}
+#janela.grande #grade { --minimo:19rem; font-size:2rem }
+.visita {
+  display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:center;
+  gap:.25em .35em; background:white; padding:12px; border:1px solid #718293;
+  border-radius:14px; line-height:1.35; font-variant-numeric:tabular-nums
+}
+.visita span { grid-column:1/-1; color:var(--texto) }
+.visita:hover { border-color:var(--mata) }
+.visita:has(:checked) { border-color:var(--mata); background:#d4f4e9; box-shadow:inset 0 0 0 1px var(--mata) }
+.visita:focus-within { outline:3px solid var(--foco); outline-offset:2px }
+.visita input:focus-visible { outline-offset:1px }
+#barra { padding:12px 16px; border-top:1px solid var(--linha) }
+#adicionar { background:var(--azul); color:white; border:none; width:100% }
+#adicionar:hover { background:#163ca0 }
+#faixa { height:20px; display:grid; place-items:center; background:#abe4d3; border-radius:0 0 22px 22px }
+#faixa::after { content:""; width:28%; height:4px; border-radius:4px; background:var(--tinta) }
+#resposta { max-width:30rem; margin:.9rem auto 0; color:var(--mata); font-weight:650; text-align:center; min-height:1.6em }
+#papel { padding:2rem 0 }
+#papel ol { margin-top:1rem; padding-left:1.3em }
+@media (max-width:62rem) {
+  #estudo { grid-template-columns:100% }
+  #ajustes { width:100%; max-width:30rem; margin:auto }
+}
+</style>
+</head>
+<body>
+<header><strong>Formação em UI/UX</strong><span>Laboratório 15 · Dérive</span></header>
+<main>
+<h1>O último horário da estufa</h1>
+<p>Escolha a visita das 16h30. Mude o tamanho da janela e confira o portão antes de adicionar a visita ao roteiro.</p>
+<noscript>
+  <section id="papel">
+    <h2>Ensaio em papel</h2>
+    <ol>
+      <li>Desenhe faixas com 347 e 348 unidades de largura. Reserve 16 em cada lateral. Tente acomodar duas opções de 152 com um intervalo de 12.</li>
+      <li>Escreva 15h · Portão Norte e 16h30 · Portão Sul. Circule a última opção. Dobre o tamanho das letras e reorganize os pares.</li>
+      <li>Em uma janela de 320 unidades de altura, cubra as últimas 84 e deixe 12 livres antes da cobertura. A base da opção deve chegar à posição 224.</li>
+    </ol>
+  </section>
+</noscript>
+<div id="estudo" hidden>
+  <section id="ajustes" aria-labelledby="configurar">
+    <h2 id="configurar">Ajuste a janela</h2>
+    <div>
+      <div class="linha"><label for="largura">Largura pedida</label><strong id="pedido">360 px</strong></div>
+      <input type="range" id="largura" min="320" max="480" step="1" value="360" aria-describedby="instrucao">
+      <p class="ajuda" id="instrucao">Use as setas para variar 1 px. A tela e a barra de rolagem podem limitar a largura medida.</p>
+    </div>
+    <div>
+      <label class="ajuste"><input id="baixa" type="checkbox">Janela baixa</label>
+      <label class="ajuste"><input id="grande" type="checkbox">Texto em dobro nas opções</label>
+      <label class="ajuste"><input id="segura" type="checkbox" checked>Faixa inferior de 20 px</label>
+    </div>
+    <p id="medidas" role="status" aria-atomic="true"></p>
+    <p class="ajuda">Compare 347 e 348 px medidos com a fonte padrão de 16 px. A margem é de 16 px por lado. Entre opções, há 12 px.</p>
+    <button id="restaurar" type="button">Restaurar valores</button>
+    <p class="ajuda">Use Tab para entrar na agenda, as setas para escolher e Tab novamente para chegar à ação.</p>
+  </section>
+  <section aria-labelledby="titulo">
+    <div id="janela">
+      <svg viewBox="0 0 360 96" aria-hidden="true">
+        <rect width="360" height="96" fill="#abe4d3"/>
+        <circle cx="261" cy="36" r="24" fill="#ffbf72"/>
+        <path fill="#218275" d="M0 43Q35 36 93 59T227 58T360 50V96H0Z"/>
+        <g stroke="#08574b" stroke-width="1.3" fill="white">
+          <path d="M60 90V48L116 29H236L294 48V90Z"/>
+          <path d="M60 48H294M91 48V90M260 48V90M91 48L128 29M260 48L222 29"/>
+          <path d="M123 90V56a53 53 0 0 1 106 0V90Z"/>
+          <path d="M176 3V90M123 56H229M133 25H219M151 90V56Q151 16 176 3Q201 16 201 56V90" fill="none"/>
+        </g>
+        <g fill="#08574b">
+          <path d="M160 90V72a16 16 0 0 1 32 0V90Z"/>
+          <path d="M0 96V50Q18 55 21 72Q18 54 24 31Q44 56 39 81Q47 55 82 50L55 84Q96 78 168 88V96Z"/>
+          <path d="M360 96V49Q342 53 334 71Q341 49 333 31Q313 49 314 80Q308 57 270 53L298 84Q256 78 185 88V96Z"/>
+        </g>
+        <path d="M160 88H192L211 96H141Z" fill="#ffbf72"/>
+      </svg>
+      <h2 id="titulo">Jardim de Vidro</h2>
+      <div id="lista" tabindex="-1">
+        <div id="grade" role="radiogroup" aria-label="Horários e portões de encontro">
+            <label class="visita"><strong>9h</strong><input type="radio" name="visita" value="9h" checked><span>Portão Norte</span></label>
+            <label class="visita"><strong>10h30</strong><input type="radio" name="visita" value="10h30"><span>Portão Leste</span></label>
+            <label class="visita"><strong>12h</strong><input type="radio" name="visita" value="12h"><span>Portão Leste</span></label>
+            <label class="visita"><strong>13h30</strong><input type="radio" name="visita" value="13h30"><span>Portão Sul</span></label>
+            <label class="visita"><strong>15h</strong><input type="radio" name="visita" value="15h"><span>Portão Norte</span></label>
+            <label class="visita"><strong>16h30</strong><input type="radio" name="visita" value="16h30"><span>Portão Sul</span></label>
+        </div>
+      </div>
+      <div id="barra"><button type="button" id="adicionar">Adicionar ao roteiro</button></div>
+      <div id="faixa" aria-hidden="true"></div>
+    </div>
+    <p id="resposta" role="status" aria-atomic="true"></p>
+  </section>
+</div>
+</main>
+<footer><span>Simulação web · Jardim fictício</span><span>Sem reserva, envio ou armazenamento de dados</span></footer>
+<script>
+"use strict";
+const porId = id => document.getElementById(id);
+const janela = porId("janela"), grade = porId("grade"), lista = porId("lista");
+const largura = porId("largura"), baixa = porId("baixa"), grande = porId("grande");
+const segura = porId("segura"), resposta = porId("resposta");
+const escolha = () => grade.querySelector("input:checked");
+
+function revelar(opcao) {
+  // Mova apenas a lista interna ao mudar os ajustes.
+  const cartao = opcao.closest("label").getBoundingClientRect();
+  const quadro = lista.getBoundingClientRect();
+  const folga = cartao.height + 24 <= quadro.height ? 12 : 0;
+  if (cartao.height > quadro.height || cartao.top < quadro.top + folga) {
+    lista.scrollTop += cartao.top - quadro.top - folga;
+  } else if (cartao.bottom > quadro.bottom - folga) {
+    lista.scrollTop += cartao.bottom - quadro.bottom + folga;
+  }
+}
+
+function medir() {
+  const colunas = getComputedStyle(grade).gridTemplateColumns.split(" ").length;
+  const medida = Math.round(grade.getBoundingClientRect().width);
+  const texto = "Grade de " + medida + " px · " + colunas +
+    (colunas === 1 ? " coluna" : " colunas") + " · Lista de " + lista.clientHeight + " px de altura";
+  if (porId("medidas").textContent !== texto) porId("medidas").textContent = texto;
+  revelar(escolha());
+}
+
+function atualizar() {
+  porId("pedido").textContent = largura.value + " px";
+  largura.setAttribute("aria-valuetext", largura.value + " pixels CSS");
+  janela.style.width = largura.value + "px";
+  janela.classList.toggle("baixa", baixa.checked);
+  janela.classList.toggle("grande", grande.checked);
+  porId("faixa").hidden = !segura.checked;
+  medir();
+}
+
+for (const ajuste of [largura, baixa, grande, segura]) ajuste.addEventListener("input", atualizar);
+grade.addEventListener("focusin", evento => revelar(evento.target));
+grade.addEventListener("change", () => {
+  resposta.textContent = "";
+  revelar(escolha());
+});
+porId("adicionar").addEventListener("click", () => {
+  const visita = escolha();
+  const portao = visita.closest("label").querySelector("span").textContent;
+  resposta.textContent = "Visita adicionada ao roteiro simulado · " + visita.value + " · " + portao;
+});
+porId("restaurar").addEventListener("click", () => {
+  largura.value = "360";
+  grande.checked = baixa.checked = false;
+  segura.checked = true;
+  grade.querySelector("input").checked = true;
+  resposta.textContent = "";
+  atualizar();
+  lista.scrollTop = 0;
+  largura.focus();
+});
+porId("estudo").hidden = false;
+atualizar();
+if ("ResizeObserver" in window) {
+  const observador = new ResizeObserver(medir);
+  observador.observe(grade);
+  observador.observe(lista);
+} else {
+  window.addEventListener("resize", medir);
+}
+</script>
+</body>
+</html>
