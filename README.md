@@ -6,7 +6,7 @@
 
 <a href="publicacao/Formacao_UI_UX_Volume_I.pdf"><img src="volume-1/editorial/do-esboco-ao-icone.png" width="300" alt="Abrir o Volume I em PDF — Do esboço ao ícone"></a>
 
-**Novidade no Volume I · Human Interface Guidelines, páginas 111 a 124.** Você altera a visita das 19h para as 19h30 e fecha o editor. O que acontece com o novo horário? Siga a consulta às HIG na página 112, compare os caminhos de saída na 119 e use a ficha da página 122 no [laboratório do evento](laboratorio/10-editar-evento.html).
+**Novidade no Volume I · Privacidade, ética e confiança, páginas 125 a 138.** Quatro amigos vão encontrar você no festival. Eles precisam saber onde você está agora? Compare os dois mapas na página 125, resolva a dúvida entre os portões na 129 e experimente o [laboratório do encontro](laboratorio/11-encontro.html).
 
 | Capítulo | Páginas | O que você vai praticar |
 |---|---|---|
@@ -20,9 +20,10 @@
 | 8 · Pesquisa e experiência do usuário | 84 a 97 | Investigar uma mudança de encontro, comparar dois convites e distinguir acertos com e sem ajuda. |
 | 9 · Composição e hierarquia visual | 98 a 110 | Distinguir o prazo de embarque da partida, organizar o bilhete e calcular quando empilhar os horários. |
 | 10 · Human Interface Guidelines | 111 a 124 | Consultar a documentação da Apple, decidir como fechar o editor de eventos e registrar o que testar. |
-| 14 · Curvas, arredondamentos e concentricidade | 125 a 133 | Comparar a geometria de cartões e botões com texto ampliado. |
+| 11 · Privacidade, ética e confiança | 125 a 138 | Combinar um portão sem revelar a posição atual e conferir quem recebe o convite. |
+| 14 · Curvas, arredondamentos e concentricidade | 139 a 147 | Comparar a geometria de cartões e botões com texto ampliado. |
 
-[Experimentar os onze laboratórios](laboratorio/) · [Resolver as 44 atividades](volume-3/)
+[Experimentar os doze laboratórios](laboratorio/) · [Resolver as 48 atividades](volume-3/)
 
 Formação independente em UI/UX, em português, com as *Human Interface Guidelines* da Apple como referência principal. O projeto acompanha a criação do **Dérive**, um aplicativo de viagens, para estudar como decisões de interface afetam tarefas como editar um evento, consultar um roteiro ou navegar por um mapa.
 
