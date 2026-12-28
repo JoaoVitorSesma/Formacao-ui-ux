@@ -1,6 +1,13 @@
 # Histórico de alterações
 
-## Em preparação · Capítulo 13 · Geometria aplicada ao design
+## Em preparação · Capítulo 15 · Layout e espaçamentos
+
+- A edição de 193 páginas inclui o capítulo 15 nas páginas 178 a 193. Os capítulos 1 a 14 mantêm a paginação anterior.
+- Quatorze figuras comparam a grade de horários, o alinhamento dos portões, a área segura e a visibilidade da última opção. As páginas 186 e 187 separam o cálculo da rolagem do efeito visual na borda.
+- O laboratório do Jardim de Vidro permite mudar a largura, reduzir a altura da lista e dobrar o texto das opções. A visita escolhida continua selecionada ao mudar de coluna.
+- Quatro exercícios com gabaritos comentados completam 60 atividades no Volume III.
+
+## Capítulo 13 · Geometria aplicada ao design · Integrado em 27 de dezembro de 2026
 
 - O Volume I reúne os capítulos 1 a 14 em sequência. O capítulo 13 ocupa as páginas 155 a 168. O piloto do capítulo 14 passa às páginas 169 a 177.
 - Doze comparações visuais mostram como medir o botão de um guia de áudio, distinguir peso visual de área, enquadrar uma paisagem e adaptar os controles a textos maiores.
