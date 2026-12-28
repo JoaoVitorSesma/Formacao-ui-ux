@@ -1,6 +1,320 @@
-% Capítulo 15: Layout e espaçamentos
-% Estado: planejado. Consulte planejamento/SUMARIO.md.
-% Produzir a partir do modelo em templates/capitulo.tex.
+% Estado: rascunho. Jardim e horários fictícios. Medidas didáticas.
 \chapter{Layout e espaçamentos}
 \label{cap:layout-e-espacamentos}
-\emph{Capítulo planejado. Conteúdo e referências ainda serão desenvolvidos e validados.}
+\begingroup
+\input{figuras/cap15.tex}
+\newcommand{\paginaQuinze}[3]{%
+  \clearpage\pdfbookmark[1]{#3}{espaco-#1}%
+  \rotulo{#2}\par\vspace{2mm}\tituloPagina{#3}\vspace{3mm}}
+\newcommand{\relerQuinze}[2]{\hyperlink{espaco-#1.1}{\textcolor{Azul}{#2}}}
+\newcommand{\capQuinze}[2]{\hyperref[cap:#1]{\textcolor{Azul}{#2}}}
+\abertura{Você tem a tarde livre e quer incluir a última visita guiada ao Jardim de Vidro no roteiro. A lista já chegou ao fim. Por qual portão você vai entrar?}
+
+\comparacao{fig:15-jardim}
+  {Dérive · Duas versões da mesma agenda fictícia no limite da rolagem.}
+  {\variante{\ultimaQ{1}}{Fim da lista}{Dá para ler 16h30. Tente descobrir se o grupo sai pelo mesmo portão da visita das 15h.}}
+  {\variante{\ultimaQ{2}}{Fim da lista com folga}{Às 15h, o encontro é no Portão Norte. Às 16h30, é no Sul. A ação continua à mão.}}
+
+\intertitulo{Uma informação que desaparece}
+Cubra a versão B. Você aceitaria que o aplicativo colocasse apenas “16h30” no roteiro? Quem chega ao portão errado pode perder a visita, mesmo tendo escolhido a hora certa.
+
+\intertitulo{O que precisa caber}
+No capítulo 14, medimos a distância entre contornos. Agora vamos distribuir seis opções em uma janela que pode mudar de tamanho. Cada opção reúne horário e portão. Selecionar uma delas prepara a escolha. Só \textbf{Adicionar ao roteiro} a registra no exemplo, sem reservar ingresso.
+
+Ao final, você vai calcular quando trocar duas colunas por uma, separar a ação da área do sistema e verificar se a última opção continua legível com texto maior e teclado.
+
+\vfill\nota{\fonteEstudo{https://developer.apple.com/design/human-interface-guidelines/layout}{Apple HIG · Layout}\quad / \quad
+\capQuinze{curvas-arredondamentos-e-concentricidade}{Capítulo 14 · Contornos}\quad / \quad
+\fonteEstudo{\urlProjeto/tree/main/laboratorio}{Laboratório 15}}
+
+\paginaQuinze{grade}{ESTRUTURA\quad / \quad LARGURA}{Quanto cabe em uma linha?}
+\abertura{Trace duas verticais pelas bordas da área verde. Elas limitam a região que a grade pode ocupar. Agora divida essa região sem mover as guias.}
+
+\comparacao{fig:15-grade}
+  {Largura da grade antes de descontar as margens. Medidas em pixels CSS.}
+  {\variante{\gradeQ{1}}{Uma coluna}{As margens de 16 px deixam 328 px para cada horário com seu portão.}}
+  {\variante{\gradeQ{2}}{Duas colunas}{O vão central consome 12 px uma única vez. Sobram 316 px para repartir.}}
+
+\intertitulo{Conte os vãos}
+Uma \textbf{grade} organiza o conteúdo em linhas e colunas. Neste desenho, a margem \(m\) afasta o conjunto da borda da janela. O intervalo \(g\) separa colunas vizinhas. Com \(n\) colunas iguais, há \(n-1\) intervalos. Para uma largura disponível \(W\), cada coluna recebe
+\[
+ c=\frac{W-2m-(n-1)g}{n}.
+\]
+Confira a soma de B. \(16+158+12+158+16=360\).
+
+\intertitulo{Meça a janela que sobrou}
+Se uma barra de rolagem ocupa espaço lateral, meça \(W\) depois de descontá-la. Usamos pixels CSS no laboratório web. As medidas aqui são escolhas do exercício. No projeto nativo, refaça a conta em pontos a partir das guias disponíveis.
+
+\vfill\nota{\fonteEstudo{https://www.w3.org/TR/css-grid-2/}{W3C · CSS Grid}\quad / \quad
+\fonteEstudo{https://developer.apple.com/design/human-interface-guidelines/layout}{Apple HIG · Layout}\quad / \quad
+\capQuinze{composicao-e-hierarquia-visual}{Capítulo 9 · Composição}}
+
+\paginaQuinze{caixa}{COMPONENTE\quad / \quad MEDIDAS}{Por que o nome quebrou?}
+\abertura{As duas opções ocupam os mesmos 158 px na grade. Um nome que precisa de 128 px em uma linha cabe nas duas áreas verdes?}
+
+\comparacao{fig:15-caixa}
+  {Corte horizontal de uma opção. A borda ocupa 1 px de cada lado.}
+  {\variante{\caixaQ{12}}{12 px por lado}{A área de texto mede \(158-2-24=132\) px. A linha de 128 px cabe com 4 px de sobra.}}
+  {\variante{\caixaQ{16}}{16 px por lado}{A área cai para \(158-2-32=124\) px. Faltam 4 px para a mesma linha.}}
+
+\intertitulo{Separe o lado de dentro do lado de fora}
+O \textbf{preenchimento interno} (\textit{padding}) separa texto e borda. Com \texttt{box-sizing: border-box}, a largura declarada inclui os dois. A margem externa fica fora dessa conta. Na grade anterior o intervalo já separa as opções. Acrescentar margem em cada uma também consome espaço.
+
+\intertitulo{Teste o rótulo real}
+O exemplo supõe que o portão usa uma linha própria. Se um ícone de 16 px e um vão de 8 px entrarem nessa linha em A, restarão \(132-24=108\) px. Desenhe o caso com “Portão da Estufa”. Permita outra linha e confira se o botão de seleção ainda pertence ao horário certo.
+
+\vfill\nota{\fonteEstudo{https://www.w3.org/TR/css-box-3/}{W3C · CSS Box}\quad / \quad
+\fonteEstudo{https://www.w3.org/TR/css-sizing-3/}{W3C · CSS Sizing}\quad / \quad
+\relerQuinze{grade}{Rever a grade}}
+
+\paginaQuinze{limite}{ADAPTAÇÃO\quad / \quad COLUNAS}{Um pixel muda a grade}
+\abertura{Escolhemos uma largura mínima de 152 px por opção para ensaiar a grade. Antes de olhar as contas, preveja a menor largura que admite duas opções lado a lado.}
+
+\comparacao{fig:15-limite}
+  {O conteúdo e a escala do texto permanecem iguais. A largura disponível varia 1 px.}
+  {\variante{\limiteQ{347}}{Com 347 px}{Uma coluna recebe 315 px. Duas receberiam apenas 151,5 px cada.}}
+  {\variante{\limiteQ{348}}{Com 348 px}{Cabem duas opções de 152 px, duas margens de 16 px e um único vão de 12 px.}}
+
+\intertitulo{Encontre o ponto de mudança}
+Com mínimo \(a\), a linha precisa de pelo menos \(2m+na+(n-1)g\). Para duas opções, \(2\times16+2\times152+12=348\). O ponto de mudança, ou \textit{breakpoint}, resulta das necessidades do conteúdo. Um aparelho com a mesma tela pode cair dos dois lados desse limite se a janela for redimensionada.
+
+\intertitulo{Conteste o mínimo}
+Em 152 px, sobram 126 px para o nome, com borda de 1 e preenchimento de 12 por lado. O rótulo hipotético de 128 px da página anterior já precisa quebrar. Se uma única linha for indispensável, eleve o mínimo a 154 px e o limite a 352 px. No Dérive, permitimos a quebra.
+
+\vfill\nota{\fonteEstudo{https://developer.apple.com/design/human-interface-guidelines/collections}{Apple HIG · Collections}\quad / \quad
+\fonteEstudo{https://www.w3.org/TR/css-grid-2/}{W3C · CSS Grid}\quad / \quad
+\relerQuinze{caixa}{Caixa}}
+
+\paginaQuinze{ritmo}{PERCEPÇÃO\quad / \quad DENSIDADE}{Qual portão fica com as 15h?}
+\abertura{Observe só o intervalo entre “Portão Norte” e “16h30”. Ele ajuda a encerrar uma opção antes de começar a seguinte?}
+
+\comparacao{fig:15-ritmo}
+  {Quatro linhas no mesmo espaço. Distâncias esquemáticas entre linhas de base.}
+  {\variante{\ritmoQ{12}}{Passos iguais}{Os três intervalos medem 12. O portão fica à mesma distância dos dois horários.}}
+  {\variante{\ritmoQ{7}}{Pares distintos}{O primeiro e o último medem 7. Os 22 do meio separam as duas visitas.}}
+
+\intertitulo{Distribua a mesma folga}
+Em ambos os casos, a distância da primeira à última linha é 36. A \textbf{densidade} medida em opções por área permanece igual. O que muda é a proximidade entre itens relacionados. Em B, a distância menor sugere que o portão completa a informação logo acima.
+
+\intertitulo{Ache o custo de compactar}
+Experimente reduzir o espaço entre opções para mostrar mais visitas. Conte quantas aparecem por inteiro. Depois peça a alguém que indique onde termina a área de toque de cada uma. Registre toques no horário vizinho e hesitações separadamente.
+
+As marcas da figura descrevem texto. Para decidir a área ativa, confira o controle inteiro, inclusive o espaço em branco que responde ao toque.
+
+\vfill\nota{\capQuinze{psicologia-e-percepcao-visual}{Capítulo 5 · Proximidade}\quad / \quad
+\capQuinze{ergonomia-e-interacao-humano-computador}{Capítulo 7 · Toque}\quad / \quad
+\fonteEstudo{https://developer.apple.com/design/human-interface-guidelines/buttons}{HIG · Buttons}}
+
+\paginaQuinze{eixo}{LEITURA\quad / \quad ALINHAMENTO}{Encontre as saídas pelo Sul}
+\abertura{Passe os olhos de cima para baixo procurando “Portão Sul”. Em qual versão dá para seguir um único eixo sem voltar ao começo da linha?}
+
+\comparacao{fig:15-eixo}
+  {Mesmas quatro visitas, com e sem uma guia comum para os portões.}
+  {\variante{\alinhaQ{1}}{Após cada horário}{O início do nome acompanha a largura da hora. “13h30” desloca o portão para a direita.}}
+  {\variante{\alinhaQ{2}}{Na mesma guia}{A coluna de horários comporta o mais largo deles. O segundo campo começa sempre no mesmo lugar.}}
+
+\intertitulo{Alinhe o que será comparado}
+Para comparar portões, alinhe o início dos nomes. Para ler uma frase isolada, “15h no Portão Norte” pode bastar. A escolha começa pelo que a pessoa fará com várias linhas juntas. Se a fonte oferece algarismos de largura uniforme, experimente-os na coluna de horas. Ainda resta a diferença de comprimento entre “15h” e “16h30”.
+
+\intertitulo{Mude de eixo quando faltar espaço}
+Aumente o texto e troque “Portão Sul” por “Portão Sul da Estufa”. Quando a coluna de horas espremer demais os nomes, coloque o portão abaixo do horário. Mantenha a mesma borda inicial nos dois campos e aproxime as linhas do par.
+
+\vfill\nota{\fonteEstudo{https://developer.apple.com/design/human-interface-guidelines/layout}{Apple HIG · Layout}\quad / \quad
+\fonteEstudo{https://developer.apple.com/design/human-interface-guidelines/typography}{HIG · Typography}\quad / \quad
+\relerQuinze{ritmo}{Proximidade}}
+
+\paginaQuinze{carbon}{REFERÊNCIAS\quad / \quad COMPARAÇÃO}{Quatro colunas, duas visitas}
+\abertura{Veja como alinhar os horários pelas guias da janela e como descrever a distância entre as opções de forma que a equipe consiga reproduzi-la.}
+
+\comparacao{fig:15-carbon}
+  {Anotações autorais sobre o Dérive. As duas versões conservam a tarefa e a composição.}
+  {\variante{\tokenQ{1}}{Apple HIG · Layout}{A borda inicial de Visitas coincide com a primeira opção. As guias acompanham o espaço disponível.}}
+  {\variante{\tokenQ{2}}{IBM Carbon · Spacing}{O vão pode ser expresso por spacing-04, que vale 0,75 rem. Com fonte raiz de 16 px, são 12 px.}}
+
+\intertitulo{Estrutura e conteúdo}
+Na grade 2x do Carbon, a faixa pequena começa em 320 px com quatro colunas estruturais. Uma opção pode ocupar várias colunas. Só essa contagem não determina quantas visitas devem ficar lado a lado. A 320 px, a conta do Dérive pede uma por linha.
+
+\intertitulo{Como reutilizar a distância}
+Um \textit{token} associa um nome a um valor. Na escala do Carbon, \texttt{spacing-03}, \texttt{04} e \texttt{05} correspondem a 8, 12 e 16 px com essa raiz. O laboratório fixa o vão em 12 px para isolar o efeito da largura mínima. Se usar 0,75 rem e dobrar a raiz, refaça o cálculo com 24 px de vão.
+
+\vfill\nota{\fonteEstudo{https://developer.apple.com/design/human-interface-guidelines/layout}{HIG · Layout}\quad / \quad
+\fonteEstudo{https://www.carbondesignsystem.com/building-blocks/foundations/2x-grid/overview}{Carbon · 2x Grid}\quad / \quad
+\fonteEstudo{https://www.carbondesignsystem.com/building-blocks/foundations/spacing/overview}{Carbon · Spacing}\quad / \quad
+\fonteEstudo{https://www.w3.org/TR/css-values-4/}{CSS · rem}}
+
+\paginaQuinze{segura}{APPLE\quad / \quad ÁREA SEGURA}{Onde termina o botão?}
+\abertura{A faixa verde representa uma região reservada ao sistema. Compare a distância entre o indicador inferior e o texto da ação.}
+
+\comparacao{fig:15-segura}
+  {Esquema ampliado da borda inferior. A faixa tem altura ilustrativa.}
+  {\variante{\seguraQ{1}}{Ação sobre a faixa}{O indicador cruza a região de toque. A sobra lateral não afasta o botão da borda inferior.}}
+  {\variante{\seguraQ{2}}{Ação acima da faixa}{O fundo alcança o limite da janela. O botão fica na região livre para interação.}}
+
+\intertitulo{Diferencie duas distâncias}
+Em iOS e iPadOS, a \textbf{área segura} (\textit{safe area}) orienta o posicionamento do conteúdo em relação a obstruções e elementos do sistema. Uma margem do projeto, por sua vez, organiza o que fica dentro da área disponível. A primeira pode mudar ao girar o aparelho ou ao exibir uma barra.
+
+\intertitulo{Quem já reservou a altura?}
+Em SwiftUI, aplicar \texttt{safeAreaInset} na borda inferior de uma vista de rolagem permite colocar ali a ação e ajustar o espaço disponível. Com \texttt{spacing: 0}, o exemplo dispensa distância extra no modificador. Meça a área que a lista recebeu antes de somar qualquer folga. Descontar a mesma barra duas vezes cria um vazio no fim.
+
+\vfill\nota{\fonteEstudo{https://developer.apple.com/design/human-interface-guidelines/layout}{HIG · Guides and safe areas}\quad / \quad
+\fonteEstudo{https://developer.apple.com/documentation/swiftui/view/safeareainset(edge:alignment:spacing:content:)-4s51l}{SwiftUI · safeAreaInset}\quad / \quad
+\relerQuinze{grade}{Margens}}
+
+\paginaQuinze{curso}{ROLAGEM\quad / \quad CÁLCULO}{A lista chegou ao fim?}
+\abertura{Uma janela de 320 px de altura enquadra 600 px de conteúdo. A barra de 64 px e a faixa de 20 px cobrem a parte inferior. Quanto falta rolar para ver o último portão?}
+
+\comparacao{fig:15-curso}
+  {Modelo com sobreposição. A origem fica no topo da janela e a altura cresce para baixo.}
+  {\variante{\cursoQ{1}}{Sem reserva}{O limite é 600 menos 320, ou 280 px. Os 84 px cobertos escondem toda a última opção de 76 px.}}
+  {\variante{\cursoQ{2}}{Com reserva de 96 px}{O limite passa a 376 px. A opção termina na posição 224, e a barra começa em 236.}}
+
+\intertitulo{Faça a conta ao contrário}
+Queremos 12 px livres acima da ação. A base da opção deve ficar em \(320-64-20-12=224\). Para levar a base de 600 até 224, a lista precisa rolar \(600-224=376\) px. A diferença para o limite original é \(376-280=96\) px. Acrescente essa altura ao fim do conteúdo rolável.
+
+\intertitulo{E se a barra tiver espaço próprio?}
+No laboratório, a lista termina antes da barra. No mesmo exemplo, sobrariam 236 px de janela rolável. Basta incluir a folga de 12 px no fim. Confira que \(600+12-236=376\). As duas estruturas chegam à mesma posição.
+
+\vfill\nota{\relerQuinze{segura}{Área segura}\quad / \quad
+\fonteEstudo{https://developer.apple.com/design/human-interface-guidelines/scroll-views}{Apple HIG · Scroll views}\quad / \quad
+\fonteEstudo{\urlProjeto/tree/main/laboratorio}{Laboratório 15}}
+
+\paginaQuinze{borda}{APPLE\quad / \quad LIQUID GLASS}{O título passa sobre a estufa}
+\abertura{A lista sobe por trás dos controles superiores. Observe o encontro da cúpula com o título e das folhas com a ação Fechar.}
+
+\comparacao{fig:15-borda}
+  {Ilustração didática de um efeito de borda, sem reproduzir a renderização do sistema.}
+  {\variante{\bordaQ{1}}{Fundo sem tratamento}{A leitura depende da parte da imagem que passa sob as letras. O céu claro logo dá lugar às folhas.}}
+  {\variante{\bordaQ{2}}{Separação junto à borda}{A faixa suaviza os detalhes da imagem sob os controles. Compare também com um fundo opaco.}}
+
+\intertitulo{Quando o efeito ajuda}
+Na sessão \textit{Meet Liquid Glass}, da WWDC25, a Apple mostra como os efeitos de borda (\textit{scroll edge effects}) ajudam a separar os controles flutuantes do conteúdo em movimento. Nas HIG, a orientação é usar o estilo automático por padrão e aplicar o efeito onde o conteúdo rola por trás dos controles.
+
+\intertitulo{Dois testes independentes}
+Pare a estufa em três posições. Leia o título e identifique a ação em cada uma. Depois role até o último horário e procure o portão. Mudar a aparência da borda não aumenta o percurso da figura~\ref{fig:15-curso}. No laboratório, usamos fundo sólido e regiões separadas para que a tarefa funcione até sem o efeito.
+
+\vfill\nota{\fonteEstudo{https://developer.apple.com/design/human-interface-guidelines/scroll-views}{HIG · Scroll edge effects}\quad / \quad
+\fonteEstudo{https://developer.apple.com/videos/play/wwdc2025/219/}{WWDC25 · Meet Liquid Glass}\quad / \quad
+\relerQuinze{curso}{Cálculo}}
+
+\paginaQuinze{janela}{ADAPTAÇÃO\quad / \quad ORIENTAÇÃO}{Girar sem perder a visita}
+\abertura{Escolha 16h30 na janela alta. Procure a mesma visita na janela baixa. Que informação permite reconhecer a seleção depois que a linha muda?}
+
+\comparacao{fig:15-janela}
+  {Recorte com as duas últimas opções. O ponto e o preenchimento identificam a seleção.}
+  {\variante{\janelaQ{1}}{Estreita e alta}{O grupo das 16h30 vem depois das 15h. As duas opções têm espaço para o nome do portão.}}
+  {\variante{\janelaQ{2}}{Larga e baixa}{O grupo das 16h30 passa à direita. A altura menor pode exigir mais rolagem para chegar à última linha.}}
+
+\intertitulo{Meça as duas dimensões}
+Girar o aparelho é uma maneira de mudar a janela. Outra é abrir um app ao lado no iPad. Use a largura para distribuir as opções e a altura para conferir quanto resta da lista depois das barras. Uma janela estreita também pode existir em uma tela deitada.
+
+\intertitulo{Guarde a identidade da escolha}
+Vincule a seleção ao identificador da visita. Se a equipe inserir uma sessão às 16h, a sexta posição agora aponta para outro grupo. Confira se o foco, a indicação de escolha e a confirmação ainda se referem às 16h30.
+
+Na web, a WCAG 2.2 admite restrição a uma orientação quando ela é essencial. A agenda funciona nas duas.
+
+\vfill\nota{\fonteEstudo{https://developer.apple.com/design/human-interface-guidelines/layout}{Apple HIG · Layout}\quad / \quad
+\fonteEstudo{https://www.w3.org/WAI/WCAG22/Understanding/orientation.html}{WCAG · 1.3.4}\quad / \quad
+\relerQuinze{limite}{Limite da grade}}
+
+\paginaQuinze{texto}{ACESSIBILIDADE\quad / \quad TEXTO}{E quando a letra cresce?}
+\abertura{Nos dois recortes, a fonte aumentou. Se os dois nomes virarem “Portão…”, qual deles você escolheria para encontrar o grupo no Sul?}
+
+\comparacao{fig:15-texto}
+  {Texto ampliado na mesma largura. Um portão truncado pode inverter a escolha.}
+  {\variante{\grandeQ{1}}{Duas colunas mantidas}{Os nomes perdem justamente a parte que os distingue. Ver a hora já não basta.}}
+  {\variante{\grandeQ{2}}{Uma coluna flexível}{Cada nome recebe a linha inteira. Deixe a opção crescer em altura se o nome ainda precisar quebrar.}}
+
+\intertitulo{Relacione o mínimo à letra}
+As HIG de tipografia sugerem reduzir colunas quando o texto cresce. Na web, 1 rem acompanha o tamanho da fonte raiz. Com raiz de 16 px, 9,5 rem equivalem a 152 px. Com 32 px, são 304 px. Mantendo margens e vão fixos, duas opções exigem \(32+608+12=652\) px. Se nem uma couber, limite o mínimo à largura interna com \texttt{min(100\%, 9.5rem)}.
+
+\intertitulo{Separe os ensaios}
+Amplie o texto até 200\% e tente concluir a tarefa. Em outro ensaio, use uma largura equivalente a 320 px CSS e procure perda de informação ou rolagem em dois eixos. Para esta agenda, só a rolagem vertical é necessária.
+
+\vfill\nota{\fonteEstudo{https://developer.apple.com/design/human-interface-guidelines/typography}{HIG · Typography}\quad / \quad
+\fonteEstudo{https://www.w3.org/TR/css-values-4/}{W3C · rem}\quad / \quad
+\fonteEstudo{https://www.w3.org/WAI/WCAG22/Understanding/resize-text.html}{WCAG · 1.4.4}\quad / \quad
+\fonteEstudo{https://www.w3.org/WAI/WCAG22/Understanding/reflow.html}{1.4.10}}
+
+\paginaQuinze{ordem}{TECLADO\quad / \quad SEQUÊNCIA}{Depois das 9h, vem qual visita?}
+\abertura{Os horários estão nos mesmos lugares. Os números azuis indicam a ordem em que as opções são percorridas. Siga de 1 a 6 nas duas versões.}
+
+\comparacao{fig:15-ordem}
+  {Ordem de navegação em uma agenda cronológica, lida da esquerda para a direita.}
+  {\variante{\ordemQ{1}}{Por coluna}{Depois das 9h vêm 12h e 15h. Para chegar às 10h30, é preciso voltar ao topo.}}
+  {\variante{\ordemQ{2}}{Por linha}{O percurso avança no tempo. Ao mudar para uma coluna, a sequência pode permanecer igual.}}
+
+\intertitulo{Compare sentido e posição}
+A WCAG 2.2 pede uma sequência de foco que preserve o sentido e a operação quando a ordem importa. Para esta agenda, escreva as opções em ordem cronológica no HTML e deixe a grade preencher as linhas nessa ordem. Mover caixas só na apresentação pode separar o percurso visual da sequência do documento.
+
+\intertitulo{Experimente sem mouse}
+No laboratório, há um grupo de botões de opção (\textit{radio buttons}). Com 9h selecionado, entre no grupo com Tab. Use a seta para a direita até 16h30 e confira cada portão. Tab deve então levar à ação. Confirme com Enter. Ao voltar com Shift e Tab, procure a opção selecionada.
+
+\vfill\nota{\fonteEstudo{https://www.w3.org/WAI/WCAG22/Understanding/focus-order.html}{WCAG · 2.4.3 Focus Order}\quad / \quad
+\capQuinze{ergonomia-e-interacao-humano-computador}{Capítulo 7 · Teclado}\quad / \quad
+\relerQuinze{janela}{Janela}}
+
+\paginaQuinze{foco}{ACESSIBILIDADE\quad / \quad FOCO}{Onde parou o teclado?}
+\abertura{Imagine que você chegou às 16h30 com a seta. O contorno indica a opção em foco. O que você consegue verificar antes de confirmar?}
+
+\comparacao{fig:15-foco}
+  {Mesma escolha com duas posições de rolagem. O contorno acompanha o cartão.}
+  {\variante{\focoQ{8}}{Visibilidade parcial}{A hora aparece. Parte do controle e o portão ficam atrás da barra inferior.}}
+  {\variante{\focoQ{20}}{Opção inteira}{A hora, o indicador e o portão permanecem visíveis acima da ação. É possível conferir a escolha.}}
+
+\intertitulo{Leia o requisito com precisão}
+Segundo o critério 2.4.11 da WCAG 2.2, nível AA, ao receber foco pelo teclado, o componente não pode ficar \textbf{totalmente} oculto por conteúdo criado pelo autor. Identifique o componente que recebe foco. Ver um trecho do rótulo pode não dizer nada sobre a visibilidade do controle.
+
+\intertitulo{Defina a aceitação do Dérive}
+Mostre todo o cartão se houver espaço. Na figura~\ref{fig:15-foco}A, o cartão parcialmente coberto já falha no teste do projeto. Se o cartão ultrapassar a altura da lista, deixe o controle em vista e permita rolar até a última linha. Verifique também o caminho de volta da ação para a escolha.
+
+\vfill\nota{\fonteEstudo{https://www.w3.org/WAI/WCAG22/Understanding/focus-not-obscured-minimum.html}{WCAG · 2.4.11 Focus Not Obscured}\quad / \quad
+\relerQuinze{ordem}{Ordem}\quad / \quad
+\relerQuinze{curso}{Rolagem}}
+
+\paginaQuinze{ensaio}{LABORATÓRIO\quad / \quad DÉRIVE}{Leve a última visita ao roteiro}
+\abertura{Abra o laboratório 15 no navegador. O desafio é escolher a visita das 16h30, conferir o portão e adicioná-la ao roteiro depois de mudar a janela.}
+
+\intertitulo{01\quad Localize a mudança de coluna}
+Comece com os valores iniciais. Anote a largura pedida e a medida na grade. Com fonte raiz de 16 px, tente obter 347 e 348 px \textbf{medidos}. Se a janela não comportar o segundo valor, aumente o espaço disponível. Quando a barra de rolagem ocupar largura, compense a diferença no controle.
+
+\intertitulo{02\quad Troque de tamanho sem recomeçar}
+Selecione 16h30 e ative \textbf{Janela baixa}. Observe a altura da lista. Ative \textbf{Texto em dobro} e confira se o nome do portão ainda cabe. O laboratório dobra o texto das opções e seu mínimo de coluna. Essa simulação web é uma preparação para o teste com Dynamic Type no aparelho.
+
+\intertitulo{03\quad Procure a última linha}
+Alterne a faixa inferior de 20 px. Ela representa uma interferência do sistema. Procure a última visita com o teclado, passe à ação e volte. Confirme a escolha. A resposta deve mencionar 16h30 e Portão Sul. Use \textbf{Restaurar valores} e repita por toque. A simulação não envia dados.
+
+\intertitulo{Sem computador}
+Em papel quadriculado, desenhe 320 px de altura na escala de 4 px por milímetro. Cubra os últimos 21 mm com uma tira. Deslize outra folha com os horários por baixo da tira até sobrar um vão de 3 mm sobre a tira. Meça a posição da base do último cartão.
+
+\vfill\nota{\fonteEstudo{\urlProjeto/tree/main/laboratorio}{Laboratório 15 · Jardim de Vidro}\quad / \quad
+\relerQuinze{limite}{Grade}\quad / \quad
+\relerQuinze{texto}{Texto}\quad / \quad
+\relerQuinze{foco}{Foco}}
+
+\paginaQuinze{sintese}{REVISÃO\quad / \quad TRANSFERÊNCIA}{O jardim abre outra entrada}
+\abertura{A visita das 16h30 sai agora pelo Portão Sul da Estufa de Orquídeas. A equipe propõe abreviar todas as entradas para “Portão”. Como você resolveria o problema?}
+
+\intertitulo{01\quad Desenhe o nome mais longo}
+Parta de uma janela de 360 px. Calcule a largura interna da opção em duas colunas. Compare o nome em duas linhas com a alternativa de usar uma única coluna. O que precisa continuar junto depois da quebra?
+
+\nota{\relerQuinze{grade}{Grade}\quad / \quad \relerQuinze{caixa}{Caixa}\quad / \quad \relerQuinze{limite}{Mínimo}\quad / \quad \relerQuinze{ritmo}{Pares}\quad / \quad \relerQuinze{eixo}{Alinhamento}\quad / \quad \relerQuinze{carbon}{Carbon}}
+
+\intertitulo{02\quad Recalcule o fim da lista}
+A ação passa a ocupar duas linhas e fica 24 px mais alta. Quanto espaço precisa acrescentar na versão com sobreposição? E na versão em que a barra já ocupa espaço próprio? Um efeito na borda mudaria sua conta?
+
+\nota{\relerQuinze{segura}{Área segura}\quad / \quad \relerQuinze{curso}{Rolagem}\quad / \quad \relerQuinze{borda}{Efeito de borda}}
+
+\intertitulo{03\quad Entregue evidências}
+Registre a largura medida, o tamanho do texto, a sequência de horários e a mensagem final. Anexe dois desenhos que mostrem onde fica o foco antes e depois de girar a janela. Qual resultado faria você rever a solução?
+
+\nota{\relerQuinze{janela}{Orientação}\quad / \quad \relerQuinze{texto}{Texto}\quad / \quad \relerQuinze{ordem}{Ordem}\quad / \quad \relerQuinze{foco}{Foco}\quad / \quad \relerQuinze{ensaio}{Laboratório}}
+
+\intertitulo{Da largura à leitura}
+Trocar de fonte pode mudar a largura do nome. No capítulo 16, vamos estudar como o desenho das letras, o peso e a entrelinha afetam a leitura.
+
+\vfill\nota{\fonteEstudo{\urlProjeto/tree/main/volume-3}{Volume III · Exercícios}\quad / \quad
+\fonteEstudo{\urlProjeto/tree/main/laboratorio}{Laboratório 15 · Jardim de Vidro}\quad / \quad
+\capQuinze{layout-e-espacamentos}{Início do capítulo}}
+
+\voltarAoPlano
+\endgroup
