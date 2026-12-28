@@ -1,0 +1,252 @@
+% Estudos geométricos originais. A máscara arredondada é ilustrativa.
+% Origem do SVG em (512, 512) nestes eixos locais, com y invertido.
+\definecolor{MarJ}{HTML}{102E49}
+\definecolor{LuzJ}{HTML}{FFF1CF}
+\definecolor{SolJ}{HTML}{FFAF54}
+\definecolor{RioJ}{HTML}{68E0D0}
+\definecolor{MataJ}{HTML}{11584B}
+\definecolor{FolhaJ}{HTML}{D7F0DA}
+\definecolor{CeuJ}{HTML}{ABDFE8}
+\definecolor{BarroJ}{HTML}{A84635}
+\tikzset{quadroJ/.style={x=1mm,y=1mm,line join=round,line cap=round,
+  inner sep=0pt,text=Tinta,font=\tipo{12}{15}},
+  tagJ/.style={font=\bfseries\tipo{11.5}{14}},
+  miniJ/.style={font=\tipo{10.5}{13},text=Secundaria},
+  guiaJ/.style={draw=Secundaria,densely dashed,line width=.5pt}}
+\newcommand{\fichaJ}{%
+  \fill[Nevoa,rounded corners=3mm] (0,0) rectangle (79,47);
+  \fill[white,rounded corners=2mm] (3,3) rectangle (76,44);}
+\newcommand{\baseJ}[1]{%
+  \fill[#1] (-5,-10) -- (5,-10) .. controls (8.5,-10) and (10,-8.5) .. (10,-5)
+    -- (10,5) .. controls (10,8.5) and (8.5,10) .. (5,10)
+    -- (-5,10) .. controls (-8.5,10) and (-10,8.5) .. (-10,5)
+    -- (-10,-5) .. controls (-10,-8.5) and (-8.5,-10) .. cycle;}
+\newcommand{\arcoJ}[1]{\fill[#1] (-6.25,-5.625) -- (-6.25,0.859)
+    .. controls (-6.25,4.336) and (-3.477,7.109) .. (0,7.109)
+    .. controls (3.477,7.109) and (6.25,4.336) .. (6.25,0.859) -- (6.25,-5.625) -- (4.219,-5.625) -- (4.219,0.859)
+    .. controls (4.219,3.203) and (2.344,5.078) .. (0,5.078)
+    .. controls (-2.344,5.078) and (-4.219,3.203) .. (-4.219,0.859) -- (-4.219,-5.625) -- cycle;}
+\newcommand{\solJ}[1]{\fill[#1] (0,2.09) circle[radius=1.719];}
+\newcommand{\rioJ}[1]{\fill[#1] (-0.82,-0.645)
+    .. controls (3.34,-0.527) and (4.824,-2.168) .. (1.016,-3.496)
+    .. controls (-0.938,-4.18) and (-1.387,-4.805) .. (3.086,-6.66) -- (-1.973,-6.66)
+    .. controls (-4.434,-4.473) and (-3.398,-3.34) .. (-0.039,-2.52)
+    .. controls (2.695,-1.855) and (2.402,-1.191) .. (-0.82,-0.645) -- cycle;}
+\newcommand{\iconeJ}[1]{%
+  \baseJ{MarJ}\ifnum#1=2\arcoJ{LuzJ}\fi\solJ{SolJ}\rioJ{RioJ}}
+\newcommand{\vizinhoJ}[1]{%
+  \ifnum#1=1
+    \baseJ{MataJ}\fill[SolJ] (3,3) circle[radius=2.4];
+    \fill[FolhaJ] (-8,-5) -- (-2,4) -- (1,-.5) -- (3,1) -- (8,-5) -- cycle;
+  \else
+    \baseJ{BarroJ}\fill[LuzJ] (-5,-6) rectangle (5,6);
+    \fill[BarroJ] (-3,2) rectangle (3,3) (-3,-1) rectangle (1,0);
+  \fi}
+\newcommand{\appsJ}[2]{%
+  \begin{scope}[shift={(16.5,27)},scale=.88]
+    \ifnum#2=1\vizinhoJ{1}\else\iconeJ{#1}\fi
+  \end{scope}
+  \begin{scope}[shift={(39.5,27)},scale=.88]
+    \ifnum#2=1\iconeJ{#1}\else\vizinhoJ{2}\fi
+  \end{scope}
+  \begin{scope}[shift={(62.5,27)},scale=.88]
+    \ifnum#2=1\vizinhoJ{2}\else\vizinhoJ{1}\fi
+  \end{scope}
+  \ifnum#2=1
+    \node at (16.5,12) {Serra}; \node at (39.5,12) {Dérive};\node at (62.5,12) {Notas};
+  \else
+    \node at (16.5,12) {Dérive};\node at (39.5,12) {Notas};\node at (62.5,12) {Serra};
+  \fi}
+\newcommand{\gradeJ}[1]{\begin{tikzpicture}[quadroJ]\fichaJ\appsJ{#1}{1}\end{tikzpicture}}
+\newcommand{\buscaJ}[1]{\begin{tikzpicture}[quadroJ]\fichaJ\appsJ{2}{#1}\end{tikzpicture}}
+\newcommand{\estufaJ}{%
+  \fill[MataJ] (-10,-8) -- (-10,3) -- (-3,9) -- (4,3) -- (7,5) -- (10,2) -- (10,-8) -- cycle;
+  \fill[FolhaJ] (-6,-8) rectangle (-2,-2) (4,-8) rectangle (5,1.5);}
+\newcommand{\papelJ}[1]{\begin{tikzpicture}[quadroJ]\fichaJ
+  \fill[FolhaJ,rounded corners=2mm] (7,21) rectangle (72,40);
+  \begin{scope}[shift={(18,30.5)},scale=.69]
+    \ifnum#1=1\iconeJ{2}\else\estufaJ\fi
+  \end{scope}
+  \node[tagJ,anchor=west] at (29,33.5) {Estufa};
+  \node[miniJ,anchor=west] at (29,27.5) {Portão Sul};
+  \fill[Azul,rounded corners=5mm] (7,7) rectangle (72,18);
+  \node[tagJ,text=white] at (39.5,12.5) {Ver horários};
+\end{tikzpicture}}
+\newcommand{\escalaJ}[1]{\begin{tikzpicture}[quadroJ]\fichaJ
+  \foreach \xx/\ss in {24/1.45,56/.56,69/.255}{
+    \begin{scope}[shift={(\xx,24)},scale=\ss]
+      \baseJ{MarJ}\arcoJ{LuzJ}\solJ{SolJ}\rioJ{RioJ}
+      \ifnum#1=1
+        \foreach \a in {0,30,...,330}{\begin{scope}[shift={(0,2.09)},rotate=\a]
+          \fill[SolJ] (-.09,1.95) rectangle (.09,2.55);
+        \end{scope}}
+        \foreach \y in {-1,-2.3,-3.6,-4.9}{\fill[MarJ] (-6.5,\y) rectangle (-4.1,\y+.18) (4.1,\y) rectangle (6.5,\y+.18);}
+      \fi
+    \end{scope}}
+\end{tikzpicture}}
+\newcommand{\planosJ}[1]{\begin{tikzpicture}[quadroJ]\fichaJ
+  \ifnum#1=1
+    \begin{scope}[shift={(39.5,23.5)},scale=1.6]\iconeJ{2}\end{scope}
+  \else
+    \foreach \y/\n/\r in {12/0/Fundo,20/1/Arco,28/2/Sol,36/3/Rio}{
+      \begin{scope}[shift={(26,\y)},cm={1.24,.19,-.7,.33,(0,0)}]
+        \ifnum\n=0\fill[MarJ] (-10,-10) rectangle (10,10);
+        \else
+         \fill[MarJ,opacity=.46] (-10,-10) rectangle (10,10);
+         \draw[MarJ,line width=.45pt] (-10,-10) rectangle (10,10);
+         \ifcase\n\or\arcoJ{LuzJ}\or\solJ{SolJ}\or\rioJ{RioJ}\fi
+        \fi
+      \end{scope}
+      \draw[Secundaria] (42,\y) -- (51,\y);
+      \node[anchor=west,tagJ] at (54,\y) {\r};}
+  \fi
+\end{tikzpicture}}
+\newcommand{\origemJ}[1]{\begin{tikzpicture}[quadroJ]\fichaJ
+  \foreach \xx in {21,58}{
+    \begin{scope}[shift={(\xx,24)},scale=1.43]
+      \fill[MarJ] (-10,-10) rectangle (10,10);
+      \draw[white!45!MarJ,dashed] (-10,0) -- (10,0) (0,-10) -- (0,10);
+      \ifnum\xx=58\arcoJ{LuzJ}\rioJ{RioJ}\fi
+      \ifnum#1=1\begin{scope}[yshift=-2.09mm]\solJ{SolJ}\end{scope}
+      \else\solJ{SolJ}\fi
+    \end{scope}}
+\end{tikzpicture}}
+\newcommand{\grupoJ}[1]{\begin{tikzpicture}[quadroJ]\fichaJ
+  \ifnum#1=1
+    \fill[MarJ,rounded corners=2mm] (7,7) rectangle (26,40);
+    \node[tagJ,anchor=west] at (30,23.5) {Grupo único};
+  \else
+    \foreach \y/\t in {12/Rio,23.5/Sol,35/Arco}{
+      \fill[MarJ,rounded corners=1mm] (7,\y-5) rectangle (26,\y+5);
+      \node[tagJ,anchor=west] at (30,\y) {\t};}
+  \fi
+  \begin{scope}[shift={(16.5,35)},scale=.55]\arcoJ{LuzJ}\end{scope}
+  \begin{scope}[shift={(16.5,22.4)},scale=.55]\solJ{SolJ}\end{scope}
+  \begin{scope}[shift={(16.5,14)},scale=.55]\rioJ{RioJ}\end{scope}
+  \begin{scope}[shift={(65,23.5)},scale=.76]\iconeJ{2}\end{scope}
+\end{tikzpicture}}
+\newcommand{\luzJ}[1]{\begin{tikzpicture}[quadroJ]\fichaJ
+  \foreach \k in {0,1,2,3,4}{
+    \pgfmathtruncatemacro{\tempo}{25*\k}
+    \begin{scope}[shift={({12+13.75*\k},26)}]
+      \begin{scope}[scale=.62]
+        \iconeJ{2}
+        \ifnum#1=1
+          \begin{scope}\clip[rounded corners=1.6mm] (-10,-10) rectangle (10,10);
+            \fill[white,opacity=.38] (-14+6*\k,10) -- (-10+6*\k,10) --
+              (-6+6*\k,-10) -- (-10+6*\k,-10) -- cycle;
+          \end{scope}
+        \fi
+      \end{scope}
+      \node[miniJ] at (0,-12) {\tempo\%};
+    \end{scope}}
+\end{tikzpicture}}
+\newcommand{\modosJ}[1]{\begin{tikzpicture}[quadroJ]\fichaJ
+  \begin{scope}[shift={(21,25)},scale=1.38]
+    \ifnum#1=1\iconeJ{2}\else\baseJ{Tinta}\arcoJ{white}\solJ{white}\rioJ{white}\fi
+  \end{scope}
+  \begin{scope}[shift={(58,25)},scale=1.38]
+    \ifnum#1=1\baseJ{Tinta}\arcoJ{CeuJ}\solJ{SolJ}\rioJ{RioJ}
+    \else\baseJ{MataJ}\arcoJ{FolhaJ}\solJ{FolhaJ}\rioJ{FolhaJ}\fi
+  \end{scope}
+\end{tikzpicture}}
+\newcommand{\corteJ}[1]{\begin{tikzpicture}[quadroJ]\fichaJ
+  \begin{scope}[shift={(39.5,23.5)},scale=1.7]
+    \ifnum#1=1
+      \iconeJ{2}
+      \draw[white,dashed,line width=.6pt] (0,0) circle[radius=10];
+    \else
+      \fill[MarJ] (-10,-10) rectangle (10,10);
+      \begin{scope}[scale=.7]\arcoJ{LuzJ}\solJ{SolJ}\rioJ{RioJ}\end{scope}
+      \draw[white,dashed,line width=.6pt] (0,0) circle[radius=6.1111];
+      \draw[white!60!MarJ,line width=.6pt] (0,0) circle[radius=10];
+    \fi
+  \end{scope}
+\end{tikzpicture}}
+\newcommand{\densidadeJ}[1]{\begin{tikzpicture}[quadroJ]\fichaJ
+  \begin{scope}[shift={(25,24)}]
+    \fill[MarJ] (-14,-14) rectangle (14,14);
+    \begin{scope}[scale=1.4]\solJ{SolJ}\arcoJ{LuzJ}\rioJ{RioJ}\end{scope}
+    \foreach \i in {1,...,#1}{
+      \draw[white,opacity=.55,line width=.35pt] ({-14+28*\i/(#1+1)},-14) -- ++(0,28)
+        (-14,{-14+28*\i/(#1+1)}) -- ++(28,0);}
+  \end{scope}
+  \ifnum#1=1
+    \node[tagJ] at (57,28) {48 $\times$ 48};
+    \node[miniJ] at (57,20) {2.304 px};
+  \else
+    \node[tagJ] at (57,28) {72 $\times$ 72};
+    \node[miniJ] at (57,20) {5.184 px};
+  \fi
+\end{tikzpicture}}
+\newcommand{\amostraJ}[1]{\begin{tikzpicture}[quadroJ]\fichaJ
+  \begin{scope}[shift={(39.5,23.5)}]
+    \fill[MarJ] (-18,-18) rectangle (18,18);
+    \ifnum#1=1
+      \foreach \i in {-4,...,3}{\foreach \j in {-4,...,3}{
+        \pgfmathtruncatemacro{\dentro}{(\i+.5)^2+(\j+.5)^2<16 ? 1 : 0}
+        \ifnum\dentro=1
+          \fill[SolJ] (3.5*\i,3.5*\j) rectangle ++(3.5,3.5);
+        \fi}}
+      \foreach \i in {-4,...,4}{
+        \draw[MarJ,line width=.3pt] (3.5*\i,-14) -- ++(0,28) (-14,3.5*\i) -- ++(28,0);}
+    \else\fill[SolJ] (0,0) circle[radius=14];\fi
+  \end{scope}
+\end{tikzpicture}}
+\newcommand{\paisagemJ}{%
+  \fill[CeuJ] (0,0) rectangle (60,40);
+  \fill[SolJ] (14,30) circle[radius=5];
+  \fill[white] (22,27) .. controls (22,34) and (31,36) .. (34,31)
+    .. controls (38,32) and (42,31) .. (42,27) -- cycle;
+  \fill[MataJ!65!CeuJ] (0,12) .. controls (15,33) and (24,14) .. (60,20)
+    -- (60,0) -- (0,0) -- cycle;
+  \fill[FolhaJ] (0,7) .. controls (20,20) and (40,4) .. (60,16) -- (60,0) -- cycle;
+  \fill[LuzJ] (0,0) .. controls (23,9) and (32,4) .. (52,9)
+    .. controls (35,3) and (36,7) .. (17,0) -- cycle;
+  \foreach \x/\y/\r in {5/16/4,25/14/3,31/14/5,56/19/4}{
+    \draw[MataJ,line width=.9mm] (\x,\y-6) -- (\x,\y);
+    \fill[MataJ] (\x,\y) circle[radius=\r];}
+  \fill[BarroJ] (46,7) rectangle (48,19) (51,7) rectangle (53,19) (45,17) rectangle (54,20);
+  \draw[white,line width=.7pt] (47,18.5) -- (52,18.5);}
+\newcommand{\recorteJ}[1]{\begin{tikzpicture}[quadroJ]\fichaJ
+  \begin{scope}[shift={(21.5,5.5)},scale=.9]
+    \clip (0,0) rectangle (40,40);
+    \ifnum#1=1\begin{scope}[shift={(-10,0)}]\paisagemJ\end{scope}
+    \else\begin{scope}[shift={(-20,0)}]\paisagemJ\end{scope}\fi
+  \end{scope}
+\end{tikzpicture}}
+\newcommand{\textoJ}[1]{\begin{tikzpicture}[quadroJ]\fichaJ
+  \fill[FolhaJ,rounded corners=1mm] (8,8) rectangle (30,39);
+  \begin{scope}[shift={(19,23)},scale=.78]\estufaJ\end{scope}
+  \node[anchor=west,tagJ] at (34,31) {Orquídeas};
+  \ifnum#1=1
+    \node[anchor=west,miniJ] at (34,23) {Foto do jardim};
+  \else
+    \node[anchor=west,miniJ] at (34,23) {Portão Sul};
+  \fi
+  \node[anchor=west,miniJ] at (34,15) {16h30};
+\end{tikzpicture}}
+\newcommand{\dadosJ}[1]{\begin{tikzpicture}[quadroJ]\fichaJ
+  \foreach \k in {1,2,3,4,5,6}{
+    \begin{scope}[shift={({11.5+11.2*(\k-1)},27)}]
+      \ifnum\k<4
+        \fill[MataJ,rounded corners=1mm] (-4,-5) rectangle (4,5);
+        \node[tagJ,text=white] at (0,0) {S};
+      \else
+        \ifnum\k=6
+          \draw[BarroJ,rounded corners=1mm] (-4,-5) rectangle (4,5);
+          \node[tagJ,text=BarroJ] at (0,0) {X};
+        \else
+          \ifnum#1=2
+            \fill[MataJ,rounded corners=1mm] (-4,-5) rectangle (4,5);
+            \node[tagJ,text=white] at (0,0) {S};
+          \else
+            \fill[SolJ,rounded corners=1mm] (-4,-5) rectangle (4,5);
+            \node[tagJ] at (0,0) {P};
+          \fi
+        \fi
+      \fi
+    \end{scope}}
+  \ifnum#1=1\node[tagJ] at (39.5,13) {3 de 6 sem pista};
+  \else\node[tagJ] at (39.5,13) {5 de 6 sem pista};\fi
+\end{tikzpicture}}
