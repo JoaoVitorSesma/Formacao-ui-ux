@@ -1,6 +1,13 @@
 # Histórico de alterações
 
-## Em preparação · Capítulo 11 · Privacidade, ética e confiança
+## Em preparação · Capítulo 12 · Processo de criação de interfaces
+
+- A edição de 163 páginas reúne os doze capítulos de Fundamentos. O capítulo 12 ocupa as páginas 139 a 154 e o capítulo 14 passa às páginas 155 a 163.
+- Quatorze figuras acompanham a escolha de um ingresso, dos primeiros esboços à leitura dos resultados. A página 150 mostra como uma primeira escolha incorreta pode desaparecer da contagem final.
+- O laboratório permite inverter a ordem das sessões, voltar à linha de origem e simular a recuperação de uma cópia. O registro de cada tentativa fica disponível até a próxima rodada ou restauração.
+- O Volume III reúne 52 atividades com gabaritos. O Volume IV recebe o [diagnóstico inicial do Dérive](volume-4/01-diagnostico.md), os critérios de aceitação e uma ficha para outro fluxo.
+
+## Capítulo 11 · Privacidade, ética e confiança · Integrado em 27 de dezembro de 2026
 
 - O Volume I chega a 147 páginas. O capítulo 11 ocupa as páginas 125 a 138 e o capítulo 14 passa às páginas 139 a 147.
 - Doze figuras acompanham a escolha de um portão no Dérive. A página 129 mostra quando a incerteza muda a recomendação. As páginas 133 a 136 abordam exclusão de conta, uso de IA de terceiros e registros de diagnóstico.
