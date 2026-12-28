@@ -30,8 +30,11 @@ def testar(chrome, largura):
 
     def cabe():
         assert pagina.evaluate("document.documentElement.scrollWidth <= innerWidth"), largura
-        assert not pagina.locator("button:visible, label:visible").evaluate_all(
-            "els => els.some(e => e.scrollWidth > e.clientWidth + 1 || e.offsetHeight < 44)")
+        falhas = pagina.locator("button:visible, label:visible").evaluate_all("""
+          els => els.filter(e => e.scrollWidth > e.clientWidth + 1 || e.offsetHeight < 44)
+            .map(e => [e.id || e.textContent.trim(), e.scrollWidth, e.clientWidth, e.offsetHeight])
+        """)
+        assert not falhas, (largura, falhas)
 
     def escolher(texto):
         acionar(item("#escolhas button").filter(has_text=texto))

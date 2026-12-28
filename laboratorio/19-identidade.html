@@ -43,7 +43,7 @@ input:is([type=radio],[type=checkbox]) { margin:0; width:1.2rem; height:1.2rem; 
 .paisagem { width:100%; display:block; border-radius:14px; margin:0 0 1.5rem }
 #progresso { height:5px; background:var(--soft); border-radius:5px; margin:0 0 1.4rem }
 #barra { background:var(--pine); height:100%; border-radius:5px }
-.grade { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:4px; margin:auto; max-width:420px }
+.grade { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,4.6rem),1fr)); gap:4px; margin:auto; max-width:420px }
 .app { display:flex; align-items:center; flex-direction:column; gap:8px; text-align:center;
   background:white; color:var(--ink); padding:10px 2px; font-weight:550; font-size:1rem }
 .app svg { display:block; width:var(--size); max-width:100%; height:auto; border-radius:22% }
@@ -63,7 +63,7 @@ ol { padding-left:1.4rem }
 .amostra .app { background:transparent }
 #luz svg { display:block; width:min(100%,172px); margin:1.4rem auto; border-radius:22% }
 #avanco { display:block; margin:.35rem 0; width:100%; min-height:44px }
-[for=avanco] { padding:0; justify-content:space-between; min-height:0; flex-wrap:wrap }
+[for=avanco] { padding:0; justify-content:space-between; flex-wrap:wrap }
 .esquerda { justify-content:flex-start; margin:1rem 0 .8rem; padding-inline:.4rem }
 @media (max-width:370px) { .amostra { padding:6px } .app { font-size:.9rem } }
 @media (max-width:24rem) and (min-resolution:1dppx) { .local,.hora { padding:.8rem } }
