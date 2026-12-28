@@ -1,6 +1,13 @@
 # Histórico de alterações
 
-## Em preparação · Capítulo 16 · Tipografia da Apple
+## Em preparação · Capítulo 17 · Cores e contraste
+
+- A edição de 227 páginas inclui o capítulo 17 nas páginas 211 a 227. Os capítulos 1 a 16 conservam a paginação.
+- Quatorze figuras comparam estados da visita, espaços de cor, funções de sistema, paletas próprias e fundos variáveis. As páginas 219 e 220 mostram o cálculo do contraste. A página 223 discute a leitura sobre imagens e o uso do Liquid Glass.
+- O laboratório 17 mede pares sRGB e simula a perda da última vaga sem apagar o horário salvo anteriormente.
+- Quatro exercícios com gabaritos comentados levam o Volume III a 68 atividades.
+
+## Capítulo 16 · Tipografia da Apple · Integrado em 28 de dezembro de 2026
 
 - A edição de 210 páginas inclui o capítulo 16 nas páginas 194 a 210. Os capítulos 1 a 15 mantêm a paginação anterior.
 - Quatorze figuras comparam famílias, pesos, métricas, entrelinhas, tamanho óptico e ampliação por estilo. A página 198 aproxima estilos da Apple e do Material 3. A página 202 calcula as escalas de Dynamic Type.
