@@ -101,6 +101,15 @@ Use o [Volume I](../publicacao/Formacao_UI_UX_Volume_I.pdf) como referência. Ab
 | [03 · O pedido ainda está na fila](exercicios/cap11-q03.md) | Mostrar o estado real de uma ação destrutiva. | [Gabarito 03](gabaritos/cap11-q03.md) |
 | [04 · O convite que mudou de portão](exercicios/cap11-q04.md) | Auditar o envio a uma IA e a fidelidade da resposta. | [Gabarito 04](gabaritos/cap11-q04.md) |
 
+## Capítulo 12 · Processo de criação de interfaces
+
+| Atividade | O que você vai praticar | Depois de resolver |
+|---|---|---|
+| [01 · Duas mensagens para a mesma fila](exercicios/cap12-q01.md) | Distinguir o pedido da equipe da necessidade de quem usa a lista. | [Gabarito 01](gabaritos/cap12-q01.md) |
+| [02 · O mesmo ingresso por duas entradas](exercicios/cap12-q02.md) | Desenhar a navegação e conferir a origem ao voltar. | [Gabarito 02](gabaritos/cap12-q02.md) |
+| [03 · Quatro acertos escondem percursos diferentes](exercicios/cap12-q03.md) | Calcular acertos iniciais, recuperações e resultados finais. | [Gabarito 03](gabaritos/cap12-q03.md) |
+| [04 · Antes de sair do hotel](exercicios/cap12-q04.md) | Projetar uma nova rodada e prever quando a proposta falha. | [Gabarito 04](gabaritos/cap12-q04.md) |
+
 ## Capítulo 14 · Curvas, arredondamentos e concentricidade
 
 | Atividade | O que você vai praticar | Depois de resolver |

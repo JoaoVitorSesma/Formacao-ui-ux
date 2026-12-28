@@ -1,6 +1,336 @@
-% Capítulo 12: Processo de criação de interfaces
-% Estado: planejado. Consulte planejamento/SUMARIO.md.
-% Produzir a partir do modelo em templates/capitulo.tex.
+% Estado: em revisão. Estudo autoral, sessões e contagens fictícias.
 \chapter{Processo de criação de interfaces}
 \label{cap:processo-de-criacao-de-interfaces}
-\emph{Capítulo planejado. Conteúdo e referências ainda serão desenvolvidos e validados.}
+\begingroup
+\input{figuras/cap12.tex}
+\newcommand{\paginaDoze}[3]{%
+  \clearpage\pdfbookmark[1]{#3}{ciclo-#1}%
+  \rotulo{#2}\par\vspace{2mm}\tituloPagina{#3}\vspace{3mm}}
+\newcommand{\relerDoze}[2]{\hyperlink{ciclo-#1.1}{\textcolor{Azul}{#2}}}
+\newcommand{\capDoze}[2]{\hyperref[cap:#1]{\textcolor{Azul}{#2}}}
+\abertura{Na fila da oficina, a tela do celular mostra dois ingressos do grupo. Você precisa apresentar o das 15h. Cubra a lista B e tente escolher na A.}
+
+\comparacao{fig:12-lista}
+  {Oficina fictícia do Dérive. Mesmas sessões, ordem e salas. Só B inclui os horários na lista.}
+  {\variante{\listaDoze{1}}{Por sala}{Se você só sabe a hora, precisa abrir uma linha para confirmar sua escolha.}}
+  {\variante{\listaDoze{2}}{Por horário e sala}{O dado que você trouxe para a fila já aparece antes do primeiro toque.}}
+
+\intertitulo{De onde veio a dúvida?}
+As duas linhas de A têm nomes diferentes para as salas. Falta uma relação que quem está na fila talvez desconheça. Só quem já sabe que a turma das 15h vai para a Sala Sol consegue usar essa pista com segurança.
+
+\intertitulo{O que você vai construir}
+Parta da necessidade, organize as informações e desenhe uma versão que alguém possa testar. Depois compare a primeira escolha com o ingresso apresentado. Quem abriu a linha errada ainda pode se recuperar.
+
+Para começar, basta distinguir uma ação do resultado que a pessoa busca, como na edição da visita do capítulo 1.
+
+\vfill\nota{\fonteEstudo{https://developer.apple.com/tutorials/develop-in-swift/explore-the-app-design-cycle}{Apple · Explore the app design cycle}\quad / \quad
+\capDoze{introducao-ao-ui-ux}{Capítulo 1 · Tarefa e resultado}\quad / \quad
+\fonteEstudo{\urlProjeto/tree/main/laboratorio}{Laboratório 12}}
+
+\paginaDoze{problema}{DESCOBERTA\quad / \quad PRIMEIRA PERGUNTA}{Vale aumentar o ícone?}
+\abertura{A equipe recebe o pedido “Deixem o ingresso mais fácil de achar”. Antes de mexer no azulejo, localize o instante em que a pessoa pode se perder.}
+
+\comparacao{fig:12-problema}
+  {Duas respostas ao mesmo pedido. A primeira já escolhe uma solução. A segunda permite comparar propostas.}
+  {\variante{\problemaDoze{1}}{Alterar a aparência}{É possível aumentar os dois ícones e manter a dúvida entre as sessões.}}
+  {\variante{\problemaDoze{2}}{Definir uma tarefa}{A pergunta permite testar o texto da linha, a ordem da lista ou outro caminho de acesso.}}
+
+\intertitulo{Reconstrua a cena}
+A pessoa pode não encontrar a seção Ingressos. Pode chegar à seção e hesitar entre dois itens. Pode até escolher o item certo e descobrir que o documento não está no aparelho. Cada problema pede uma intervenção diferente.
+
+Neste capítulo, a pessoa \textbf{já está na lista}. Vamos descobrir se ela consegue identificar sua sessão. Para investigar o acesso à seção, seria preciso começar antes, por exemplo na tela inicial da viagem.
+
+\intertitulo{Use o ciclo da Apple}
+O tutorial \textit{Develop in Swift} organiza o trabalho em descoberta, prototipação, validação e iteração. Quando um teste aponta uma dificuldade anterior à tela desenhada, volte à descoberta. Anote o ponto de partida, a ação observável e o resultado esperado antes de propor outra mudança.
+
+\vfill\nota{\fonteEstudo{https://developer.apple.com/tutorials/develop-in-swift/explore-the-app-design-cycle}{Apple · Ciclo de design}\quad / \quad
+\fonteEstudo{https://www.gov.uk/service-manual/user-research/start-by-learning-user-needs}{GOV.UK · Necessidades}\quad / \quad
+\capDoze{pesquisa-e-experiencia-do-usuario}{Capítulo 8 · Pesquisa}}
+
+\paginaDoze{pista}{PESSOAS\quad / \quad NECESSIDADES}{Que pista a pessoa traz?}
+\abertura{Duas pessoas vão à mesma sessão. Leia as mensagens abaixo. Qual delas conseguiria escolher na versão A sem abrir nenhum ingresso?}
+
+\comparacao{fig:12-pista}
+  {O destino é a sessão das 15h na Sala Sol. Varia apenas a informação disponível antes de abrir o Dérive.}
+  {\variante{\pistaDoze{1}}{A hora é conhecida}{A pessoa precisa ligar o horário recebido à linha correta.}}
+  {\variante{\pistaDoze{2}}{A sala é conhecida}{O nome da sala já permite localizar o ingresso mesmo sem a hora.}}
+
+\intertitulo{Descreva a necessidade em uma frase}
+“Quando chego à oficina com o grupo, preciso distinguir a minha sessão com a informação que recebi, para mostrar o ingresso certo sem pedir o celular de outra pessoa.” Trata-se de uma hipótese para investigar. A frase foi escrita para o exercício.
+
+Uma mesma pessoa pode conhecer o horário em uma viagem e só a sala em outra. Essa diferença explica por que a versão B conserva os dois dados. Trocar simplesmente a sala pela hora criaria uma dificuldade para o segundo caso.
+
+\intertitulo{Procure algo que mude a proposta}
+Em uma entrevista, peça que a pessoa descreva a última vez que procurou um ingresso. O que lembrava? O que precisou consultar de novo? Se a pista mais útil tiver sido o nome do participante, reavalie os campos e a privacidade antes de expor nomes na lista.
+
+\vfill\nota{\fonteEstudo{https://www.gov.uk/service-manual/user-research/start-by-learning-user-needs}{GOV.UK · Learning about users and their needs}\quad / \quad
+\capDoze{privacidade-etica-e-confianca}{Capítulo 11 · Exposição de dados}}
+
+\paginaDoze{criterio}{REQUISITOS\quad / \quad CRITÉRIOS DE ACEITAÇÃO}{Como saber se funcionou?}
+\abertura{A frase “Funciona sem internet” parece verificável. O que precisamos saber sobre o aparelho antes de prometer que o ingresso estará disponível?}
+
+\comparacao{fig:12-criterio}
+  {Considere que a lista já está no aparelho. A conexão está indisponível. Muda a presença da cópia do ingresso.}
+  {\variante{\criterioDoze{1}}{Com cópia}{O documento da sessão escolhida pode ser aberto no exemplo.}}
+  {\variante{\criterioDoze{2}}{Sem cópia}{Os dados da lista permitem identificar a sessão, mas falta o documento para apresentação.}}
+
+\intertitulo{Transforme a necessidade em requisito}
+Um requisito descreve o que a solução deve permitir. Quem sabe a hora precisa identificar a sessão e abrir o documento correspondente. O critério de aceitação explicita como conferir isso em uma condição concreta.
+
+\textbf{Com cópia.} Dada a lista de 18 de maio sem conexão, ao abrir a oficina das 15h deve aparecer o ingresso K82, Sala Sol. Ao voltar, a mesma linha deve continuar acessível.
+
+\textbf{Sem cópia.} Ao abrir a sessão, a pessoa deve entender o que falta e como obter a cópia. O sistema não pode substituir K82 pelo ingresso R41, das 10h, mesmo que este esteja disponível.
+
+\intertitulo{Defina o limite}
+Para o exercício, a oficina aceita uma cópia estática. Em um projeto real, confirme com o emissor a validade do documento e a necessidade de atualização antes de prometer uso offline.
+
+\vfill\nota{\fonteEstudo{https://www.gov.uk/service-manual/agile-delivery/writing-user-stories}{GOV.UK · Writing user stories}\quad / \quad
+\fonteEstudo{https://developer.apple.com/design/human-interface-guidelines/feedback}{HIG · Feedback}\quad / \quad
+\fonteEstudo{\urlProjeto/tree/main/volume-4}{Dérive · Etapa I}}
+
+\paginaDoze{arvore}{ARQUITETURA DA INFORMAÇÃO\quad / \quad GRUPOS}{Onde você procuraria?}
+\abertura{Você ainda está na tela da viagem. Alguém pede o ingresso. Cubra as descrições menores nas duas árvores e indique o primeiro lugar em que procuraria.}
+
+\comparacao{fig:12-arvore}
+  {O conteúdo de cada grupo permanece igual. Mudam apenas os nomes dos dois destinos.}
+  {\variante{\arvoreDoze{1}}{Categorias genéricas}{Arquivos também pode sugerir fotos, roteiros e documentos pessoais.}}
+  {\variante{\arvoreDoze{2}}{Categorias da viagem}{Ingressos antecipa o que existe no destino. Roteiro reúne os compromissos do dia.}}
+
+\intertitulo{Comece com um inventário}
+Arquitetura da informação é o modo de organizar e nomear o conteúdo para que as pessoas encontrem o que procuram. Na WWDC25, a Apple demonstra como listar o que o app faz, considerar o contexto, rever nomes e agrupar itens relacionados.
+
+Faça três cartões, “evento”, “lembrete” e “ingresso”. Coloque os dois primeiros no Roteiro e o terceiro em Ingressos. Depois desenhe uma ligação entre evento e ingresso. A sessão pode aparecer na agenda e ainda apontar para um documento guardado em outra seção.
+
+\intertitulo{Teste sem a interface pronta}
+Mostre apenas os nomes dos grupos. Peça que alguém localize o comprovante. Revele o conteúdo depois da escolha. Esse exercício testa os nomes e a organização. A visibilidade do botão na tela ainda precisa de outro teste.
+
+\vfill\nota{\fonteEstudo{https://developer.apple.com/videos/play/wwdc2025/359/}{Apple · WWDC25 · Design foundations from idea to interface}\quad / \quad
+\fonteEstudo{https://developer.apple.com/videos/play/wwdc2025/359/?time=71}{1min11s · Estrutura}}
+
+\paginaDoze{rota}{NAVEGAÇÃO\quad / \quad ORIGEM E RETORNO}{Para onde leva a volta?}
+\abertura{O Dérive pode abrir o mesmo ingresso por dois caminhos. Siga as setas da esquerda para descer e as da direita para retornar. Que contexto deve reaparecer?}
+
+\comparacao{fig:12-rota}
+  {A linha é o ponto de seleção na lista. O caminho pelo evento é uma proposta adicional para o projeto.}
+  {\variante{\rotaDoze{1}}{Pela lista}{Ao voltar, a pessoa reencontra a linha que abriu, mesmo se a lista for longa.}}
+  {\variante{\rotaDoze{2}}{Pelo roteiro}{Ao voltar, a pessoa reencontra a oficina. A partir dela, pode rever os demais compromissos.}}
+
+\intertitulo{Uma referência, duas entradas}
+O ingresso K82 tem uma identidade própria. A agenda pode apontar para ele pelo mesmo identificador usado na lista. Se a ordem das sessões mudar, o vínculo deve continuar correto. Guardar apenas “segunda linha” é frágil.
+
+\intertitulo{Escolha o tipo de saída}
+Nas HIG, voltar refaz o caminho na hierarquia e fechar encerra uma apresentação modal. Nesta proposta para iPhone, o ingresso é um detalhe consultado dentro do caminho atual. A volta pelo roteiro precisa devolver o contexto da oficina.
+
+O laboratório isola o primeiro caminho. Na versão web, ao acionar \textbf{Voltar aos ingressos}, o foco retorna à linha de origem. Na implementação nativa, confira também a posição de rolagem e o retorno pelo gesto do sistema.
+
+\vfill\nota{\fonteEstudo{https://developer.apple.com/design/human-interface-guidelines/toolbars}{HIG · Toolbars}\quad / \quad
+\fonteEstudo{https://developer.apple.com/videos/play/wwdc2022/10001/}{WWDC22 · Explore navigation design for iOS}\par
+\fonteEstudo{https://developer.apple.com/videos/play/wwdc2025/359/?time=295}{WWDC25 · 4min55s · Navegação}\quad / \quad
+\fonteEstudo{https://www.w3.org/WAI/WCAG22/Understanding/focus-order.html}{WCAG · Ordem do foco}}
+
+\paginaDoze{esboco}{WIREFRAMES\quad / \quad CONTEÚDO}{O que o esboço esconde?}
+\abertura{Você quer saber se dá para distinguir as sessões de manhã e à tarde. Qual destes desenhos já tem informação suficiente para alguém tentar a tarefa?}
+
+\comparacao{fig:12-esboco}
+  {Dois wireframes com a mesma grade. As caixas cruzadas reservam espaço para as ilustrações.}
+  {\variante{\esbocoDoze{1}}{Blocos de conteúdo}{É possível comparar recuos, agrupamentos e espaço entre linhas.}}
+  {\variante{\esbocoDoze{2}}{Exemplo preenchido}{A repetição do título fica evidente. A linha de apoio passa a distinguir as sessões.}}
+
+\intertitulo{Desenhe o mínimo para a pergunta}
+Um \textit{wireframe} é um esboço da estrutura da tela. Faça duas linhas iguais no papel. Coloque o título, a informação que varia por sessão e uma indicação de que a linha pode ser aberta. Antes de escolher cores, leia as duas linhas em voz alta.
+
+Copie a versão B. Em uma cópia, retire a hora. Mantenha a sala, a ordem e a área disponível. Agora existe uma diferença específica para investigar. Se também mudar o ícone, qualquer melhora terá mais de uma explicação possível.
+
+\intertitulo{Faça o conteúdo pressionar o desenho}
+Troque “Oficina de azulejos” por “Oficina de pintura em azulejos portugueses”. Se a segunda linha desaparecer, o desenho esconde justamente o dado que motivou a revisão. Permita que a altura cresça e confira o resultado.
+
+\vfill\nota{\fonteEstudo{https://developer.apple.com/design/human-interface-guidelines/lists-and-tables}{HIG · Lists and tables}\quad / \quad
+\fonteEstudo{https://www.gov.uk/service-manual/design/making-prototypes}{GOV.UK · Making prototypes}\quad / \quad
+\capDoze{composicao-e-hierarquia-visual}{Capítulo 9 · Hierarquia}}
+
+\paginaDoze{bilhete}{PROTÓTIPOS\quad / \quad ENSAIO NO PAPEL}{O que acontece depois do toque?}
+\abertura{Cubra os cartões com uma folha. Outra pessoa aponta para uma linha da lista inicial. Revele apenas o cartão correspondente e observe o que ela faz em seguida.}
+
+\comparacao{fig:12-bilhete}
+  {Cartões para simular o detalhe da oficina de 18 de maio. As referências são inventadas e não dão acesso a eventos.}
+  {\variante{\bilheteDoze{1}}{Sessão da manhã}{A Sala Mar corresponde a R41. Se a meta era 15h, a pessoa precisa voltar.}}
+  {\variante{\bilheteDoze{2}}{Sessão da tarde}{A Sala Sol corresponde a K82. Chegar aqui ainda permite revisar a escolha.}}
+
+\intertitulo{Faça o papel do sistema}
+Um protótipo permite experimentar uma ideia. Use a lista como tela inicial e os dois cartões como destinos. Combine duas ações, voltar ou apresentar. Ao ouvir “voltar”, mostre a lista de novo. Ao ouvir “apresentar”, registre a referência e encerre a tentativa. Evite corrigir a pessoa no meio da escolha.
+
+\intertitulo{Quando passar para código}
+A demonstração de prototipação da WWDC17 recomenda confrontar ideias com o contexto de uso. O papel ajuda a descobrir dúvidas sobre palavras e destinos. Na versão interativa, teste o teclado, a ampliação, a ordem de foco e a resposta à falta de uma cópia. O laboratório permite repetir esses percursos.
+
+\vfill\nota{\fonteEstudo{https://developer.apple.com/videos/play/wwdc2017/818/}{Apple · 60-Second Prototyping}\quad / \quad
+\fonteEstudo{https://developer.apple.com/tutorials/develop-in-swift/build-an-interactive-prototype}{Develop in Swift · Protótipo interativo}\par
+\fonteEstudo{https://www.gov.uk/service-manual/design/making-prototypes}{GOV.UK · Prototipação}\quad / \quad
+\fonteEstudo{\urlProjeto/tree/main/laboratorio}{Laboratório 12}}
+
+\paginaDoze{rede}{ESTADOS\quad / \quad EXCEÇÕES}{E quando falta o ingresso?}
+\abertura{Os dois protótipos sabem o horário e a sala. Nenhum tem a cópia das 15h e o aparelho está sem conexão. O que você faria diante de cada resposta?}
+
+\comparacao{fig:12-rede}
+  {O problema técnico é idêntico. Compare o que cada mensagem permite entender e fazer.}
+  {\variante{\redeDoze{1}}{Falha genérica}{O número pode ajudar o suporte. Quem está na porta ainda precisa descobrir a saída.}}
+  {\variante{\redeDoze{2}}{Causa e próximo passo}{A frase separa a ausência da cópia da existência da reserva. A lista continua acessível.}}
+
+\intertitulo{Recupere a ação interrompida}
+Na proposta B, a tela mantém a oficina identificada. Se a conexão voltar, ofereça \textbf{Baixar ingresso}. Ao concluir, mostre o documento da mesma sessão. Se o download falhar, preserve a escolha e indique como tentar novamente. O laboratório simula a recuperação bem-sucedida.
+
+\intertitulo{Diferencie informação de interrupção}
+As HIG recomendam integrar o estado à interface quando possível. Aqui a mensagem faz sentido no lugar onde apareceria o documento. Um alerta descartável pode esconder a instrução assim que a pessoa volta a olhar para o detalhe.
+
+Uma lista sem itens, um ingresso ausente e uma reserva cancelada exigem explicações diferentes. A falta de um arquivo local, por si só, não comprova cancelamento.
+
+\vfill\nota{\fonteEstudo{https://developer.apple.com/design/human-interface-guidelines/feedback}{HIG · Feedback}\quad / \quad
+\fonteEstudo{https://www.w3.org/WAI/WCAG22/Understanding/status-messages.html}{WCAG · Mensagens de estado}\quad / \quad
+\capDoze{principios-de-usabilidade}{Capítulo 6 · Recuperação}}
+
+\paginaDoze{ampliar}{ACESSIBILIDADE\quad / \quad REFINAMENTO}{A pista sobrevive à ampliação?}
+\abertura{Uma pessoa sabe apenas o nome da sala. Aumente mentalmente o texto e leia as linhas abaixo. Em qual delas ainda dá para conferir a Sala Sol?}
+
+\comparacao{fig:12-ampliar}
+  {Mesmo item, largura e tamanhos de texto. A altura disponível é igual. B redistribui a informação.}
+  {\variante{\ampliarDoze{1}}{Coluna rígida}{O nome do evento e a sala sofrem cortes. A hora sozinha não atende aos dois perfis.}}
+  {\variante{\ampliarDoze{2}}{Conteúdo reorganizado}{A linha de apoio passa para baixo do azulejo e utiliza a largura de toda a linha.}}
+
+\intertitulo{Conserve o significado}
+A Apple orienta adaptar a composição ao tamanho do texto. Se a ilustração passar a competir com o horário, reduza seu espaço ou dispense-a. Se ainda faltar altura, permita que a linha cresça. O título, a hora e a sala formam uma só escolha.
+
+\intertitulo{Teste sem olhar para o desenho}
+Para B, uma leitura esperada seria “Oficina de azulejos, 15h, Sala Sol”. O controle deve informar sua função. O azulejo decorativo pode ficar fora da leitura. Retorne à lista e confira a ordem do foco. Esta frase é uma referência de conteúdo, não uma transcrição de VoiceOver.
+
+No navegador, verifique a reorganização em 320 pixels CSS e repita com texto ampliado. No iPhone, confira separadamente Dynamic Type e VoiceOver.
+
+\vfill\nota{\fonteEstudo{https://developer.apple.com/design/human-interface-guidelines/typography}{HIG · Typography}\quad / \quad
+\fonteEstudo{https://developer.apple.com/design/human-interface-guidelines/voiceover}{VoiceOver}\quad / \quad
+\fonteEstudo{https://www.w3.org/WAI/WCAG22/Understanding/reflow.html}{WCAG · Reflow}\quad / \quad
+\fonteEstudo{https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html}{Contraste}}
+
+\paginaDoze{tarefa}{VALIDAÇÃO\quad / \quad ROTEIRO DO TESTE}{A pergunta entrega a resposta?}
+\abertura{Você vai observar a primeira escolha na lista. Leia as duas instruções e identifique em qual delas a própria tarefa já indica onde tocar.}
+
+\comparacao{fig:12-tarefa}
+  {Mesmo objetivo e mesma lista. A instrução A supõe o cartão das 15h na segunda posição.}
+  {\variante{\tarefaDoze{1}}{Caminho revelado}{Seguir a ordem pode produzir um acerto mesmo sem ler a sala ou a hora.}}
+  {\variante{\tarefaDoze{2}}{Intenção preservada}{A pessoa recebe a pista da situação e decide o que abrir e o que apresentar.}}
+
+\intertitulo{Prepare a comparação}
+Use o enunciado B. Mantenha os dois ingressos disponíveis, a tela inicial, o aparelho, a meta e o contexto. Mude apenas a presença do horário na lista. Em cada versão, varie de forma equilibrada qual ingresso aparece primeiro. Assim, acertar sempre pela posição fica mais difícil.
+
+Quem já abriu um cartão pode lembrar que Sol corresponde às 15h. Para estudar a primeira tentativa, apresente uma só versão por pessoa. Se alguém testar as duas, registre a ordem e trate a segunda como prática.
+
+\intertitulo{Observe sem completar a tarefa}
+Anote a primeira sessão aberta, as voltas, a apresentação final e qualquer ajuda. Se a pessoa desistir, conserve o registro. Com participantes, explique o teste, obtenha consentimento e evite registrar dados de viagem reais.
+
+\vfill\nota{\fonteEstudo{https://www.gov.uk/service-manual/user-research/using-moderated-usability-testing}{GOV.UK · Teste moderado}\quad / \quad
+\capDoze{pesquisa-e-experiencia-do-usuario}{Capítulo 8 · Protocolo de pesquisa}}
+
+\paginaDoze{amostra}{LEITURA DE RESULTADOS\quad / \quad CONTA RESOLVIDA}{Dois resultados podem divergir?}
+\abertura{Conte os blocos preenchidos. Cada fileira resume cinco tentativas fictícias. Que diferença desaparece quando olhamos apenas para o último passo?}
+
+\comparacao{fig:12-amostra}
+  {Cada bloco vale uma tentativa. A ordem dos blocos representa contagens e não identifica pessoas.}
+  {\variante{\amostraDoze{1}}{Versão A}{Duas escolhas iniciais corretas e quatro apresentações corretas.}}
+  {\variante{\amostraDoze{2}}{Versão B}{Quatro escolhas iniciais corretas e quatro apresentações corretas.}}
+
+\intertitulo{Defina o denominador}
+Cada conjunto tem cinco tentativas iniciadas, inclusive as que terminam em erro. Na primeira escolha, A tem \(2/5 = 40\%\) e B tem \(4/5 = 80\%\). A diferença é de \textbf{40 pontos percentuais}. Na apresentação, as duas chegam a \(4/5 = 80\%\).
+
+\intertitulo{O que o gráfico não revela}
+Em A, pelo menos duas tentativas começaram incorretas e terminaram certas. Podem ter sido três, caso uma escolha inicialmente correta tenha terminado em erro. Só os registros de cada percurso resolvem a dúvida. Na atividade 3, você vai reconstruir esse caminho.
+
+Os dados foram inventados para praticar a conta. Em um estudo pequeno, a ordem, a familiaridade e a ajuda também merecem investigação. Use os casos para formular a próxima pergunta.
+
+\vfill\nota{\fonteEstudo{\urlProjeto/tree/main/volume-3}{Volume III · Atividade 12.3}\quad / \quad
+\capDoze{pesquisa-e-experiencia-do-usuario}{Capítulo 8 · Registrar tentativas}}
+
+\paginaDoze{revisar}{ITERAÇÃO\quad / \quad PRÓXIMA VERSÃO}{E se o aviso vier tarde demais?}
+\abertura{Você ainda está no hotel, com acesso à internet. Amanhã a oficina pode ficar sem sinal. Qual linha permite perceber agora que há algo a preparar?}
+
+\comparacao{fig:12-revisar}
+  {Detalhe proposto para uma nova rodada. O documento das 15h está ausente nos dois casos.}
+  {\variante{\revisarDoze{1}}{Só no detalhe}{A pessoa precisa abrir cada sessão para descobrir qual ingresso ainda falta.}}
+  {\variante{\revisarDoze{2}}{Aviso na lista}{A linha antecipa a ausência da cópia. A nova informação ocupa espaço e pode distrair.}}
+
+\intertitulo{Mude uma hipótese por rodada}
+A comparação inicial investiga se incluir a hora ajuda a escolher. Agora queremos saber se antecipar o estado do arquivo ajuda a se preparar. Mantenha horário e sala nas duas listas. Varie apenas o aviso. Esta terceira proposta ainda está no papel.
+
+\intertitulo{Escreva o que faria você mudar de ideia}
+Peça que alguém prepare o celular para visitar o local sem rede. Observe se identifica qual documento falta, abre o detalhe e salva uma cópia. Depois desconecte a rede e confira o ingresso.
+
+Se a pessoa entender “sem cópia” como “reserva cancelada”, reescreva a mensagem e teste de novo. Uma alternativa é “Baixe para usar sem internet”. Se o aviso esconder a sala com texto ampliado, reveja a distribuição antes de adotar a mudança.
+
+\vfill\nota{\fonteEstudo{https://developer.apple.com/tutorials/develop-in-swift/iterate-on-your-design}{Apple · Iterate on your design}\quad / \quad
+\fonteEstudo{https://developer.apple.com/design/human-interface-guidelines/feedback}{HIG · Feedback}\quad / \quad
+\fonteEstudo{\urlProjeto/tree/main/volume-3}{Atividade 12.4}}
+
+\paginaDoze{diag}{DÉRIVE\quad / \quad PROJETO INTEGRADOR}{Qual problema resolver primeiro?}
+\abertura{Considere duas hipóteses. Uma diz respeito à escolha na fila. A outra surge antes da viagem. Qual delas poderia impedir a apresentação mesmo depois de uma escolha perfeita?}
+
+\comparacao{fig:12-diag}
+  {Diagnóstico inicial da Etapa I. Os sinais pertencem ao protótipo fictício e as hipóteses aguardam pesquisa.}
+  {\variante{\diagDoze{1}}{Identificação}{Sem o horário, existe uma ambiguidade para quem desconhece a sala.}}
+  {\variante{\diagDoze{2}}{Disponibilidade}{Sem rede e sem cópia, o detalhe não pode apresentar o documento.}}
+
+\intertitulo{Registre uma prioridade e seu motivo}
+Para este cenário, priorizamos a correspondência entre a sessão e o documento. Mostrar R41 ao escolher K82 seria um erro grave mesmo com uma lista excelente. Depois verificamos a recuperação da cópia e a facilidade de reconhecer a sessão.
+
+Essa ordem é uma decisão de projeto. Se a oficina fornecer ingressos impressos na entrada, o risco associado à falta de rede muda. Se duas turmas começarem na mesma hora, o nome da sala ganha importância.
+
+\intertitulo{O que levar para o Volume IV}
+Registre quem realiza a tarefa, a pista disponível, a condição de partida, a necessidade e o requisito. Acrescente um percurso de sucesso, um de falha e um teste capaz de contrariar a proposta. O diagnóstico do Dérive reúne uma ficha preenchida e outra para reutilizar.
+
+\vfill\nota{\fonteEstudo{\urlProjeto/tree/main/volume-4}{Volume IV · Diagnóstico do Dérive}\quad / \quad
+\capDoze{human-interface-guidelines}{Capítulo 10 · Rastreabilidade}}
+
+\paginaDoze{ensaio}{LABORATÓRIO\quad / \quad OFICINA DE AZULEJOS}{Faça três percursos}
+\abertura{Abra o laboratório 12. A meta é apresentar o ingresso das 15h. Para evitar que a resposta apareça cedo demais, consulte o registro só depois de encerrar cada tentativa.}
+
+\intertitulo{01\quad Encontre a sessão}
+Mantenha a lista A e as duas cópias. Abra um dos itens e confira o ingresso. Se precisar, volte para escolher outro. Acione \textbf{Simular apresentação}. Compare a primeira abertura, as voltas e a sessão que você apresentou.
+
+\intertitulo{02\quad Verifique o vínculo}
+Troque para B e inverta a ordem. Inicie outra tentativa. Agora procure as 15h pela hora. A referência deve continuar sendo K82. Teste também voltar à lista com teclado. O foco deve retornar ao item de origem. Para isolar o efeito do horário em uma comparação, repita A e B na mesma ordem de itens.
+
+\intertitulo{03\quad Retire a cópia}
+Escolha o cenário \textbf{Sem cópia das 15h}. Tente apresentar a sessão da tarde. Você deve conseguir ler a explicação e voltar. Abra a mesma linha, simule a reconexão e baixe o ingresso. Confira o que passou a ser possível. Restaure os valores para limpar a prática.
+
+\intertitulo{O que anotar}
+Registre a versão, a ordem e o estado das cópias. Diferencie uma escolha errada de um bloqueio por falta de documento. Anote também as desistências. O laboratório usa dados locais e simula a rede e o download.
+
+Sem navegador, use a lista inicial e os cartões da oficina. Outra pessoa pode esconder a cópia e devolvê-la quando você simular a recuperação.
+
+\vfill\nota{\fonteEstudo{\urlProjeto/tree/main/laboratorio}{Laboratório · Oficina de azulejos}\quad / \quad
+\relerDoze{bilhete}{Cartões para o ensaio}\quad / \quad
+\fonteEstudo{https://www.w3.org/WAI/WCAG22/Understanding/status-messages.html}{WCAG · Mensagens}}
+
+\paginaDoze{revisao}{REVISÃO\quad / \quad FECHAMENTO DE FUNDAMENTOS}{Duas turmas às 15h. E agora?}
+\abertura{A oficina abriu duas salas no mesmo horário. Um visitante só sabe que a reserva é das 15h. Que parte da solução deixou de funcionar?}
+
+\intertitulo{01\quad Volte à descoberta}
+Que informação permite distinguir uma turma da outra? Onde a pessoa poderia encontrá-la? Escreva o requisito de modo que continue válido se o nome do evento aparecer duas vezes.
+
+\nota{\relerDoze{problema}{Problema}\quad / \quad \relerDoze{pista}{Necessidade}\quad / \quad \relerDoze{criterio}{Critérios}}
+
+\intertitulo{02\quad Redesenhe o caminho}
+Mostre a relação entre o evento e o documento. Faça um esboço com os dados novos e outro para o caso em que a cópia não está disponível. O que deve permanecer ao voltar?
+
+\nota{\relerDoze{arvore}{Arquitetura}\quad / \quad \relerDoze{rota}{Retorno}\quad / \quad \relerDoze{esboco}{Wireframe}\quad / \quad \relerDoze{bilhete}{Protótipo}\quad / \quad \relerDoze{rede}{Exceções}}
+
+\intertitulo{03\quad Tente refutar a sua escolha}
+Defina uma tarefa que não entregue a resposta. Confira o que acontece com texto ampliado. Escolha uma medida que revele uma dificuldade mesmo quando a pessoa terminar com o ingresso certo.
+
+\nota{\relerDoze{ampliar}{Acesso}\quad / \quad \relerDoze{tarefa}{Teste}\quad / \quad \relerDoze{amostra}{Resultados}\quad / \quad \relerDoze{revisar}{Iteração}}
+
+\intertitulo{04\quad Entregue a primeira etapa do Dérive}
+Guarde o diagnóstico, as duas versões do esboço e o registro de uma tentativa. Marque o que ainda precisa de validação. No próximo nível, as medidas, a geometria e os componentes vão ajudar a executar essas decisões.
+
+\nota{\relerDoze{diag}{Diagnóstico}\quad / \quad \relerDoze{ensaio}{Laboratório}}
+
+\vfill\nota{\fonteEstudo{\urlProjeto/tree/main/volume-3}{Volume III · Exercícios}\quad / \quad
+\fonteEstudo{\urlProjeto/tree/main/volume-4}{Volume IV · Projeto integrador}\quad / \quad
+\fonteEstudo{https://developer.apple.com/tutorials/develop-in-swift/explore-the-app-design-cycle}{Apple · Ciclo de design}}
+\voltarAoPlano
+\endgroup
