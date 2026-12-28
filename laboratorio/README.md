@@ -169,6 +169,18 @@ Use Tab para percorrer os controles, as setas para escolher a versão, espaço p
 
 Sem JavaScript, siga o ensaio em papel. Use as figuras 12.1 e 12.8 do [Volume I](../publicacao/Formacao_UI_UX_Volume_I.pdf) e guarde a primeira abertura, as voltas e o desfecho na [ficha do Dérive](../volume-4/01-diagnostico.md). A entrada pelo roteiro e o aviso de cópia ausente na lista são propostas para testar no papel.
 
+### Estudo complementar · Do roteiro ao ingresso
+
+A [oficina de movimento](../planejamento/AUDITORIA-CURRICULAR.md) usa um diagrama em movimento para estudar o capítulo 12. Baixe [estudo-movimento.html](estudo-movimento.html) e abra o arquivo localmente. Os controles ficam fora da tela ilustrada. O estudo não altera ingressos.
+
+1. Selecione **4 s**. Abra o ingresso, pause, retome e acione **Voltar à lista** antes de a abertura terminar. A direção muda a partir da posição atual. A curva não simula inércia.
+2. No controle de tempo, use as setas para examinar os [cinco instantes](../planejamento/quadros-ingresso.svg). Para a fração de tempo `t` entre 0 e 1, a fração do percurso é `t²(3 − 2t)`. Com 25% do tempo, o cartão percorreu 15,625% do caminho. A borda superior vai de 116 a 4 unidades, portanto já subiu 17,5 unidades. A tela arredonda os percentuais.
+3. Marque **Reduzir movimento**. Abrir e voltar devem trocar de estado diretamente. Se a redução já estiver ativa no sistema, a opção local não a desliga. **Restaurar** volta à lista, mantém a preferência do sistema e devolve o foco ao controle de abertura.
+
+Sem JavaScript ou em papel, cubra a sessão das 15h com o ingresso e retire a folha para recuperar a origem. Compare com os [planos da interface](../planejamento/planos-ingresso.svg). O tempo de demonstração não é uma recomendação de duração para o produto.
+
+Para o [estudo de movimento](../scripts/testar_estudo_movimento.py), execute `python3 scripts/testar_estudo_movimento.py` no ambiente Python descrito no fim deste arquivo. O teste compara os cinco quadros com o SVG da oficina e verifica o retorno durante a abertura, a pausa e a preferência do sistema para redução de movimento.
+
 ## 13 · Geometria do guia de áudio
 
 Baixe [13-geometria.html](13-geometria.html) e abra o arquivo no navegador. Compare a posição do triângulo dentro do disco. As versões simulam o mesmo guia do Farol da Enseada. Nenhum som é reproduzido.
@@ -252,23 +264,11 @@ Baixe [17-cores-e-contraste.html](17-cores-e-contraste.html) e abra no navegador
 
 A medição usa luminância relativa e razão de contraste da WCAG 2.2 para duas cores sRGB opacas. A comparação usa o resultado completo. A opção sem cor atua sobre as pistas de estado e não simula uma condição visual. A simulação não emite ingresso nem grava arquivos.
 
-## Estudo complementar · Do roteiro ao ingresso
-
-A [oficina de movimento](../planejamento/AUDITORIA-CURRICULAR.md) usa um diagrama em movimento para estudar o capítulo 12. Baixe [estudo-movimento.html](estudo-movimento.html) e abra o arquivo localmente. Os controles ficam fora da tela ilustrada. O estudo não altera ingressos.
-
-1. Selecione **4 s**. Abra o ingresso, pause, retome e acione **Voltar à lista** antes de a abertura terminar. A direção muda a partir da posição atual. A curva não simula inércia.
-2. No controle de tempo, use as setas para examinar os [cinco instantes](../planejamento/quadros-ingresso.svg). Para a fração de tempo `t` entre 0 e 1, a fração do percurso é `t²(3 − 2t)`. Com 25% do tempo, o cartão percorreu 15,625% do caminho. A borda superior vai de 116 a 4 unidades, portanto já subiu 17,5 unidades. A tela arredonda os percentuais.
-3. Marque **Reduzir movimento**. Abrir e voltar devem trocar de estado diretamente. Se a redução já estiver ativa no sistema, a opção local não a desliga. **Restaurar** volta à lista, mantém a preferência do sistema e devolve o foco ao controle de abertura.
-
-Sem JavaScript ou em papel, cubra a sessão das 15h com o ingresso e retire a folha para recuperar a origem. Compare com os [planos da interface](../planejamento/planos-ingresso.svg). O tempo de demonstração não é uma recomendação de duração para o produto.
-
 ## Escopo dos laboratórios
 
 O código original segue a licença [MIT](../LICENSES/MIT.txt). Os exemplos funcionam sem servidor. A escolha dos arquivos locais não define a tecnologia do futuro site. Liquid Glass, rolagem e outras experiências serão estudados nos respectivos capítulos.
 
 ### Testes dos laboratórios
-
-Para o [estudo de movimento](../scripts/testar_estudo_movimento.py), execute `python3 scripts/testar_estudo_movimento.py` no ambiente descrito abaixo. O teste compara os cinco quadros com o SVG da oficina e verifica o retorno durante a abertura, a pausa e a preferência do sistema para redução de movimento.
 
 A verificação dos pull requests usa Chrome no Ubuntu 24.04 e registra a versão no log. Para reproduzir com Chrome instalado, instale `playwright==1.56.0` em um ambiente Python separado. Na raiz, execute `python3 scripts/testar_cap01.py`, `python3 scripts/testar_cap02.py`, `python3 scripts/testar_cap03.py`, `python3 scripts/testar_cap04.py`, `python3 scripts/testar_cap05.py`, `python3 scripts/testar_cap06.py`, `python3 scripts/testar_cap07.py`, `python3 scripts/testar_cap08.py`, `python3 scripts/testar_cap09.py`, `python3 scripts/testar_cap10.py`, `python3 scripts/testar_cap11.py`, `python3 scripts/testar_cap12.py`, `python3 scripts/testar_cap13.py`, `python3 scripts/testar_cap14.py`, `python3 scripts/testar_cap15.py`, `python3 scripts/testar_cap16.py` e `python3 scripts/testar_cap17.py`.
 

@@ -49,6 +49,12 @@ Experimentos com o mesmo briefing, conteúdo, tarefas e condições de teste: ge
 - Etapa III (cap. 60): Design System, tokens, materiais e animações, ferramentas de IA, validação e documentação.
 Usar material do aplicativo apenas quando fornecido/autorizado. Manter dados pessoais, segredos e arquivos do app fora deste repositório. O protótipo deve ser original.
 
+### Oficinas de pesquisa e movimento
+
+A [auditoria curricular](AUDITORIA-CURRICULAR.md) organiza quatro oficinas dentro das três etapas. A primeira liga os registros da Etapa I ao teste de navegação. A segunda acompanha o serviço antes, durante e depois do uso do app. A terceira testa uma transição interrompida. A quarta recupera os dados das etapas anteriores para avaliar a solução. Consulte o [percurso por capítulo](PERCURSO-DERIVE.md).
+
+O Volume I explica o raciocínio por meio de exemplos, quadros e diagramas. O Volume II retomará os critérios de capítulos aprovados. O Volume III oferecerá as tarefas e os gabaritos. O Volume IV registrará a hipótese, a alternativa, o risco e o resultado. O laboratório permite repetir a interação. O estudo precisa continuar compreensível em papel.
+
 ## 8. Produção por marcos
 1. Documento Mestre e sumário (presente estrutura).
 2. Levantamento bibliográfico e cobertura por subtema.

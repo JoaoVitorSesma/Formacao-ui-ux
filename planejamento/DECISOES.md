@@ -32,3 +32,9 @@ Usar o [roteiro de escrita](../templates/README.md) para partir de uma tarefa ob
 ## 2026-12-26 · Piloto do capítulo 14
 
 Com a entrada do capítulo no plano de leitura, a amostra temporária deixa de ser necessária. O piloto usa oito comparações e uma demonstração local em arquivo único. O leitor pode examinar as medidas sem instalar um aplicativo, usar uma conta ou enviar dados. A escolha da tecnologia e a publicação do futuro site continuam em aberto.
+
+## 2026-12-28 · Continuidade entre UI, UX e movimento
+
+A [revisão curricular](AUDITORIA-CURRICULAR.md) preserva a numeração de 60 capítulos. Aprofundar as decisões com quatro oficinas que usam os mesmos casos do Dérive permite acompanhar a pesquisa até a validação. O [percurso](PERCURSO-DERIVE.md) descreve o que observar em cada capítulo futuro. As três etapas do projeto e os marcos editoriais permanecem.
+
+Para transições, distinguir o estado da tarefa dos quadros usados para explicá-la. Mostrar uma interrupção, o destino do foco e uma alternativa com menos movimento. Identificar modelos próprios de camadas e curvas como recursos didáticos. Acompanhar a carga do 26 e do 58 em leitura piloto antes de propor desdobramentos.

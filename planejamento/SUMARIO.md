@@ -1,5 +1,7 @@
 # Sumário analítico — 60 capítulos
 
+Consulte as [oficinas de UI, UX e movimento](AUDITORIA-CURRICULAR.md) e o [roteiro de produção dos capítulos 19 a 60](PERCURSO-DERIVE.md). O [CSV](capitulos.csv) distingue o conteúdo em revisão dos tópicos ainda planejados.
+
 ### Módulo 01 — Filosofia e referências
 
 **01. Introdução ao UI/UX**
