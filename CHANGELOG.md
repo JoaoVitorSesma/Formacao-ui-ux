@@ -1,6 +1,13 @@
 # Histórico de alterações
 
-## Em preparação · Capítulo 18 · Iconografia e SF Symbols
+## Em preparação · Capítulo 19 · Identidade visual e recursos gráficos
+
+- O [Volume I](publicacao/Formacao_UI_UX_Volume_I.pdf) chega a 263 páginas. O capítulo 19 ocupa as páginas 246 a 263 e mantém a paginação dos capítulos 1 a 18.
+- Quinze figuras comparam duas propostas para o ícone do Dérive, camadas do Icon Composer, iluminação, aparências, máscaras, formatos, recortes e leitura dos resultados de uma tarefa. Os [três SVGs](assets/cap19/) permitem reconstruir o exemplo.
+- O [laboratório 19](laboratorio/19-identidade.html) registra a primeira escolha em cada tela. Depois da consulta à estufa, troca a posição dos aplicativos. A oficina compara dois tamanhos e cinco quadros de luz, com alternativa estática.
+- Os quatro novos exercícios e gabaritos levam o [Volume III](volume-3/) a 76 atividades.
+
+## Capítulo 18 · Iconografia e SF Symbols · Integrado em 28 de dezembro de 2026
 
 - A edição de 245 páginas inclui o capítulo 18 nas páginas 228 a 245. Os capítulos 1 a 17 mantêm a paginação.
 - Quinze figuras comparam a forma da estufa, peso, escala, alinhamento, variantes, renderização, movimento e leitura em diferentes direções. A página 238 aproxima SF Symbols e Material Symbols. As páginas 239 e 240 tratam de símbolos personalizados e limites de uso.

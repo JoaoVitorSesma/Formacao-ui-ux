@@ -6,7 +6,7 @@
 
 <a href="publicacao/Formacao_UI_UX_Volume_I.pdf"><img src="volume-1/editorial/do-esboco-ao-icone.png" width="300" alt="Abrir o Volume I em PDF — Do esboço ao ícone"></a>
 
-**Novidade no Volume I · Iconografia e SF Symbols, páginas 228 a 245.** Um sinal de mais no mapa abre os horários ou adiciona a visita ao roteiro? Compare as duas propostas da página 228, meça o desenho na página 231 e [teste a estufa no laboratório](laboratorio/18-iconografia.html). A edição de 245 páginas reúne os capítulos 1 a 18.
+**Novidade no Volume I · Identidade visual e recursos gráficos, páginas 246 a 263.** Você reconheceria o Dérive se ele mudasse de posição? [Faça o ensaio](laboratorio/19-identidade.html), compare os desenhos da página 246 e [monte as camadas do ícone](assets/cap19/). A edição de 263 páginas reúne os capítulos 1 a 19.
 
 | Capítulo | Páginas | O que você vai praticar |
 |---|---|---|
@@ -28,8 +28,9 @@
 | 16 · Tipografia da Apple | 194 a 210 | Distinguir duas estufas, calcular a escala por estilo e manter os nomes legíveis com texto maior. |
 | 17 · Cores e contraste | 211 a 227 | Distinguir vagas de escolhas, medir o contraste e preservar a leitura quando o fundo muda. |
 | 18 · Iconografia e SF Symbols | 228 a 245 | Separar o símbolo do alvo, ajustar o peso e indicar qual setor do mapa já está disponível. |
+| 19 · Identidade visual e recursos gráficos | 246 a 263 | Reconhecer o Dérive, identificar a estufa, consultar horários e preparar as camadas do ícone. |
 
-[Experimentar os 18 laboratórios](laboratorio/) · [Resolver as 72 atividades](volume-3/)
+[Experimentar os 19 laboratórios](laboratorio/) · [Resolver as 76 atividades](volume-3/)
 
 Formação independente em UI/UX, em português, com as *Human Interface Guidelines* da Apple como referência principal. O projeto acompanha a criação do **Dérive**, um aplicativo de viagens, para estudar como decisões de interface afetam tarefas como editar um evento, consultar um roteiro ou navegar por um mapa.
 
