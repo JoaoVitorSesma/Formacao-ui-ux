@@ -1,0 +1,209 @@
+% Desenhos autorais da agenda e do jardim. Paleta de exercício em sRGB.
+\definecolor{BaseK}{HTML}{101B31}
+\definecolor{ListaK}{HTML}{1D2C43}
+\definecolor{AltaK}{HTML}{33455F}
+\definecolor{PistaK}{HTML}{9ECCFF}
+\definecolor{FracaK}{HTML}{94A5BF}
+\definecolor{TextoK}{HTML}{CCD9EF}
+\definecolor{DiaK}{HTML}{E9EFF8}
+\definecolor{VerdeK}{HTML}{146152}
+\definecolor{AguaK}{HTML}{74E6CD}
+\definecolor{SolK}{HTML}{FFBC65}
+\definecolor{PortalK}{HTML}{CF4F36}
+\tikzset{uiK/.style={x=1mm,y=1mm,line cap=round,line join=round,inner sep=0pt,
+    font=\tipo{11.5}{14},text=BaseK},
+  rotK/.style={font=\bfseries\tipo{11.5}{14}},
+  miK/.style={font=\tipo{10.5}{13}},
+  cantoK/.style={rounded corners=2mm}}
+\newcommand{\fundoK}[1]{\fill[#1,rounded corners=3mm] (0,0) rectangle (79,47);}
+\newcommand{\temaK}[1]{%
+  \ifnum#1=1
+    \colorlet{bgK}{DiaK}\colorlet{fgK}{BaseK}\colorlet{cardK}{white}
+    \colorlet{aK}{Azul}\colorlet{okK}{VerdeK}\colorlet{auxK}{Secundaria}
+  \else
+    \colorlet{bgK}{BaseK}\colorlet{fgK}{white}\colorlet{cardK}{ListaK}
+    \colorlet{aK}{PistaK}\colorlet{okK}{AguaK}\colorlet{auxK}{TextoK}
+  \fi}
+\newcommand{\marcaSalvaK}[3]{%
+  \draw[#3,line width=1pt] (#1-1.8,#2) -- (#1-.5,#2-1.4) -- (#1+2,#2+1.6);}
+\newcommand{\linhasK}{%
+  \node[anchor=west,rotK,text=fgK] at (5,41) {Estufa de Orquídeas};
+  \fill[cardK,cantoK] (4,4) rectangle (75,35);
+  \foreach \y/\hora in {30/16h30,19.5/17h,9/17h30}
+    \node[anchor=west,rotK,text=fgK] at (16,\y) {\hora};
+  \marcaSalvaK{10}{30}{okK}
+  \node[anchor=west,text=okK] at (38,30) {No roteiro};
+  \draw[aK,cantoK,line width=.8pt] (5,14.6) rectangle (74,24.4);
+  \draw[aK,line width=.7pt] (10,19.5) circle[radius=1.9];
+  \fill[aK] (10,19.5) circle[radius=1.05];
+  \node[anchor=west,text=aK] at (38,19.5) {Selecionado};
+  \draw[auxK,line width=.7pt] (10,9) circle[radius=1.9];
+  \node[anchor=west,text=auxK] at (38,9) {Com vagas};}
+\newcommand{\agendaK}[1]{\begin{tikzpicture}[uiK]
+  \temaK{#1}\fundoK{bgK}\linhasK
+\end{tikzpicture}}
+\newcommand{\tintaK}[1]{\begin{tikzpicture}[uiK]
+  \fundoK{DiaK}
+  \foreach \y/\bg/\fg in {33/white/BaseK,14/ListaK/white}{
+    \fill[\bg,cantoK] (4,\y-8) rectangle (75,\y+8);
+    \node[anchor=west,text=\fg,rotK] at (9,\y) {Estufa};
+    \colorlet{linkK}{Azul}
+    \ifnum#1=2 \ifnum\y=14 \colorlet{linkK}{PistaK}\fi\fi
+    \node[anchor=east,text=linkK,rotK] at (70,\y) {Ver horários};
+    \draw[linkK,line width=.45pt] (46,\y-2.9) -- (70,\y-2.9);}
+\end{tikzpicture}}
+\newcommand{\niveisK}[1]{\begin{tikzpicture}[uiK]
+  \temaK{#1}\fundoK{bgK}
+  \node[rotK,anchor=west,text=fgK] at (5,41) {Hoje};
+  \foreach \y/\hora/\sala in {29/15h/Sala Sol,12/16h30/Estufa}{
+    \fill[cardK,cantoK] (4,\y-7) rectangle (75,\y+7);
+    \fill[aK,rounded corners=1.2mm,opacity=.16] (6,\y-5) rectangle (25,\y+5);
+    \node[rotK,text=aK] at (15.5,\y) {\hora};
+    \node[anchor=west,text=fgK] at (31,\y) {\sala};}
+\end{tikzpicture}}
+\newcommand{\folhaK}[1]{\begin{tikzpicture}[uiK]
+  \fundoK{BaseK}
+  \node[anchor=west,text=TextoK,rotK] at (6,40) {Roteiro · 16h30};
+  \ifnum#1=1 \colorlet{supK}{BaseK}\else\colorlet{supK}{AltaK}\fi
+  \fill[supK,cantoK] (3,3) rectangle (76,33);
+  \node[text=white,rotK] at (39.5,25) {Salvar 17h no roteiro?};
+  \node[text=white] at (21,12) {Cancelar};
+  \fill[PistaK,rounded corners=4.7mm] (41,7) rectangle (71,17);
+  \node[rotK] at (56,12) {Salvar};
+\end{tikzpicture}}
+\newcommand{\medidaK}[1]{\begin{tikzpicture}[uiK]
+  \ifnum#1=1 \colorlet{supK}{BaseK}\else\colorlet{supK}{AltaK}\fi
+  \fundoK{supK}
+  \node[anchor=west,text=white,rotK] at (7,36) {Estufa de Orquídeas};
+  \node[anchor=west,text=FracaK] at (7,25) {Portão Sul · 16h30};
+  \draw[white,opacity=.4] (7,18) -- (72,18);
+  \fill[FracaK,cantoK] (7,7) rectangle (14,14);
+  \node[anchor=west,text=white,miK] at (18,10.5) {\texttt{\#94A5BF}};
+  \node[anchor=east,text=white,rotK] at (72,10.5) {\ifnum#1=1 6,86:1\else 3,89:1\fi};
+\end{tikzpicture}}
+\newcommand{\mapaK}{%
+  \begin{scope}
+    \clip[rounded corners=3mm] (0,0) rectangle (79,47);
+    \fill[AguaK!35!white] (0,0) rectangle (79,47);
+    \fill[VerdeK!55!AguaK] (0,14) -- (20,17) -- (29,47) -- (0,47) -- cycle;
+    \fill[VerdeK!38!AguaK] (53,0) -- (66,47) -- (79,47) -- (79,0) -- cycle;
+    \draw[PistaK!60!Azul,line width=6mm] (58,51) .. controls (73,34) and (7,29) .. (31,-5);
+    \draw[white,line width=2.4mm] (-2,2) -- (41,30) -- (80,38) (7,48) -- (22,19) -- (75,-1);
+    \draw[VerdeK,line width=1.1pt,dashed] (7,48) -- (22,19) -- (58,5);
+    \fill[BaseK] (22,15) -- (19,19) arc[start angle=180,end angle=0,radius=3] -- cycle;
+    \fill[white] (22,19) circle[radius=1.25];
+  \end{scope}}
+\newcommand{\vidroK}[1]{\begin{tikzpicture}[uiK]\mapaK
+  \fill[BaseK,opacity=.9,cantoK] (4,31) rectangle (75,43);
+  \node[text=white,anchor=west,rotK] at (8,37) {Mapa};
+  \node[text=white,anchor=east] at (70,37) {Fechar};
+  \ifnum#1=1 \fill[BaseK,opacity=.42,cantoK] (29,5) rectangle (75,24);
+  \else\fill[BaseK,cantoK] (29,5) rectangle (75,24);\fi
+  \node[text=white,rotK] at (52,18.5) {Estufa · 17h};
+  \node[text=white] at (52,10.5) {Portão Sul};
+\end{tikzpicture}}
+\newcommand{\ajustesK}[1]{\begin{tikzpicture}[uiK]\mapaK
+  \foreach \y in {13,34}{
+    \ifnum#1=1 \fill[BaseK,cantoK,opacity=.82] (6,\y-8) rectangle (73,\y+8);
+    \else\fill[BaseK,cantoK] (6,\y-8) rectangle (73,\y+8);\fi
+    \ifnum\y=13
+      \draw[white,cantoK,line width=.9pt] (6,\y-8) rectangle (73,\y+8);
+      \node[anchor=west,text=white,rotK] at (11,\y) {Portão Sul};
+    \else
+      \node[anchor=west,text=TextoK] at (11,\y) {Portão Sul};
+    \fi
+    \node[anchor=east,text=white,rotK] at (68,\y) {16h30};}
+\end{tikzpicture}}
+\newcommand{\casaK}[1]{%
+  \fill[#1,even odd rule] (-8,-6) -- (-8,2) -- (-2,7) -- (3,2) -- (5,4) -- (8,1)
+    -- (8,-6) -- cycle (-5,-6) rectangle (-2,-1) (2,-6) rectangle (3,1);}
+\newcommand{\modeloK}[1]{\begin{tikzpicture}[uiK]
+  \fundoK{DiaK}
+  \foreach \x/\bg/\fg in {21/white/BaseK,58/ListaK/white}{
+    \fill[\bg,cantoK] (\x-17,4) rectangle (\x+17,43);
+    \begin{scope}[shift={(\x,27)}]
+      \ifnum#1=1 \casaK{BaseK}\else\casaK{\fg}\fi
+    \end{scope}
+    \node[text=\fg,rotK] at (\x,12) {Estufa};}
+\end{tikzpicture}}
+\newcommand{\cenaK}[1]{\begin{tikzpicture}[uiK]
+  \clip[rounded corners=3mm] (0,0) rectangle (79,47);
+  \ifnum#1=1
+    \colorlet{ceuK}{PistaK!63!white}\colorlet{monteK}{VerdeK!58!AguaK}
+    \colorlet{soloK}{VerdeK}\colorlet{trilhaK}{SolK!55!white}
+  \else
+    \colorlet{ceuK}{ListaK}\colorlet{monteK}{AltaK}
+    \colorlet{soloK}{BaseK}\colorlet{trilhaK}{TextoK}
+  \fi
+  \fill[ceuK] (0,0) rectangle (79,47);
+  \fill[SolK] (16,35) circle[radius=5.7];
+  \fill[monteK] (0,25) .. controls (20,36) and (34,19) .. (53,29)
+    .. controls (68,35) and (75,26) .. (79,26) -- (79,0) -- (0,0) -- cycle;
+  \fill[soloK] (0,22) .. controls (33,7) and (54,24) .. (79,15) -- (79,0) -- (0,0) -- cycle;
+  \fill[trilhaK] (12,0) .. controls (22,13) and (59,3) .. (55,15)
+    -- (60,15) .. controls (68,5) and (39,9) .. (33,0) -- cycle;
+  \foreach \x/\y/\s in {11/17/3,31/14/4,72/14/5}{
+    \draw[trilhaK,line width=.8mm] (\x,\y) -- (\x,\y+6);
+    \fill[monteK,draw=trilhaK,line width=.45pt] (\x,\y+7) circle[radius=\s];}
+  \fill[PortalK,draw=trilhaK,line width=.5pt] (46,29) -- (69,29) -- (69,25) -- (66,25)
+    -- (66,13) -- (63,13) -- (63,25) -- (52,25) -- (52,13) -- (49,13) -- (49,25) -- (46,25) -- cycle;
+  \draw[white,line width=.7pt] (53,27) -- (62,27);
+\end{tikzpicture}}
+\newcommand{\trocaK}[1]{\begin{tikzpicture}[uiK]
+  \fundoK{DiaK}
+  \foreach \y/\bg/\fg in {33/white/BaseK,14/ListaK/white}{
+    \fill[\bg,cantoK] (4,\y-8) rectangle (75,\y+8);
+    \node[text=\fg,anchor=west,miK] at (8,\y+3) {No roteiro};
+    \node[text=\fg,anchor=west,rotK] at (8,\y-3) {16h30};
+    \draw[\fg,opacity=.5] (38,\y-5) -- (38,\y+5);
+    \node[text=\fg,anchor=west,miK] at (43,\y+3) {Em edição};
+    \node[text=\fg,anchor=west,rotK] at (43,\y-3) {%
+      \ifnum#1=1 \ifnum\y=14 16h30\else 17h\fi\else 17h\fi};}
+\end{tikzpicture}}
+\newcommand{\tempoK}[1]{\begin{tikzpicture}[uiK]
+  \fundoK{DiaK}
+  \foreach \i/\tom/\p in {0/0/0,1/25/25,2/50/50,3/75/75,4/100/100}{
+    \begin{scope}[shift={({11.5+14*\i},26)}]
+      \ifnum#1=1 \colorlet{fK}{black!\tom!white}\colorlet{tK}{white!\tom!black}
+      \else\ifnum\i<2 \colorlet{fK}{white}\colorlet{tK}{black}
+        \else\colorlet{fK}{black}\colorlet{tK}{white}\fi\fi
+      \fill[fK,rounded corners=2mm] (-6,-8) rectangle (6,8);
+      \node[text=tK,rotK] at (0,0) {17h};
+      \node[miK] at (0,-14) {\p\%};
+    \end{scope}}
+\end{tikzpicture}}
+\newcommand{\tecladoK}[1]{\begin{tikzpicture}[uiK]
+  \temaK{2}\fundoK{bgK}
+  \colorlet{aK}{white}\colorlet{okK}{white}\linhasK
+  \ifnum#1=2
+    \draw[white,line width=.8pt,dash pattern=on 1.8mm off .85mm,rounded corners=1.5mm] (5,4.8) rectangle (74,13.4);
+  \fi
+\end{tikzpicture}}
+\newcommand{\decisaoK}[1]{\begin{tikzpicture}[uiK]\fundoK{BaseK}
+  \node[anchor=west,rotK,text=white] at (6,40) {Estufa · Portão Sul};
+  \fill[ListaK,cantoK] (4,5) rectangle (75,33);
+  \node[text=TextoK] at (39.5,26.5) {No roteiro};
+  \node[text=white,font=\bfseries\tipo{19}{22}] at (39.5,15) {\ifnum#1=1 16h30\else 17h\fi};
+\end{tikzpicture}}
+\newcommand{\falhaK}[1]{\begin{tikzpicture}[uiK]\fundoK{BaseK}
+  \node[anchor=west,rotK,text=white] at (5,40) {17h · Lotado};
+  \fill[ListaK,cantoK] (4,4) rectangle (75,33);
+  \ifnum#1=1
+    \node[anchor=west,text=white,rotK] at (9,25) {Erro ao salvar};
+    \node[anchor=west,text=PistaK] at (9,12) {Tentar novamente};
+  \else
+    \node[anchor=west,text=white,rotK] at (9,25) {16h30 continua salvo};
+    \node[anchor=west,text=PistaK] at (9,12) {Escolher outro horário};
+  \fi
+\end{tikzpicture}}
+\newcommand{\matrizK}[1]{\begin{tikzpicture}[uiK]\temaK{#1}\fundoK{bgK}
+  \node[anchor=west,text=fgK,rotK] at (5,41) {\ifnum#1=1 Clara\else Escura\fi};
+  \node[text=fgK,miK] at (39,32.5) {Normal};
+  \node[text=fgK,miK] at (63,32.5) {Maior};
+  \node[anchor=west,text=fgK,miK] at (5,22) {Padrão};
+  \node[anchor=west,text=fgK,miK] at (5,10) {Reduzida};
+  \foreach \x/\y/\n in {39/22/1,63/22/2,39/10/3,63/10/4}{
+    \fill[cardK,cantoK] (\x-10,\y-5) rectangle (\x+10,\y+5);
+    \pgfmathtruncatemacro{\idK}{\n+4*(#1-1)}
+    \node[text=fgK,rotK] at (\x,\y) {\idK};}
+\end{tikzpicture}}
