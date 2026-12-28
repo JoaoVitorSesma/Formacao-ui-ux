@@ -1,0 +1,268 @@
+% Diagramas originais de estudo. Não são glifos nem modelos de SF Symbols.
+% As coordenadas externas estão em mm. As grades internas usam unidades de projeto.
+\definecolor{PinhoI}{HTML}{11584B}
+\definecolor{LagoI}{HTML}{ABDFE8}
+\definecolor{CampoI}{HTML}{D7F0DA}
+\definecolor{FlorI}{HTML}{AD3551}
+\definecolor{SolI}{HTML}{FFD080}
+\definecolor{SombraI}{HTML}{59897D}
+\tikzset{quadroI/.style={x=1mm,y=1mm,line join=round,line cap=round,inner sep=0pt,
+  text=Tinta,font=\tipo{12}{15}},
+  rotI/.style={font=\bfseries\tipo{11.5}{14}},
+  miudoI/.style={font=\tipo{10.5}{13},text=Secundaria},
+  acaoI/.style={rotI,text=white},
+  guiaI/.style={draw=Secundaria,densely dashed,line width=.5pt}}
+\newcommand{\fichaI}[1]{%
+  \fill[Nevoa,rounded corners=3mm] (0,0) rectangle (79,#1);
+  \fill[white,rounded corners=2.2mm] (3.5,3.5) rectangle (75.5,#1-3.5);}
+% A estufa de duas naves tem um teto alto e um baixo.
+\newcommand{\casaI}[2]{%
+  \draw[draw=#1,line width=#2] (-10,-8) -- (-10,3) -- (-3,9) -- (4,3)
+    -- (7,5) -- (10,2) -- (10,-8) -- cycle
+    (4,3) -- (4,-8) (-5,-8) -- (-5,-2) -- (-1,-2) -- (-1,-8);}
+\newcommand{\plantaI}[2]{%
+  \fill[#1] (0,-5) .. controls (-6,-5) and (-9,0) .. (-8,5)
+       .. controls (-2,4) and (1,0) .. (0,-5);
+  \fill[#2] (.9,-3) .. controls (.4,3) and (4,7) .. (9,7)
+       .. controls (9,1) and (6,-3) .. (.9,-3);}
+\newcommand{\cartaI}{%
+  \begin{scope}
+    \clip[rounded corners=2mm] (4,0) rectangle (75,31);
+    \fill[CampoI] (4,0) rectangle (75,31);
+    \fill[LagoI] (32,-2) .. controls (52,8) and (25,18) .. (54,32)
+       -- (73,32) .. controls (34,17) and (65,2) .. (45,-2) -- cycle;
+    \draw[white,line width=3mm] (10,-2) -- (25,13) -- (55,13) -- (77,24)
+      (25,13) -- (12,33);
+    \foreach \x/\y in {10/9,17/20,32/26,36/23,61/5,57/6,69/25,9/28,69/9}{
+      \fill[PinhoI!55!CampoI] (\x,\y) circle (2.4);}
+    \fill[PinhoI] (26,14) circle (10);
+    \begin{scope}[shift={(26,14)},scale=.61]\casaI{white}{1.1pt}\end{scope}
+  \end{scope}}
+\newcommand{\mapaI}[1]{%
+  \begin{tikzpicture}[quadroI]
+    \fichaI{66}
+    \begin{scope}[yshift=29mm]\cartaI\end{scope}
+    \node[rotI,anchor=west] at (6,23) {Estufa de Orquídeas};
+    \fill[PinhoI,rounded corners=5mm] (6,6.5) rectangle (73,17.5);
+    \ifnum#1=1
+      \draw[white,line width=1.6pt] (36.8,12) -- (42.2,12) (39.5,9.3) -- (39.5,14.7);
+    \else
+      \node[acaoI] at (39.5,12) {Ver horários};
+    \fi
+  \end{tikzpicture}}
+\newcommand{\desenhoI}[1]{%
+  \begin{tikzpicture}[quadroI]
+    \fichaI{54}
+    \begin{scope}[shift={(29,26)},scale=1.65]
+      \casaI{PinhoI}{2.1pt}
+      \ifnum#1=1
+        \foreach \x in {-8,-6,0,2,6,8}{\draw[PinhoI,line width=.85pt] (\x,-8)--(\x,3);}
+        \draw[PinhoI,line width=.85pt] (-10,3)--(4,3) (-10,.3)--(10,.3)
+         (-10,-4)--(-5,-4) (-1,-4)--(10,-4) (-3,3)--(-3,9);
+      \fi
+    \end{scope}
+    \draw[Linha] (52,10)--(52,44);
+    \begin{scope}[shift={(64,26)},scale=.37]
+      \casaI{PinhoI}{.82pt}
+      \ifnum#1=1
+        \foreach \x in {-8,-6,0,2,6,8}{\draw[PinhoI,line width=.48pt] (\x,-8)--(\x,3);}
+        \draw[PinhoI,line width=.48pt] (-10,3)--(4,3) (-10,.3)--(10,.3)
+          (-10,-4)--(-5,-4) (-1,-4)--(10,-4) (-3,3)--(-3,9);
+      \fi
+    \end{scope}
+  \end{tikzpicture}}
+\newcommand{\pesoI}[1]{%
+  \begin{tikzpicture}[quadroI]
+    \fichaI{53}
+    \ifnum#1=1\def\grossuraI{1.1mm}\def\textoI{2}\else\def\grossuraI{2.2mm}\def\textoI{4}\fi
+    \begin{scope}[shift={(39.5,31)},scale=1.1]
+      \draw[PinhoI,line width=\grossuraI] (-9,-8)--(-9,8) (-3,-8)--(-3,8) (3,-8)--(3,8) (9,-8)--(9,8);
+      \draw[PinhoI,line width=\grossuraI] (-9,8)--(9,8);
+      \draw[FlorI,line width=.9pt] (-3,0)--(3,0);
+      \foreach \a in {-9,-3,3,9}{\draw[Linha,dashed,line width=.5pt] (\a,-10)--(\a,10);}
+    \end{scope}
+    \node[miudoI] at (39.5,11) {Eixos a 12 u \quad Traço de \textoI\ u};
+  \end{tikzpicture}}
+\newcommand{\escalaI}[1]{%
+  \begin{tikzpicture}[quadroI]
+    \fichaI{56}
+    \fill[CampoI,rounded corners=2mm] (8,17) rectangle (38,47);
+    \draw[PinhoI,dashed] (8,17) rectangle (38,47);
+    \ifnum#1=1\def\escI{.682}\def\corpoI{20}\else\def\escI{.955}\def\corpoI{28}\fi
+    \begin{scope}[shift={(23,32)},scale=\escI]\casaI{PinhoI}{1.45pt}\end{scope}
+    \node[rotI,anchor=west] at (43,32) {Estufa};
+    \node[miudoI] at (39.5,10) {Desenho de \corpoI\ u \quad Alvo de 44 u};
+  \end{tikzpicture}}
+\newcommand{\opticoI}[1]{%
+  \begin{tikzpicture}[quadroI]
+    \fichaI{51}
+    \draw[guiaI] (8,29)--(71,29) (8,20)--(71,20);
+    \draw[Linha] (8,24.5)--(71,24.5);
+    \fill[Nevoa] (10,15) rectangle (29,34);
+    \ifnum#1=1\def\yI{24.5}\else\def\yI{26}\fi
+    \begin{scope}[shift={(19.5,\yI)},scale=.56]
+      \fill[PinhoI] (-10,-8)--(-10,3)--(-3,9)--(4,3)--(7,5)--(10,2)--(10,-8)--cycle;
+      \fill[Nevoa] (-5,-8) rectangle (-1,-2);
+    \end{scope}
+    \node[anchor=base west,font=\bfseries\tipo{35}{38}] at (32,20) {SUL};
+    \node[miudoI] at (39.5,9.5) {\ifnum#1=1 Posição inicial\else Deslocamento para cima\fi};
+  \end{tikzpicture}}
+\newcommand{\estadoI}[1]{%
+  \begin{tikzpicture}[quadroI]
+    \fichaI{49}
+    \begin{scope}[shift={(39.5,31)},scale=1.15]
+      \ifnum#1=1
+        \casaI{PinhoI}{2pt}
+      \else
+        \fill[PinhoI] (-10,-8)--(-10,3)--(-3,9)--(4,3)--(7,5)--(10,2)--(10,-8)--cycle;
+        \fill[white] (-5,-8) rectangle (-1,-2);
+        \draw[white,line width=1.2pt] (4,3)--(4,-8);
+      \fi
+    \end{scope}
+    \node[rotI] at (39.5,11.5) {Estufa\ifnum#1=2\ selecionada\fi};
+  \end{tikzpicture}}
+\newcommand{\amostraI}[4]{%
+  \begin{scope}[shift={(#1,36)}]
+    \fill[#2] (-8,-6)--(8,-6)--(5,-13)--(-5,-13)--cycle;
+    \plantaI{#3}{#4}
+  \end{scope}}
+\newcommand{\camadasI}[1]{%
+  \begin{tikzpicture}[quadroI]
+    \fichaI{58}
+    \draw[Linha] (39.5,10)--(39.5,49);
+    \ifnum#1=1
+      \amostraI{21}{PinhoI}{PinhoI}{PinhoI}
+      \amostraI{58}{PinhoI!48!white}{PinhoI!72!white}{PinhoI}
+      \node[miudoI] at (21,12) {Monocromático};
+      \node[miudoI] at (58,12) {Hierárquico};
+    \else
+      \amostraI{21}{FlorI}{PinhoI}{PinhoI}
+      \amostraI{58}{FlorI}{PinhoI}{SombraI}
+      \node[miudoI] at (21,12) {Paleta};
+      \node[miudoI] at (58,12) {Multicolor};
+    \fi
+  \end{tikzpicture}}
+\newcommand{\medidaI}[1]{%
+  \begin{tikzpicture}[quadroI]
+    \fichaI{55}
+    \node[rotI] at (39.5,45) {Mapa do jardim};
+    \ifnum#1=1
+      \foreach \i in {0,1,2,3}{
+        \ifnum\i<2\def\corI{PinhoI}\else\def\corI{white}\fi
+        \filldraw[draw=PinhoI,fill=\corI,line width=.9pt,rounded corners=1mm]
+          (10+15*\i,24) rectangle (23.5+15*\i,36);}
+      \node[rotI] at (39.5,13) {2 de 4 setores};
+    \else
+      \fill[CampoI,rounded corners=1.5mm] (10,24) rectangle (68.5,36);
+      \fill[PinhoI,rounded corners=1.5mm] (10,24) rectangle (24.625,36);
+      \node[rotI] at (39.5,13) {2 de 8 MB};
+    \fi
+  \end{tikzpicture}}
+\newcommand{\tempoI}[1]{%
+  \begin{tikzpicture}[quadroI]
+    \fichaI{51}
+    \foreach \x/\i in {15/1,39.5/2,64/3}{
+      \fill[CampoI,rounded corners=2mm] (\x-10,20) rectangle (\x+10,40);
+      \draw[PinhoI,line width=1.8pt] (\x-5,30)--(\x-1,26)--(\x+5,34);
+      \ifnum\i=2\ifnum#1=1
+        \foreach \a in {0,60,...,300}{\draw[FlorI,line width=1pt]
+          (\x,30) ++(\a:6.6) -- ++(\a:1.9);}
+      \fi\fi
+      \node[miudoI] at (\x,12) {\ifcase\i\or Início\or Durante\or Fim\fi};}
+  \end{tikzpicture}}
+\newcommand{\sentidoI}[1]{%
+  \begin{tikzpicture}[quadroI]
+    \fichaI{52}
+    \foreach \y/\nome in {36/Próxima tela,16/Vire à direita}{
+      \node[rotI,anchor=west] at (9,\y) {\nome};
+      \fill[CampoI,rounded corners=2mm] (49,\y-7) rectangle (70,\y+7);}
+    \draw[PinhoI,line width=1.7pt,->] (54,13)--(54,18)--(65,18);
+    \ifnum#1=1
+      \draw[PinhoI,line width=1.7pt,->] (54,36)--(65,36);
+    \else
+      \draw[PinhoI,line width=1.7pt,->] (65,36)--(54,36);
+    \fi
+  \end{tikzpicture}}
+\newcommand{\sistemasI}[1]{%
+  \begin{tikzpicture}[quadroI]
+    \fichaI{56}
+    \begin{scope}[shift={(18,39)},scale=.63]\casaI{PinhoI}{1.6pt}\end{scope}
+    \node[rotI,anchor=west] at (31,39) {Ver horários};
+    \draw[Linha] (9,29)--(70,29);
+    \ifnum#1=1
+      \node[miudoI] at (39.5,21) {Peso junto ao texto};
+      \node[rotI] at (39.5,11) {Small · Medium · Large};
+    \else
+      \node[miudoI] at (39.5,21) {Eixos da fonte variável};
+      \node[rotI] at (39.5,11) {FILL · wght · GRAD · opsz};
+    \fi
+  \end{tikzpicture}}
+\newcommand{\contornoI}[2]{%
+  \begin{scope}[shift={(#1,31)}]
+    \fill[PinhoI] (-11,-9)--(-11,2)--(0,12)--(11,2)--(11,-9)--cycle;
+    \fill[white] (-11+#2,-9+#2)--(-11+#2,2-.4*#2)--(0,12-1.4*#2)
+      --(11-#2,2-.4*#2)--(11-#2,-9+#2)--cycle;
+    \foreach \p in {(-11,-9),(-11,2),(0,12),(11,2),(11,-9)}{
+      \fill[FlorI] \p circle (1.15);}
+  \end{scope}}
+\newcommand{\modeloI}[1]{%
+  \begin{tikzpicture}[quadroI]
+    \fichaI{54}
+    \contornoI{21}{1.2}
+    \contornoI{58}{4}
+    \ifnum#1=2
+      \draw[PinhoI,line width=2.1mm] (58,25)--(58,36);
+      \fill[FlorI] (58,25) circle (1.15) (58,36) circle (1.15);
+    \fi
+    \node[miudoI] at (21,11) {Leve};
+    \node[miudoI] at (58,11) {\ifnum#1=1 Pesado\else Com divisão\fi};
+  \end{tikzpicture}}
+\newcommand{\origemI}[1]{%
+  \begin{tikzpicture}[quadroI]
+    \fichaI{54}
+    \ifnum#1=1
+      \begin{scope}[shift={(39.5,33)},scale=1.34]\casaI{PinhoI}{2.1pt}\end{scope}
+      \node[rotI] at (39.5,11) {Abrir a estufa};
+    \else
+      \begin{scope}
+        \clip[rounded corners=3mm] (10,19) rectangle (69,46);
+        \fill[PinhoI] (10,19) rectangle (69,46);
+        \fill[SolI] (48,35) circle (7);
+        \fill[LagoI] (10,19)--(10,23) .. controls (20,48) and (25,46) .. (35,31)
+          .. controls (40,22) and (54,22) .. (69,38) -- (69,19)--cycle;
+        \draw[white,line width=1.9pt] (17,18) .. controls (19,40) and (33,28) .. (38,28)
+           .. controls (43,28) and (41,21) .. (63,21);
+      \end{scope}
+      \node[rotI] at (39.5,11) {Guia do Jardim de Vidro};
+    \fi
+  \end{tikzpicture}}
+\newcommand{\ausenteI}[1]{%
+  \begin{tikzpicture}[quadroI]
+    \fichaI{50}
+    \node[rotI,anchor=west] at (9,37) {Estufa de Orquídeas};
+    \node[miudoI,anchor=west] at (9,29) {Portão Sul};
+    \fill[PinhoI,rounded corners=6mm] (9,9) rectangle (70,22);
+    \ifnum#1=1
+      \begin{scope}[shift={(22,15.5)},scale=.37]\casaI{white}{1pt}\end{scope}
+      \node[acaoI] at (45,15.5) {Ver horários};
+    \else
+      \node[acaoI] at (39.5,15.5) {Ver horários};
+    \fi
+  \end{tikzpicture}}
+\newcommand{\pausaI}[1]{%
+  \begin{tikzpicture}[quadroI]
+    \fichaI{56}
+    \node[rotI,anchor=west] at (9,45) {Mapa do jardim};
+    \foreach \i in {0,1,2,3}{
+      \ifnum\i<2\def\corI{PinhoI}\else\def\corI{white}\fi
+      \filldraw[fill=\corI,draw=PinhoI,line width=.95pt,rounded corners=.75mm]
+        (9+9*\i,32) rectangle (16+9*\i,39);}
+    \node[miudoI,anchor=east] at (70,35.5) {2 de 4};
+    \ifnum#1=1
+      \node[rotI,text=FlorI,anchor=west] at (9,24) {Falha ao baixar};
+      \node[miudoI,anchor=west] at (9,13) {Algo deu errado.};
+    \else
+      \node[rotI,text=FlorI,anchor=west] at (9,24) {Setor 3 interrompido};
+      \node[rotI,text=Azul,anchor=west] at (9,13) {Retomar no setor 3};
+    \fi
+  \end{tikzpicture}}
