@@ -356,3 +356,25 @@ capitulo,titulo,url,data_consulta,versao,status,observacoes
 19,Fitting images into available space,https://developer.apple.com/documentation/swiftui/fitting-images-into-available-space,2026-12-28,Apple · SwiftUI,verificado,Ajuste proporcional e preenchimento
 19,An alt Decision Tree,https://www.w3.org/WAI/tutorials/images/decision-tree/,2026-12-28,W3C WAI · web,verificado,"Imagens funcionais, informativas e decorativas"
 19,C39 Using the CSS prefers-reduced-motion query to prevent motion,https://www.w3.org/WAI/WCAG22/Techniques/css/C39,2026-12-28,W3C · WCAG 2.2,verificado,Desativar o movimento opcional no navegador
+20,Dark Mode,https://developer.apple.com/design/human-interface-guidelines/dark-mode,2026-12-28,Apple HIG · iOS e iPadOS,verificado,"Preferência do sistema, fundos base e elevados, imagens e testes combinados"
+20,Color,https://developer.apple.com/design/human-interface-guidelines/color,2026-12-28,Apple HIG,verificado,Funções das cores e identificação sem depender do matiz
+20,Accessibility,https://developer.apple.com/design/human-interface-guidelines/accessibility,2026-12-28,Apple HIG,verificado,Contraste nas duas aparências e redundância de pistas
+20,UI element colors,https://developer.apple.com/documentation/uikit/ui-element-colors,2026-12-28,Apple · UIKit,verificado,Cores de rótulo e famílias de fundos agrupados e comuns
+20,Supporting Dark Mode in your interface,https://developer.apple.com/documentation/uikit/supporting-dark-mode-in-your-interface,2026-12-28,Apple · UIKit,verificado,"Cores e imagens no catálogo, imagens de modelo e valores fixos de CGColor"
+20,What's New in iOS Design,https://developer.apple.com/videos/play/wwdc2019/808/,2026-12-28,Apple · WWDC19 · 808,verificado,Hierarquia interna e elevação na demonstração do iOS 13
+20,Sheets,https://developer.apple.com/design/human-interface-guidelines/sheets,2026-12-28,Apple HIG · iOS e iPadOS,verificado,Tarefa da folha e diferenças entre apresentações modais e não modais
+20,Materials,https://developer.apple.com/design/human-interface-guidelines/materials,2026-12-28,Apple HIG,verificado,Materiais padrão e variantes regular e clear de Liquid Glass
+20,Meet Liquid Glass,https://developer.apple.com/videos/play/wwdc2025/219/,2026-12-28,Apple · WWDC25 · 219,verificado,Adaptação a partir de 6min e princípios a partir de 10min31s
+20,colorScheme,https://developer.apple.com/documentation/swiftui/environmentvalues/colorscheme,2026-12-28,Apple · SwiftUI,verificado,Aparência efetiva da apresentação e catálogo de recursos
+20,colorSchemeContrast,https://developer.apple.com/documentation/swiftui/environmentvalues/colorschemecontrast,2026-12-28,Apple · SwiftUI,verificado,Preferência de contraste lida separadamente
+20,Implement dark theme,https://developer.android.com/develop/ui/views/theming/darktheme,2026-12-28,Android Developers · Views,verificado,Temas e mudança de configuração uiMode
+20,Handle configuration changes,https://developer.android.com/guide/topics/resources/runtime-changes,2026-12-28,Android Developers,verificado,Recriação da Activity e preservação do estado da interface
+20,Web Content Accessibility Guidelines (WCAG) 2.2,https://www.w3.org/TR/WCAG22/,2026-12-28,W3C · WCAG 2.2,verificado,Definições de luminância relativa e razão de contraste
+20,Understanding SC 1.4.3 Contrast (Minimum),https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html,2026-12-28,W3C · WCAG 2.2 AA,verificado,Texto comum e comparação com o limiar sem arredondar
+20,Understanding SC 1.4.11 Non-text Contrast,https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html,2026-12-28,W3C · WCAG 2.2 AA,verificado,Contraste de indicadores necessários contra cores adjacentes
+20,Understanding SC 1.4.1 Use of Color,https://www.w3.org/WAI/WCAG22/Understanding/use-of-color.html,2026-12-28,W3C · WCAG 2.2 A,verificado,Sinais visuais redundantes para os estados
+20,Understanding SC 2.4.7 Focus Visible,https://www.w3.org/WAI/WCAG22/Understanding/focus-visible.html,2026-12-28,W3C · WCAG 2.2 AA,verificado,Foco de teclado visível
+20,Understanding SC 4.1.3 Status Messages,https://www.w3.org/WAI/WCAG22/Understanding/status-messages.html,2026-12-28,W3C · WCAG 2.2 AA,verificado,Resultados sem mover o foco para o aviso
+20,Media Queries Level 5,https://www.w3.org/TR/mediaqueries-5/,2026-12-28,W3C · CSS,verificado,"Preferências de aparência, contraste, movimento e transparência"
+20,CSS Color Adjustment Module Level 1,https://www.w3.org/TR/css-color-adjust-1/,2026-12-28,W3C · CSS,verificado,color-scheme e paleta forçada do usuário
+20,C39 Using the CSS prefers-reduced-motion query to prevent motion,https://www.w3.org/WAI/WCAG22/Techniques/css/C39,2026-12-28,W3C · WCAG 2.2,verificado,Reprodução opcional com alternativa estática
