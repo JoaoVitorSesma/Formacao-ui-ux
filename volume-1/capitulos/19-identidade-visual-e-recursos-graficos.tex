@@ -1,6 +1,356 @@
-% Capítulo 19: Identidade visual e recursos gráficos
-% Estado: planejado. Consulte planejamento/SUMARIO.md.
-% Produzir a partir do modelo em templates/capitulo.tex.
+% Estado: em revisão. Estudos autorais. Horários e dados de pesquisa fictícios.
 \chapter{Identidade visual e recursos gráficos}
 \label{cap:identidade-visual-e-recursos-graficos}
-\emph{Capítulo planejado. Conteúdo e referências ainda serão desenvolvidos e validados.}
+\begingroup
+\input{figuras/cap19.tex}
+\newcommand{\pagMarca}[3]{%
+  \clearpage\pdfbookmark[1]{#3}{marca-#1}%
+  \rotulo{#2}\par\vspace{2mm}\tituloPagina{#3}\vspace{3mm}}
+\newcommand{\relerJ}[2]{\hyperlink{marca-#1.1}{\textcolor{Azul}{#2}}}
+\newcommand{\capJ}[2]{\hyperref[cap:#1]{\textcolor{Azul}{#2}}}
+\newcommand{\sepJ}{\quad / \quad}
+\abertura{“Abra o aplicativo da viagem e descubra o horário da estufa.” Cubra o quadro B. Qual seria seu primeiro toque? Anote o que chamou sua atenção antes de ler a legenda.}
+
+\comparacao{fig:19-grade}
+  {Tela de início fictícia · Três aplicativos, na mesma ordem e na mesma escala.}
+  {\variante{\gradeJ{1}}{O caminho do rio}{O sol e o rio desenham um percurso. Serra também tem um sol. Qual pista separa os dois?}}
+  {\variante{\gradeJ{2}}{Uma passagem}{Um arco envolve a paisagem. Compare os espaços vazios que ficam entre o arco e o rio.}}
+
+\intertitulo{O que vale a pena conservar?}
+Retire o nome Dérive por um instante no papel. O rio sugere uma viagem para você? E para quem o vê pela primeira vez? Na figura~\ref{fig:19-grade}, acrescentamos uma única forma para investigar se ela ajuda a distinguir o aplicativo entre vizinhos parecidos.
+
+\intertitulo{Três decisões até chegar ao horário}
+Primeiro procure o aplicativo. Dentro dele, identifique o lugar e escolha a ação que revela os horários. Anote o primeiro toque em cada tela. Um erro no fim desse percurso pode ter origem em um verbo pouco claro, mesmo quando a pessoa reconhece a marca de imediato.
+
+\vfill\nota{\fonteEstudo{https://developer.apple.com/design/human-interface-guidelines/app-icons}{Apple HIG · App icons}\sepJ \capJ{iconografia-e-sf-symbols}{Capítulo 18 · Iconografia}\sepJ \relerJ{laboratorio}{Fazer o ensaio}}
+
+\pagMarca{papel}{IDENTIDADE / CONTEXTO}{Quem fala e de qual lugar?}
+\abertura{Você já abriu o Dérive. Na lista de visitas, onde procuraria uma pista de que a atração é uma construção coberta? Imagine uma segunda linha para o lago.}
+
+\comparacao{fig:19-papel}
+  {A mesma ficha da estufa · O botão apenas consulta os horários.}
+  {\variante{\papelJ{1}}{A assinatura se repete}{Copie a imagem para todas as visitas. Ela identifica quem oferece a lista inteira.}}
+  {\variante{\papelJ{2}}{Cada lugar ganha uma pista}{Dois telhados identificam a estufa. A imagem do lago pode mostrar a linha da água.}}
+
+\intertitulo{Marca também se escreve}
+A identidade de marca (branding) aparece na voz, nas formas e nas escolhas recorrentes da interface. Na figura~\ref{fig:19-papel}, “Ver horários” promete uma consulta. “Garanta já” sugeriria uma compra. Mesmo com a mesma paleta, a relação com a pessoa mudaria.
+
+\intertitulo{O que vem da plataforma}
+As HIG da Apple orientam a expressar a marca respeitando as convenções do sistema. Preserve o comportamento esperado de um botão. Use desenhos próprios para o ícone do app e o logotipo. As restrições dos SF Symbols impedem usá-los como marca ou ícone do aplicativo.
+
+\intertitulo{Uma regra para o Dérive}
+Experimente reservar o arco para a entrada e a curva do rio para ilustrações de percurso. Se uma curva puder ser confundida com a rota real no mapa, retire-a dali.
+
+\vfill\nota{\fonteEstudo{https://developer.apple.com/design/human-interface-guidelines/branding}{Apple HIG · Branding}\sepJ \fonteEstudo{https://developer.apple.com/design/human-interface-guidelines/sf-symbols}{SF Symbols}\sepJ \capJ{filosofia-de-design-da-apple}{Capítulo 2 · Princípios da Apple}}
+
+\pagMarca{busca}{UX / RECONHECIMENTO}{Lembrou da forma ou do lugar?}
+\abertura{Observe A por alguns segundos e cubra os dois quadros. Consulte a ficha da estufa na página anterior. Agora descubra apenas B e reencontre o aplicativo da viagem.}
+
+\comparacao{fig:19-busca}
+  {Uma tarefa intermediária separa as duas buscas. Desta vez o desenho permanece igual.}
+  {\variante{\buscaJ{1}}{Na primeira vez}{O centro é uma pista de posição. A pessoa pode também ler o nome ou reconhecer o rio.}}
+  {\variante{\buscaJ{2}}{Na volta}{O mesmo aplicativo está à esquerda. Observe uma eventual volta ao centro antes da escolha.}}
+
+\intertitulo{Duas perguntas de pesquisa}
+McDougall e colegas estudaram, entre outros fatores, como a complexidade interfere na busca visual. Isherwood e colegas encontraram maior importância da relação entre a imagem e seu significado no início e da familiaridade com a prática. Os estudos tratam da identificação de ícones em tarefas específicas. O arco do Dérive ainda precisa de teste.
+
+\intertitulo{O limite desta demonstração}
+Na figura~\ref{fig:19-busca}, o nome continua visível. O acerto pode vir da leitura. Para isolar a forma, prepare outra rodada em papel com os nomes cobertos e a mesma instrução. Mantenha os nomes acessíveis no produto. Para comparar a primeira impressão de dois desenhos, distribua as versões entre pessoas que ainda não viram o exercício.
+
+\vfill\nota{\fonteEstudo{https://pubmed.ncbi.nlm.nih.gov/11218339/}{McDougall e cols. · 2000}\sepJ \fonteEstudo{https://pubmed.ncbi.nlm.nih.gov/17552310/}{Isherwood e cols. · 2007}\sepJ \fonteEstudo{https://developer.apple.com/videos/play/wwdc2026/250/?time=364}{WWDC26 · Familiaridade}}
+
+\pagMarca{escala}{DESENHO / ESCALA}{Onde o detalhe se perde?}
+\abertura{Comece pela menor imagem de cada quadro. Você vê o disco do sol, seus raios e as pedras do arco? Volte ao desenho grande e conte quantas dessas pistas dependem de uma linha fina.}
+
+\comparacao{fig:19-escala}
+  {A mesma sequência de reduções · Os tamanhos impressos são ilustrativos.}
+  {\variante{\escalaJ{1}}{Textura na estrutura}{As juntas ajudam a sugerir pedra na ampliação. Na redução, podem interromper a borda.}}
+  {\variante{\escalaJ{2}}{Estrutura contínua}{As duas hastes e o espaço entre elas conservam o contorno da passagem sem indicar o material.}}
+
+\intertitulo{Uma linha ocupa parte de um pixel}
+Imagine uma imagem de 1.024 unidades reduzida a 32 pixels de largura. Cada pixel cobre 32 unidades por eixo. Uma junta de 8 unidades ocupa um quarto de pixel. Seu tom pode se misturar aos tons vizinhos na rasterização. A posição na grade e o filtro de redução influenciam o resultado.
+
+\intertitulo{Quando manter a textura}
+Na figura~\ref{fig:19-escala}, escolha qual detalhe precisa sobreviver à redução. Para reconhecer a passagem na busca, comece com o contorno contínuo. Em uma ilustração grande sobre a arquitetura do jardim, as juntas podem explicar como o arco foi construído. Confira as duas aplicações no tamanho de uso.
+
+\vfill\nota{\fonteEstudo{https://developer.apple.com/videos/play/wwdc2025/220/?time=318}{WWDC25 · Desenho de ícones}\sepJ \fonteEstudo{https://developer.apple.com/design/human-interface-guidelines/app-icons}{Apple HIG · App icons}\sepJ \relerJ{amostra}{Rever a grade}}
+
+\pagMarca{planos}{CONSTRUÇÃO / PROFUNDIDADE}{Como separar os planos?}
+\abertura{Imagine recortar a paisagem em papel. Qual peça você levantaria para alterar só o brilho do rio? E se quisesse experimentar uma cor de fundo diferente sem refazer o arco?}
+
+\comparacao{fig:19-planos}
+  {Vista explodida da proposta com arco · As distâncias entre planos servem para mostrar a ordem.}
+  {\variante{\planosJ{1}}{Composição plana}{Uma única imagem pode servir de amostra para a revisão. Nela, cada pixel já tem a cor resultante.}}
+  {\variante{\planosJ{2}}{Peças independentes}{De baixo para cima, encontramos o fundo, o arco, o sol e o rio. Cada forma ocupa sua posição na página.}}
+
+\intertitulo{Escolha o que precisa variar}
+No fluxo apresentado pela Apple para o Icon Composer, a tela de desenho (canvas) pode receber a cor de fundo. Exporte as formas que precisam de tratamento próprio. Na figura~\ref{fig:19-planos}, as três peças da frente têm áreas transparentes pelas quais o fundo permanece visível.
+
+\intertitulo{Deixe margem para experimentar}
+Comece com cores sólidas. Se desenhar um reflexo permanente no rio, ele continuará lá quando outra luz atravessar a composição. Experimente o material já na ferramenta. Para avaliar o resultado, desligue o efeito e confira se a passagem continua reconhecível.
+
+\intertitulo{O custo de separar demais}
+Dividir o arco em cada pedra dificulta um ajuste conjunto. Separe uma peça quando conseguir dizer o que fará com ela de forma independente.
+
+\vfill\nota{\fonteEstudo{https://developer.apple.com/videos/play/wwdc2025/361/?time=235}{WWDC25 · Preparação das camadas}\sepJ \fonteEstudo{https://developer.apple.com/icon-composer/}{Icon Composer}\sepJ \relerJ{grupo}{Ver os grupos}}
+
+\pagMarca{origem}{ARQUIVOS / COORDENADAS}{Por que o sol desceu?}
+\abertura{As linhas tracejadas cruzam o centro da prancheta. Compare a altura do sol antes e depois de juntar as peças. Ele deveria ocupar o alto da abertura.}
+
+\comparacao{fig:19-origem}
+  {Exportação de uma camada isolada e sua posição ao recompor o ícone.}
+  {\variante{\origemJ{1}}{Limites do objeto}{Ao cortar pelo contorno do sol e centralizar o arquivo, perdemos a posição que a peça tinha no conjunto.}}
+  {\variante{\origemJ{2}}{Limites da prancheta}{A área transparente acompanha a forma. As três camadas compartilham a mesma origem.}}
+
+\intertitulo{A geometria da exportação}
+Nos arquivos deste livro, o atributo \texttt{viewBox} define um sistema de coordenadas de $1.024 \times 1.024$ unidades com origem no canto superior esquerdo. O centro do sol está em $(512,405)$. Ao levá-lo para $(512,512)$, ele desce $512-405=107$ unidades e invade o espaço do rio na figura~\ref{fig:19-origem}.
+
+\intertitulo{Como reproduzir}
+Abra os três SVGs no mesmo editor. Mantenha o tamanho da página e sobreponha as origens. Oculte e revele o arco. O sol deve ficar imóvel. Exporte cada peça usando a página inteira, sem a máscara arredondada e sem reflexos de luz incorporados.
+
+\intertitulo{Tamanho de referência}
+A demonstração da WWDC25 usa pranchetas de 1.024 px para iPhone, iPad e Mac e 1.088 px para Apple Watch. Consulte o modelo da plataforma de destino antes de preparar a entrega.
+
+\vfill\nota{\fonteEstudo{https://developer.apple.com/videos/play/wwdc2025/361/?time=370}{WWDC25 · Exportação}\sepJ \fonteEstudo{https://www.w3.org/TR/SVG2/coords.html}{W3C · viewBox}\sepJ \fonteEstudo{https://developer.apple.com/design/resources/}{Modelos da Apple}\sepJ \fonteEstudo{\urlProjeto/tree/main/assets/cap19}{Baixar os SVGs}}
+
+\pagMarca{grupo}{ICON COMPOSER / GRUPOS}{O que muda junto?}
+\abertura{Imagine que o arco é fosco e o rio reflete a luz. Em qual das estruturas você procuraria primeiro o controle de material do rio? Compare os resultados planos ao lado de cada esquema.}
+
+\comparacao{fig:19-grupo}
+  {Organização conceitual · Os diagramas representam as peças de cada grupo.}
+  {\variante{\grupoJ{1}}{Uma família de formas}{As três peças continuam separadas. Um ajuste no grupo alcança o conjunto.}}
+  {\variante{\grupoJ{2}}{Três grupos}{Arco, sol e rio podem receber tratamentos independentes. A imagem plana pode continuar igual.}}
+
+\intertitulo{Uma camada e um grupo}
+Uma camada contém uma peça do desenho. O grupo organiza a sobreposição e o tratamento do material. Na demonstração da WWDC25, o Icon Composer começa com um grupo e admite até quatro. Na figura~\ref{fig:19-grupo}, a quantidade de peças é a mesma nos dois casos.
+
+\intertitulo{Oficina no Mac}
+Crie um documento para iPhone. Selecione o fundo e defina a cor sRGB \texttt{\#102E49}. Importe os SVGs na mesma prancheta, com o arco atrás e o rio à frente. Verifique a posição do sol antes de alterar a aparência.
+
+\intertitulo{Uma mudança por vez}
+Separe o rio em outro grupo. Varie apenas a intensidade do efeito nesse grupo e volte ao valor inicial. Anote quais bordas mudaram. Se nada exigir controle próprio sobre o sol, mantenha-o com o arco.
+
+\vfill\nota{\fonteEstudo{https://developer.apple.com/videos/play/wwdc2025/361/?time=442}{WWDC25 · Grupos e inspetor}\sepJ \fonteEstudo{https://developer.apple.com/documentation/xcode/creating-your-app-icon-using-icon-composer}{Xcode · Criar um ícone}\sepJ \relerJ{origem}{Preparar os arquivos}}
+
+\pagMarca{luz}{MOVIMENTO / MATERIAL}{O que a luz revela?}
+\abertura{Siga o contorno do arco da esquerda para a direita. Em qual momento o reflexo passa pelo sol? Faça a leitura outra vez, agora com a sequência B.}
+
+\comparacao{fig:19-luz}
+  {Cinco instantes igualmente espaçados · A porcentagem indica o tempo decorrido no ensaio.}
+  {\variante{\luzJ{1}}{Uma faixa em movimento}{O desenho fica parado. Uma faixa clara cruza a imagem e pode enfraquecer o limite entre duas cores.}}
+  {\variante{\luzJ{2}}{Uma referência estável}{O desenho conserva o contorno e o lugar das peças. A leitura independe da passagem da luz.}}
+
+\intertitulo{Aprenda a ler o efeito}
+Na figura~\ref{fig:19-luz}, marque um ponto no topo do arco. Ele continua no mesmo lugar em todos os quadros. Entre 25\% e 75\%, a passagem da faixa altera a luminosidade local. Isso permite discutir contraste sem misturar a mudança de luz com o deslocamento da forma.
+
+\intertitulo{O que conferir no produto}
+No Icon Composer, experimente a iluminação e a profundidade do material Liquid Glass. Observe o rio sobre fundos diferentes. A faixa do laboratório é uma simulação gráfica simples. Ela não reproduz a óptica nem o comportamento do sistema.
+
+\intertitulo{Controle de quem estuda}
+Ofereça reprodução sob demanda, pausa e avanço manual. Com movimento reduzido, mantenha a imagem estática. Nenhuma informação da tarefa depende do reflexo.
+
+\vfill\nota{\fonteEstudo{https://developer.apple.com/icon-composer/}{Apple · Icon Composer}\sepJ \fonteEstudo{https://www.w3.org/WAI/WCAG22/Techniques/css/C39}{W3C · Movimento reduzido}\sepJ \relerJ{laboratorio}{Controlar a luz}}
+
+\pagMarca{modos}{APARÊNCIA / CONTRASTE}{Quando a cor deixa de ajudar}
+\abertura{Tape a metade esquerda da figura. Sem o amarelo e o verde do rio, quais pistas ainda permitem associar a imagem ao aplicativo? Procure a menor abertura entre duas peças.}
+
+\comparacao{fig:19-modos}
+  {Estudos de contraste desenhados para o livro · As cores finais dependem do sistema e da escolha pessoal.}
+  {\variante{\modosJ{1}}{Padrão e escura}{O fundo escurece e o arco muda de tom. Veja se o rio ainda se distingue do fundo.}}
+  {\variante{\modosJ{2}}{Uma só família de tons}{O contorno e os vazios passam a separar as peças quando a cor deixa de indicar sua função.}}
+
+\intertitulo{Da arte às aparências}
+No fluxo da WWDC25, a Apple apresenta três opções de edição. \textit{Default} é a base, \textit{Dark} permite ajustes para a aparência escura e \textit{Mono} alimenta as variações transparentes (\textit{Clear}) e tonalizadas (\textit{Tinted}). Confira estas últimas nas versões clara e escura.
+
+\intertitulo{Recupere uma hierarquia}
+Experimente o arco em branco e o rio em um cinza mais baixo no desenho monocromático. Se o rio desaparecer, aproxime seu tom do branco ou alargue a curva. Faça uma mudança por rodada e repita a leitura em tamanho pequeno.
+
+\intertitulo{Critério de revisão}
+Na figura~\ref{fig:19-modos}, as peças conservam as posições originais. Compare a abertura do arco e o contorno do rio antes de julgar se prefere uma das paletas.
+
+\vfill\nota{\fonteEstudo{https://developer.apple.com/design/human-interface-guidelines/app-icons}{Apple HIG · App icons}\sepJ \fonteEstudo{https://developer.apple.com/videos/play/wwdc2025/361/?time=442}{WWDC25 · Aparências}\sepJ \relerJ{escala}{Redução}}
+
+\pagMarca{corte}{PLATAFORMAS / MÁSCARA}{O que cabe no recorte?}
+\abertura{Siga as duas pontas do arco até o círculo tracejado de A. Em B, observe o espaço em torno do desenho. As linhas indicam restrições diferentes em cada plataforma.}
+
+\comparacao{fig:19-corte}
+  {O mesmo motivo em duas pranchetas didáticas · As escalas internas foram ajustadas.}
+  {\variante{\corteJ{1}}{Apple · Prévia de recorte}{O círculo ajuda a antecipar o recorte no relógio. A borda externa arredondada é outra prévia.}}
+  {\variante{\corteJ{2}}{Android · Área segura}{O círculo tracejado central delimita a área segura. O fundo ocupa a prancheta inteira.}}
+
+\intertitulo{Um modelo por destino}
+Na Apple, use o modelo da plataforma e confira as máscaras na prévia. Para o relógio, verifique as extremidades do arco no círculo. O arredondamento que aparece na figura~\ref{fig:19-corte} serve à comparação. Deixe o sistema aplicar a máscara ao resultado.
+
+\intertitulo{O que muda no Android}
+No ícone adaptativo, o fundo e o primeiro plano medem $108 \times 108$ dp. Mantenha a informação indispensável no círculo central de 66 dp de diâmetro. A relação $66/108 \approx 0{,}61$ compara diâmetro e lado. Os cantos de um quadrado de 66 dp ficariam fora desse círculo.
+
+\intertitulo{Aplique a mesma pergunta}
+Use a camada \texttt{monochrome} para personalização no Android. Alterne máscaras. Se uma haste sumir, ajuste o desenho naquela plataforma e volte a conferir o tamanho de uso.
+
+\vfill\nota{\fonteEstudo{https://developer.apple.com/design/human-interface-guidelines/app-icons}{Apple · App icons}\sepJ \fonteEstudo{https://developer.apple.com/design/resources/}{Modelos por plataforma}\sepJ \fonteEstudo{https://developer.android.com/develop/ui/views/launch/icon_design_adaptive}{Android · Adaptive icons}}
+
+\pagMarca{densidade}{IMAGENS / DENSIDADE}{Do ponto ao pixel}
+\abertura{Na agenda, uma imagem ocupa 24 pontos de lado. Quantos pixels ela precisa ter se a tela usa três pixels por ponto em cada eixo?}
+
+\comparacao{fig:19-densidade}
+  {Trecho ampliado de um ponto quadrado em duas escalas · A área ocupada no layout permanece a mesma.}
+  {\variante{\densidadeJ{1}}{Escala de duas vezes}{Com dois pixels por eixo, cada ponto quadrado recebe quatro amostras.}}
+  {\variante{\densidadeJ{2}}{Escala de três vezes}{A mesma distância pede três pixels. Cada ponto quadrado recebe nove amostras.}}
+
+\intertitulo{A conta por eixo}
+Para uma imagem rasterizada na escala de destino, multiplique cada dimensão em pontos pelo fator de escala. Na figura~\ref{fig:19-densidade}, o lado passa de $24 \times 2 = 48$ px para $24 \times 3 = 72$ px. A dimensão lógica continua sendo 24 pt.
+
+\intertitulo{A conta por área}
+A primeira imagem tem $48^2 = 2.304$ pixels. A segunda tem $72^2 = 5.184$. A razão é $5.184/2.304 = 2{,}25$. O número de pixels cresce nos dois eixos. A compressão, a transparência e o conteúdo também influenciam o tamanho em bytes.
+
+\intertitulo{Um teste rápido}
+Na escala 3, compare a curva do rio ampliada de 48 para 72 px com outra gerada do vetor a 72 px. Reserve os mesmos 24 pt para ambas.
+
+\vfill\nota{\fonteEstudo{https://developer.apple.com/design/human-interface-guidelines/images}{Apple HIG · Images}\sepJ \relerJ{amostra}{Vetor e grade}\sepJ \capJ{iconografia-e-sf-symbols}{Capítulo 18 · Escala de símbolos}}
+
+\pagMarca{amostra}{FORMATOS / AMOSTRAGEM}{Curvas ou amostras?}
+\abertura{O que você precisa guardar para ampliar o desenho do sol? E se quisesse ampliar uma fotografia do reflexo dele na água?}
+
+\comparacao{fig:19-amostra}
+  {Um disco reconstruído de duas maneiras · A grade grosseira deixa os degraus visíveis.}
+  {\variante{\amostraJ{1}}{Imagem rasterizada}{Cada célula guarda uma amostra de cor. Ampliar a grade existente não recupera o contorno original.}}
+  {\variante{\amostraJ{2}}{Forma vetorial}{Uma curva descreve a borda. É possível recalcular a cobertura dos pixels para cada tamanho de saída.}}
+
+\intertitulo{Por que a borda muda}
+Na figura~\ref{fig:19-amostra}, a grade de $8 \times 8$ usa apenas duas cores. Ao rasterizar um vetor, o suavizamento de serrilhado pode usar tons intermediários conforme a parte de cada pixel coberta pelo disco. Uma forma estreita ainda pode se perder.
+
+\intertitulo{O arquivo acompanha a finalidade}
+Guarde o arco editável em SVG com caminhos simples. Para um recorte de aquarela com transparência, experimente PNG. Em uma fotografia opaca, compare uma versão JPEG com a original no tamanho de uso. Observe blocos, halos e perda de textura antes de reduzir mais a qualidade.
+
+\intertitulo{Inspecione o conteúdo}
+Um SVG pode conter uma foto. Verifique no editor se consegue selecionar a curva do sol. Trocar a extensão de uma foto não torna a borda editável.
+
+\vfill\nota{\fonteEstudo{https://www.w3.org/TR/SVG2/coords.html}{W3C · Coordenadas SVG}\sepJ \fonteEstudo{https://developer.apple.com/design/human-interface-guidelines/images}{Apple HIG · Images}\sepJ \fonteEstudo{https://developer.apple.com/documentation/xcode/creating-your-app-icon-using-icon-composer}{Camadas SVG e PNG}}
+
+\pagMarca{recorte}{FOTOGRAFIA E ILUSTRAÇÃO / ENQUADRAMENTO}{O portão ficou de fora}
+\abertura{Você precisa reconhecer a entrada sul ao chegar ao jardim. Compare os dois cortes da mesma paisagem. Qual deles permite conferir os dois pilares? O que foi sacrificado?}
+
+\comparacao{fig:19-recorte}
+  {Janela quadrada de 40 unidades sobre uma ilustração de 60 por 40 · Coordenadas medidas da esquerda.}
+  {\variante{\recorteJ{1}}{Corte pelo centro}{A janela vai de 10 a 50. O lado direito do portão fica além da borda visível.}}
+  {\variante{\recorteJ{2}}{Corte pela direita}{A janela vai de 20 a 60. O portão aparece inteiro, mas o sol desaparece.}}
+
+\intertitulo{Marque a região indispensável}
+O portão ocupa o intervalo de 45 a 54. Se a janela começa em $x$, termina em $x+40$. Para mostrar a borda direita, precisamos de $x+40 \geq 54$, ou seja, $x \geq 14$. O início pode avançar até 20 antes de faltar imagem. A solução B da figura~\ref{fig:19-recorte} é uma entre várias.
+
+\intertitulo{Ajustar ou preencher}
+Em SwiftUI, aplique \texttt{resizable()} e escolha \texttt{scaledToFit()} para mostrar a imagem inteira com proporções preservadas. Pode sobrar espaço. Para preencher a área, use \texttt{scaledToFill()}, defina a moldura e limite o excedente com \texttt{clipped()}.
+
+\intertitulo{Decisão para a visita}
+Na leitura da esquerda para a direita, alinhar a imagem ao fim da moldura (\texttt{.trailing}) favorece o portão. Se a direção mudar, confira o enquadramento novamente. Para uma foto documental, mostre também a cena inteira.
+
+\vfill\nota{\fonteEstudo{https://developer.apple.com/documentation/swiftui/fitting-images-into-available-space}{SwiftUI · Ajuste de imagens}\sepJ \fonteEstudo{https://developer.apple.com/design/human-interface-guidelines/images}{Apple HIG · Images}\sepJ \relerJ{texto}{Descrição da imagem}}
+
+\pagMarca{texto}{ACESSIBILIDADE / SIGNIFICADO}{O que a imagem deve contar?}
+\abertura{Leia as duas fichas com a imagem coberta. Você já está no jardim e tem cinco minutos até a visita. Qual informação permite decidir para onde caminhar?}
+
+\comparacao{fig:19-texto}
+  {Dérive · A imagem é a mesma ilustração nas duas fichas. Apenas a segunda linha muda.}
+  {\variante{\textoJ{1}}{Uma descrição genérica}{A linha ainda chama o desenho de foto e deixa a pessoa sem o nome da entrada.}}
+  {\variante{\textoJ{2}}{Uma indicação de chegada}{O nome do portão fica disponível até para quem está sem acesso à imagem.}}
+
+\intertitulo{Comece pelo que todos precisam saber}
+A figura~\ref{fig:19-texto} apresenta o horário e o portão como texto visível. Ao lado desses dados, os telhados ajudam a percorrer a lista. Se o nome da estufa já estiver no título da seção, repetir todo o contexto na descrição da imagem torna a leitura mais longa.
+
+\intertitulo{Três funções na web}
+Para uma imagem que apenas repete o texto ao lado, use \texttt{alt=""}. Se a foto acrescenta uma pista necessária, descreva-a com precisão, por exemplo, “Portão vermelho com dois pilares junto à curva do caminho”. Se a imagem for o único conteúdo de um botão, dê ao controle um nome que comunique a ação, como “Ver horários”.
+
+\intertitulo{Confira a sequência}
+Desative as imagens. Depois percorra os controles com um leitor de tela. Verifique se o nome da visita, a entrada, a hora e a ação aparecem na ordem esperada e se alguma informação é anunciada em dobro.
+
+\vfill\nota{\fonteEstudo{https://www.w3.org/WAI/tutorials/images/decision-tree/}{W3C WAI · Árvore de decisão para imagens}\sepJ \relerJ{papel}{Lugar e ação}}
+
+\pagMarca{dados}{UX / INTERPRETAÇÃO}{Quando o acerto esconde ajuda}
+\abertura{Dois grupos de seis pessoas tentam abrir o aplicativo. Cada quadrado é uma tentativa. Conte primeiro os acertos sem ajuda. Depois inclua quem precisou de uma pista.}
+
+\comparacao{fig:19-dados}
+  {Dados fictícios para treino · S indica sucesso sem pista, P indica sucesso com pista e X indica falha.}
+  {\variante{\dadosJ{1}}{Proposta sem arco}{Três pessoas acertaram sozinhas, duas chegaram ao app com ajuda e uma não concluiu.}}
+  {\variante{\dadosJ{2}}{Proposta com arco}{Cinco pessoas acertaram sozinhas. A última não concluiu, mesmo com ajuda.}}
+
+\intertitulo{A pergunta determina a contagem}
+Na figura~\ref{fig:19-dados}, ambos os grupos chegam a cinco sucessos em seis tentativas ao incluir ajuda. Se a pergunta for “Quem consegue abrir o aplicativo sem uma pista?”, as proporções são $3/6$ e $5/6$. O denominador inclui quem desistiu. Registre separadamente a primeira escolha e o desfecho de cada tentativa.
+
+\intertitulo{Uma pista altera a próxima tela}
+Se você disser “procure o arco”, o reencontro pode refletir essa instrução. Registre a frase e o momento. Para uma nova comparação de primeira impressão, convide outras pessoas e varie a posição de forma equilibrada entre as versões.
+
+\intertitulo{O que ainda falta decidir}
+Os números ilustram uma conta. Não houve coleta com participantes. Antes de adotar o arco, investigue se facilita a busca com os nomes visíveis e se permanece distinto em tamanho pequeno.
+
+\vfill\nota{\fonteEstudo{https://www.gov.uk/service-manual/user-research/using-moderated-usability-testing}{GOV.UK · Moderação}\sepJ \capJ{pesquisa-e-experiencia-do-usuario}{Capítulo 8 · Pesquisa}\sepJ \relerJ{busca}{Reencontro}}
+
+\pagMarca{entrega}{OFICINA / ENTREGA}{Do desenho ao aplicativo}
+\abertura{Quem recebe os arquivos consegue reconstruir a composição, mudar o rio e identificar a versão que foi vista no aparelho?}
+
+\intertitulo{01\quad Prepare um original editável}
+Sobreponha as três páginas na mesma origem. Preserve a prancheta quadrada, sem arredondar os cantos. Acrescente o fundo azul e salve amostras com e sem o arco.
+
+Entregue os originais com a ordem, as cores e a licença. Mantenha os estudos deste capítulo separados da identidade de produção.
+
+\intertitulo{02\quad Confira no Icon Composer}
+No Mac, crie um documento e importe as peças em um grupo. Confira o centro do sol e a margem inferior do rio. Observe o desenho em tamanho pequeno e abra a prévia de cada aparência. Em seguida, separe o rio e ajuste o material. Registre uma imagem antes e outra depois sob a mesma iluminação.
+
+Compare a versão em repouso com a resposta à luz. Se o arco se fundir ao sol em algum momento, volte à composição plana. Isso ajuda a descobrir se a causa é a distância entre as formas ou o tratamento do material.
+
+\intertitulo{03\quad Passe para o Xcode}
+No fluxo demonstrado pela Apple na WWDC25, salve o documento \texttt{.icon}, arraste-o para o projeto no Xcode e selecione o ícone no editor do projeto. Compile o destino e confira a tela de início em aparelho compatível. Anote versões do sistema e das ferramentas, aparência, tamanho e resultado.
+
+Uma exportação plana serve para uma ficha de apresentação. O arquivo editável permite corrigir as camadas. Para web ou Android, prepare os recursos específicos de cada destino.
+
+\intertitulo{Sem acesso ao Mac}
+Use o laboratório ou transparências para conferir forma e posição. Deixe a importação, o material e a leitura no aparelho como testes pendentes.
+
+\vfill\nota{\fonteEstudo{\urlProjeto/tree/main/assets/cap19}{Oficina · SVGs}\sepJ \fonteEstudo{https://developer.apple.com/videos/play/wwdc2025/361/?time=796}{WWDC25 · Entrega}\sepJ \fonteEstudo{https://developer.apple.com/documentation/xcode/creating-your-app-icon-using-icon-composer}{Xcode}\sepJ \fonteEstudo{https://developer.apple.com/icon-composer/}{Icon Composer}}
+
+\pagMarca{laboratorio}{LABORATÓRIO 19 / DÉRIVE}{Qual foi o primeiro toque?}
+\abertura{Observe primeiro a tarefa de quem viaja. Depois, compare a composição, o tamanho e o reflexo.}
+
+\intertitulo{01\quad Prepare a tarefa}
+Baixe o arquivo HTML do laboratório 19 e abra-o no navegador. Escolha uma proposta antes de apresentar a tela. Leia apenas “Abra o aplicativo da viagem e descubra o horário da estufa”. Espere pela primeira escolha. Evite indicar a posição ou descrever o desenho.
+
+\intertitulo{02\quad Siga as decisões}
+Acompanhe a escolha do app, a identificação do local e a consulta dos horários. A visita das 16h está lotada. Peça o primeiro horário com vagas. Escolher uma resposta no exercício não faz uma reserva.
+
+Na volta à tela de início, os vizinhos mudam de posição. Peça que a pessoa reencontre o aplicativo. Só depois pergunte “O que você procurou primeiro?”. Anote as palavras usadas, inclusive se a resposta mencionar o nome escrito.
+
+\intertitulo{03\quad Leia o registro}
+Compare a primeira ação em cada tela com a que permitiu avançar. Se a pessoa abriu o Dérive, escolheu a estufa e tentou ver o mapa, investigue por que esperava encontrar horários ali. Mudar o ícone do aplicativo teria resolvido essa dúvida? Anote a ajuda dada.
+
+\intertitulo{04\quad Examine os desenhos}
+Compare as propostas com os mesmos vizinhos e reduza o tamanho. Reproduza o reflexo, pause e avance manualmente. Ative a redução de movimento. Confira se consegue avaliar o contorno em repouso. Restaure para apagar o registro da rodada.
+
+\intertitulo{Em papel}
+Cubra uma proposta na abertura e apresente as fichas da estufa. Escreva os três horários em cartões, com vagas às 16h30 e às 17h. Troque a posição dos aplicativos antes do reencontro. Use os cinco quadros de luz para comparar o efeito sem precisar de um navegador.
+
+\vfill\nota{\fonteEstudo{\urlProjeto/tree/main/laboratorio}{Laboratório 19 · Identidade}\sepJ \relerJ{dados}{Interpretar acertos}\sepJ \relerJ{luz}{Quadros de luz}\sepJ \fonteEstudo{https://www.gov.uk/service-manual/user-research/using-moderated-usability-testing}{Moderação}}
+
+\pagMarca{revisao}{REVISÃO / TRANSFERÊNCIA}{Uma marca para outra viagem}
+\abertura{O Dérive vai incluir travessias de barco. Uma equipe propõe trocar o arco por uma vela e usar a mesma vela em todas as linhas da agenda. Como você avaliaria essa mudança?}
+
+\intertitulo{01\quad Investigue antes de escolher}
+Desenhe a nova opção. Preserve nome, posição, fundo e vizinhos. Escreva uma tarefa de primeira busca e outra de reencontro. Como separaria uma escolha feita pelo nome de outra feita pela silhueta? Mostre também como identificar o píer e como consultar as partidas.
+
+\nota{\capJ{identidade-visual-e-recursos-graficos}{Abertura}\sepJ \relerJ{papel}{Identidade}\sepJ \relerJ{busca}{Busca}\sepJ \relerJ{escala}{Detalhe}\sepJ \relerJ{dados}{Contagem}}
+
+\intertitulo{02\quad Reconstrua o desenho}
+Marque a posição da vela antes de exportar. Qual informação se perde ao cortar cada forma pelo seu próprio contorno? Decida quais peças precisam de material independente e encontre um jeito de conferir o efeito sem movimento. Repita a leitura na menor escala e sem as cores originais.
+
+\nota{\relerJ{planos}{Planos}\sepJ \relerJ{origem}{Origem}\sepJ \relerJ{grupo}{Grupos}\sepJ \relerJ{luz}{Luz}\sepJ \relerJ{modos}{Aparências}\sepJ \relerJ{corte}{Máscaras}}
+
+\intertitulo{03\quad Prepare a ficha da travessia}
+Uma ilustração de 40 por 28 pt acompanha o nome do píer. Calcule as dimensões em pixels para as escalas 2 e 3. Compare uma curva vetorial com uma fotografia recortada. Indique qual região precisa sobreviver ao corte e qual informação deve permanecer em texto.
+
+\nota{\relerJ{densidade}{Escala}\sepJ \relerJ{amostra}{Formato}\sepJ \relerJ{recorte}{Corte}\sepJ \relerJ{texto}{Descrição}\sepJ \relerJ{entrega}{Entrega}\sepJ \relerJ{laboratorio}{Ensaio}}
+
+\intertitulo{Do ícone para a agenda}
+Ao anoitecer, o fundo da agenda muda. Como reconhecer o que tem vaga, o que foi selecionado e o que já está confirmado? O capítulo 20 leva a mesma visita às aparências clara e escura.
+
+\vfill\nota{\fonteEstudo{\urlProjeto/tree/main/volume-3}{Volume III · Exercícios}\sepJ \fonteEstudo{\urlProjeto/tree/main/laboratorio}{Laboratório 19 · Identidade}\sepJ \capJ{identidade-visual-e-recursos-graficos}{Início do capítulo}}
+
+\voltarAoPlano
+\endgroup

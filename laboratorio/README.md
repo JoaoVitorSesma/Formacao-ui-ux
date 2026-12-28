@@ -275,13 +275,27 @@ Baixe [18-iconografia.html](18-iconografia.html) e abra no navegador. O ensaio u
 
 O ensaio simula a entrega de arquivos inteiros enquanto a página está aberta. A restauração devolve o foco à largura. Sem JavaScript, siga o roteiro em papel. Compare os tamanhos do mapa com os da [atividade 04](../volume-3/exercicios/cap18-q04.md).
 
+## 19 · Identidade visual e recursos gráficos
+
+Baixe [19-identidade.html](19-identidade.html) e abra no navegador. Para fazer o ensaio antes de ler o resultado, apresente uma única proposta por pessoa. Acompanhe depois as páginas 246 a 263 do [Volume I](../publicacao/Formacao_UI_UX_Volume_I.pdf).
+
+1. Escolha A ou B e inicie. Peça “Abra o aplicativo da viagem e descubra o horário da estufa”. Deixe a pessoa escolher e pergunte pelo primeiro horário com vagas quando a lista aparecer.
+2. Na volta, peça para reencontrar o app. Compare a primeira ação registrada em cada tela com a que permitiu avançar. O nome do aplicativo permanece visível. Anote à parte as pistas dadas em voz alta.
+3. Em **Comparar desenhos**, escolha 32 ou 64 pixels CSS. Veja o que acontece entre o sol e o rio. A única diferença entre as propostas é o arco. Os três [originais para a oficina](../assets/cap19/) também estão incorporados no HTML.
+4. Reproduza, pause e percorra os cinco quadros com as setas na barra de luz. A faixa avança a cada 500 ms. Com **Reduzir movimento** ou com a preferência do sistema ativa, o ícone permanece estático. O efeito é um desenho para estudo. A avaliação do material nativo requer o Icon Composer.
+5. **Restaurar ensaio** cancela a luz, apaga a rodada e devolve o foco à proposta A. O arquivo funciona offline e mantém as escolhas somente na memória da página. Para interpretar os registros, resolva a [atividade 04](../volume-3/exercicios/cap19-q04.md).
+
+### Alternativa no papel
+
+Cubra uma coluna da figura 19.1. Use cartões para o lugar, a ação e os horários. Troque a posição do aplicativo antes de reapresentá-lo. Compare as formas nas figuras 19.2 a 19.4 e marque onde o reflexo atravessa a figura 19.8.
+
 ## Escopo dos laboratórios
 
 O código original segue a licença [MIT](../LICENSES/MIT.txt). Os exemplos funcionam sem servidor. A escolha dos arquivos locais não define a tecnologia do futuro site. Liquid Glass, rolagem e outras experiências serão estudados nos respectivos capítulos.
 
 ### Testes dos laboratórios
 
-A verificação dos pull requests usa Chrome no Ubuntu 24.04 e registra a versão no log. Para reproduzir com Chrome instalado, instale `playwright==1.56.0` em um ambiente Python separado. Na raiz, execute `python3 scripts/testar_cap01.py`, `python3 scripts/testar_cap02.py`, `python3 scripts/testar_cap03.py`, `python3 scripts/testar_cap04.py`, `python3 scripts/testar_cap05.py`, `python3 scripts/testar_cap06.py`, `python3 scripts/testar_cap07.py`, `python3 scripts/testar_cap08.py`, `python3 scripts/testar_cap09.py`, `python3 scripts/testar_cap10.py`, `python3 scripts/testar_cap11.py`, `python3 scripts/testar_cap12.py`, `python3 scripts/testar_cap13.py`, `python3 scripts/testar_cap14.py`, `python3 scripts/testar_cap15.py`, `python3 scripts/testar_cap16.py`, `python3 scripts/testar_cap17.py` e `python3 scripts/testar_cap18.py`.
+A verificação dos pull requests usa Chrome no Ubuntu 24.04 e registra a versão no log. Para reproduzir com Chrome instalado, instale `playwright==1.56.0` em um ambiente Python separado. Na raiz, execute `python3 scripts/testar_cap01.py`, `python3 scripts/testar_cap02.py`, `python3 scripts/testar_cap03.py`, `python3 scripts/testar_cap04.py`, `python3 scripts/testar_cap05.py`, `python3 scripts/testar_cap06.py`, `python3 scripts/testar_cap07.py`, `python3 scripts/testar_cap08.py`, `python3 scripts/testar_cap09.py`, `python3 scripts/testar_cap10.py`, `python3 scripts/testar_cap11.py`, `python3 scripts/testar_cap12.py`, `python3 scripts/testar_cap13.py`, `python3 scripts/testar_cap14.py`, `python3 scripts/testar_cap15.py`, `python3 scripts/testar_cap16.py`, `python3 scripts/testar_cap17.py`, `python3 scripts/testar_cap18.py` e `python3 scripts/testar_cap19.py`.
 
 - [Capítulo 1](../scripts/testar_cap01.py) — gravação, segundo acionamento, retorno ao roteiro, conservação do rascunho, nova tentativa e restauração durante a espera.
 - [Capítulo 2](../scripts/testar_cap02.py) — seleção, foco, marcador, convite, histórico, mapa oculto, retorno à edição e restauração com redução de movimento. Também verifica o estado final após a animação.
@@ -301,5 +315,6 @@ A verificação dos pull requests usa Chrome no Ubuntu 24.04 e registra a versã
 - [Capítulo 16](../scripts/testar_cap16.py) — contagem das linhas de texto, escala de 100% a 200%, espaçamentos, troca de família, manutenção da escolha e limpeza da resposta anterior.
 - [Capítulo 17](../scripts/testar_cap17.py) — limites de contraste, inversão, erro no código, quatro pares do jardim, foco, disponibilidade e manutenção do horário anterior após falha.
 - [Capítulo 18](../scripts/testar_cap18.py) — largura e peso dentro de um alvo fixo, horários com e sem imagem, contagem por setores e dados, falha, retomada e fim com e sem movimento.
+- [Capítulo 19](../scripts/testar_cap19.py) — primeiras ações, reencontro, caminhos e cores dos SVGs da oficina, tamanhos, comandos da luz e mudança de preferência durante a reprodução.
 
-Os testes verificam funcionamento offline, teclado e foco em 1280 px, toque simulado em 320 e 390 px, ampliação de texto em 320 px e alternativa sem JavaScript. Os testes iniciam com movimento reduzido. O capítulo 18 também verifica a ênfase com movimento permitido e a opção local para desativá-la. A simulação não substitui a leitura com VoiceOver nem o uso em telefone físico.
+Os testes verificam funcionamento offline, teclado e foco em 1280 px, toque simulado em 320 e 390 px, ampliação de texto em 320 px e alternativa sem JavaScript. Os testes iniciam com movimento reduzido. Os capítulos 18 e 19 também verificam o movimento permitido e a opção local para desativá-lo. A simulação não substitui a leitura com VoiceOver nem o uso em telefone físico.

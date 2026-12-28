@@ -338,3 +338,21 @@ capitulo,titulo,url,data_consulta,versao,status,observacoes
 18,Understanding SC 4.1.3 Status Messages,https://www.w3.org/WAI/WCAG22/Understanding/status-messages.html,2026-12-28,W3C · WCAG 2.2 AA,verificado,"Atualização textual sem transferir o foco"
 18,Button Pattern,https://www.w3.org/WAI/ARIA/apg/patterns/button/,2026-12-28,W3C · ARIA APG,verificado,"Nome e operação de botões pelo teclado"
 18,C39 Using the CSS prefers-reduced-motion query to prevent motion,https://www.w3.org/WAI/WCAG22/Techniques/css/C39,2026-12-28,W3C · WCAG 2.2 · Técnica C39,verificado,"Ativar movimento opcional somente quando não há preferência por redução"
+19,Branding,https://developer.apple.com/design/human-interface-guidelines/branding,2026-12-28,Apple HIG,verificado,Identidade e convenções da plataforma
+19,App icons,https://developer.apple.com/design/human-interface-guidelines/app-icons,2026-12-28,Apple HIG,verificado,Construção em camadas e aparências
+19,SF Symbols,https://developer.apple.com/design/human-interface-guidelines/sf-symbols,2026-12-28,Apple HIG,verificado,Restrições para uso em marca e ícone de app
+19,Principles of great design,https://developer.apple.com/videos/play/wwdc2026/250/,2026-12-28,Apple · WWDC26 · 250,verificado,Familiarity · 6min04s
+19,Exploring the effects of icon characteristics on user performance,https://pubmed.ncbi.nlm.nih.gov/11218339/,2026-12-28,McDougall e colaboradores · 2000,verificado,"Resumo do estudo · complexidade, busca e distinção visual"
+19,Icon identification in context,https://pubmed.ncbi.nlm.nih.gov/17552310/,2026-12-28,Isherwood e colaboradores · 2007,verificado,Resumo do estudo · relação com a função e familiaridade ao longo da prática
+19,Using moderated usability testing,https://www.gov.uk/service-manual/user-research/using-moderated-usability-testing,2026-12-28,GOV.UK · Service Manual,verificado,Tarefa e moderação sem sugerir a ação
+19,Say hello to the new look of app icons,https://developer.apple.com/videos/play/wwdc2025/220/,2026-12-28,Apple · WWDC25 · 220,verificado,"Desenho, camadas e perspectivas · 5min18s"
+19,Create icons with Icon Composer,https://developer.apple.com/videos/play/wwdc2025/361/,2026-12-28,Apple · WWDC25 · 361,verificado,"Desenho, prancheta, exportação, grupos, aparências e entrega"
+19,Apple Design Resources,https://developer.apple.com/design/resources/,2026-12-28,Apple Design,verificado,Consultar o modelo correspondente à plataforma antes de exportar
+19,Icon Composer,https://developer.apple.com/icon-composer/,2026-12-28,Apple Developer,verificado,"Luz, materiais, modos de aparência e versão achatada"
+19,Creating your app icon using Icon Composer,https://developer.apple.com/documentation/xcode/creating-your-app-icon-using-icon-composer,2026-12-28,Apple · Xcode,verificado,Organização de SVG e PNG em grupos e aplicação de efeitos
+19,Adaptive icons,https://developer.android.com/develop/ui/views/launch/icon_design_adaptive,2026-12-28,Android Developers,verificado,"Camadas, zona segura, máscaras e representação monochrome"
+19,Images,https://developer.apple.com/design/human-interface-guidelines/images,2026-12-28,Apple HIG · plataformas 2D,verificado,Fatores de escala de imagens rasterizadas
+19,"Coordinate Systems, Transformations and Units",https://www.w3.org/TR/SVG2/coords.html,2026-12-28,W3C · SVG 2,verificado,Seção 8.6 · atributo viewBox
+19,Fitting images into available space,https://developer.apple.com/documentation/swiftui/fitting-images-into-available-space,2026-12-28,Apple · SwiftUI,verificado,Ajuste proporcional e preenchimento
+19,An alt Decision Tree,https://www.w3.org/WAI/tutorials/images/decision-tree/,2026-12-28,W3C WAI · web,verificado,"Imagens funcionais, informativas e decorativas"
+19,C39 Using the CSS prefers-reduced-motion query to prevent motion,https://www.w3.org/WAI/WCAG22/Techniques/css/C39,2026-12-28,W3C · WCAG 2.2,verificado,Desativar o movimento opcional no navegador

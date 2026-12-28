@@ -269,3 +269,16 @@ Fontes conferidas em 25 e 26 de dezembro de 2026. O [registro](../referencias/fo
 | Variabilidade e animação | WWDC23 10197, WWDC25 337, ProgressView e técnica C39 | Separar valor, evento e duração. A sequência do mapa é uma simulação controlada, com alternativa estática. |
 | Personalização e direitos | Creating custom SF Symbols, HIG SF Symbols e App icons | Conferir os caminhos, as guias e as restrições do símbolo antes da exportação. Os diagramas não são modelos de importação. |
 | Disponibilidade e resposta | UIImage, SwiftUI Label, HIG Feedback, APG e WCAG 4.1.3 | Preservar o nome da ação sem a imagem e o progresso após uma interrupção. Validar no sistema de destino. |
+
+## Capítulo 19 · Identidade visual e recursos gráficos
+
+Fontes consultadas em 28 de dezembro de 2026. Consulte as entradas 19 no [registro de fontes](../referencias/fontes.csv). Os exemplos são estudos de reconhecimento com dados fictícios. Os ícones candidatos não estabelecem a marca do produto.
+
+| Tema | Fonte ou comparação | Como verificar |
+|---|---|---|
+| Identidade e função | HIG Branding, App icons, SF Symbols e WWDC26 · 250 | Separar aplicativo, estabelecimento e consulta de horários. Usar formas originais. |
+| Reconhecimento | McDougall e colaboradores, Isherwood e colaboradores e GOV.UK | Separar compreensão inicial, busca após exposição e preferência. Manter vizinhos e posição na primeira comparação. |
+| Desenho e produção | WWDC25 · 220 e 361, Apple Design Resources, Icon Composer e Xcode | Importar desenhos com prancheta comum. Conferir ordem, transparência, luz, máscara, aparências e integração nativa. |
+| Plataformas | HIG App icons e Android Developers · Adaptive icons | Comparar a mesma silhueta. Conferir o recorte no destino sem transpor medidas entre sistemas. |
+| Imagens e escala | HIG Images, SVG 2, SwiftUI e W3C WAI | Medir amostras por dimensão, avaliar o recorte e preservar a informação sem imagem. |
+| Movimento | Icon Composer e W3C C39 | Variar o reflexo sem deslocar os contornos. Comparar com a alternativa estática. A simulação não mede o material nativo. |
