@@ -143,6 +143,19 @@ O botão de simulação dispara um pedido de saída. O teste no navegador cobre 
 
 Use um cartão para o roteiro e outro para o editor. Anote 19h00 no primeiro e 19h30 no segundo. Faça as quatro rodadas da [atividade 03](../volume-3/exercicios/cap10-q03.md). Na falha, conserve os dois cartões. Copie o novo horário para o roteiro apenas após o sucesso. Há instruções no HTML para leitura sem JavaScript.
 
+## 11 · Ponto de encontro
+
+Baixe [11-encontro.html](11-encontro.html) e abra no navegador. O Dérive deste exercício usa dois portões fictícios. O desenho mostra a disposição geral. Para a conta, imagine uma alameda reta de 300 m entre Lago e Sol. A posição é um valor de teste. Nenhuma etapa acessa a localização, envia dados ou chama um modelo de IA.
+
+1. Escolha **Portão Lago** pela lista. Confira o contador de consultas em zero. Abra a prévia e use **Voltar** ou Escape. A mensagem ainda deve estar apenas no seu rascunho.
+2. Com **Sem acesso**, acione **Simular consulta**. Verifique que o Lago permanece selecionado. Revise o convite e simule o envio. Na vista do grupo, confira a frase, sem coordenadas.
+3. Escolha o Sol, apague o rascunho e desfaça. Observe o grupo antes e depois de confirmar o segundo envio. O primeiro convite deve continuar visível. A cópia para desfazer é descartada ao recuperar a frase, escolher outra entrada ou restaurar a simulação.
+4. Restaure os valores. Teste as estimativas de 90, 140, 205 e 110 m. O laboratório compara os extremos de uma faixa de 40 m para cada lado com o meio da alameda. Se houver empate possível, deixa a decisão com você. Uma sugestão nunca altera a seleção. Compare com a [atividade 01](../volume-3/exercicios/cap11-q01.md).
+
+Use Tab para percorrer controles, setas para escolher um portão e Enter ou espaço para os botões. A consulta só acontece ao acionar o botão. Os dados permanecem na página até a restauração ou o recarregamento. A lista do grupo representa uma entrega idealizada. Em um produto real, aceitação pelo servidor e entrega às pessoas podem ocorrer em momentos diferentes.
+
+Sem JavaScript ou sem computador, desenhe duas colunas, “Meu rascunho” e “Grupo”. Escreva na primeira e copie para a segunda apenas ao confirmar o envio. Apagar o rascunho não deve alterar a segunda coluna. Repita o cenário da [atividade 02](../volume-3/exercicios/cap11-q02.md).
+
 ## 14 · Quanto mede a faixa no canto?
 
 Baixe [14-concentricidade.html](14-concentricidade.html) pelo botão de download do arquivo no GitHub ou abra a cópia da pasta clonada em um navegador. Tudo funciona localmente. O exercício acompanha as figuras 14.1 e 14.2 do [Volume I](../publicacao/Formacao_UI_UX_Volume_I.pdf) e a [atividade 02](../volume-3/exercicios/cap14-q02.md).

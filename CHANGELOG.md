@@ -1,6 +1,13 @@
 # Histórico de alterações
 
-## Em preparação · Capítulo 10 · Human Interface Guidelines
+## Em preparação · Capítulo 11 · Privacidade, ética e confiança
+
+- O Volume I chega a 147 páginas. O capítulo 11 ocupa as páginas 125 a 138 e o capítulo 14 passa às páginas 139 a 147.
+- Doze figuras acompanham a escolha de um portão no Dérive. A página 129 mostra quando a incerteza muda a recomendação. As páginas 133 a 136 abordam exclusão de conta, uso de IA de terceiros e registros de diagnóstico.
+- O laboratório offline separa o rascunho da vista do grupo. É possível testar a recusa, comparar quatro posições fictícias e desfazer o descarte do rascunho.
+- O Volume III soma 48 atividades com gabaritos. As novas questões incluem empate, permissão, exclusão em processamento e revisão de um convite com o portão errado.
+
+## Capítulo 10 · Human Interface Guidelines · Integrado em 27 de dezembro de 2026
 
 - O Volume I chega a 133 páginas. O capítulo 10 abre o módulo 3 nas páginas 111 a 124. O capítulo 14 passa às páginas 125 a 133.
 - Onze figuras acompanham a consulta à documentação da Apple e a revisão do editor de eventos do Dérive. A página 118 remete à sessão 284 da WWDC25. A página 122 apresenta uma ficha de decisão preenchida.

@@ -1,0 +1,204 @@
+% Figuras originais. Parque, telas, dados e resultados fictícios.
+\definecolor{MataOnze}{HTML}{096660}
+\definecolor{AguaOnze}{HTML}{9EDFE4}
+\definecolor{GramadoOnze}{HTML}{D2ECE2}
+\definecolor{BarroOnze}{HTML}{97352A}
+\definecolor{SolOnze}{HTML}{FFD39A}
+\tikzset{quadroOnze/.style={x=1mm,y=1mm,inner sep=0pt,line cap=round,line join=round,
+ text=Tinta,font=\tipo{11}{13}},
+ nomeOnze/.style={font=\bfseries\tipo{13}{15}},
+ notaOnze/.style={font=\tipo{10.5}{12},text=Secundaria},
+ acaoOnze/.style={font=\bfseries\tipo{11}{13},text=Azul}}
+\newcommand{\baseOnze}[1]{\fill[Nevoa,rounded corners=3mm] (0,0) rectangle (79,#1);}
+\newcommand{\caixaOnze}[2]{\fill[white,rounded corners=2mm] (4,#1) rectangle (75,#2);}
+\newcommand{\botaoOnze}[2]{%
+ \fill[Azul,rounded corners=4.6mm] (8,#1-4.8) rectangle (71,#1+4.8);
+ \node[acaoOnze,text=white] at (39.5,#1) {#2};}
+\newcommand{\parqueOnze}[1]{%
+ \begin{scope}[shift={(4,32)}]
+ \clip[rounded corners=2mm] (0,0) rectangle (71,37);
+ \fill[GramadoOnze] (0,0) rectangle (71,37);
+ \fill[AguaOnze] (-2,18) .. controls (10,19) and (12,10) .. (24,9)
+  .. controls (31,8) and (31,3) .. (37,-2)--(-2,-2)--cycle;
+ \draw[white,line width=2.7mm] (-1,21) .. controls (19,20) and (26,6) .. (50,5)
+  .. controls (66,5) and (60,16) .. (74,19);
+ \draw[white,line width=2mm] (17,17)--(22,27)--(51,21)--(57,5) (22,27)--(18,39) (51,21)--(58,39);
+ \foreach \x/\y in {3/26,7/28,5/31,30/17,35/16,40/14,60/17,65/23,67/20,65/6,69/7,27/32,32/33}{
+   \fill[MataOnze!68!white] (\x,\y) circle (1.55);
+   \fill[MataOnze] (\x-.3,\y+.5) circle (1.02);}
+ \foreach \x/\y in {47/31,52/11,14/33}{
+   \fill[SolOnze,draw=white,line width=.9pt] (\x-2,\y-2)--(\x+2,\y-2)--(\x,\y+2)--cycle;}
+ \draw[line width=.8pt,white] (3,6)--(9,6) (11,4)--(13,4) (5,10)--(8,10) (15,8)--(18,8);
+ \fill[Tinta] (17,17)--(14,21)--(20,21)--cycle;
+ \fill[Tinta,rounded corners=1.8mm] (7,20) rectangle (27,28);
+ \node[acaoOnze,text=white] at (17,24) {Lago};
+ \fill[Tinta] (57,5)--(54,9)--(60,9)--cycle;
+ \fill[Tinta,rounded corners=1.8mm] (49,8) rectangle (65,16);
+ \node[acaoOnze,text=white] at (57,12) {Sol};
+ \ifnum#1=1
+  \draw[Azul,line width=.9pt,dashed] (38,23)--(30,24);
+  \fill[Azul,draw=white,line width=1.7pt] (38,23) circle (2.4);
+  \node[acaoOnze] at (38,28.7) {Você};
+ \fi
+ \end{scope}}
+\newcommand{\conviteOnze}[1]{%
+ \begin{tikzpicture}[quadroOnze]
+ \baseOnze{73}\parqueOnze{#1}\caixaOnze{4}{30}
+ \node[notaOnze,anchor=west] at (8,24) {Grupo Trilha · 4 destinatários};
+ \node[nomeOnze,anchor=west] at (8,17) {Portão Lago · 18h};
+ \node[anchor=west] at (8,10) {\ifnum#1=1 Com sua posição atual\else Só o encontro\fi};
+ \end{tikzpicture}}
+% Uma ficha em duas linhas e um resultado. Os textos também identificam o estado.
+\newcommand{\fichaOnze}[6]{%
+ \begin{tikzpicture}[quadroOnze]
+ \baseOnze{59}
+ \node[nomeOnze,anchor=west] at (6,52) {#1};
+ \caixaOnze{15}{45}
+ \node[notaOnze,anchor=west] at (8,40) {#2};
+ \node[anchor=west] at (8,34) {#3};
+ \draw[Linha] (8,30)--(71,30);
+ \node[notaOnze,anchor=west] at (8,25) {#4};
+ \node[anchor=west] at (8,19.5) {#5};
+ \node[acaoOnze] at (39.5,8) {#6};
+ \end{tikzpicture}}
+\newcommand{\dadosOnze}[1]{%
+ \ifnum#1=1\fichaOnze{Escolher na lista}{Entrada}{Portão Lago}{Uso no aparelho}{Montar o convite}{Sem consultar localização}%
+ \else\fichaOnze{Sugerir um portão}{Entrada}{Posição do aparelho}{Uso no aparelho}{Comparar dois portões}{Consultar após o pedido}\fi}
+\newcommand{\tempoOnze}[1]{%
+ \begin{tikzpicture}[quadroOnze]
+ \baseOnze{56}
+ \draw[Linha,line width=1.1pt] (11,46)--(11,10);
+ \foreach \y/\t/\i in {46/Abrir o festival/1,34/Ver os portões/2,22/Pedir sugestão/3,10/Escolher o portão/4}{
+  \ifnum\i=#1
+   \fill[Azul,rounded corners=3mm] (5,\y-5) rectangle (74,\y+5);
+   \fill[white] (11,\y) circle (2);
+   \node[acaoOnze,text=white,anchor=west] at (15,\y) {\t};
+   \draw[white,line width=.6pt] (44,\y-3)--(44,\y+3);
+   \node[acaoOnze,text=white,anchor=east] at (71,\y) {Pedir acesso};
+  \else
+   \fill[white,draw=Secundaria] (11,\y) circle (1.8);
+   \node[anchor=west] at (15,\y) {\t};
+  \fi}
+ \end{tikzpicture}}
+\newcommand{\acessoOnze}[1]{%
+ \begin{tikzpicture}[quadroOnze]
+ \baseOnze{57}\caixaOnze{5}{52}
+ \node[nomeOnze,anchor=west] at (8,45) {Escolha o portão};
+ \ifnum#1=1
+  \node[anchor=west] at (8,36) {Sem acesso à localização.};
+  \node[notaOnze,anchor=west] at (8,29) {Veja as duas entradas.};
+ \else
+  \node[anchor=west] at (8,36) {A área inclui os dois portões.};
+  \node[notaOnze,anchor=west] at (8,29) {Confira a placa do local.};
+ \fi
+ \foreach \x/\t in {23/Portão Lago,56/Portão Sol}{
+  \draw[Azul,rounded corners=4mm] (\x-15,10) rectangle (\x+15,21);
+  \node[acaoOnze] at (\x,15.5) {\t};}
+ \end{tikzpicture}}
+\newcommand{\retaOnze}[1]{%
+ \begin{tikzpicture}[quadroOnze]
+ \baseOnze{55}
+ \node[nomeOnze,anchor=west] at (5,48) {Estimativa de #1 m};
+ \fill[white,rounded corners=1.5mm] (4,10) rectangle (75,41);
+ \draw[Secundaria,line width=1.2pt] (9.5,23)--(69.5,23);
+ \foreach \x/\t/\v in {9.5/Lago/0,39.5/Meio/150,69.5/Sol/300}{
+   \draw[Secundaria,densely dotted] (\x,19)--(\x,33);
+   \node[notaOnze] at (\x,37) {\t};
+   \node[notaOnze] at (\x,15) {\v};}
+ \begin{scope}[shift={({9.5+.2*#1},0)}]
+  \fill[AguaOnze] (-8,20) rectangle (8,26);
+  \draw[MataOnze,line width=1.3pt] (-8,20)--(-8,26) (8,20)--(8,26);
+  \fill[MataOnze] (0,23) circle (1.3);
+  \node[acaoOnze,text=MataOnze] at (0,30) {\ifnum#1=90 50 a 130\else100 a 180\fi};
+ \end{scope}
+ \draw[Secundaria,dashed] (39.5,19)--(39.5,26);
+ \node[notaOnze] at (39.5,5) {Distância desde o Lago em metros};
+ \end{tikzpicture}}
+\newcommand{\padraoOnze}[1]{%
+ \begin{tikzpicture}[quadroOnze]
+ \baseOnze{59}\caixaOnze{4}{55}
+ \node[notaOnze,anchor=west] at (8,49) {Grupo Trilha · 4 destinatários};
+ \node[nomeOnze,anchor=west] at (8,41) {Portão Lago · 18h};
+ \draw[Secundaria,line width=1pt,rounded corners=1mm] (8,26) rectangle (14,32);
+ \ifnum#1=1
+  \fill[Azul,rounded corners=1mm] (8,26) rectangle (14,32);
+  \draw[white,line width=1.6pt] (9.3,29)--(10.6,27.7)--(13,30.6);
+ \fi
+ \node[anchor=west] at (17,29) {Incluir posição atual};
+ \botaoOnze{14}{Revisar convite}
+ \end{tikzpicture}}
+\newcommand{\previaOnze}[1]{%
+ \begin{tikzpicture}[quadroOnze]
+ \baseOnze{60}\caixaOnze{4}{56}
+ \node[notaOnze,anchor=west] at (8,49) {Grupo Trilha · 4 destinatários};
+ \node[nomeOnze,anchor=west] at (8,41) {Portão Lago · 18h};
+ \draw[Linha] (8,35)--(71,35);
+ \ifnum#1=1
+  \node[anchor=west] at (8,28) {Rascunho no aparelho};
+  \botaoOnze{15}{Enviar ao grupo}
+ \else
+  \node[anchor=west] at (8,28) {Entregue ao grupo};
+  \node[acaoOnze,text=MataOnze] at (39.5,15) {Ver mensagem};
+ \fi
+ \end{tikzpicture}}
+\newcommand{\apagarOnze}[1]{%
+ \begin{tikzpicture}[quadroOnze]
+ \baseOnze{54}\caixaOnze{4}{50}
+ \ifnum#1=1
+  \node[nomeOnze,anchor=west] at (8,42) {Rascunho apagado};
+  \node[anchor=west] at (8,32) {O grupo não recebeu nada.};
+  \node[notaOnze,anchor=west] at (8,25) {Você pode recuperar o convite.};
+  \node[acaoOnze] at (39.5,12) {Desfazer};
+ \else
+  \node[nomeOnze,anchor=west] at (8,42) {Apagar só para você?};
+  \node[anchor=west] at (8,32) {O grupo mantém a mensagem.};
+  \node[notaOnze,anchor=west] at (8,25) {A remoção local é definitiva.};
+  \node[acaoOnze,anchor=west] at (8,12) {Cancelar};
+  \node[acaoOnze,text=BarroOnze,anchor=east] at (71,12) {Apagar para mim};
+ \fi
+ \end{tikzpicture}}
+\newcommand{\contaOnze}[1]{%
+ \begin{tikzpicture}[quadroOnze]
+ \baseOnze{58}
+ \node[nomeOnze,anchor=west] at (6,51) {Conta};
+ \caixaOnze{5}{44}
+ \foreach \y/\t in {37/Dados pessoais,24/Sair da conta,11/\ifnum#1=1 Desativar conta\else Excluir conta\fi}{
+   \node[anchor=west] at (9,\y) {\t};
+   \draw[Secundaria,line width=1pt] (68,\y-1.5)--(69.5,\y)--(68,\y+1.5);}
+ \draw[Linha] (9,30.5)--(71,30.5) (9,17.5)--(71,17.5);
+ \end{tikzpicture}}
+\newcommand{\externoOnze}[1]{%
+ \ifnum#1=1\fichaOnze{Montar convite}{Recurso}{Modelo de texto fixo}{Quem prepara a frase}{O próprio aparelho}{Ver rascunho}%
+ \else\fichaOnze{Montar convite}{Recurso}{Reescrita com IA}{Quem recebe o texto}{Brisa · serviço externo fictício}{Revisar dados antes de enviar}\fi}
+\newcommand{\erroOnze}[1]{%
+ \begin{tikzpicture}[quadroOnze]
+ \baseOnze{57}
+ \node[notaOnze,anchor=west] at (6,50) {Dados confirmados};
+ \node[nomeOnze,anchor=west] at (6,43) {Portão Lago · 18h};
+ \caixaOnze{5}{36}
+ \node[notaOnze,anchor=west] at (9,30) {\ifnum#1=1 Sugestão simulada\else Após a correção\fi};
+ \node[anchor=west] at (9,22) {A gente se vê às 18h};
+ \node[anchor=west] at (9,15) {no Portão \textbf{\ifnum#1=1 Sol\else Lago\fi}.};
+ \draw[Azul,line width=1pt] (25,11)--(\ifnum#1=1 31\else 34\fi,11);
+ \end{tikzpicture}}
+\newcommand{\registroOnze}[1]{%
+ \begin{tikzpicture}[quadroOnze]
+ \baseOnze{58}
+ \node[nomeOnze,anchor=west] at (6,51) {Após pedir sugestão};
+ \foreach \x/\t in {19/Aparelho,60/Servidor}{
+  \fill[white,rounded corners=2mm] (\x-15,24) rectangle (\x+15,43);
+  \node[acaoOnze] at (\x,37) {\t};}
+ \node at (19,30) {Cálculo};
+ \ifnum#1=1
+  \node at (60,30) {Sem envio};
+  \draw[Secundaria,densely dotted,line width=1.2pt] (34,33)--(45,33);
+  \draw[Tinta,line width=1pt] (39.5,30)--(39.5,36);
+  \node[anchor=west] at (6,16) {Pedidos de rede observados};
+  \node[acaoOnze,text=MataOnze,anchor=west] at (6,8) {Nenhum nesta etapa};
+ \else
+  \node at (60,30) {Registro};
+  \draw[BarroOnze,line width=1.2pt,->] (34,33)--(45,33);
+  \node[anchor=west] at (6,16) {Pedidos de rede observados};
+  \node[acaoOnze,text=BarroOnze,anchor=west] at (6,8) {Um com a posição do aparelho};
+ \fi
+ \end{tikzpicture}}

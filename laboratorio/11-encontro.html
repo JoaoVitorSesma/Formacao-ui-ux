@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<title>Ponto de encontro · Laboratório 11 · Formação em UI/UX</title>
+<style>
+:root {
+  color-scheme:light;
+  font:100%/1.5 system-ui,sans-serif;
+  --azul:#1946bd; --mar:#06635e; --tinta:#101b31; --texto:#43536c;
+  --borda:#c7d3e2; --ceu:#eff4fc; --foco:#80391c;
+  background:white; color:var(--tinta)
+}
+* { box-sizing:border-box }
+[hidden] { display:none !important }
+body { max-width:74rem; margin:auto; padding:0 5% 2rem; overflow-wrap:anywhere }
+header, .acoes, .cabeca { display:flex; align-items:center; flex-wrap:wrap; gap:.5rem 1rem }
+header, .cabeca { justify-content:space-between }
+header { border-bottom:1px solid var(--borda); padding:1rem 0; color:var(--azul) }
+h1,h2,h3,p,ol,fieldset,figure { margin:0 }
+h1,h2,h3 { line-height:1.17; letter-spacing:-.035em }
+h1 { font-size:clamp(2rem,5vw,3.4rem); margin:1.55rem 0 .7rem }
+h2 { font-size:1.48rem }
+h3 { font-size:1.17rem }
+p,ol,footer,figcaption { color:var(--texto) }
+.intro { font-size:1.1rem; max-width:65ch }
+main { display:grid; gap:1.75rem; margin:1.8rem 0 }
+section,.ajuda { display:grid; gap:.8rem; min-width:0; align-content:start }
+.painel { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:1.5rem 6% }
+aside { padding:clamp(.7rem,2vw,1.4rem); background:var(--ceu); border-radius:1.35rem;
+  min-width:0; display:grid; gap:1rem; align-content:start }
+fieldset { display:grid; border:0; padding:0; min-inline-size:0; gap:.45rem }
+legend { font-weight:700; max-width:100%; padding:0 0 .5rem }
+label,button,select { min-height:2.85rem; cursor:pointer; font:inherit; max-width:100%;
+  background:white; color:var(--tinta); border:1px solid #667891; border-radius:.85rem; padding:.56rem .85rem }
+label { display:flex; gap:.6rem; align-items:center }
+label:has(:checked) { background:var(--ceu); border-color:var(--azul); box-shadow:inset 0 0 0 1px var(--azul); color:var(--azul) }
+input { flex:none; accent-color:var(--azul); width:1.2rem; height:1.2rem; margin:0 }
+button { font-weight:650; color:var(--azul); border-color:var(--azul); line-height:1.3; overflow-wrap:anywhere }
+button.enviar { background:var(--azul); color:white }
+button.simples { border-color:transparent; background:transparent; text-decoration:underline; text-underline-offset:.2em }
+button:disabled { background:#e7ecf3; color:var(--texto); border-color:transparent; cursor:default }
+:focus-visible, label:has(:focus-visible) { outline:3px solid var(--foco); outline-offset:3px }
+label:has(:focus-visible) input { outline:none }
+svg { width:100%; display:block; border-radius:1rem }
+figcaption { font-size:.95rem; margin-top:.4rem }
+#rascunho, #convite { color:var(--tinta); font-size:1.2rem; font-weight:650 }
+#estado, #dica { color:var(--mar); font-weight:600 }
+#mensagens { list-style-position:inside; padding:0; max-height:23rem; overflow:auto }
+#mensagens:empty { display:none }
+#mensagens li { padding:.85rem; background:white; border-radius:1rem; color:var(--tinta) }
+#mensagens li + li { margin-top:.55rem }
+.ajuda, footer, noscript { border-top:1px solid var(--borda); padding-top:1.35rem }
+.ajuda { grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:1rem 6% }
+.ajuda label { border:0; padding:0; min-height:auto; font-weight:650 }
+select { display:block; width:100%; text-overflow:ellipsis }
+.instrucoes { padding-left:1.45em }
+.instrucoes li + li { margin-top:.4rem }
+dialog { width:min(27rem,94vw); max-width:94vw; border:0; border-radius:1.2rem;
+  padding:clamp(.65rem,3vw,1.5rem); color:var(--tinta); margin:auto; max-height:90vh; overflow:auto }
+dialog::backdrop { background:rgb(16 27 49 / .5) }
+dialog p, noscript p { margin:.8rem 0 }
+noscript { display:block; margin:2rem 0 }
+@media (max-width:48rem) {
+  .painel,.ajuda { grid-template-columns:minmax(0,1fr) }
+  .acoes button { flex:auto }
+}
+@media (forced-colors:active) {
+  button,button.enviar { border:2px solid ButtonText }
+  :focus-visible, label:has(:focus-visible) { outline-color:Highlight }
+}
+</style>
+</head>
+<body>
+<header><strong>Formação em UI/UX</strong><span>Laboratório 11</span></header>
+<h1>Ponto de encontro</h1>
+<p class="intro">O festival começa às 18h. Combine uma entrada com quatro amigos sem mostrar onde você está. Antes de cada passo, preveja o que vai aparecer para o grupo.</p>
+<main hidden id="laboratorio">
+  <div class="painel">
+    <section aria-labelledby="meu">
+      <h2 id="meu">Meu rascunho</h2>
+      <figure>
+        <svg viewBox="0 0 480 142" aria-hidden="true" focusable="false">
+          <rect width="480" height="142" fill="#ffdfb9"/>
+          <circle cx="361" cy="52" r="28" fill="#fff5d5"/>
+          <path fill="#ffb998" d="M0 65Q45 38 112 65T252 66T396 74T525 50V142H0Z"/>
+          <path fill="#338481" d="M0 87Q40 54 124 80T277 82T405 80L480 59V142H0Z"/>
+          <path fill="#07535d" d="M0 92Q110 80 213 101T480 85V142H0Z"/>
+          <path fill="#9edfe4" d="M0 104Q156 95 249 142H0Z"/>
+          <path stroke="white" stroke-width="3" stroke-linecap="round" d="M12 118h50m50 5h20m-59 9h30"/>
+          <path d="M143 142Q170 95 266 101T480 112" fill="none" stroke="#fff5d5" stroke-width="14"/>
+          <g fill="#172c50">
+            <path d="M185 115V62H265V102H252V75H198V115Z"/>
+            <path d="M365 112V72H445V119H432V85H378V112Z"/>
+          </g>
+          <path stroke="#172c50" stroke-width="2" fill="none" d="M0 12Q105 97 225 32Q320 99 480 10"/>
+          <path fill="#aa3835" d="M30 33l16 8-14 9zm73 22h18l-9 15zm73-5 16-4-4 16zm91 6 18 4-11 13zm80 3 17-4-5 15zm74-22 17-7-4 17z"/>
+        </svg>
+        <figcaption>Lago à esquerda e Sol à direita. Ilustração sem escala.</figcaption>
+      </figure>
+      <fieldset>
+        <legend>Escolha o portão</legend>
+        <label><input id="lago" type="radio" name="portao" value="Lago" autocomplete="off">Portão Lago</label>
+        <label><input id="sol" type="radio" name="portao" value="Sol" autocomplete="off">Portão Sol</label>
+      </fieldset>
+      <p id="rascunho">Nenhum portão escolhido.</p>
+      <div class="acoes">
+        <button class="enviar" id="revisar" disabled>Revisar convite</button>
+        <button class="simples" id="apagar" disabled>Apagar rascunho</button>
+        <button id="desfazer" hidden>Desfazer</button>
+      </div>
+      <p role="status" id="estado"></p>
+    </section>
+    <aside aria-labelledby="grupo">
+      <h2 id="grupo">Vista do grupo</h2>
+      <strong>Grupo Trilha · 4 destinatários</strong>
+      <p id="vazio">Nenhum convite recebido.</p>
+      <ol id="mensagens" aria-label="Convites recebidos"></ol>
+      <p>Somente o envio confirmado altera esta lista. A posição do aparelho fica fora do convite.</p>
+    </aside>
+  </div>
+  <div class="ajuda">
+    <section aria-labelledby="opcional">
+      <h2 id="opcional">Sugestão opcional</h2>
+      <p>As entradas estão a 300 m uma da outra. Teste uma margem de 40 m para cada lado ou continue pela lista.</p>
+      <label for="cenario">Condição simulada · distância desde o Lago</label>
+      <select id="cenario" autocomplete="off">
+        <option value="negado">Sem acesso</option>
+        <option value="90">90 m</option>
+        <option value="140">140 m</option>
+        <option value="205">205 m</option>
+        <option value="110">110 m</option>
+      </select>
+      <div class="acoes"><button id="consultar">Simular consulta</button></div>
+      <p id="dica" role="status">Consultas simuladas · 0</p>
+      <div><button class="simples" id="voltar">Voltar aos portões</button></div>
+    </section>
+    <section aria-labelledby="roteiro">
+      <h2 id="roteiro">Teste em três passos</h2>
+      <ol class="instrucoes">
+        <li>Compare a escolha direta com uma tentativa sem acesso. O grupo viu alguma coisa?</li>
+        <li>Revise o convite e volte. Simule o envio só depois de conferir a entrada e a hora.</li>
+        <li>Escolha outro portão, apague o rascunho e desfaça. Verifique o que os amigos ainda veem.</li>
+      </ol>
+      <p>Desfazer vale até a próxima escolha ou restauração. Restaurar limpa a simulação inteira, inclusive a vista do grupo.</p>
+      <div><button id="restaurar">Restaurar valores</button></div>
+    </section>
+  </div>
+  <dialog id="previa" aria-labelledby="titulo" aria-describedby="destino convite">
+    <h2 id="titulo">Revisar convite</h2>
+    <p id="destino">Grupo Trilha · 4 destinatários</p>
+    <p id="convite"></p>
+    <p>O grupo verá somente a frase acima. Este envio é uma simulação.</p>
+    <div class="acoes">
+      <button id="editar" autofocus>Voltar</button>
+      <button class="enviar" id="enviar">Simular envio</button>
+    </div>
+  </dialog>
+</main>
+<noscript>
+  <h2>Ensaio em papel</h2>
+  <p>Desenhe duas colunas, “Meu rascunho” e “Grupo”. Sem consultar a localização, escreva “Encontro no Portão Lago às 18h” na primeira. Copie para a segunda somente após conferir os quatro destinatários e decidir enviar.</p>
+  <p>Escreva Sol no rascunho. Apague e recupere a frase. Qual portão o grupo ainda vê? Só um novo envio acrescenta Sol à segunda coluna.</p>
+</noscript>
+<footer>Dados fictícios. O exercício funciona offline, sem GPS, conta, serviço de IA ou envio real. Os dados da simulação ficam na memória da página.</footer>
+<script>
+"use strict";
+const el = id => document.getElementById(id);
+const portas = [el("lago"), el("sol")];
+const selecionado = () => portas.find(p => p.checked);
+const previa = el("previa");
+let copia = null;
+let consultas = 0;
+
+function mostrarRascunho() {
+  const porta = selecionado();
+  el("rascunho").textContent = porta ? "Encontro no Portão " + porta.value + " às 18h." : "Nenhum portão escolhido.";
+  el("revisar").disabled = !porta;
+  el("apagar").disabled = !porta;
+  el("desfazer").hidden = !copia;
+}
+
+function limpar() {
+  for (const porta of portas) porta.checked = false;
+  copia = null;
+  consultas = 0;
+  el("cenario").value = "negado";
+  el("dica").textContent = "Consultas simuladas · 0";
+  el("mensagens").replaceChildren();
+  el("vazio").hidden = false;
+  el("convite").textContent = "";
+  el("estado").textContent = "";
+  mostrarRascunho();
+}
+
+for (const porta of portas) {
+  porta.addEventListener("change", () => {
+    copia = null;
+    mostrarRascunho();
+    el("estado").textContent = "Rascunho atualizado só para você.";
+  });
+}
+
+el("revisar").onclick = () => {
+  if (!selecionado()) return;
+  el("convite").textContent = el("rascunho").textContent;
+  previa.showModal();
+};
+el("editar").onclick = () => previa.close();
+previa.onclose = () => { if (!previa.open) el("convite").textContent = ""; };
+
+el("enviar").onclick = () => {
+  if (!previa.open || !selecionado()) return;
+  const item = document.createElement("li");
+  item.textContent = el("convite").textContent;
+  el("mensagens").append(item);
+  el("vazio").hidden = true;
+  el("mensagens").scrollTop = el("mensagens").scrollHeight;
+  previa.close();
+  selecionado().checked = false;
+  mostrarRascunho();
+  el("estado").textContent = "Envio simulado ao Grupo Trilha. " + item.textContent;
+  el("lago").focus();
+};
+
+el("apagar").onclick = () => {
+  copia = selecionado();
+  copia.checked = false;
+  mostrarRascunho();
+  el("estado").textContent = "Rascunho apagado. A vista do grupo continua igual.";
+  el("desfazer").focus();
+};
+el("desfazer").onclick = () => {
+  copia.checked = true;
+  copia = null;
+  mostrarRascunho();
+  el("estado").textContent = "Rascunho recuperado. " + el("rascunho").textContent;
+  el("revisar").focus();
+};
+
+el("cenario").onchange = () => {
+  el("dica").textContent = "Consultas simuladas · " + consultas + ". Consulte para testar a nova condição.";
+};
+el("consultar").onclick = () => {
+  const caso = el("cenario").value;
+  let resultado = "Sem acesso à localização. Escolha pela lista.";
+  if (caso !== "negado") {
+    const menor = Number(caso) - 40;
+    const maior = Number(caso) + 40;
+    const sugestao = maior < 150 ? "Sugestão para o Portão Lago." :
+                     menor > 150 ? "Sugestão para o Portão Sol." :
+                     "Sem indicação única. Escolha pela lista.";
+    resultado = "Faixa de " + menor + " a " + maior + " m a partir do Lago. " + sugestao;
+  }
+  consultas++;
+  el("dica").textContent = "Consultas simuladas · " + consultas + ". " + resultado;
+};
+el("voltar").onclick = () => (selecionado() || el("lago")).focus();
+el("restaurar").onclick = () => {
+  limpar();
+  el("estado").textContent = "Simulação restaurada. O grupo está sem convites.";
+  el("lago").focus();
+};
+limpar();
+el("laboratorio").hidden = false;
+</script>
+</body>
+</html>
