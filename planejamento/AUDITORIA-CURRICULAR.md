@@ -94,6 +94,14 @@ Abra o [laboratório de ingressos](../laboratorio/12-ingressos.html). Ele começ
 
 A pessoa está no meio da lista do dia e abre a oficina das 15h. Marque o ponto de origem. Compare um corte direto com uma expansão que preserve o título. Mantenha o mesmo conteúdo, a mesma disposição final e a mesma tarefa. Interrompa a abertura, cancele uma volta e volte por completo em tentativas distintas.
 
+![Em cinco instantes o cartão verde da sessão das 15h se expande até ocupar a tela. O título acompanha a abertura e o número K82 aparece no detalhe.](quadros-ingresso.svg)
+
+**Leitura da sequência.** Siga “15h · Sala Sol”. A escala de tempo indica 0%, 25%, 50%, 75% e 100%. A posição muda de acordo com a curva. Na alternativa reduzida, compare diretamente o primeiro e o último quadros. O código K82 representa uma cópia disponível neste exercício. Se o arquivo faltar, preserve a sessão e apresente a mensagem de recuperação no lugar do código.
+
+![Vista explodida do roteiro, com fundo, conteúdo, origem, navegação e detalhe aberto. Só o detalhe está ativo na última etapa.](planos-ingresso.svg)
+
+**Leitura dos planos.** Reúna mentalmente o fundo, o texto e o cartão. Eles formam o conteúdo. Sobre ele fica a navegação. Ao abrir o detalhe, a interação passa para o ingresso. Os cinco planos são uma decomposição didática do Dérive. A [orientação da Apple sobre materiais](https://developer.apple.com/design/human-interface-guidelines/materials) distingue conteúdo e camada funcional. Desenhar cinco painéis de vidro empilhados prejudicaria a própria separação que se quer estudar.
+
 **Entrega.** Uma sequência comentada e uma tabela de estados. Registre a posição na lista, a sessão, o foco e a ação disponível ao final de cada tentativa. Repita com teclado e com movimento reduzido. Se o único indício do destino for o movimento, reveja o título ou a seleção persistente.
 
 ### 4 · Da evidência à decisão · capítulos 35, 57 a 60
