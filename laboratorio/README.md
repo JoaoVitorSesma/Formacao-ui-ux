@@ -239,6 +239,19 @@ A contagem divide a altura de cada bloco de nome pela altura de linha calculada 
 
 Escreva os dois nomes em tiras de mesma largura. Cubra a última palavra e tente escolher a estufa indicada. Inverta a ordem dos campos, aumente as letras e compare as quebras. Com JavaScript desligado, o arquivo também apresenta o roteiro de papel.
 
+## 17 · Cores e contraste
+
+Baixe [17-cores-e-contraste.html](17-cores-e-contraste.html) e abra no navegador. A primeira parte mede o contraste da amostra. A segunda permite escolher uma visita ao Jardim de Vidro. Os botões permanecem legíveis mesmo quando você escolhe uma tinta igual ao fundo da amostra.
+
+1. Compare a medida inicial de `#777777` sobre branco com a de `#767676`. Use **Medir par**. Verifique qual resultado mudou e inverta as cores. Um campo inválido mantém o último par medido e recebe o foco.
+2. Escolha **Clara**, substitua o fundo por `#101B31` e meça. Em seguida aplique **Escura** e **Escura aumentada**. Compare com a figura 17.6 do [Volume I](../publicacao/Formacao_UI_UX_Volume_I.pdf).
+3. Escolha **16h30**. Use Tab para levar o foco a **17h**. Sem ativar esse botão, marque **Retirar as cores dos estados** e **Simular última vaga ocupada ao salvar**. Salve no roteiro. A visita das 16h30 deve aparecer lotada e o roteiro deve continuar vazio.
+4. Escolha **17h** e salve. Para testar a permanência de uma escolha anterior, restaure o ensaio, salve 17h, selecione 16h30 e simule a lotação ao trocar. Confira se 17h continua no roteiro.
+
+**Restaurar ensaio** repõe as duas partes e leva o foco à tinta. Sem JavaScript, use o ensaio em papel. Compare os cálculos com a [atividade 02](../volume-3/exercicios/cap17-q02.md) e teste a camada da [atividade 03](../volume-3/exercicios/cap17-q03.md) depois de calcular a cor composta.
+
+A medição usa luminância relativa e razão de contraste da WCAG 2.2 para duas cores sRGB opacas. A comparação usa o resultado completo. A opção sem cor atua sobre as pistas de estado e não simula uma condição visual. A simulação não emite ingresso nem grava arquivos.
+
 ## Escopo dos laboratórios
 
 O código original segue a licença [MIT](../LICENSES/MIT.txt). Os exemplos funcionam sem servidor. A escolha dos arquivos locais não define a tecnologia do futuro site. Liquid Glass, rolagem e outras experiências serão estudados nos respectivos capítulos.
