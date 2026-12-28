@@ -156,6 +156,19 @@ Use Tab para percorrer controles, setas para escolher um portão e Enter ou espa
 
 Sem JavaScript ou sem computador, desenhe duas colunas, “Meu rascunho” e “Grupo”. Escreva na primeira e copie para a segunda apenas ao confirmar o envio. Apagar o rascunho não deve alterar a segunda coluna. Repita o cenário da [atividade 02](../volume-3/exercicios/cap11-q02.md).
 
+## 12 · Oficina de azulejos
+
+Baixe [12-ingressos.html](12-ingressos.html) e abra o arquivo no navegador. A tarefa começa com a lista de ingressos do Dérive. O objetivo é apresentar o ingresso das 15h. Os dois horários, as salas e as referências são fictícios.
+
+1. Com A e as duas cópias, escolha **Iniciar tentativa**. Abra uma linha. Confira o documento, volte se precisar e use **Simular apresentação**. Compare a primeira abertura com o desfecho.
+2. Anote o registro e selecione **Nova tentativa**. Marque B. Mantenha a mesma ordem para comparar o texto das linhas. Depois inverta a ordem e confira se Sala Sol ainda abre K82. A repetição serve para verificar o comportamento do protótipo. Quem já conhece a resposta pode escolher de memória.
+3. Ative **Sem cópia das 15h**. Abra a sessão da tarde e volte. Abra de novo, escolha **Simular reconexão** e confira o que falta. Só depois de **Baixar ingresso** a referência fica disponível. Também é possível encerrar sem apresentar.
+4. **Restaurar valores** apaga a tentativa, volta a A e repõe as duas cópias na ordem inicial. **Nova tentativa** preserva as opções de partida, descarta o registro anterior e reinicia a condição de rede e de cópias.
+
+Use Tab para percorrer os controles, as setas para escolher a versão, espaço para marcar uma opção e Enter para acionar um botão. Ao voltar, confira o foco na linha de origem. Cada abertura sem cópia conta uma vez, mesmo quando a mesma sessão é aberta de novo. O download e a conexão são simulados em memória.
+
+Sem JavaScript, siga o ensaio em papel. Use as figuras 12.1 e 12.8 do [Volume I](../publicacao/Formacao_UI_UX_Volume_I.pdf) e guarde a primeira abertura, as voltas e o desfecho na [ficha do Dérive](../volume-4/01-diagnostico.md). A entrada pelo roteiro e o aviso de cópia ausente na lista são propostas para testar no papel.
+
 ## 14 · Quanto mede a faixa no canto?
 
 Baixe [14-concentricidade.html](14-concentricidade.html) pelo botão de download do arquivo no GitHub ou abra a cópia da pasta clonada em um navegador. Tudo funciona localmente. O exercício acompanha as figuras 14.1 e 14.2 do [Volume I](../publicacao/Formacao_UI_UX_Volume_I.pdf) e a [atividade 02](../volume-3/exercicios/cap14-q02.md).
@@ -187,7 +200,7 @@ O código original segue a licença [MIT](../LICENSES/MIT.txt). Os exemplos func
 
 ### Testes dos laboratórios
 
-A verificação dos pull requests usa Chrome no Ubuntu 24.04 e registra a versão no log. Para reproduzir com Chrome instalado, instale `playwright==1.56.0` em um ambiente Python separado. Na raiz, execute `python3 scripts/testar_cap01.py`, `python3 scripts/testar_cap02.py`, `python3 scripts/testar_cap03.py`, `python3 scripts/testar_cap04.py`, `python3 scripts/testar_cap05.py`, `python3 scripts/testar_cap06.py`, `python3 scripts/testar_cap07.py`, `python3 scripts/testar_cap08.py`, `python3 scripts/testar_cap09.py`, `python3 scripts/testar_cap10.py` e `python3 scripts/testar_cap14.py`.
+A verificação dos pull requests usa Chrome no Ubuntu 24.04 e registra a versão no log. Para reproduzir com Chrome instalado, instale `playwright==1.56.0` em um ambiente Python separado. Na raiz, execute `python3 scripts/testar_cap01.py`, `python3 scripts/testar_cap02.py`, `python3 scripts/testar_cap03.py`, `python3 scripts/testar_cap04.py`, `python3 scripts/testar_cap05.py`, `python3 scripts/testar_cap06.py`, `python3 scripts/testar_cap07.py`, `python3 scripts/testar_cap08.py`, `python3 scripts/testar_cap09.py`, `python3 scripts/testar_cap10.py`, `python3 scripts/testar_cap11.py`, `python3 scripts/testar_cap12.py` e `python3 scripts/testar_cap14.py`.
 
 - [Capítulo 1](../scripts/testar_cap01.py) — gravação, segundo acionamento, retorno ao roteiro, conservação do rascunho, nova tentativa e restauração durante a espera.
 - [Capítulo 2](../scripts/testar_cap02.py) — seleção, foco, marcador, convite, histórico, mapa oculto, retorno à edição e restauração com redução de movimento. Também verifica o estado final após a animação.
@@ -199,6 +212,8 @@ A verificação dos pull requests usa Chrome no Ubuntu 24.04 e registra a versã
 - [Capítulo 8](../scripts/testar_cap08.py) — ensaio com duas versões, consulta, falha, recuperação, foco, classificação das notas, contagens e restauração.
 - [Capítulo 9](../scripts/testar_cap09.py) — tamanho dos horários, estilo e dimensões dos botões, retorno do foco e geometria do diagrama em cinco larguras.
 - [Capítulo 10](../scripts/testar_cap10.py) — pedido de saída, foco dos diálogos, reversão, descarte, gravação com falha, nova tentativa e histórico temporário.
+- [Capítulo 11](../scripts/testar_cap11.py) — recusa, sugestão de portão, convite, envio, descarte e ausência de requisição de localização.
+- [Capítulo 12](../scripts/testar_cap12.py) — duas listas, inversão da ordem, retorno à origem, cópia ausente, recuperação e registro do desfecho.
 - [Capítulo 14](../scripts/testar_cap14.py) — controles de raio e recuo, exibição dos centros e restauração.
 
 Os testes verificam funcionamento offline, teclado e foco em 1280 px, toque simulado em 320 e 390 px, ampliação de texto em 320 px e alternativa sem JavaScript. A preferência por movimento reduzido fica ativa durante os testes de interação. A simulação não substitui a leitura com VoiceOver nem o uso em telefone físico.
