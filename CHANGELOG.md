@@ -1,6 +1,13 @@
 # Histórico de alterações
 
-## Em preparação · Capítulo 25 · Apresentação de interfaces
+## Em preparação · Capítulo 26 · Padrões de experiência
+
+- O [Volume I](publicacao/Formacao_UI_UX_Volume_I.pdf) chega a 391 páginas. O capítulo 26 ocupa as páginas 372 a 391 e mantém a paginação dos capítulos anteriores.
+- Dezessete figuras acompanham a preparação no hotel e a entrada na oficina. O mapa da jornada mostra o que a viajante faz e percebe. O mapa de serviço identifica o trabalho do aplicativo, do emissor e da equipe. Um trecho de SwiftUI usa a mesma mensagem na prévia e no compartilhamento.
+- O [laboratório 26](laboratorio/26-experiencia.html) permite dispensar o lembrete, abrir a cópia sem rede, consultar a mesa e comparar o ingresso em movimento com a troca direta. A rodada independente compara Ver detalhes e Abrir ingresso.
+- O [Volume III](volume-3/) chega a 104 atividades com gabaritos separados. As quatro novas tratam de compartilhamento, recuperação sem a lista, margem para preparar uma visita e interpretação de um teste de rótulos.
+
+## Capítulo 25 · Apresentação de interfaces · Integrado em 29 de dezembro de 2026
 
 - O [Volume I](publicacao/Formacao_UI_UX_Volume_I.pdf) chega a 371 páginas. O capítulo 25 ocupa as páginas 354 a 371. Os capítulos 1 a 24 mantêm a paginação.
 - Quinze figuras mostram como escolher uma apresentação, mudar a altura da folha, desistir de um arrasto e decidir entre preservar e descartar um rascunho. Um trecho de SwiftUI distingue bloqueio do gesto e confirmação explícita.
