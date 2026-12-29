@@ -411,6 +411,8 @@ el("iniciar").onclick = () => {
   el("oficina").hidden = el("estudo").hidden = true;
   el("ensaio").hidden = false;
   etapa("escolha","tarefa");
+  // A rolagem da oficina anterior não deve mudar a posição dos comandos entre versões.
+  el("ensaio").scrollIntoView({block:"start"});
 };
 for (const id of ["testeHora","testeSala"]) el(id).onchange = () => selecionarTeste(el(id).value);
 el("ajuda").onclick = () => {

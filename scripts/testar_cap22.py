@@ -158,8 +158,11 @@ def testar(chrome, largura):
     acionar("#cancelar")
     expect(item("#salvo strong")).to_have_text("Sala Sol")
 
+    posicoes = []
     for versao, rotulo in (("A", "Voltar"), ("B", "Cancelar")):
+        pagina.evaluate("window.scrollTo(0, 0)" if versao == "A" else "window.scrollTo(0, document.body.scrollHeight)")
         iniciar(versao)
+        posicoes.append([item(s).bounding_box() for s in ("#amostraTeste", "#saida", "#guardar")])
         escolher("#saida")
         prever("Hora")
         expect(item("#decisao")).to_have_text("Sala · " + rotulo)
@@ -167,6 +170,7 @@ def testar(chrome, largura):
         expect(item("#apoio")).to_have_text("Sem ajuda")
         expect(item("#analise")).to_contain_text("previsão correspondeu")
         voltar()
+    assert posicoes[0] == posicoes[1], (largura, posicoes)
 
     iniciar("B")
     acionar("#ajuda")
