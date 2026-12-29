@@ -318,13 +318,30 @@ Baixe [21-conteudo.html](21-conteudo.html) e abra no navegador. Acompanhe as pá
 
 Cubra uma das listas da figura 21.1. Entregue uma pista por vez e registre as escolhas. Se a pessoa parar, anote em que etapa. Confira a figura 21.2. Use tiras de papel na figura 21.13 para acompanhar um código. Na figura 21.8, cubra só as estampas e leia as legendas.
 
+## 22 · Componentes de ação e controle
+
+Baixe [22-controles.html](22-controles.html) e abra no navegador. Siga as páginas 300 a 317 do [Volume I](../publicacao/Formacao_UI_UX_Volume_I.pdf). O cartão é uma anotação pessoal. Os dados são fictícios e ficam na página até você restaurar ou recarregar o ensaio.
+
+1. Abra o ingresso K82 e confira **15h · Sala Sol**. Feche com o botão ou com Escape. Edite o cartão, selecione **Sala**, mude o ponto para **Jardim** e cancele. Onde aparecem **Hora** e **Fonte** depois da saída?
+2. Repita a edição. Aumente o grupo para três pessoas. Use a barra ou dois toques em **+** para passar de 100% a 120%. Oculte a estampa, reative e confira o tamanho.
+3. Marque **Simular falha na próxima gravação** e salve. Durante a espera de 1,2 segundo, tente salvar outra vez. Confira o contador e compare a prévia com o cartão. Use **Tentar de novo**, reabra, selecione **Hora** e cancele. Resolva a [atividade 03](../volume-3/exercicios/cap22-q03.md).
+4. Abra **Interruptor em três quadros**. Mova a barra com as setas. No meio, a estampa já aparece. Reproduza a sequência de 850 ms por quadro e pause. Com **Reduzir movimento** na página ou no sistema, percorra os quadros manualmente. O indicador vai direto à posição final.
+5. Para o **Teste de saída**, escolha uma versão por pessoa e entregue a tela após iniciar. A rodada sempre começa em **Hora**. Anote o primeiro comando e peça uma previsão antes de revelar o efeito. Marque a primeira ajuda quando ocorrer. Se a pessoa parar, registre a interrupção.
+6. Copie o resultado antes de voltar ao laboratório. Compare com a [atividade 04](../volume-3/exercicios/cap22-q04.md). O cartão da oficina continua como estava antes do teste. **Restaurar ensaio** interrompe uma gravação pendente e volta aos valores iniciais.
+
+Use Tab para percorrer os controles, setas para trocar a seleção ou ajustar a barra, Espaço para marcar uma opção e Enter para acionar um botão.
+
+### Alternativa no papel
+
+Faça duas fichas com **Hora · Fonte · 2 pessoas**. Altere apenas a cópia. Ao cancelar, descarte a cópia. Ao salvar, substitua a ficha original. Para simular uma falha, mantenha as duas. Na figura 22.14, cubra uma versão e registre a previsão antes de mostrar a ficha que ficou.
+
 ## Escopo dos laboratórios
 
 O código original segue a licença [MIT](../LICENSES/MIT.txt). Os exemplos funcionam sem servidor. A escolha dos arquivos locais não define a tecnologia do futuro site. Liquid Glass, rolagem e outras experiências serão estudados nos respectivos capítulos.
 
 ### Testes dos laboratórios
 
-A verificação dos pull requests usa Chrome no Ubuntu 24.04 e registra a versão no log. Para reproduzir com Chrome instalado, instale `playwright==1.56.0` em um ambiente Python separado. Na raiz, execute `python3 scripts/testar_cap01.py`, `python3 scripts/testar_cap02.py`, `python3 scripts/testar_cap03.py`, `python3 scripts/testar_cap04.py`, `python3 scripts/testar_cap05.py`, `python3 scripts/testar_cap06.py`, `python3 scripts/testar_cap07.py`, `python3 scripts/testar_cap08.py`, `python3 scripts/testar_cap09.py`, `python3 scripts/testar_cap10.py`, `python3 scripts/testar_cap11.py`, `python3 scripts/testar_cap12.py`, `python3 scripts/testar_cap13.py`, `python3 scripts/testar_cap14.py`, `python3 scripts/testar_cap15.py`, `python3 scripts/testar_cap16.py`, `python3 scripts/testar_cap17.py`, `python3 scripts/testar_cap18.py`, `python3 scripts/testar_cap19.py`, `python3 scripts/testar_cap20.py` e `python3 scripts/testar_cap21.py`.
+A verificação dos pull requests usa Chrome no Ubuntu 24.04 e registra a versão no log. Para reproduzir com Chrome instalado, instale `playwright==1.56.0` em um ambiente Python separado. Na raiz, execute `python3 scripts/testar_cap01.py`, `python3 scripts/testar_cap02.py`, `python3 scripts/testar_cap03.py`, `python3 scripts/testar_cap04.py`, `python3 scripts/testar_cap05.py`, `python3 scripts/testar_cap06.py`, `python3 scripts/testar_cap07.py`, `python3 scripts/testar_cap08.py`, `python3 scripts/testar_cap09.py`, `python3 scripts/testar_cap10.py`, `python3 scripts/testar_cap11.py`, `python3 scripts/testar_cap12.py`, `python3 scripts/testar_cap13.py`, `python3 scripts/testar_cap14.py`, `python3 scripts/testar_cap15.py`, `python3 scripts/testar_cap16.py`, `python3 scripts/testar_cap17.py`, `python3 scripts/testar_cap18.py`, `python3 scripts/testar_cap19.py`, `python3 scripts/testar_cap20.py`, `python3 scripts/testar_cap21.py` e `python3 scripts/testar_cap22.py`.
 
 - [Capítulo 1](../scripts/testar_cap01.py) — gravação, segundo acionamento, retorno ao roteiro, conservação do rascunho, nova tentativa e restauração durante a espera.
 - [Capítulo 2](../scripts/testar_cap02.py) — seleção, foco, marcador, convite, histórico, mapa oculto, retorno à edição e restauração com redução de movimento. Também verifica o estado final após a animação.
@@ -347,5 +364,6 @@ A verificação dos pull requests usa Chrome no Ubuntu 24.04 e registra a versã
 - [Capítulo 19](../scripts/testar_cap19.py) — primeiras ações, reencontro, caminhos e cores dos SVGs da oficina, tamanhos, comandos da luz e mudança de preferência durante a reprodução.
 - [Capítulo 20](../scripts/testar_cap20.py) — troca de aparência com a confirmação aberta, preservação da seleção, lotação, oito configurações do mapa e leitura do quadro intermediário.
 - [Capítulo 21](../scripts/testar_cap21.py) — quatro combinações de lista e pista, interrupções, ajuda antes e depois do erro, retorno ao ingresso por código, descrições das estampas e três quadros.
+- [Capítulo 22](../scripts/testar_cap22.py) — cópia de edição, limites dos ajustes, falha, nova tentativa, versões de saída, previsão, ajuda, interrupção e movimento do interruptor.
 
-Os testes verificam funcionamento offline, teclado e foco em 1280 px, toque simulado em 320 e 390 px, ampliação de texto em 320 px e alternativa sem JavaScript. Os testes iniciam com movimento reduzido. Os capítulos 18 a 21 também verificam o movimento permitido e a opção local para desativá-lo. A simulação não substitui a leitura com VoiceOver nem o uso em telefone físico.
+Os testes verificam funcionamento offline, teclado e foco em 1280 px, toque simulado em 320 e 390 px, ampliação de texto em 320 px e alternativa sem JavaScript. Em telas estreitas, os testes iniciam com movimento reduzido. Os capítulos 18 a 22 também verificam o movimento permitido e a opção local para desativá-lo. A simulação não substitui a leitura com VoiceOver nem o uso em telefone físico.
