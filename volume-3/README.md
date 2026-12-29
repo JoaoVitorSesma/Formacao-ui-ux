@@ -192,3 +192,12 @@ Experimente os valores da segunda questão no [laboratório](../laboratorio/). P
 | [02 · A grade no limite](exercicios/cap21-q02.md) | Testar colunas e alturas variáveis em uma janela. | [Gabarito 02](gabaritos/cap21-q02.md) |
 | [03 · O retorno à turma errada](exercicios/cap21-q03.md) | Preservar o documento e separar a marca do foco. | [Gabarito 03](gabaritos/cap21-q03.md) |
 | [04 · Acertou de primeira?](exercicios/cap21-q04.md) | Separar os três resultados de um teste com ajuda. | [Gabarito 04](gabaritos/cap21-q04.md) |
+
+## Capítulo 22 · Componentes de ação e controle
+
+| Atividade | O que você vai praticar | Depois de resolver |
+|---|---|---|
+| [01 · Uma fileira de cinco botões](exercicios/cap22-q01.md) | Distinguir uma ação, uma opção exclusiva e um ajuste independente. | [Gabarito 01](gabaritos/cap22-q01.md) |
+| [02 · As nove posições do trilho](exercicios/cap22-q02.md) | Calcular a escala e oferecer um ajuste sem arrastar. | [Gabarito 02](gabaritos/cap22-q02.md) |
+| [03 · O segundo cancelamento](exercicios/cap22-q03.md) | Rastrear a edição nas etapas de falha, confirmação e nova tentativa. | [Gabarito 03](gabaritos/cap22-q03.md) |
+| [04 · O toque certo e a previsão errada](exercicios/cap22-q04.md) | Interpretar um teste de saída com ajuda e interrupção. | [Gabarito 04](gabaritos/cap22-q04.md) |
