@@ -308,3 +308,15 @@ Fontes consultadas em 29 de dezembro de 2026 e registradas em [fontes.csv](../re
 | Rolagem e retorno | Apple HIG · Scroll views e Motion. SwiftUI · ScrollView, ScrollViewReader, ForEach e WWDC21 · 10022 | Reencontrar a sessão por identidade após reordenar. Repetir sem deslocamento animado e sem cobrir o foco. |
 | Acessibilidade web | WCAG 2.2 · 1.3.1, 1.3.2, 1.4.4, 1.4.10, 2.4.3 e 2.4.11 | Conferir estrutura, leitura, texto ampliado, largura estreita e foco visível. |
 | Avaliação | GOV.UK Service Manual · teste moderado | Separar a escolha compatível com uma pista da identificação exata com duas. Anotar ajuda, erro e recuperação. |
+
+## Capítulo 22 · Componentes de ação e controle
+
+Consulta em 29 de dezembro de 2026. As [fontes](../referencias/fontes.csv) separam orientações de plataforma, referências para a web e método de pesquisa. No Dérive, editar o cartão de encontro não muda o ingresso K82. Dados, intervalos, contagens e transições são exemplos de estudo.
+
+| Decisão | Referências | Como verificar |
+|---|---|---|
+| Executar ou escolher | Apple HIG · Buttons, Selection and input e Segmented controls. SwiftUI · Button, Picker e SegmentedPickerStyle. GOV.UK · Radios | Diferenciar a consulta do ingresso, a seleção de Sala e a gravação do cartão. |
+| Exibir e ajustar | Apple HIG e SwiftUI · Toggles, Pickers, Sliders e Steppers. MDN · range | Ocultar e exibir a estampa sem perder o tamanho. Alterar uma quantidade sem arrastar. Conferir os extremos da escala. |
+| Alcançar e entender | Apple HIG · Accessibility. WCAG 2.2 · 2.1.1, 2.4.7, 2.5.2, 2.5.7, 2.5.8 e 4.1.2. WAI APG · Slider | Separar alvo, foco e seleção. Conferir nome, valor, teclas, toque e cancelamento do ponteiro. |
+| Conservar o cartão | Apple HIG · Feedback e Motion. SwiftUI · State, Binding e accessibilityReduceMotion. WCAG 2.2 · 4.1.3 | Voltar ao cartão salvo, simular falha e tentar de novo. Interromper a demonstração e ler os estados sem deslocamento. |
+| Avaliar o rótulo de saída | GOV.UK · teste moderado | Comparar Voltar e Cancelar. Registrar a primeira ação e o que a pessoa prevê antes de mostrar o resultado. |
