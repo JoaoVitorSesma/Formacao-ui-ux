@@ -1,6 +1,367 @@
-% Capítulo 23: Navegação e arquitetura da informação
-% Estado: planejado. Consulte planejamento/SUMARIO.md.
-% Produzir a partir do modelo em templates/capitulo.tex.
+% Estado: rascunho. Relatos, contagens e percursos fictícios da oficina.
 \chapter{Navegação e arquitetura da informação}
 \label{cap:navegacao-e-arquitetura-da-informacao}
-\emph{Capítulo planejado. Conteúdo e referências ainda serão desenvolvidos e validados.}
+\begingroup
+\input{figuras/cap23.tex}
+\newcommand{\pagNav}[3]{%
+  \clearpage\pdfbookmark[1]{#3}{nav-#1}%
+  \rotulo{#2}\par\vspace{2mm}\tituloPagina{#3}\vspace{3mm}}
+\newcommand{\relerN}[2]{\hyperlink{nav-#1.1}{\textcolor{Azul}{#2}}}
+\newcommand{\capN}[2]{\hyperref[cap:#1]{\textcolor{Azul}{#2}}}
+\newcommand{\sepN}{\quad / \quad}
+\abertura{Você chegou à oficina de azulejos. A pessoa na porta pede a comprovação de entrada. Qual dos dois itens você abriria?}
+
+\comparacao{fig:23-entrada}
+  {Dérive · Mesma sessão. Compare o que cada item permite fazer.}
+  {\variante{\entradaN{1}}{Combinar a chegada}{O cartão pessoal informa onde o grupo vai se encontrar. Você já pode ter editado esse dado.}}
+  {\variante{\entradaN{2}}{Comprovar a entrada}{O ingresso identifica a sessão pelo código K82. É o documento solicitado na portaria.}}
+
+\intertitulo{Antes de escolher a linha}
+Você já distinguiu turmas no capítulo 21 e separou o cartão do ingresso no 22. Sem ver esses itens, em que seção procuraria o documento da figura~\ref{fig:23-entrada}B?
+
+\intertitulo{O que precisa ser organizado}
+A arquitetura da informação define como organizar, nomear e relacionar conteúdos. A navegação oferece caminhos para percorrer essa estrutura. Um bom título ajuda a prever o que existe depois do toque.
+
+\intertitulo{Como verificar sua decisão}
+Use as palavras das pessoas para montar um menu. Peça a outra pessoa que encontre o ingresso. Anote a primeira escolha, as voltas e o destino.
+
+\vfill\nota{\fonteEstudo{https://www.nngroup.com/articles/taxonomy-101/}{NN/g · Taxonomia}\sepN \capN{componentes-de-acao-e-controle}{Capítulo 22}\sepN \relerN{ensaio}{Laboratório}}
+
+\pagNav{falas}{PESQUISA / INVENTÁRIO}{De uma frase a dois cartões}
+\abertura{Leia a fala da esquerda e marque cada coisa que a pessoa precisou consultar. Quantos objetos diferentes você encontrou?}
+
+\comparacao{fig:23-falas}
+  {Relato fictício 1 · A frase descreve dois momentos da mesma visita.}
+  {\variante{\falasN{1}}{O episódio}{A mesma pessoa conferiu um compromisso e depois precisou entrar na oficina.}}
+  {\variante{\falasN{2}}{Os itens}{Cada cartão representa um conteúdo que pode ser procurado separadamente.}}
+
+\intertitulo{Recupere a situação}
+A pergunta “O que você abriu quando chegou?” retoma o método do capítulo 8. Na figura~\ref{fig:23-falas}, a pessoa dá pistas sobre a ordem e o propósito das consultas. Ainda não sugeriu um nome para o menu.
+
+\intertitulo{Complete o conjunto}
+Relato fictício 2. “Procurei o mapa da estação para achar a saída. No trem, mostrei o bilhete.” Acrescente Mapa da estação e Bilhete de trem.\par Relato fictício 3. “Passei o endereço do hotel ao motorista e conferi o ponto de encontro com o grupo.” Acrescente Endereço do hotel e Ponto de encontro.
+
+\intertitulo{Confira a granularidade}
+Agora há seis cartões. Leia cada um isoladamente. Uma ficha chamada Viagem englobaria as outras cinco. Uma ficha chamada Botão azul descreveria a interface. Prefira itens que a pessoa reconheça sem conhecer o aplicativo.
+
+\vfill\nota{\capN{pesquisa-e-experiencia-do-usuario}{Capítulo 8 · Relatos}\sepN \fonteEstudo{https://www.nngroup.com/articles/card-sorting-definition/}{NN/g · Cartões}\sepN \relerN{grupos}{Agrupar}}
+
+\pagNav{grupos}{UX / ORGANIZAÇÃO DE CARTÕES}{O que faz dois itens ficarem juntos?}
+\abertura{Separe os seis cartões como preferir. Faça isso antes de ler os títulos abaixo. Um bilhete de trem fica mais perto de um mapa ou de um ingresso?}
+
+\comparacao{fig:23-grupos}
+  {Recortes de duas organizações fictícias. Os quatro cartões visíveis são os mesmos.}
+  {\variante{\gruposN{1}}{Pela situação}{A pessoa aproxima o que usa na estação e o que usa na oficina.}}
+  {\variante{\gruposN{2}}{Pela finalidade}{A pessoa aproxima o que costuma mostrar e separa o que consulta por conta própria.}}
+
+\intertitulo{Primeiro agrupe, depois nomeie}
+Na organização aberta de cartões (open card sorting), entregue os itens em ordem variada. Peça que a pessoa forme conjuntos e dê um nome a cada um. Aceite um cartão solto. Pergunte o que gerou dúvida e registre as palavras que ela usou.
+
+\intertitulo{Como ler a divergência}
+Na figura~\ref{fig:23-grupos}, o bilhete muda de vizinho. Pergunte “Em que situação você procuraria esses dois juntos?”. A resposta pode sugerir um acesso pelo dia e outro pelo tipo de documento.
+
+\intertitulo{Quando as categorias já existem}
+Num exercício fechado, a pessoa distribui itens em grupos dados. Isso ajuda a investigar onde colocaria cada item. Para avaliar se ela descobriria o caminho sozinha, ofereça uma tarefa de busca em uma árvore.
+
+\vfill\nota{\fonteEstudo{https://www.nngroup.com/articles/card-sorting-definition/}{NN/g · Método aberto}\sepN \fonteEstudo{https://www.nngroup.com/articles/card-sorting-tree-testing-differences/}{Cartões e árvore}\sepN \fonteEstudo{https://www.w3.org/WAI/WCAG22/Understanding/dragging-movements.html}{WCAG · Sem arrastar}\sepN \relerN{arvore}{Teste}}
+
+\pagNav{tax}{ARQUITETURA / TAXONOMIA}{Um documento, dois caminhos}
+\abertura{Considere duas lembranças diferentes. Uma pessoa sabe o dia da oficina. Outra lembra que precisa apresentar um ingresso. Como atender às duas?}
+
+\comparacao{fig:23-tax}
+  {Modelo do Dérive · Metadados à esquerda e acessos possíveis à direita.}
+  {\variante{\taxN{1}}{Descrever o conteúdo}{Tipo, atividade e data são atributos do ingresso. Um deles pode servir para agrupar vários itens.}}
+  {\variante{\taxN{2}}{Oferecer acessos}{O compromisso do dia e a coleção de documentos apontam para o mesmo registro K82.}}
+
+\intertitulo{Decida o que classificar}
+Uma taxonomia organiza termos e relações de classificação. No exemplo, Ingresso e Bilhete são tipos de documento. A data é um atributo que também permite ordenar e filtrar. Os nomes dos campos internos podem diferir das palavras que aparecem na tela.
+
+\intertitulo{Escreva uma regra de inclusão}
+No Dérive, Documentos reúne o que a pessoa apresenta para entrar ou embarcar. Roteiro reúne os horários e os encontros. Lugares reúne mapas e endereços. Experimente classificar um recibo. A regra atual talvez precise mudar.
+
+\intertitulo{Evite duas cópias}
+Na figura~\ref{fig:23-tax}B, uma alteração de sala deve aparecer nos dois acessos. Guarde a identificação do ingresso e resolva os dados atuais ao abrir. O teste a seguir desliga o atalho do roteiro para isolar a organização principal.
+
+\vfill\nota{\fonteEstudo{https://www.nngroup.com/articles/taxonomy-101/}{NN/g · Taxonomia}\sepN \fonteEstudo{https://www.nngroup.com/articles/card-sorting-tree-testing-differences/}{NN/g · Métodos}\sepN \relerN{origem}{Origem do acesso}}
+
+\pagNav{arvore}{UX / TESTE DE ÁRVORE}{Por onde você começaria?}
+\abertura{“Você chegou à oficina de azulejos. O que abriria para mostrar na portaria e entrar?” Mostre uma versão por pessoa e não dê pistas sobre a resposta.}
+
+\comparacao{fig:23-arvore}
+  {Primeiro nível do teste. A posição e os destinos são iguais. Só o segundo rótulo muda.}
+  {\variante{\arvoreN{1}}{Nome abrangente}{Documentos deixa a pessoa inferir quais tipos de documento estão incluídos.}}
+  {\variante{\arvoreN{2}}{Nome específico}{Ingressos e bilhetes explicita dois tipos. Verifique o que acontece quando a coleção crescer.}}
+
+\intertitulo{Prepare a árvore completa}
+Sob Roteiro, coloque Horário da oficina e Ponto de encontro. Sob a segunda opção, Ingresso da oficina e Bilhete de trem. Sob Lugares, Mapa da estação e Endereço do hotel. Mostre um nível por vez, sem ícones, busca ou atalhos.
+
+\intertitulo{Registre antes de explicar}
+No teste de árvore (tree testing), peça que a pessoa indique onde espera encontrar a resposta. Permita voltar. Neste ensaio, escolher uma folha encerra a rodada. Anote a primeira seção, os retornos, o destino e se houve ajuda. O alvo é Ingresso da oficina.
+
+\intertitulo{Controle a aprendizagem}
+Use pessoas diferentes para as versões da figura~\ref{fig:23-arvore}. Quem acabou de organizar os cartões já conhece os itens. Convide outras pessoas para avaliar a árvore e só depois mostre a interface completa.
+
+\vfill\nota{\fonteEstudo{https://www.nngroup.com/articles/tree-testing/}{NN/g · Teste de árvore}\sepN \fonteEstudo{https://www.gov.uk/service-manual/user-research/using-moderated-usability-testing}{GOV.UK · Moderação}\sepN \relerN{dados}{Interpretar}\sepN \relerN{ensaio}{Praticar}}
+
+\pagNav{dados}{UX / LEITURA DOS RESULTADOS}{Quem precisou voltar?}
+\abertura{Exemplo fictício com dez pessoas por versão. Cada círculo cheio representa um acerto segundo o critério daquela linha. As duas linhas podem incluir a mesma pessoa.}
+
+\comparacao{fig:23-dados}
+  {A linha inferior inclui os acertos diretos e os obtidos após voltar, sempre sem ajuda.}
+  {\variante{\dadosN{1}}{Quatro chegaram direto}{Duas pessoas chegaram ao ingresso depois de retornar. Seis concluíram sem ajuda.}}
+  {\variante{\dadosN{2}}{Seis chegaram direto}{Outras duas voltaram antes de acertar. Oito concluíram sem ajuda.}}
+
+\intertitulo{Defina a contagem antes do teste}
+Aqui, uma volta é o uso de Voltar ao início depois de abrir um grupo. Acerto direto exige o alvo, nenhuma volta e nenhuma ajuda. Se alguém abrir o grupo correto e escolher Bilhete de trem, acertou a primeira seção e errou o destino.
+
+\intertitulo{Mantenha a base de comparação}
+Em A, quatro de dez acertaram diretamente. Em B, seis de dez. A diferença é de 20 pontos percentuais. Em A, duas das seis pessoas que acertaram sem ajuda precisaram voltar. A fração $2/6$ responde a outra pergunta. Não some as linhas da figura~\ref{fig:23-dados}.
+
+\intertitulo{Procure uma explicação}
+Mantenha quem parou ou recebeu ajuda no total inicial e identifique esses casos à parte. O exemplo pequeno serve para aprender a contar. Antes de adotar B, investigue os caminhos errados e teste também uma tarefa de embarque.
+
+\vfill\nota{\fonteEstudo{https://www.nngroup.com/articles/interpreting-tree-test-results/}{NN/g · Resultados}\sepN \relerN{arvore}{Rever a tarefa}\sepN \relerN{ensaio}{Coletar os caminhos}}
+
+\pagNav{abas}{APPLE / BARRA DE ABAS}{Filtrar é um lugar?}
+\abertura{Imagine que você tocou no último item da barra inferior. Espera ir a outra área da viagem ou reduzir a lista de documentos que está lendo?}
+
+\comparacao{fig:23-abas}
+  {Mesma coleção aberta. B desloca Filtrar e recupera o acesso a Lugares.}
+  {\variante{\abasN{1}}{Comando entre destinos}{Filtrar age sobre a lista atual. Tratá-lo como uma aba torna difícil prever qual seção ficará selecionada.}}
+  {\variante{\abasN{2}}{Seções na barra de abas}{As três áreas são destinos. O comando de filtro acompanha os documentos.}}
+
+\intertitulo{Como reconhecer uma seção}
+A barra de abas (tab bar) permite alternar entre áreas principais. A Apple orienta usá-la para navegação e preservar o contexto de cada área. Uma ação como Filtrar cabe entre os controles da vista em que produz efeito.
+
+\intertitulo{Um teste com duas idas}
+Na figura~\ref{fig:23-abas}B, abra Documentos e escolha uma oficina. Vá a Lugares para consultar o mapa. Volte a Documentos. O que precisa reaparecer para que você continue a consulta? Verifique o item, o filtro e a posição na lista.
+
+\intertitulo{O que a comparação permite dizer}
+Este esboço usa Documentos para estudar o cenário A. A posição de Filtrar e o conjunto de abas mudam juntos. Para investigar apenas o nome da seção, use a árvore da figura~\ref{fig:23-arvore}.
+
+\vfill\nota{\fonteEstudo{https://developer.apple.com/design/human-interface-guidelines/tab-bars}{HIG · Tab bars}\sepN \fonteEstudo{https://developer.apple.com/design/human-interface-guidelines/toolbars}{HIG · Toolbars}\sepN \fonteEstudo{https://www.w3.org/WAI/WCAG22/Understanding/consistent-navigation.html}{WCAG · Ordem}\sepN \relerN{topo}{Barra superior}}
+
+\pagNav{topo}{APPLE / BARRA DE NAVEGAÇÃO}{Voltar ou agir sobre o ingresso?}
+\abertura{Os dois desenhos representam a mesma tela. Cubra a região destacada à esquerda e explique como voltaria. Depois cubra a região destacada à direita.}
+
+\comparacao{fig:23-topo}
+  {O contorno marca a região em estudo. Ampliar é um comando fictício do Dérive.}
+  {\variante{\topoN{1}}{Orientação}{O título identifica a tela atual. Voltar recupera a lista que abriu este ingresso.}}
+  {\variante{\topoN{2}}{Ação contextual}{Ampliar muda a exibição de K82. A seleção e a origem do documento permanecem iguais.}}
+
+\intertitulo{Dois termos da documentação}
+Uma barra de ferramentas (toolbar) agrupa controles, ações e itens de navegação. No iOS, uma barra voltada à navegação também recebe o nome de navigation bar. Um título e um comando de retorno podem dividir espaço com ações da tela.
+
+\intertitulo{Leia o efeito de cada comando}
+Na figura~\ref{fig:23-topo}, a volta muda a tela atual. Já a ampliação deve manter a identidade do documento. Se a ampliação ocupar uma apresentação temporária, fechar essa apresentação deve revelar K82.
+
+\intertitulo{Quando falta espaço}
+Experimente substituir o título curto por Ingresso da oficina de azulejos e ampliar o texto. Mantenha o comando de retorno utilizável. Transfira a descrição completa para o corpo e confira a leitura com tecnologia assistiva.
+
+\vfill\nota{\fonteEstudo{https://developer.apple.com/design/human-interface-guidelines/toolbars}{HIG · Toolbars}\sepN \fonteEstudo{https://developer.apple.com/design/human-interface-guidelines/accessibility}{HIG · Acessibilidade}\sepN \relerN{pilha}{Acompanhar a volta}}
+
+\pagNav{pilha}{HIERARQUIA / HISTÓRICO}{O que sai da pilha?}
+\abertura{Abra Documentos, entre na coleção Oficinas e escolha K82. Antes de ver a figura, escreva o que espera encontrar depois de voltar uma vez.}
+
+\comparacao{fig:23-pilha}
+  {Esquema de uma variante com coleções. A base fica embaixo. A faixa escura indica a tela atual.}
+  {\variante{\pilhaN{1}}{Dois passos a partir da raiz}{Oficinas entrou primeiro e K82 depois. O topo da pilha é o ingresso.}}
+  {\variante{\pilhaN{2}}{Um passo de volta}{A retirada de K82 revela a coleção anterior. A raiz permanece embaixo.}}
+
+\intertitulo{Árvore e pilha respondem a perguntas diferentes}
+A árvore descreve caminhos possíveis. A pilha de navegação (navigation stack) representa as telas sobrepostas em uma sequência concreta. A figura~\ref{fig:23-pilha} acrescenta uma coleção para estudar profundidade. No teste de árvore da figura~\ref{fig:23-arvore}, o grupo levava direto ao item.
+
+\intertitulo{Conte as transições}
+No modelo de SwiftUI, o caminho contém os valores apresentados acima da raiz. Comece vazio. Após duas aberturas, há dois valores. Uma volta deixa um. A segunda esvazia o caminho e mantém Documentos visível.
+
+\intertitulo{Quando encurtar o caminho}
+Se Oficinas contém um único ingresso e ninguém usa essa divisão, experimente removê-la. Observe se a lista mais longa aumenta as escolhas erradas. Um toque a menos pode trazer mais trabalho de leitura.
+
+\vfill\nota{\fonteEstudo{https://developer.apple.com/documentation/swiftui/navigationstack}{SwiftUI · NavigationStack}\sepN \fonteEstudo{https://developer.apple.com/documentation/swiftui/understanding-the-navigation-stack}{Valores e destinos}\sepN \relerN{codigo}{Código}\sepN \relerN{arvore}{Árvore}}
+
+\pagNav{lateral}{PLATAFORMAS / BARRA LATERAL}{O que cabe em cada largura?}
+\abertura{Você está conferindo a sala do ingresso K82 no iPad. A janela fica estreita. Qual informação ainda precisa estar presente para que a consulta continue?}
+
+\comparacao{fig:23-lateral}
+  {Mesma seleção em duas composições esquemáticas. Os desenhos ampliam os detalhes relevantes.}
+  {\variante{\lateralN{1}}{Seção e conteúdo lado a lado}{A barra lateral mantém a lista de seções à vista e marca Documentos. O detalhe exibe K82.}}
+  {\variante{\lateralN{2}}{Uma tela por vez}{Sem a coluna lateral, o ingresso continua aberto e há um caminho de volta para Documentos.}}
+
+\intertitulo{O espaço muda a apresentação}
+Uma barra lateral (sidebar) pode tornar a hierarquia visível ao lado do conteúdo no iPad ou Mac. Quando a largura diminui, essa coluna pode disputar espaço com o que a pessoa está lendo. Teste a janela, inclusive com o texto ampliado.
+
+\intertitulo{Conserve a seleção}
+Uma NavigationSplitView do SwiftUI pode recolher colunas em uma pilha. Na figura~\ref{fig:23-lateral}, a regra local é conservar a identidade de K82 e a sua seção. Confira o detalhe selecionado depois da mudança e depois de expandir de novo.
+
+\intertitulo{Faça o teste inverso}
+Com a janela estreita, volte e selecione outro documento. Amplie a janela. Se a coluna mostrar a escolha antiga enquanto o detalhe mostra a nova, verifique qual identificador alimenta cada parte.
+
+\vfill\nota{\fonteEstudo{https://developer.apple.com/design/human-interface-guidelines/sidebars}{HIG · Sidebars}\sepN \fonteEstudo{https://developer.apple.com/documentation/swiftui/navigationsplitview}{SwiftUI · Colunas}\sepN \fonteEstudo{https://www.w3.org/WAI/WCAG22/Understanding/reflow.html}{WCAG · Refluxo}\sepN \relerN{origem}{Contexto}}
+
+\pagNav{busca}{LOCALIZAÇÃO / BUSCA E FILTROS}{Por que a busca voltou vazia?}
+\abertura{Você sabe que há uma oficina marcada. Antes de digitar outra palavra, examine a área pesquisada e a restrição que aparece abaixo do campo.}
+
+\comparacao{fig:23-busca}
+  {O inventário de seis itens é o mesmo. A consulta permanece “oficina”. Apenas o filtro é retirado.}
+  {\variante{\buscaN{1}}{Um tipo ainda selecionado}{Bilhete de trem passa pelo filtro de tipo, mas seu título não contém a palavra procurada.}}
+  {\variante{\buscaN{2}}{Consulta preservada}{Horário da oficina e Ingresso da oficina voltam aos resultados. A palavra sozinha admite dois destinos.}}
+
+\intertitulo{Três decisões separadas}
+O escopo define onde procurar. A consulta expressa a pista de que a pessoa se lembra. O filtro restringe os resultados por uma propriedade. Na figura~\ref{fig:23-busca}, o escopo é a viagem inteira e o filtro seleciona o tipo Bilhete.
+
+\intertitulo{Refaça o cálculo à mão}
+A busca ignora maiúsculas e minúsculas. Dois títulos contêm oficina. Nenhum deles é um bilhete de trem. A interseção está vazia. Com o mesmo filtro, procure trem e preveja o resultado.
+
+\intertitulo{Como recuperar a busca}
+Exiba o filtro e permita removê-lo sem apagar a consulta. Se faltar conexão, avise que a busca ficou incompleta. A ausência de resposta não prova que o ingresso inexiste.
+
+\vfill\nota{\fonteEstudo{https://developer.apple.com/design/human-interface-guidelines/searching}{HIG · Searching}\sepN \fonteEstudo{https://developer.apple.com/design/human-interface-guidelines/search-fields}{HIG · Campo de busca}\sepN \fonteEstudo{https://www.nngroup.com/articles/taxonomy-101/}{Classificação}\sepN \relerN{foco}{Retorno}}
+
+\pagNav{detalhe}{HIERARQUIA / REVELAÇÃO PROGRESSIVA}{O que pode ficar fechado?}
+\abertura{Na fila de entrada, a pessoa precisa mostrar a identificação da turma. À noite, quer lembrar quanto tempo durou a atividade. O que merece ficar sempre visível?}
+
+\comparacao{fig:23-detalhe}
+  {O cartão superior permanece igual. A seção inferior controla apenas um detalhe da atividade.}
+  {\variante{\detalheN{1}}{Seção recolhida}{A identificação, a hora e a sala continuam disponíveis com a seção fechada.}}
+  {\variante{\detalheN{2}}{Seção expandida}{A duração aparece junto ao nome da oficina. A pessoa pode fechar a seção no mesmo lugar.}}
+
+\intertitulo{Uma condição para adiar informação}
+A revelação progressiva (progressive disclosure) reserva uma etapa adicional para informações ou recursos menos usados. A escolha depende da tarefa. Se a pessoa está montando o roteiro e precisa evitar sobreposição, a duração passa a orientar a decisão inicial.
+
+\intertitulo{Expansão ou navegação}
+Na figura~\ref{fig:23-detalhe}, expandir mantém o documento aberto e acrescenta uma linha. Abrir outro documento mudaria o objeto em consulta. Evite criar uma tela inteira para uma informação que cabe perto do seu título.
+
+\intertitulo{Como conferir sem enxergar a seta}
+No navegador, experimente um controle nativo de expansão. Em um botão próprio, faça o estado anunciado acompanhar o conteúdo visível. Teste abrir e fechar pelo teclado e confira se o foco fica em um controle disponível.
+
+\vfill\nota{\fonteEstudo{https://www.nngroup.com/articles/progressive-disclosure/}{NN/g · Revelação}\sepN \fonteEstudo{https://developer.apple.com/design/human-interface-guidelines/disclosure-controls}{HIG · Disclosure}\sepN \fonteEstudo{https://www.w3.org/WAI/ARIA/apg/patterns/disclosure/}{WAI · Estado}\sepN \relerN{foco}{Foco}}
+
+\pagNav{origem}{CONTINUIDADE / ORIGEM}{O mesmo ingresso, duas voltas}
+\abertura{Um acesso começa na busca dentro do aplicativo. O outro começa em um link recebido com o aplicativo fechado. Escreva qual tela existe antes de K82 em cada caso.}
+
+\comparacao{fig:23-origem}
+  {Identidade constante e histórico diferente. Os comandos representam uma decisão do Dérive.}
+  {\variante{\origemN{1}}{Existe uma tela anterior}{Voltar recupera os resultados de oficina, com o filtro usado no momento da abertura.}}
+  {\variante{\origemN{2}}{Acesso direto}{Quando a sessão começa em K82, Ver documentos leva à coleção. Nenhuma busca foi feita.}}
+
+\intertitulo{Defina a origem antes do destino}
+Um link direto (deep link) pode abrir uma tela específica. Na figura~\ref{fig:23-origem}B, o Dérive oferece acesso à coleção. Também se poderia montar uma pilha com a coleção na base. Teste a saída.
+
+\intertitulo{Do que você precisa se lembrar?}
+Guarde a consulta, o filtro e o código do item. Após uma atualização, a segunda linha pode passar para a quinta posição. Localize K82 pelo código antes de restaurar a posição.
+
+\intertitulo{Quando o item desaparece}
+Se K82 deixar de existir, explique o ocorrido e ofereça a lista disponível. Preserve a consulta, se houver. Abrir outro ingresso automaticamente pode levar à turma errada.
+
+\vfill\nota{\fonteEstudo{https://developer.apple.com/documentation/swiftui/bringing-robust-navigation-structure-to-your-swiftui-app}{SwiftUI · Links diretos}\sepN \fonteEstudo{https://developer.apple.com/videos/play/wwdc2022/10054/}{WWDC22 · Navegação}\sepN \relerN{busca}{Consulta}\sepN \relerN{foco}{Foco}}
+
+\pagNav{mover}{MOVIMENTO / CONTINUIDADE}{Acompanhe a linha até o detalhe}
+\abertura{Observe o código K82 no início, no meio e no fim. Em qual instante ele ocupa o quadro inteiro? Repita com a passagem intermediária desativada.}
+
+\comparacao{fig:23-mover}
+  {Tempos relativos de uma demonstração em três quadros. A expansão é uma ilustração didática.}
+  {\variante{\moverN{1}}{Expansão em torno do centro}{A linha de K82 cresce em altura e cobre as vizinhas. O código permanece legível durante a mudança.}}
+  {\variante{\moverN{2}}{Troca direta}{No segundo quadro, K82 já ocupa a área final. A leitura independe da trajetória.}}
+
+\intertitulo{Compare os extremos}
+Na figura~\ref{fig:23-mover}, os dois caminhos partem da lista e chegam ao mesmo detalhe. A transição procura explicar qual linha foi aberta. Se o título do destino não identificar o ingresso, alongar a animação dificilmente resolverá a dúvida.
+
+\intertitulo{Teste uma interrupção}
+Pause a demonstração na metade. Volte ao início. A linha de K82 deve reaparecer entre as mesmas vizinhas. Confira o gesto e a duração da transição real no dispositivo.
+
+\intertitulo{Quando reduzir o movimento}
+Com movimento reduzido, desative a reprodução. No modelo, a barra manual mostra a troca direta. Preserve o código do ingresso e a possibilidade de voltar à lista.
+
+\vfill\nota{\fonteEstudo{https://developer.apple.com/design/human-interface-guidelines/motion}{HIG · Motion}\sepN \fonteEstudo{https://www.w3.org/WAI/WCAG22/Understanding/animation-from-interactions.html}{WCAG · Movimento}\sepN \relerN{ensaio}{Experimentar}\sepN \relerN{foco}{Retomar a leitura}}
+
+\pagNav{foco}{ACESSIBILIDADE / RETORNO}{Onde o teclado volta a trabalhar?}
+\abertura{Abra o segundo resultado usando o teclado. Depois de consultar K82, volte. Sem tocar no mouse, identifique onde a próxima ação vai acontecer.}
+
+\comparacao{fig:23-foco}
+  {Mesma lista e mesma consulta após a volta. O contorno tracejado representa o foco.}
+  {\variante{\focoN{1}}{Recomeçar pelo título}{O título anuncia o contexto da lista. A pessoa precisa avançar de novo até a linha que abriu.}}
+  {\variante{\focoN{2}}{Voltar à linha de origem}{Com o mesmo resultado presente, a pessoa pode continuar a partir do item que acabou de consultar.}}
+
+\intertitulo{Escolha o próximo passo}
+Na figura~\ref{fig:23-foco}, o objetivo é continuar a leitura da lista. Nesse caso, restaurar o foco na origem reduz a repetição. Se o conteúdo inteiro mudou ou a linha desapareceu, prefira um título ou aviso que explique a mudança.
+
+\intertitulo{Foco e seleção podem divergir}
+O foco indica o controle que receberá a ação do teclado. A seleção informa qual seção ou documento continua ativo. Mova o foco até Voltar sem acionar o comando. O ingresso ainda deve ser K82.
+
+\intertitulo{Faça o percurso completo}
+Use Tab e Shift mais Tab para conferir a sequência nos dois sentidos. Em uma tela estreita, amplie o texto e repita. Confira se o foco permanece visível e se a pessoa consegue recuperar o grupo anterior sem depender da cor ou de um gesto.
+
+\vfill\nota{\fonteEstudo{https://www.w3.org/WAI/WCAG22/Understanding/keyboard.html}{WCAG · Teclado}\sepN \fonteEstudo{https://www.w3.org/WAI/WCAG22/Understanding/focus-order.html}{Ordem de foco}\sepN \fonteEstudo{https://www.w3.org/WAI/WCAG22/Understanding/focus-visible.html}{Foco visível}\sepN \relerN{lateral}{Largura}\sepN \relerN{ensaio}{Testar}}
+
+\pagNav{codigo}{APLICAÇÃO / SWIFTUI}{Como o código vira uma tela?}
+\abertura{O exemplo usa uma lista com um único ingresso. Preveja o conteúdo de caminho antes do toque, depois da abertura e ao voltar.}
+
+\intertitulo{01\quad Defina o valor de navegação}
+Exemplo didático para iOS 16 ou posterior. Dentro de uma estrutura que adota \texttt{View}, use uma sequência de identificadores. A raiz é a lista.
+
+\begin{flushleft}
+\ttfamily\tipo{10.5}{13}
+@State private var caminho: [String] = []\\[2mm]
+var body: some View \{\\
+\hspace*{4mm}NavigationStack(path: \$caminho) \{\\
+\hspace*{8mm}List \{\\
+\hspace*{12mm}NavigationLink("Ingresso da oficina", value: "K82")\\
+\hspace*{8mm}\}\\
+\hspace*{8mm}.navigationTitle("Documentos")\\
+\hspace*{8mm}.navigationDestination(for: String.self) \{ codigo in\\
+\hspace*{12mm}Text(codigo).navigationTitle("Ingresso")\\
+\hspace*{8mm}\}\\
+\hspace*{4mm}\}\\
+\}
+\end{flushleft}
+
+\intertitulo{02\quad Acompanhe o caminho}
+A lista começa com \texttt{caminho} vazio. Ao tocar no link, a pilha recebe o valor \texttt{"K82"}. O destino registrado para \texttt{String} recebe esse valor e mostra o código. Ao voltar, o caminho fica vazio de novo. A lista continua na raiz.
+
+\intertitulo{03\quad Mude a origem}
+Para simular a abertura direta sobre a raiz, experimente iniciar o caminho com \texttt{["K82"]}. A volta levará a Documentos. Este trecho demonstra apenas a navegação. Em uma coleção real, resolva o código, trate um ingresso indisponível e diferencie tipos de destino quando necessário.
+
+\vfill\nota{\fonteEstudo{https://developer.apple.com/documentation/swiftui/navigationstack}{SwiftUI · Pilha}\sepN \fonteEstudo{https://developer.apple.com/documentation/swiftui/understanding-the-navigation-stack}{Valores}\sepN \fonteEstudo{https://developer.apple.com/videos/play/wwdc2022/10054/}{WWDC22 · Exemplo}\sepN \relerN{pilha}{Diagrama}\sepN \relerN{origem}{Link direto}}
+
+\pagNav{ensaio}{LABORATÓRIO 23 / DÉRIVE}{Teste o caminho até a portaria}
+\abertura{Baixe o HTML do laboratório 23 e abra a cópia local. Para avaliar a árvore com outra pessoa, comece pela etapa 2 sem mostrar a organização dos cartões.}
+
+\intertitulo{01\quad Organize os seis cartões}
+Use os relatos da figura~\ref{fig:23-falas}. Marque os cartões que combinam e forme um grupo. Dê um nome depois de reunir os itens. Deixe de fora o que gerou dúvida. Mude um item de lugar e explique a diferença entre as duas organizações.
+
+\intertitulo{02\quad Entregue a tarefa}
+Escolha A ou B e inicie o teste. Entregue a tela. Leia o enunciado sem acrescentar nomes de seções. Registre a primeira ajuda quando ocorrer. Se a pessoa parar, interrompa a rodada. Antes de voltar, copie o percurso e o resultado.
+
+\intertitulo{03\quad Reproduza um desvio}
+Depois da observação, abra Roteiro, volte ao início e escolha a segunda seção. Selecione Ingresso da oficina. Verifique a primeira escolha e o número de retornos. Troque a folha final por Bilhete de trem em outra rodada. O que muda?
+
+\intertitulo{04\quad Recupere a busca}
+Busque oficina e filtre por Bilhete. Remova o filtro, abra o ingresso e retorne. A consulta e o foco devem reaparecer. Compare a sequência de três quadros com movimento normal e reduzido. Restaure o ensaio antes de repetir.
+
+\intertitulo{Sem navegador}
+Escreva os itens em seis fichas. Para o teste de árvore, cubra os cartões e mostre só uma lista da figura~\ref{fig:23-arvore}. Ao escolher uma seção, substitua a lista pelas duas folhas correspondentes. Registre cada volta e encerre ao escolher uma folha.
+
+\vfill\nota{\fonteEstudo{\urlProjeto/tree/main/laboratorio}{Laboratório 23}\sepN \relerN{grupos}{Cartões}\sepN \relerN{arvore}{Árvore}\sepN \relerN{dados}{Resultados}\sepN \relerN{mover}{Movimento}}
+
+\pagNav{revisao}{REVISÃO / TRANSFERÊNCIA}{E se o trem mudar de plataforma?}
+\abertura{A pessoa vai embarcar. Ela precisa mostrar o bilhete e descobrir a plataforma atualizada. Construa dois caminhos e explique onde cada um termina.}
+
+\intertitulo{01\quad Separe o que a pessoa procura}
+“Eu tinha a passagem salva, mas fui conferir de onde o trem saía.” Quais cartões você criaria? Como investigaria se a pessoa os agrupa pela viagem ou pela finalidade? Escreva uma tarefa que permita encontrar o comprovante sem entregar o nome da seção.
+\par\nota{\capN{navegacao-e-arquitetura-da-informacao}{Abertura}\sepN \relerN{falas}{Relatos}\sepN \relerN{grupos}{Grupos}\sepN \relerN{tax}{Taxonomia}\sepN \relerN{arvore}{Árvore}\sepN \relerN{dados}{Contagem}}
+
+\intertitulo{02\quad Escolha a navegação}
+A pessoa consulta o horário, abre o bilhete e amplia o código. O que deve acontecer ao fechar a ampliação e voltar uma vez? Desenhe a versão de telefone e a de janela ampla. Onde ficaria um filtro de data? Qual informação não poderia ficar recolhida?
+\par\nota{\relerN{abas}{Abas}\sepN \relerN{topo}{Barra}\sepN \relerN{pilha}{Pilha}\sepN \relerN{lateral}{Lateral}\sepN \relerN{busca}{Filtro}\sepN \relerN{detalhe}{Expansão}}
+
+\intertitulo{03\quad Confira a retomada}
+A lista muda de ordem durante a consulta. Como localizar de novo o mesmo bilhete sem depender da posição ou do movimento? Explique que foco escolheria se o item sumisse. Compare a chegada pela lista e por um link direto.
+\par\nota{\relerN{origem}{Origem}\sepN \relerN{mover}{Movimento}\sepN \relerN{foco}{Foco}\sepN \relerN{codigo}{SwiftUI}\sepN \relerN{ensaio}{Laboratório}}
+
+\intertitulo{O horário não serve mais}
+Você encontrou o compromisso e precisa alterar a hora. O que fazer se a nova hora for incompatível com o dia escolhido? O capítulo 24 trata de formulários e da correção sem perder o que já foi preenchido.
+
+\vfill\nota{\fonteEstudo{\urlProjeto/tree/main/volume-3}{Volume III · Exercícios}\sepN \fonteEstudo{\urlProjeto/tree/main/laboratorio}{Laboratório 23}\sepN \capN{navegacao-e-arquitetura-da-informacao}{Início do capítulo}}
+
+\voltarAoPlano
+\endgroup
