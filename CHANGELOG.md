@@ -1,6 +1,13 @@
 # Histórico de alterações
 
-## Em preparação · Capítulo 23 · Navegação e arquitetura da informação
+## Em preparação · Capítulo 24 · Formulários e entrada de dados
+
+- O [Volume I](publicacao/Formacao_UI_UX_Volume_I.pdf) chega a 353 páginas. O capítulo 24 ocupa as páginas 336 a 353. Os capítulos 1 a 23 mantêm a paginação.
+- Quinze figuras acompanham a edição de um encontro antes da oficina. O leitor escolhe campos e teclados, avalia o autopreenchimento, calcula o limite de horário e acompanha o foco durante a correção.
+- O [laboratório 24](laboratorio/24-formularios.html) compara o aviso no campo com uma versão que acrescenta um resumo com links. O teste registra as tentativas, a ajuda e o desfecho sem alterar o encontro do roteiro.
+- O [Volume III](volume-3/) reúne 96 atividades com gabaritos. As quatro novas tratam de formatos de hora, mudança de dia, correção pelo teclado e diferença entre salvar um valor válido e cumprir a tarefa.
+
+## Capítulo 23 · Navegação e arquitetura da informação · Integrado em 29 de dezembro de 2026
 
 - O [Volume I](publicacao/Formacao_UI_UX_Volume_I.pdf) chega a 335 páginas. O capítulo 23 ocupa as páginas 318 a 335. Os capítulos 1 a 22 mantêm a paginação.
 - Quinze figuras acompanham o caminho até o ingresso K82. O leitor extrai cartões de três relatos, compara nomes de seções e acompanha a seleção ao mudar de tela, de largura ou de forma de entrada.
