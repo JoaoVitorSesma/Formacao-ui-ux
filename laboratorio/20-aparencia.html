@@ -1,0 +1,356 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>De dia, de noite e de volta · Laboratório 20</title>
+<style>
+* { box-sizing: border-box; min-width: 0 }
+:root {
+  color-scheme: light;
+  --base: #e9eff8; --cartao: white; --folha: white;
+  --tinta: #101b31; --apoio: #47566d; --linha: #8593a9;
+  --acao: #214fca; --sobre: white; --salvo: #146152;
+  --ceu: #c3e0f8; --longe: #439c86; --perto: #146152; --trilha: #ffecb0;
+  --rio: #b2d5ff; --rua: #fff; --grama: #46af97;
+}
+:root[data-tema="escura"] {
+  color-scheme: dark;
+  --base: #101b31; --cartao: #1d2c43; --folha: #33455f;
+  --tinta: white; --apoio: #ccd9ef; --linha: #859bb9;
+  --acao: #9eccff; --sobre: #101b31; --salvo: #74e6cd;
+  --ceu: #1d2c43; --longe: #33455f; --perto: #101b31; --trilha: #ccd9ef;
+  --rio: #5888bc; --rua: #cedbee; --grama: #254c50;
+}
+:root[data-contraste="maior"] { --apoio: var(--tinta); --linha: var(--tinta) }
+:root[data-sem-cor="sim"] { --acao: var(--tinta); --salvo: var(--tinta); --sobre: var(--cartao) }
+body {
+  margin: 0; font: 1rem/1.48 system-ui, sans-serif; background: var(--base);
+  color: var(--tinta); accent-color: var(--acao); overflow-wrap: anywhere;
+}
+main, .papel { display: block; max-width: 68rem; margin: auto; padding: clamp(12px, 4vw, 44px) }
+[hidden] { display: none }
+h1, h2, p { margin: 0 }
+h1, h2 { line-height: 1.13; letter-spacing: -.035em; text-wrap: balance }
+h1 { font-size: clamp(2rem, 4.2vw, 3.3rem); margin: .18em 0 .35em }
+h2 { font-size: 1.45rem }
+p { max-width: 66ch }
+p + p, h2 + p { margin-top: .55rem }
+.sub { font-size: .81rem; text-transform: uppercase; font-weight: 750; letter-spacing: .09em; color: var(--acao) }
+.apoio { color: var(--apoio) }
+.dupla { display: grid; grid-template-columns: 1fr 1.32fr; gap: 20px; margin-block: 26px 20px; align-items: start }
+.caixa { border-radius: 24px; background: var(--cartao); border: 1px solid transparent }
+[data-contraste="maior"] .caixa { border-color: var(--linha) }
+.miolo { padding: clamp(14px, 2.5vw, 28px) }
+button, select, input { font: inherit; color: inherit; margin: 0; max-width: 100% }
+button, select {
+  cursor: pointer; min-height: 48px; border: 1px solid var(--linha); background: var(--cartao);
+  font-weight: 630; border-radius: 14px; padding: 10px 14px; white-space: normal;
+}
+button:not(:disabled):active { box-shadow: inset 0 0 0 2px currentColor }
+button:disabled { color: var(--apoio); cursor: default; border-style: dashed }
+.principal { color: var(--sobre); background: var(--acao); border-color: var(--acao) }
+:focus-visible { outline: 3px dashed var(--tinta); outline-offset: 3px }
+label { min-height: 48px; display: flex; align-items: center; gap: 12px; cursor: pointer; padding-block: 6px }
+input[type="checkbox"] { flex: none; width: 22px; height: 22px }
+select, .largo { width: 100% }
+select { margin-bottom: 12px }
+#caso { border-block: 1px solid var(--linha); padding-block: 14px; margin-block: 10px; font-size: .94rem }
+#restaurar { margin-top: 12px }
+.paisagem { width: 100%; display: block; border-radius: 23px 23px 0 0; background: var(--ceu) }
+.horas { display: grid; gap: 12px; margin: 20px 0 }
+.horas button { display: flex; flex-wrap: wrap; gap: 4px 16px; align-items: center; text-align: left; padding: 12px }
+.horas [aria-pressed="true"] { box-shadow: inset 0 0 0 1px var(--acao); border-color: var(--acao); color: var(--acao) }
+.horas strong { font-size: 1.15rem; font-variant-numeric: tabular-nums }
+.horas span:last-child { flex: 1 1 10rem; font-size: .94rem }
+.marca { font-weight: 800; display: inline-block; width: 1.45em }
+.gravada { color: var(--salvo) }
+#aviso { color: var(--salvo); font-weight: 630 }
+#aviso:not(:empty) { margin-top: 14px }
+#mapa { position: relative; isolation: isolate; padding: 36px 14px; margin-top: 16px; border-radius: 14px; overflow: hidden }
+#mapa svg { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1 }
+#placa {
+  padding: 12px 14px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px;
+  color: white; font-weight: 650; background: rgb(16 27 49 / 82%); border: 2px solid transparent; border-radius: 12px;
+}
+[data-opaca="sim"] #placa { background: #101b31 }
+[data-contraste="maior"] #placa { border-color: white; font-weight: 800 }
+dialog { color: var(--tinta); background: var(--folha); width: min(26rem, 92%); border: 1px solid var(--linha); border-radius: 24px }
+dialog::backdrop { background: rgb(5 14 34 / 58%) }
+.acoes { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 16px }
+.acoes button { flex: 1 1 7rem }
+#alternar { margin-top: 16px }
+.amostras { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin: 20px 0 12px }
+.amostras div { display: grid; gap: 10px; text-align: center; align-content: start }
+.amostras b { font-size: 2rem; line-height: 1.2; border: 1px solid var(--linha); border-radius: 12px; padding: 24px 0 }
+.amostras span, #quadro { font-variant-numeric: tabular-nums }
+#tempo { display: block; width: 100%; min-height: 48px; cursor: pointer }
+#movimento { margin-top: 14px }
+footer { margin-top: 20px; font-size: .91rem }
+@media (max-width: 50rem) { .dupla { grid-template-columns: 1fr } }
+@media (max-width: 26rem) { .amostras { grid-template-columns: 1fr } }
+@media (forced-colors: active) {
+  button, .caixa, dialog, #placa { border: 2px solid CanvasText }
+  .horas [aria-pressed="true"] { border: 4px double ButtonText }
+  :focus-visible { outline-color: Highlight }
+  #placa { background: Canvas; color: CanvasText }
+}
+</style>
+</head>
+<body>
+<noscript><div class="papel">
+  <h1>Ensaio em papel</h1>
+  <p>Desenhe a agenda da Estufa de Orquídeas em duas folhas, uma clara e outra escura.
+  Marque 16h30 no roteiro, 17h na seleção e 17h30 com vagas. Mude de folha sem mover os marcadores.</p>
+  <p>Cancele a confirmação. O que deve continuar em edição? Repita salvando.
+  Na terceira rodada, cubra 17h com um cartão “Lotado” antes de salvar e procure outra opção.</p>
+  <p>Na figura 20.11, revele os quadros um de cada vez. Em qual deles o horário desaparece?</p>
+</div></noscript>
+<main id="estudo" hidden>
+  <header>
+    <p class="sub">Formação em UI/UX · Laboratório 20</p>
+    <h1>De dia, de noite e de volta</h1>
+    <p>O roteiro indica 16h30. Você pensa em mudar a visita para as 17h.
+    Abra a confirmação e alterne a aparência. Que hora vai aparecer se você cancelar?</p>
+  </header>
+  <div class="dupla">
+    <section class="caixa miolo" aria-labelledby="condicoes">
+      <h2 id="condicoes">Condições de teste</h2>
+      <p class="apoio">Comece em Sistema. As opções manuais servem para comparar as duas aparências.</p>
+      <label for="tema"><strong>Aparência</strong></label>
+      <select id="tema"><option value="sistema">Sistema</option><option value="clara">Clara</option><option value="escura">Escura</option></select>
+      <label><input id="contraste" type="checkbox">Aumentar contraste</label>
+      <label><input id="opaca" type="checkbox">Reduzir transparência</label>
+      <label><input id="neutra" type="checkbox">Sem cor de destaque</label>
+      <label><input id="reduzir" type="checkbox">Reduzir movimento</label>
+      <p id="caso" role="status"></p>
+      <p class="apoio">O número segue a figura 20.15. As reduções e o contraste maior do sistema continuam valendo quando o navegador os informa.</p>
+      <label><input id="lotar" type="checkbox">Simular lotação das 17h ao salvar</label>
+      <button id="restaurar" class="largo">Restaurar ensaio</button>
+    </section>
+    <section class="caixa" aria-labelledby="jardim">
+      <svg viewBox="0 0 540 148" class="paisagem" role="img" aria-label="Caminho entre árvores até o portão vermelho, depois da curva.">
+        <circle cx="105" cy="54" r="28" fill="#ffbf64"/>
+        <path d="M0 85Q96 35 191 71T376 62Q463 30 540 78V148H0Z" fill="var(--longe)"/>
+        <path d="M0 102Q119 64 249 92T461 85Q495 76 540 98V148H0Z" fill="var(--perto)"/>
+        <path d="M65 148C125 97 390 143 385 96H405C422 139 251 117 188 148Z" fill="var(--trilha)"/>
+        <g stroke="var(--trilha)" stroke-width="2" fill="var(--longe)">
+          <path d="M64 112V80M178 100V68M468 120V74M262 108V85"/>
+          <circle cx="64" cy="75" r="16"/><circle cx="178" cy="64" r="21"/>
+          <circle cx="468" cy="71" r="24"/><circle cx="262" cy="81" r="12"/>
+        </g>
+        <g fill="#cf462c" stroke="#fff1cd" stroke-width="2">
+          <path d="M353 99V51H437V99H422V64H368V99ZM337 43H453V58H337Z"/>
+        </g>
+      </svg>
+      <div class="miolo">
+        <p class="sub">Dérive · Jardim</p>
+        <h2 id="jardim">Estufa de Orquídeas</h2>
+        <p id="resumo"></p>
+        <div class="horas" role="group" aria-label="Escolha um horário">
+          <button id="h1630" value="16h30"><strong><span class="marca" aria-hidden="true"></span>16h30</strong><span></span></button>
+          <button id="h17" value="17h"><strong><span class="marca" aria-hidden="true"></span>17h</strong><span></span></button>
+          <button id="h1730" value="17h30"><strong><span class="marca" aria-hidden="true"></span>17h30</strong><span></span></button>
+        </div>
+        <button id="revisar" class="principal largo" aria-haspopup="dialog">Revisar mudança</button>
+        <div id="aviso" role="status"></div>
+        <div id="mapa">
+          <svg viewBox="0 0 400 120" preserveAspectRatio="none" aria-hidden="true">
+            <path fill="var(--grama)" d="M0 0H400V120H0Z"/>
+            <path stroke="var(--rio)" stroke-width="56" fill="none" d="M313 -20C310 48 120 30 213 150"/>
+            <path stroke="var(--rua)" stroke-width="12" d="M32 -5L116 125M-5 80L412 28" fill="none"/>
+            <path stroke="#101b31" stroke-width="3" stroke-dasharray="6 4" d="M32 -5L81 69L360 34" fill="none"/>
+          </svg>
+          <div id="placa"><span>Portão Sul</span><span id="horaMapa"></span></div>
+        </div>
+        <p class="apoio">A placa mostra o horário salvo. Compare a borda e a rua que passa por baixo dela.</p>
+      </div>
+    </section>
+  </div>
+  <section class="caixa miolo" aria-labelledby="troca">
+    <h2 id="troca">A hora some no meio?</h2>
+    <p>As duas amostras dizem “17h”. Avance até 50% e compare o contraste.
+    Na primeira, os cinzas do texto e do fundo se cruzam. Na segunda, o par muda de uma só vez.</p>
+    <div class="amostras">
+      <div><strong>A · Troca gradual</strong><b id="gradual" aria-hidden="true">17h</b><span id="razaoA"></span></div>
+      <div><strong>B · Troca de par</strong><b id="par" aria-hidden="true">17h</b><span id="razaoB"></span></div>
+    </div>
+    <label for="tempo">Instante <strong id="quadro"></strong></label>
+    <input id="tempo" type="range" min="0" max="100" step="25" value="0">
+    <div class="acoes">
+      <button id="tocar" class="principal">Reproduzir</button>
+      <button id="inicio">Voltar ao início</button>
+    </div>
+    <p id="movimento" class="apoio"></p>
+    <p class="apoio">As razões usam os canais sRGB do modelo. Uma paleta forçada pode alterar as cores exibidas.</p>
+  </section>
+  <footer class="apoio">Simulação web com dados fictícios. As alterações ficam só nesta página. Nenhum ingresso é reservado.</footer>
+</main>
+<dialog id="folha" class="miolo" aria-labelledby="pergunta" aria-describedby="anterior">
+  <h2 id="pergunta"></h2>
+  <p id="anterior"></p>
+  <div class="acoes">
+    <button id="cancelar" autofocus>Cancelar</button>
+    <button id="salvar" class="principal">Salvar</button>
+  </div>
+  <button id="alternar" class="largo">Alternar aparência</button>
+  <p id="atual" class="apoio" role="status"></p>
+</dialog>
+<script>
+"use strict";
+const el = id => document.getElementById(id);
+const dados = document.documentElement.dataset;
+const preferencias = {
+  noite: matchMedia("(prefers-color-scheme: dark)"),
+  contraste: matchMedia("(prefers-contrast: more)"),
+  opaca: matchMedia("(prefers-reduced-transparency: reduce)"),
+  reduzir: matchMedia("(prefers-reduced-motion: reduce)")
+};
+const horarios = document.querySelectorAll(".horas button");
+let salva, escolha, lotado, timer;
+
+function pausar() {
+  clearInterval(timer);
+  timer = null;
+  el("tocar").textContent = "Reproduzir";
+}
+
+function aplicarAparencia() {
+  const tema = el("tema").value;
+  const escura = tema === "sistema" ? preferencias.noite.matches : tema === "escura";
+  const efetiva = id => preferencias[id].matches || el(id).checked;
+  const contraste = efetiva("contraste"), opaca = efetiva("opaca"), reduzir = efetiva("reduzir");
+  dados.tema = escura ? "escura" : "clara";
+  dados.contraste = contraste ? "maior" : "normal";
+  dados.opaca = opaca ? "sim" : "nao";
+  dados.semCor = el("neutra").checked ? "sim" : "nao";
+  const caso = 1 + (escura ? 4 : 0) + (opaca ? 2 : 0) + (contraste ? 1 : 0);
+  el("caso").textContent = "Caso " + caso + " de 8 · " + dados.tema + " · contraste " +
+    dados.contraste + " · transparência " + (opaca ? "reduzida" : "padrão");
+  el("atual").textContent = "Aparência " + dados.tema + " · " +
+    (tema === "sistema" ? "sistema" : "teste manual");
+  if (reduzir) pausar();
+  el("tocar").disabled = reduzir;
+  el("movimento").textContent = reduzir
+    ? "Movimento reduzido. Percorra os cinco quadros manualmente na barra."
+    : "Um quadro a cada 650 ms. Arraste a barra ou use as setas para comparar sem pressa.";
+}
+
+function mostrarAgenda() {
+  for (const botao of horarios) {
+    const gravado = botao.value === salva;
+    const ativo = botao.value === escolha;
+    const cheio = lotado && botao.value === "17h";
+    botao.disabled = cheio;
+    botao.setAttribute("aria-pressed", String(ativo));
+    botao.classList.toggle("gravada", gravado);
+    botao.querySelector(".marca").textContent = cheio ? "×" : gravado ? "✓" : ativo ? "◉" : "○";
+    const estados = [];
+    if (gravado) estados.push("No roteiro");
+    if (ativo) estados.push("Selecionado");
+    botao.lastElementChild.textContent = estados.join(" · ") || (cheio ? "Lotado" : "Com vagas");
+  }
+  el("resumo").textContent = "No roteiro · " + salva + " / Seleção · " + escolha;
+  el("horaMapa").textContent = salva;
+  el("lotar").disabled = lotado || salva === "17h";
+}
+for (const botao of horarios) {
+  botao.onclick = () => {
+    escolha = botao.value;
+    el("aviso").textContent = "";
+    mostrarAgenda();
+  };
+}
+el("revisar").onclick = () => {
+  pausar();
+  if (escolha === salva) {
+    el("aviso").textContent = salva + " já está no roteiro. Escolha outro horário para mudar.";
+    return;
+  }
+  el("pergunta").textContent = "Salvar " + escolha + " no roteiro?";
+  el("anterior").textContent = "No roteiro consta " + salva + ". A mudança só organiza a visita no Dérive. O ingresso é separado.";
+  el("folha").showModal();
+};
+el("alternar").onclick = () => {
+  el("tema").value = dados.tema === "escura" ? "clara" : "escura";
+  aplicarAparencia();
+};
+el("folha").onclose = () => el("revisar").focus();
+el("cancelar").onclick = () => el("folha").close();
+el("salvar").onclick = () => {
+  let aviso;
+  if (el("lotar").checked && escolha === "17h") {
+    lotado = true;
+    escolha = salva;
+    aviso = "17h lotado. " + salva + " continua no roteiro. Escolha outro horário.";
+  } else {
+    salva = escolha;
+    aviso = salva + " salvo no roteiro.";
+  }
+  mostrarAgenda();
+  el("folha").close();
+  el("aviso").textContent = aviso;
+};
+
+// Canal sRGB de um cinza, em 8 bits. Os três canais têm o mesmo valor.
+function luminancia(canal) {
+  const v = canal / 255;
+  return v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4;
+}
+function exibirQuadro() {
+  const t = el("tempo").valueAsNumber / 100;
+  el("quadro").textContent = el("tempo").value + "%";
+  el("tempo").setAttribute("aria-valuetext", el("quadro").textContent);
+  function amostra(id, legenda, instante) {
+    const texto = Math.round(255 * instante), fundo = Math.round(255 * (1 - instante));
+    const cinza = c => "rgb(" + [c, c, c].join(",") + ")";
+    el(id).style.color = cinza(texto);
+    el(id).style.backgroundColor = cinza(fundo);
+    const a = luminancia(texto), b = luminancia(fundo);
+    const razao = (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05);
+    el(legenda).textContent = razao.toLocaleString("pt-BR", {maximumFractionDigits: 2}) + ":1";
+  }
+  amostra("gradual", "razaoA", t);
+  amostra("par", "razaoB", t < 0.5 ? 0 : 1);
+}
+function voltar() {
+  pausar();
+  el("tempo").value = 0;
+  exibirQuadro();
+}
+el("inicio").onclick = voltar;
+el("tempo").oninput = () => { pausar(); exibirQuadro(); };
+el("tocar").onclick = () => {
+  if (timer) return pausar();
+  if (el("tempo").valueAsNumber === 100) voltar();
+  el("tocar").textContent = "Pausar";
+  timer = setInterval(() => {
+    el("tempo").stepUp();
+    exibirQuadro();
+    if (el("tempo").valueAsNumber === 100) pausar();
+  }, 650);
+};
+document.addEventListener("visibilitychange", () => { if (document.hidden) pausar(); });
+for (const preferencia of Object.values(preferencias)) {
+  preferencia.addEventListener("change", aplicarAparencia);
+}
+for (const id of ["tema", "contraste", "opaca", "neutra", "reduzir"]) {
+  el(id).onchange = aplicarAparencia;
+}
+function restaurar() {
+  salva = "16h30";
+  escolha = "17h";
+  lotado = false;
+  el("aviso").textContent = "";
+  el("tema").value = "sistema";
+  for (const caixa of document.querySelectorAll('input[type="checkbox"]')) caixa.checked = false;
+  voltar();
+  aplicarAparencia();
+  mostrarAgenda();
+}
+el("restaurar").onclick = () => { restaurar(); el("tema").focus(); };
+restaurar();
+el("estudo").hidden = false;
+</script>
+</body>
+</html>

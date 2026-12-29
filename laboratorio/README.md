@@ -289,13 +289,27 @@ Baixe [19-identidade.html](19-identidade.html) e abra no navegador. Para fazer o
 
 Cubra uma coluna da figura 19.1. Use cartões para o lugar, a ação e os horários. Troque a posição do aplicativo antes de reapresentá-lo. Compare as formas nas figuras 19.2 a 19.4 e marque onde o reflexo atravessa a figura 19.8.
 
+## 20 · Light Mode e Dark Mode
+
+Baixe [20-aparencia.html](20-aparencia.html) e abra no navegador. Acompanhe as páginas 264 a 281 do [Volume I](../publicacao/Formacao_UI_UX_Volume_I.pdf). Os horários são fictícios. A gravação dura até recarregar a página.
+
+1. Em **Sistema**, retire o destaque de cor. Leve o foco até 17h30 com Tab. Veja qual horário tem o círculo preenchido e qual tem a marca de confirmação.
+2. Em **Revisar mudança**, alterne a aparência. Cancele e confira o foco, a seleção e a placa. Abra de novo e salve. A placa deve mudar de 16h30 para 17h.
+3. **Restaurar ensaio** interrompe a reprodução, recupera as condições iniciais e devolve o foco ao seletor de aparência. Ative a simulação de lotação e tente salvar 17h. Troque a aparência, escolha 17h30 e conclua.
+4. Compare os casos da figura 20.15 na placa do mapa. O número indica as preferências efetivas da simulação. A cor de destaque e o movimento ficam fora da matriz. Resolva a [atividade 04](../volume-3/exercicios/cap20-q04.md).
+5. Arraste a barra ou use as setas nos cinco quadros. A reprodução voluntária avança a cada 650 ms. **Reduzir movimento** mantém a leitura manual. Para encontrar um instante crítico fora do centro, faça a [atividade 03](../volume-3/exercicios/cap20-q03.md).
+
+### Alternativa no papel
+
+Use duas cópias da agenda da figura 20.1 e cartões para os horários salvo e escolhido. Alterne a folha e tente salvar depois de cobrir 17h com “Lotado”. Na figura 20.11, cubra e revele as colunas uma a uma.
+
 ## Escopo dos laboratórios
 
 O código original segue a licença [MIT](../LICENSES/MIT.txt). Os exemplos funcionam sem servidor. A escolha dos arquivos locais não define a tecnologia do futuro site. Liquid Glass, rolagem e outras experiências serão estudados nos respectivos capítulos.
 
 ### Testes dos laboratórios
 
-A verificação dos pull requests usa Chrome no Ubuntu 24.04 e registra a versão no log. Para reproduzir com Chrome instalado, instale `playwright==1.56.0` em um ambiente Python separado. Na raiz, execute `python3 scripts/testar_cap01.py`, `python3 scripts/testar_cap02.py`, `python3 scripts/testar_cap03.py`, `python3 scripts/testar_cap04.py`, `python3 scripts/testar_cap05.py`, `python3 scripts/testar_cap06.py`, `python3 scripts/testar_cap07.py`, `python3 scripts/testar_cap08.py`, `python3 scripts/testar_cap09.py`, `python3 scripts/testar_cap10.py`, `python3 scripts/testar_cap11.py`, `python3 scripts/testar_cap12.py`, `python3 scripts/testar_cap13.py`, `python3 scripts/testar_cap14.py`, `python3 scripts/testar_cap15.py`, `python3 scripts/testar_cap16.py`, `python3 scripts/testar_cap17.py`, `python3 scripts/testar_cap18.py` e `python3 scripts/testar_cap19.py`.
+A verificação dos pull requests usa Chrome no Ubuntu 24.04 e registra a versão no log. Para reproduzir com Chrome instalado, instale `playwright==1.56.0` em um ambiente Python separado. Na raiz, execute `python3 scripts/testar_cap01.py`, `python3 scripts/testar_cap02.py`, `python3 scripts/testar_cap03.py`, `python3 scripts/testar_cap04.py`, `python3 scripts/testar_cap05.py`, `python3 scripts/testar_cap06.py`, `python3 scripts/testar_cap07.py`, `python3 scripts/testar_cap08.py`, `python3 scripts/testar_cap09.py`, `python3 scripts/testar_cap10.py`, `python3 scripts/testar_cap11.py`, `python3 scripts/testar_cap12.py`, `python3 scripts/testar_cap13.py`, `python3 scripts/testar_cap14.py`, `python3 scripts/testar_cap15.py`, `python3 scripts/testar_cap16.py`, `python3 scripts/testar_cap17.py`, `python3 scripts/testar_cap18.py`, `python3 scripts/testar_cap19.py` e `python3 scripts/testar_cap20.py`.
 
 - [Capítulo 1](../scripts/testar_cap01.py) — gravação, segundo acionamento, retorno ao roteiro, conservação do rascunho, nova tentativa e restauração durante a espera.
 - [Capítulo 2](../scripts/testar_cap02.py) — seleção, foco, marcador, convite, histórico, mapa oculto, retorno à edição e restauração com redução de movimento. Também verifica o estado final após a animação.
@@ -316,5 +330,6 @@ A verificação dos pull requests usa Chrome no Ubuntu 24.04 e registra a versã
 - [Capítulo 17](../scripts/testar_cap17.py) — limites de contraste, inversão, erro no código, quatro pares do jardim, foco, disponibilidade e manutenção do horário anterior após falha.
 - [Capítulo 18](../scripts/testar_cap18.py) — largura e peso dentro de um alvo fixo, horários com e sem imagem, contagem por setores e dados, falha, retomada e fim com e sem movimento.
 - [Capítulo 19](../scripts/testar_cap19.py) — primeiras ações, reencontro, caminhos e cores dos SVGs da oficina, tamanhos, comandos da luz e mudança de preferência durante a reprodução.
+- [Capítulo 20](../scripts/testar_cap20.py) — troca de aparência com a confirmação aberta, preservação da seleção, lotação, oito configurações do mapa e leitura do quadro intermediário.
 
-Os testes verificam funcionamento offline, teclado e foco em 1280 px, toque simulado em 320 e 390 px, ampliação de texto em 320 px e alternativa sem JavaScript. Os testes iniciam com movimento reduzido. Os capítulos 18 e 19 também verificam o movimento permitido e a opção local para desativá-lo. A simulação não substitui a leitura com VoiceOver nem o uso em telefone físico.
+Os testes verificam funcionamento offline, teclado e foco em 1280 px, toque simulado em 320 e 390 px, ampliação de texto em 320 px e alternativa sem JavaScript. Os testes iniciam com movimento reduzido. Os capítulos 18, 19 e 20 também verificam o movimento permitido e a opção local para desativá-lo. A simulação não substitui a leitura com VoiceOver nem o uso em telefone físico.

@@ -1,6 +1,13 @@
 # Histórico de alterações
 
-## Em preparação · Capítulo 19 · Identidade visual e recursos gráficos
+## Em preparação · Capítulo 20 · Light Mode e Dark Mode
+
+- O [Volume I](publicacao/Formacao_UI_UX_Volume_I.pdf) chega a 281 páginas. O capítulo 20 encerra o módulo 4 nas páginas 264 a 281. Os capítulos 1 a 19 mantêm a paginação.
+- Quinze figuras comparam cores semânticas, superfícies, transparência, imagens e estados da agenda. A página 274 mostra como o horário pode desaparecer no meio da transição.
+- O [laboratório 20](laboratorio/20-aparencia.html) permite alternar a aparência durante a confirmação, perder a última vaga e escolher outro horário. O mapa apresenta oito combinações de preferências. A troca de cores pode ser vista quadro a quadro.
+- O [Volume III](volume-3/) chega a 80 atividades. Os quatro novos exercícios tratam da edição de um lembrete, do contraste sobre uma folha, do instante crítico de uma transição e do planejamento de testes.
+
+## Capítulo 19 · Identidade visual e recursos gráficos · Integrado em 28 de dezembro de 2026
 
 - O [Volume I](publicacao/Formacao_UI_UX_Volume_I.pdf) chega a 263 páginas. O capítulo 19 ocupa as páginas 246 a 263 e mantém a paginação dos capítulos 1 a 18.
 - Quinze figuras comparam duas propostas para o ícone do Dérive, camadas do Icon Composer, iluminação, aparências, máscaras, formatos, recortes e leitura dos resultados de uma tarefa. Os [três SVGs](assets/cap19/) permitem reconstruir o exemplo.

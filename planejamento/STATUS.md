@@ -1,10 +1,10 @@
 # Estado da formação
 
-O [PR #22](https://github.com/JoaoVitorSesma/Formacao-ui-ux/pull/22) integrou o capítulo 18 e o [PR #23](https://github.com/JoaoVitorSesma/Formacao-ui-ux/pull/23) incorporou a revisão curricular. A [publicação automática](https://github.com/JoaoVitorSesma/Formacao-ui-ux/actions/runs/52366066630) conferiu a edição de 245 páginas. O capítulo **19 · Identidade visual e recursos gráficos** continua o módulo 4, Geometria e organização visual.
+O [PR #24](https://github.com/JoaoVitorSesma/Formacao-ui-ux/pull/24) integrou o capítulo 19. A [publicação automática](https://github.com/JoaoVitorSesma/Formacao-ui-ux/actions/runs/52373802858) conferiu a edição de 263 páginas. O capítulo **20 · Light Mode e Dark Mode** encerra o módulo 4, Geometria e organização visual.
 
 ## Para estudar
 
-[Abra o Volume I](../publicacao/Formacao_UI_UX_Volume_I.pdf). As páginas 2 a 4 apresentam o plano dos 60 capítulos. A edição de 263 páginas inclui os capítulos 1 a 19.
+[Abra o Volume I](../publicacao/Formacao_UI_UX_Volume_I.pdf). As páginas 2 a 4 apresentam o plano dos 60 capítulos. A edição de 281 páginas inclui os capítulos 1 a 20.
 
 | Capítulo | Páginas | Prática |
 |---|---|---|
@@ -27,20 +27,21 @@ O [PR #22](https://github.com/JoaoVitorSesma/Formacao-ui-ux/pull/22) integrou o 
 | 17 · Cores e contraste | 211 a 227 | Distinguir vagas de escolhas, medir o contraste e preservar a leitura quando o fundo muda. |
 | 18 · Iconografia e SF Symbols | 228 a 245 | Separar o símbolo do alvo, ajustar o peso e indicar qual setor do mapa já está disponível. |
 | 19 · Identidade visual e recursos gráficos | 246 a 263 | Reconhecer o Dérive, identificar a estufa, consultar horários e preparar as camadas do ícone. |
+| 20 · Light Mode e Dark Mode | 264 a 281 | Mudar a aparência com a confirmação aberta, medir o contraste e recuperar a edição após a perda da vaga. |
 
 A [Etapa I do Dérive](../volume-4/01-diagnostico.md) reúne o diagnóstico da oficina e uma ficha para aplicar em outro fluxo. Cada capítulo disponível tem quatro [atividades com gabaritos separados](../volume-3/) e uma [demonstração offline](../laboratorio/). Consulte [como atualizar a cópia local](../volume-1/README.md) após a publicação.
 
 ## Para revisar
 
-Confira o [roteiro de revisão](../templates/REVISAO.md), a [matriz de fontes](MATRIZ-DE-COBERTURA.md) e o [estado por capítulo](capitulos.csv). O registro editorial mantém 19 textos em revisão e 41 planejados. A aprovação cabe ao mantenedor.
+Confira o [roteiro de revisão](../templates/REVISAO.md), a [matriz de fontes](MATRIZ-DE-COBERTURA.md) e o [estado por capítulo](capitulos.csv). O registro editorial mantém 20 textos em revisão e 40 planejados. A aprovação cabe ao mantenedor.
 
-Os horários e o conjunto de respostas do capítulo 19 são fictícios. As [camadas originais](../assets/cap19/) são estudos para a oficina. O [laboratório 19](../laboratorio/19-identidade.html) representa o reflexo com uma faixa desenhada. Ainda faltam a conferência no Icon Composer, a integração do arquivo `.icon` no Xcode, o teste em aparelho físico com VoiceOver, a leitura com participantes e a prova impressa em A4. As pendências anteriores permanecem registradas nos respectivos PRs.
+Os horários do capítulo 20 são fictícios. O [laboratório 20](../laboratorio/20-aparencia.html) ilustra a troca de aparência na web. As cores e os intervalos são escolhas para o ensaio. Ainda faltam a conferência dos exemplos no Xcode, o teste em aparelho físico com VoiceOver, a leitura com participantes e a prova impressa em A4. As pendências anteriores permanecem registradas nos respectivos PRs.
 
 ### Revisão curricular · UI, UX e movimento
 
 A [auditoria](AUDITORIA-CURRICULAR.md) identifica as lacunas e propõe quatro oficinas. O [percurso do Dérive](PERCURSO-DERIVE.md) indica o exemplo e a evidência de aprendizagem dos capítulos 19 a 60. O [estudo do ingresso](../laboratorio/estudo-movimento.html) acompanha a terceira oficina e não entra na contagem de capítulos.
 
-O capítulo 19 separa reconhecimento do aplicativo, identificação do lugar e consulta dos horários. O reencontro mantém o nome visível. O acerto pode depender da leitura ou da forma. Na revisão dos Fundamentos, retomar as perguntas dos capítulos 8 e 12. O registro de estados continua no [CSV](capitulos.csv).
+O capítulo 20 pede uma previsão antes da troca de aparência. No retorno à agenda, compare o que a pessoa esperava com o horário salvo, a seleção e o foco. A atividade da página 281 transfere o teste para a edição de um lembrete de oficina. Na revisão dos Fundamentos, retomar as perguntas dos capítulos 8 e 12. O registro de estados continua no [CSV](capitulos.csv).
 
 ### Marco de Fundamentos
 
@@ -48,4 +49,4 @@ A [edição integrada após o PR #17](https://github.com/JoaoVitorSesma/Formacao
 
 ## Próxima etapa
 
-Depois do merge, conferir a publicação de 263 páginas e os links da oficina e do laboratório 19 na base integrada. O [capítulo 20 · Light Mode e Dark Mode](SUMARIO.md) fecha o módulo 4. Comparar a mesma agenda nas duas aparências e verificar se vaga, seleção e confirmação permanecem distintas sem depender da cor de destaque.
+Depois do merge, conferir a publicação de 281 páginas e os links do laboratório 20 e das atividades na base integrada. O [capítulo 21 · Componentes de conteúdo](SUMARIO.md) abre o módulo 5, Componentes e padrões de interação. Organizar as mesmas sessões por sala e por horário e observar como a pessoa encontra a Sala Sol às 15h.

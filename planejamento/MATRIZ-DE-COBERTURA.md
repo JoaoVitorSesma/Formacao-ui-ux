@@ -282,3 +282,16 @@ Fontes consultadas em 28 de dezembro de 2026. Consulte as entradas 19 no [regist
 | Plataformas | HIG App icons e Android Developers · Adaptive icons | Comparar a mesma silhueta. Conferir o recorte no destino sem transpor medidas entre sistemas. |
 | Imagens e escala | HIG Images, SVG 2, SwiftUI e W3C WAI | Medir amostras por dimensão, avaliar o recorte e preservar a informação sem imagem. |
 | Movimento | Icon Composer e W3C C39 | Variar o reflexo sem deslocar os contornos. Comparar com a alternativa estática. A simulação não mede o material nativo. |
+
+## Capítulo 20 · Light Mode e Dark Mode
+
+Fontes consultadas em 28 de dezembro de 2026. Veja os registros do capítulo 20 em [fontes.csv](../referencias/fontes.csv). A paleta, o modelo de interpolação e a troca de horário são exemplos didáticos do Dérive.
+
+| Tema | Fonte ou comparação | Como verificar |
+|---|---|---|
+| Preferências e estado | Apple HIG · Dark Mode, Color, Accessibility e Sheets | Alternar a aparência com uma edição aberta, preservar os horários e separar cancelar de salvar. |
+| Hierarquia | UIKit · UI element colors, Supporting Dark Mode e WWDC19 · 808 | Comparar as camadas de uma lista agrupada com a apresentação de uma folha por cima dela. |
+| Materiais e imagem | Apple HIG · Materials e Dark Mode, WWDC25 · 219 | Preservar a leitura sobre o mapa. Distinguir a variante de um desenho da mudança na informação que ele comunica. |
+| Implementação | SwiftUI · colorScheme e colorSchemeContrast, Android Developers · dark theme e configuração | Conferir a aparência efetiva, o contraste e a preservação da escolha durante uma mudança de configuração. |
+| Avaliação | WCAG 2.2 · 1.4.1, 1.4.3, 1.4.11, 2.4.7 e 4.1.3 | Medir os pares efetivos e inspecionar os quadros intermediários. Conferir o foco e os avisos sem a cor de destaque. |
+| Laboratório web | CSS Color Adjustment, Media Queries e técnica C39 | Combinar aparência, contraste e transparência. Preservar o uso sem movimento, com paleta forçada e sem JavaScript por meio da atividade impressa. |
