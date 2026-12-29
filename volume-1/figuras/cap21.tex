@@ -170,13 +170,13 @@
   \titL{5}{47}{Sessões}\dirL{74}{47}{18 de maio}
   \begin{scope}
     \clip (4,4) rectangle (75,41);
-    \foreach \y/\n/\s in {33/1/10h · Mar,15/2/15h · Mar,-3/3/10h · Sol,-21/4/15h · Sol}{
-      \pgfmathsetmacro{\p}{\y+(#1-1)*36}
-      \fill[white,boxL] (5,\p-8) rectangle (70,\p+8);
+    \foreach \y/\n/\s in {33.5/1/10h · Mar,17/2/15h · Mar,.5/3/10h · Sol,-16/4/15h · Sol}{
+      \pgfmathsetmacro{\p}{\y+(#1-1)*27.5}
+      \fill[white,boxL] (5,\p-7.5) rectangle (70,\p+7.5);
       \mosaicoL{15}{\p}{.72}{\n}\titL{26}{\p}{\s}}
     \draw[Linha,line width=1.4pt] (73,5)--(73,40);
-    \ifnum#1=1\draw[EsmalteL,line width=1.5pt] (73,23)--(73,40);
-    \else\draw[EsmalteL,line width=1.5pt] (73,5)--(73,22);\fi
+    \ifnum#1=1\draw[EsmalteL,line width=1.5pt] (73,20)--(73,40);
+    \else\draw[EsmalteL,line width=1.5pt] (73,5)--(73,25);\fi
   \end{scope}
  \end{tikzpicture}}
 \newcommand{\focoL}[1]{%
