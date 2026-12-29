@@ -1,0 +1,229 @@
+% Desenhos autorais. Quatro sessões e quatro motivos de azulejo para a oficina.
+\definecolor{EsmalteL}{HTML}{174584}
+\definecolor{VerdeL}{HTML}{09615B}
+\definecolor{TurquesaL}{HTML}{99E4DC}
+\definecolor{BarroL}{HTML}{A53621}
+\definecolor{OuroL}{HTML}{FFC66D}
+\definecolor{AreiaL}{HTML}{FFF0D8}
+\tikzset{uiL/.style={x=1mm,y=1mm,inner sep=0pt,line cap=round,line join=round,
+  text=Tinta,font=\tipo{11.5}{13}},forteL/.style={font=\bfseries\tipo{11.5}{13}},
+  menorL/.style={font=\tipo{10.5}{12}},boxL/.style={rounded corners=2mm}}
+\newcommand{\baseL}{\fill[Nevoa,rounded corners=3mm] (0,0) rectangle (79,53);}
+\newcommand{\blocoL}[2]{\fill[white,boxL] (4,#1) rectangle (75,#2);}
+\newcommand{\esqL}[3]{\node[anchor=west] at (#1,#2) {#3};}
+\newcommand{\titL}[3]{\node[anchor=west,forteL] at (#1,#2) {#3};}
+\newcommand{\dirL}[3]{\node[anchor=east,menorL] at (#1,#2) {#3};}
+\newcommand{\setaL}[1]{\draw[Secundaria,line width=.9pt] (69,#1+1.3)--(70.3,#1)--(69,#1-1.3);}
+\newcommand{\mosaicoL}[4]{%
+ \begin{scope}[shift={(#1,#2)},scale=#3]
+  \clip[rounded corners=.65mm] (-8,-8) rectangle (8,8);
+  \fill[EsmalteL] (-8,-8) rectangle (8,8);
+  \ifcase#4\or
+   \foreach \y in {-7,-3,1,5}
+     \draw[TurquesaL,line width=1.8pt] (-9,\y) .. controls (-4,\y+6) and (3,\y-5) .. (10,\y+1);
+  \or
+   \foreach \a in {0,180}{
+    \begin{scope}[rotate=\a]
+     \fill[TurquesaL] (-6,-6) .. controls (-7,3) and (-3,6) .. (6,6)
+       .. controls (3,5) and (-3,2) .. (-6,-6);
+     \fill[white] (0,-1) .. controls (1,-5) and (4,-6) .. (7,-6)
+       .. controls (5,-3) and (4,-1) .. (0,-1);
+    \end{scope}}
+   \draw[OuroL,line width=.9pt] (-7,-7)--(7,7);
+  \or
+   \foreach \r in {2,5,8,11}
+    \draw[white,line width=1.4pt] (-\r,-8) arc[start angle=180,end angle=0,radius=\r];
+   \fill[OuroL] (0,5.3) circle (1.6);
+  \or
+   \foreach \a in {0,90,180,270}{
+    \begin{scope}[rotate=\a]
+     \fill[white] (0,0) .. controls (-3.6,2) and (-2,5.2) .. (0,7.4)
+      .. controls (2,5.2) and (3.6,2) .. (0,0);
+     \fill[TurquesaL] (2,2) .. controls (2.5,6) and (6,5) .. (7,7)
+      .. controls (5,6) and (6,2.5) .. (2,2);
+    \end{scope}}
+   \fill[OuroL] (0,0) circle (2);
+  \fi
+ \end{scope}}
+\newcommand{\grupoL}[1]{%
+ \begin{tikzpicture}[uiL]\baseL
+  \foreach \y/\s/\h in {49/Mar/10h,23/Sol/15h}{
+   \node[anchor=west,forteL,text=EsmalteL] at (5,\y) {\ifnum#1=1 Sala \s\else \h\fi};
+   \fill[white,boxL] (4,\y-20) rectangle (75,\y-3);
+   \draw[Linha] (8,\y-11.5)--(75,\y-11.5);}
+  \foreach \y/\a/\b in {41.5/10h/Mar,33.5/15h/Mar,15.5/10h/Sol,7.5/15h/Sol}{
+    \esqL{9}{\y}{\ifnum#1=1 \a\quad Sala \b\else \ifdim\y pt>25pt 10h\else 15h\fi
+       \quad Sala \ifdim\y pt=33.5pt Sol\else\ifdim\y pt=15.5pt Mar\else \b\fi\fi\fi}
+    \setaL{\y}}
+ \end{tikzpicture}}
+\newcommand{\pistaL}[1]{%
+ \begin{tikzpicture}[uiL]\baseL
+  \titL{5}{47}{Sala Sol\ifnum#1=2 \quad + \quad 15h\fi}
+  \foreach \x/\s in {34/Mar,63/Sol}
+    \node[forteL] at (\x,38) {\s};
+  \foreach \y/\h in {26/10h,11/15h}{
+    \esqL{5}{\y}{\h}
+    \foreach \x in {34,63}\fill[white,boxL] (\x-12,\y-6) rectangle (\x+12,\y+6);}
+  \ifnum#1=1 \draw[Azul,boxL,line width=1pt] (50,4) rectangle (76,33);
+  \else \draw[Azul,boxL,line width=1pt] (50,4) rectangle (76,18);\fi
+  \foreach \x/\y/\k in {34/26/R41,34/11/M63,63/26/S24,63/11/K82}
+   \node at (\x,\y) {\k};
+ \end{tikzpicture}}
+\newcommand{\nomeL}[1]{%
+ \begin{tikzpicture}[uiL]\baseL
+  \titL{5}{46}{Sala Sol}\dirL{73}{46}{18 de maio}\blocoL{5}{39}
+  \foreach \y/\h in {30/10h,14/15h}{
+    \titL{9}{\y+3}{Oficina de azulejos}
+    \esqL{9}{\y-3}{\ifnum#1=2 \h\quad\fi Sala Sol}
+    \setaL{\y}}
+  \draw[Linha] (9,22)--(75,22);
+ \end{tikzpicture}}
+\newcommand{\linhaL}[1]{%
+ \begin{tikzpicture}[uiL]\baseL\blocoL{4}{49}
+  \foreach \y/\n/\h in {37.5/3/10h,15.5/4/15h}{
+    \mosaicoL{15}{\y}{.86}{\n}
+    \titL{26}{\y+3}{Oficina de azulejos}
+    \esqL{26}{\y-3}{\h\quad Sala Sol}}
+  \ifnum#1=1
+   \draw[Secundaria] (4,26.5)--(75,26.5);
+  \else
+   \draw[Secundaria] (26,26.5)--(75,26.5);
+  \fi
+ \end{tikzpicture}}
+\newcommand{\cartaoL}[1]{%
+ \begin{tikzpicture}[uiL]\baseL
+  \ifnum#1=1
+    \blocoL{14}{39}\mosaicoL{16}{26.5}{1}{4}
+    \titL{28}{30}{Rosácea}\esqL{28}{23}{15h · Sala Sol}\setaL{26.5}
+  \else
+    \blocoL{4}{49}
+    \foreach \x in {20,39.5,59}{\mosaicoL{\x}{36}{1.22}{4}}
+    \titL{11}{19}{Rosácea}\esqL{11}{11}{15h · Sala Sol}\setaL{15}
+  \fi
+ \end{tikzpicture}}
+\newcommand{\tabelaL}[1]{%
+ \begin{tikzpicture}[uiL]\baseL\titL{5}{47}{Duração das sessões}
+  \blocoL{4}{41}
+  \ifnum#1=1
+    \foreach \y/\s/\a/\b in {32/Mar/30/45,14/Sol/60/30}{
+     \titL{8}{\y+3}{Sala \s}
+     \node[menorL,anchor=west] at (8,\y-3) {10h · \a\ min\qquad 15h · \b\ min};}
+    \draw[Linha] (8,23)--(75,23);
+  \else
+    \titL{9}{35}{Sala}
+    \foreach \x/\h in {41/10h,67/15h}\node[forteL,anchor=east] at (\x,35) {\h};
+    \foreach \y/\s/\a/\b in {23/Mar/30/45,11/Sol/60/30}{
+     \draw[Linha] (9,\y+6)--(70,\y+6);
+     \titL{9}{\y}{\s}\dirL{41}{\y}{\a\ min}\dirL{67}{\y}{\b\ min}}
+  \fi
+ \end{tikzpicture}}
+\newcommand{\estreitaL}[1]{%
+ \begin{tikzpicture}[uiL]\baseL
+  \fill[white,boxL] (12,4) rectangle (67,49);
+  \foreach \y/\s/\d in {37/Mar/45,15/Sol/30}{
+    \titL{17}{\y+4}{Sala \s}
+    \ifnum#1=2 \esqL{17}{\y-4}{15h · \d\ min}\fi}
+  \draw[Linha] (17,26)--(67,26);
+ \end{tikzpicture}}
+\newcommand{\galeriaL}[1]{%
+ \begin{tikzpicture}[uiL]\baseL
+  \foreach \x/\y/\n/\mot/\sess in {5/39/1/Ondas/10h · Mar,41/39/2/Folhas/15h · Mar,5/14/3/Arcos/10h · Sol,41/14/4/Rosácea/15h · Sol}{
+   \fill[white,boxL] (\x-2,\y-11) rectangle (\x+33,\y+11);
+   \ifnum#1=1 \mosaicoL{\x+5}{\y}{.72}{\n}
+   \else \draw[Linha,boxL] (\x-.6,\y-5.6) rectangle (\x+10.6,\y+5.6);
+    \draw[Linha] (\x,\y-5)--(\x+10,\y+5);\fi
+   \node[menorL,anchor=west] at (\x+12,\y+3) {\textbf{\mot}};
+   \node[font=\tipo{10}{12},anchor=west] at (\x+12,\y-3) {\sess};}
+ \end{tikzpicture}}
+\newcommand{\larguraL}[1]{%
+ \begin{tikzpicture}[uiL]\baseL
+  \ifnum#1=1
+    \titL{5}{47}{344 pt}\dirL{74}{47}{3 colunas}
+    \foreach \x/\n in {4/1,27.5/2,51/3}{
+     \fill[white,boxL] (\x,10) rectangle (\x+21.5,40);
+     \mosaicoL{\x+10.75}{29}{1.06}{\n}
+     \node[menorL] at (\x+10.75,15) {108 pt};}
+  \else
+    \titL{5}{47}{343 pt}\dirL{74}{47}{2 colunas}
+    \foreach \x/\n in {4/1,39.3/2}{
+     \fill[white,boxL] (\x,10) rectangle (\x+33.3,40);
+     \mosaicoL{\x+16.65}{29}{1.06}{\n}
+     \node[menorL] at (\x+16.65,15) {166,5 pt};}
+  \fi
+  \node[menorL] at (39,5) {Intervalo de 10 pt};
+ \end{tikzpicture}}
+\newcommand{\densidadeL}[1]{%
+ \begin{tikzpicture}[uiL]\baseL
+  \ifnum#1=1
+    \foreach \y/\h/\s/\mot in {45.4/10h/Mar/Ondas,32.8/15h/Mar/Folhas,20.2/10h/Sol/Arcos,7.6/15h/Sol/Rosácea}{
+     \fill[white,boxL] (4,\y-5.6) rectangle (75,\y+5.6);
+     \titL{8}{\y}{\h · \s}\dirL{69}{\y}{\mot}}
+  \else
+    \foreach \y/\h/\s/\mot in {43.3/10h/Mar/Ondas,26.5/15h/Mar/Folhas,9.7/10h/Sol/Arcos}{
+     \fill[white,boxL] (4,\y-7.7) rectangle (75,\y+7.7);
+     \node[anchor=west,font=\bfseries\tipo{14}{15}] at (8,\y+3.3) {\h · \s};
+     \node[anchor=west,font=\tipo{13}{14}] at (8,\y-3.1) {\mot};}
+  \fi
+ \end{tikzpicture}}
+\newcommand{\janelaL}[1]{%
+ \begin{tikzpicture}[uiL]\baseL
+  \titL{5}{47}{Sessões}\dirL{74}{47}{18 de maio}
+  \begin{scope}
+    \clip (4,4) rectangle (75,41);
+    \foreach \y/\n/\s in {33/1/10h · Mar,15/2/15h · Mar,-3/3/10h · Sol,-21/4/15h · Sol}{
+      \pgfmathsetmacro{\p}{\y+(#1-1)*36}
+      \fill[white,boxL] (5,\p-8) rectangle (70,\p+8);
+      \mosaicoL{15}{\p}{.72}{\n}\titL{26}{\p}{\s}}
+    \draw[Linha,line width=1.4pt] (73,5)--(73,40);
+    \ifnum#1=1\draw[EsmalteL,line width=1.5pt] (73,23)--(73,40);
+    \else\draw[EsmalteL,line width=1.5pt] (73,5)--(73,22);\fi
+  \end{scope}
+ \end{tikzpicture}}
+\newcommand{\focoL}[1]{%
+ \begin{tikzpicture}[uiL]\baseL
+  \ifnum#1=1 \def\p{12}\else\def\p{29}\fi
+  \foreach \dy/\s in {17/10h · Sala Sol,0/15h · Sala Sol}{
+   \fill[white,boxL] (5,\p+\dy-6) rectangle (74,\p+\dy+6);
+   \titL{10}{\p+\dy}{\s}}
+  \draw[Azul,line width=1pt,dashed,boxL] (4,\p-7) rectangle (75,\p+7);
+  \fill[Tinta,boxL] (3,3) rectangle (76,21);
+  \node[forteL,text=white] at (39.5,12) {Meu roteiro};
+ \end{tikzpicture}}
+\newcommand{\chaveL}[1]{%
+ \begin{tikzpicture}[uiL]\baseL
+  \titL{5}{47}{\ifnum#1=1 Por sala\else Por horário\fi}
+  \blocoL{4}{41}
+  \foreach \y/\n/\a/\b in {36/1/R41/R41,27/2/M63/S24,18/3/S24/M63,9/4/K82/K82}{
+    \node[menorL,text=Secundaria] at (10,\y) {\n};
+    \node[anchor=west,forteL] at (18,\y) {\ifnum#1=1 \a\else \b\fi};}
+  \ifnum#1=1\def\p{27}\else\def\p{18}\fi
+  \draw[Azul,boxL,line width=.85pt] (15,\p-4) rectangle (72,\p+4);
+  \dirL{68}{\p}{15h · Mar}
+ \end{tikzpicture}}
+\newcommand{\trocaL}[1]{%
+ \begin{tikzpicture}[uiL]\baseL
+  \foreach \x/\y/\t in {4/34/Início,29/25/Meio,54/16/Fim}{
+    \fill[white,boxL] (\x,8) rectangle (\x+21,42);
+    \node[menorL] at (\x+10.5,47) {\t};
+    \ifnum#1=1\def\p{\y}\else \pgfmathsetmacro{\p}{\y>25?34:16}\fi
+    \ifnum#1=2 \ifdim\x pt=29pt
+     \node[menorL] at (\x+10.5,34) {Nova};
+     \node[menorL] at (\x+10.5,29) {ordem};
+    \fi\fi
+    \fill[EsmalteL,boxL] (\x+2,\p-5) rectangle (\x+19,\p+5);
+    \node[forteL,text=white] at (\x+10.5,\p) {M63};}
+ \end{tikzpicture}}
+\newcommand{\dadosL}[1]{%
+ \begin{tikzpicture}[uiL]\baseL
+  \titL{5}{46}{\ifnum#1=1 Primeira abertura\else Ao encerrar\fi}
+  \foreach \y/\n/\a/\b in {33/Sala/5/8,17/Hora/3/8}{
+   \esqL{5}{\y}{\n}
+   \foreach \i in {1,...,8}{
+    \pgfmathsetmacro{\xx}{16+6.2*\i}
+    \draw[Secundaria,rounded corners=.6mm] (\xx-2.4,\y-3.6) rectangle (\xx+2.4,\y+3.6);
+    \ifnum#1=1\def\limiteL{\a}\else\def\limiteL{\b}\fi
+    \ifnum\i>\limiteL\relax\else
+     \fill[EsmalteL,rounded corners=.6mm] (\xx-2.4,\y-3.6) rectangle (\xx+2.4,\y+3.6);\fi}
+   \dirL{75}{\y}{\ifnum#1=1 \a\else \b\fi}}
+  \node[menorL] at (39.5,6) {Exemplo fictício · 8 por grupo};
+ \end{tikzpicture}}
