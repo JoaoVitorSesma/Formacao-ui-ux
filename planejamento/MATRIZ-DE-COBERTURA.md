@@ -333,3 +333,16 @@ Consulta em 29 de dezembro de 2026. As [fontes](../referencias/fontes.csv) orien
 | Procurar e revelar | Apple HIG · Searching, Search fields e Disclosure controls. NN/g · Progressive Disclosure. WAI APG · Disclosure | Retirar o filtro que esconde K82 e conferir o que continua legível com os detalhes fechados. |
 | Voltar ao contexto | SwiftUI · NavigationStack, Understanding the navigation stack e Bringing robust navigation structure to your SwiftUI app. WWDC22 · 10054 | Prever a pilha depois de abrir o ingresso por um resultado e comparar com um link direto. |
 | Orientar com e sem movimento | Apple HIG · Accessibility e Motion. WCAG 2.2 · 1.4.10, 2.1.1, 2.3.3, 2.4.3, 2.4.7, 2.5.7 e 3.2.3 | Seguir o foco pelo teclado, formar grupos sem arrastar e ler os quadros com movimento reduzido. |
+
+## Capítulo 24 · Formulários e entrada de dados
+
+Consulta em 29 de dezembro de 2026. As [fontes](../referencias/fontes.csv) distinguem orientação Apple, recursos nativos, práticas web e avaliação. O limite de dez minutos, os campos, os exemplos e as contagens pertencem ao cenário fictício do Dérive.
+
+| Decisão | Referências | Como verificar |
+|---|---|---|
+| Definir o formulário | Apple HIG · Entering data e Text fields. SwiftUI · Form e TextField. WAI · Grouping Controls e Labeling Controls. WCAG · 3.3.2 e 3.3.7 | Separar o encontro do ingresso, agrupar dia e hora e confirmar o que já vem preenchido. |
+| Escolher a entrada | Apple HIG · Virtual keyboards. SwiftUI · keyboardType e textContentType. MDN · inputmode e autocomplete. WCAG · 1.3.5. USWDS · Input mask | Distinguir propósito, teclado e formato. Colar 1450 e 14:50 e editar no meio. |
+| Comparar horários | Apple HIG · Pickers. SwiftUI · DatePicker. Foundation · DateComponents. MDN · time. WAI · Validating Input | Mudar apenas o dia e testar um minuto antes, no limite e um minuto depois. |
+| Explicar e corrigir | GOV.UK · Error message e Error summary. WAI · User Notification. WCAG · 1.4.1, 3.3.1 e 3.3.3 | Comparar mensagem local com resumo vinculado. Preservar os campos corretos e repetir a tentativa. |
+| Orientar o retorno | Apple HIG · Feedback e Motion. SwiftUI · FocusState. WCAG · 2.4.3, 2.4.11, 2.3.3 e 4.1.3 | Alcançar Hora pelo teclado, ler o erro e acompanhar a mudança de foco com ou sem movimento. |
+| Medir a correção | GOV.UK Service Manual · teste moderado | Separar o primeiro acerto sem ajuda do salvamento permitido e identificar retornos, ajuda ou interrupção. |

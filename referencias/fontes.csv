@@ -462,3 +462,37 @@ capitulo,titulo,url,data_consulta,versao,status,observacoes
 23,Understanding SC 2.5.7 Dragging Movements,https://www.w3.org/WAI/WCAG22/Understanding/dragging-movements.html,2026-12-29,W3C · WCAG 2.2,verificado,Alternativa por ponteiro sem arrastar
 23,Understanding SC 3.2.3 Consistent Navigation,https://www.w3.org/WAI/WCAG22/Understanding/consistent-navigation.html,2026-12-29,W3C · WCAG 2.2,verificado,Ordem relativa de mecanismos de navegação repetidos
 23,Understanding SC 2.3.3 Animation from Interactions,https://www.w3.org/WAI/WCAG22/Understanding/animation-from-interactions.html,2026-12-29,W3C · WCAG 2.2,verificado,Desativação de movimento não essencial disparado por interação
+24,Entering data,https://developer.apple.com/design/human-interface-guidelines/entering-data,2026-12-29,Apple HIG,verificado,Reduzir digitação e oferecer valores iniciais adequados
+24,Text fields,https://developer.apple.com/design/human-interface-guidelines/text-fields,2026-12-29,Apple HIG,verificado,Rótulos persistentes e instruções de preenchimento
+24,Virtual keyboards,https://developer.apple.com/design/human-interface-guidelines/virtual-keyboards,2026-12-29,Apple HIG,verificado,Teclado adequado ao tipo de entrada
+24,Pickers,https://developer.apple.com/design/human-interface-guidelines/pickers,2026-12-29,Apple HIG,verificado,Seleção de data e hora conforme a plataforma
+24,Feedback,https://developer.apple.com/design/human-interface-guidelines/feedback,2026-12-29,Apple HIG,verificado,Resposta a ações e correção de problemas
+24,Motion,https://developer.apple.com/design/human-interface-guidelines/motion,2026-12-29,Apple HIG,verificado,Transições funcionais e preferência por menos movimento
+24,Form,https://developer.apple.com/documentation/swiftui/form,2026-12-29,Apple SwiftUI,verificado,Agrupamento por seções e apresentação por plataforma
+24,TextField,https://developer.apple.com/documentation/swiftui/textfield,2026-12-29,Apple SwiftUI,verificado,Valor editável ligado a um texto
+24,FocusState,https://developer.apple.com/documentation/swiftui/focusstate,2026-12-29,Apple SwiftUI,verificado,Mover o foco entre os campos usando valores identificáveis
+24,textContentType(_:),https://developer.apple.com/documentation/swiftui/view/textcontenttype(_:)-ufdv,2026-12-29,Apple SwiftUI,verificado,Tipo semântico do conteúdo no iOS
+24,keyboardType(_:),https://developer.apple.com/documentation/swiftui/view/keyboardtype(_:),2026-12-29,Apple SwiftUI,verificado,Teclado sugerido no iOS
+24,DatePicker,https://developer.apple.com/documentation/swiftui/datepicker,2026-12-29,Apple SwiftUI,verificado,Componentes editáveis e limites de seleção
+24,DateComponents,https://developer.apple.com/documentation/foundation/datecomponents,2026-12-29,Apple Foundation,verificado,Componentes de data e hora com calendário e fuso
+24,Grouping Controls,https://www.w3.org/WAI/tutorials/forms/grouping/,2026-12-29,W3C · WAI,verificado,Conjuntos relacionados com fieldset e legend
+24,Labeling Controls,https://www.w3.org/WAI/tutorials/forms/labels/,2026-12-29,W3C · WAI,verificado,Rótulos e associação ao campo
+24,User Notification,https://www.w3.org/WAI/tutorials/forms/notifications/,2026-12-29,W3C · WAI,verificado,Associar avisos aos campos e anunciar resultados
+24,Validating Input,https://www.w3.org/WAI/tutorials/forms/validation/,2026-12-29,W3C · WAI,verificado,Validação de campos e limites da verificação local
+24,Error summary,https://design-system.service.gov.uk/components/error-summary/,2026-12-29,GOV.UK Design System,verificado,Resumo no topo com foco e links para os campos
+24,Error message,https://design-system.service.gov.uk/components/error-message/,2026-12-29,GOV.UK Design System,verificado,Explicar o erro junto ao dado preservado
+24,Using moderated usability testing,https://www.gov.uk/service-manual/user-research/using-moderated-usability-testing,2026-12-29,GOV.UK Service Manual,verificado,Oferecer uma tarefa e observar a correção sem induzir
+24,Input mask,https://designsystem.digital.gov/components/input-mask/,2026-12-29,USWDS,verificado,Formatação com colagem e edição do valor
+24,inputmode,https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Global_attributes/inputmode,2026-12-29,MDN Web Docs,verificado,Teclado virtual sugerido sem impor validação
+24,autocomplete,https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Attributes/autocomplete,2026-12-29,MDN Web Docs,verificado,Finalidade dos campos no preenchimento assistido
+24,Time input,https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/input/time,2026-12-29,MDN Web Docs,verificado,Hora local e formato interno do valor
+24,Understanding SC 3.3.1 Error Identification,https://www.w3.org/WAI/WCAG22/Understanding/error-identification.html,2026-12-29,W3C · WCAG 2.2,verificado,Localizar e descrever o problema em texto
+24,Understanding SC 3.3.3 Error Suggestion,https://www.w3.org/WAI/WCAG22/Understanding/error-suggestion.html,2026-12-29,W3C · WCAG 2.2,verificado,Oferecer correção conhecida quando apropriado
+24,Understanding SC 3.3.2 Labels or Instructions,https://www.w3.org/WAI/WCAG22/Understanding/labels-or-instructions.html,2026-12-29,W3C · WCAG 2.2,verificado,Instruções e rótulos para entrada de dados
+24,Understanding SC 3.3.7 Redundant Entry,https://www.w3.org/WAI/WCAG22/Understanding/redundant-entry.html,2026-12-29,W3C · WCAG 2.2,verificado,Reaproveitar informações do mesmo processo
+24,Understanding SC 1.3.5 Identify Input Purpose,https://www.w3.org/WAI/WCAG22/Understanding/identify-input-purpose.html,2026-12-29,W3C · WCAG 2.2,verificado,Identificar finalidade de informações sobre a pessoa
+24,Understanding SC 2.4.11 Focus Not Obscured (Minimum),https://www.w3.org/WAI/WCAG22/Understanding/focus-not-obscured-minimum.html,2026-12-29,W3C · WCAG 2.2,verificado,Conferir foco e sobreposições criadas pelo autor
+24,Understanding SC 2.4.3 Focus Order,https://www.w3.org/WAI/WCAG22/Understanding/focus-order.html,2026-12-29,W3C · WCAG 2.2,verificado,Sequência de foco compreensível
+24,Understanding SC 4.1.3 Status Messages,https://www.w3.org/WAI/WCAG22/Understanding/status-messages.html,2026-12-29,W3C · WCAG 2.2,verificado,Anunciar a atualização sem desviar o foco
+24,Understanding SC 1.4.1 Use of Color,https://www.w3.org/WAI/WCAG22/Understanding/use-of-color.html,2026-12-29,W3C · WCAG 2.2,verificado,Indicar falhas também com palavras
+24,Understanding SC 2.3.3 Animation from Interactions,https://www.w3.org/WAI/WCAG22/Understanding/animation-from-interactions.html,2026-12-29,W3C · WCAG 2.2,verificado,Reduzir animação disparada pela interação
