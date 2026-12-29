@@ -6,7 +6,7 @@
 
 <a href="publicacao/Formacao_UI_UX_Volume_I.pdf"><img src="volume-1/editorial/do-esboco-ao-icone.png" width="300" alt="Abrir o Volume I em PDF — Do esboço ao ícone"></a>
 
-**Novidade no Volume I · Light Mode e Dark Mode, páginas 264 a 281.** Você escolheu 17h e a tela escureceu. Que horário continua no roteiro? [Abra o ensaio do Dérive](laboratorio/20-aparencia.html), mude a aparência durante a confirmação e compare os cinco quadros da página 274. A edição de 281 páginas reúne os capítulos 1 a 20.
+**Novidade no Volume I · Componentes de conteúdo, páginas 282 a 299.** A primeira mensagem diz “Sala Sol”. Qual ingresso você pode indicar antes de saber a hora? [Experimente as duas listas da oficina](laboratorio/21-conteudo.html) e veja o que muda quando a segunda pista chega. A edição de 299 páginas reúne os capítulos 1 a 21.
 
 | Capítulo | Páginas | O que você vai praticar |
 |---|---|---|
@@ -30,8 +30,9 @@
 | 18 · Iconografia e SF Symbols | 228 a 245 | Separar o símbolo do alvo, ajustar o peso e indicar qual setor do mapa já está disponível. |
 | 19 · Identidade visual e recursos gráficos | 246 a 263 | Reconhecer o Dérive, identificar a estufa, consultar horários e preparar as camadas do ícone. |
 | 20 · Light Mode e Dark Mode | 264 a 281 | Mudar a aparência com a confirmação aberta, medir o contraste e recuperar a edição após a perda da vaga. |
+| 21 · Componentes de conteúdo | 282 a 299 | Comparar listas por sala e por horário, escolher entre tabela e galeria e reencontrar o ingresso após reordenar. |
 
-[Experimentar os 20 laboratórios](laboratorio/) · [Resolver as 80 atividades](volume-3/)
+[Experimentar os 21 laboratórios](laboratorio/) · [Resolver as 84 atividades](volume-3/)
 
 Formação independente em UI/UX, em português, com as *Human Interface Guidelines* da Apple como referência principal. O projeto acompanha a criação do **Dérive**, um aplicativo de viagens, para estudar como decisões de interface afetam tarefas como editar um evento, consultar um roteiro ou navegar por um mapa.
 

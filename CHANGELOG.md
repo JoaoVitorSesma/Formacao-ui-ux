@@ -1,6 +1,13 @@
 # Histórico de alterações
 
-## Em preparação · Capítulo 20 · Light Mode e Dark Mode
+## Em preparação · Capítulo 21 · Componentes de conteúdo
+
+- O [Volume I](publicacao/Formacao_UI_UX_Volume_I.pdf) chega a 299 páginas. O módulo 5 começa na página 282, com as quatro sessões da Oficina de azulejos. A paginação dos capítulos 1 a 20 permanece igual.
+- Quinze figuras comparam listas, cartões, tabelas, galerias e grades. Acompanhe M63 nas páginas 294 e 295 e confira se a referência sobrevive à mudança de grupo.
+- O [laboratório 21](laboratorio/21-conteudo.html) registra a indicação possível, a primeira abertura e o desfecho. Permite interromper a tarefa, voltar ao resultado, ocultar as estampas e acompanhar a reordenação quadro a quadro.
+- O [Volume III](volume-3/) reúne 84 atividades com gabaritos. As quatro novas tratam de ingressos da mesma turma, limites de uma grade, retorno à sessão e interpretação de resultados com ajuda ou interrupção.
+
+## Capítulo 20 · Light Mode e Dark Mode · Integrado em 28 de dezembro de 2026
 
 - O [Volume I](publicacao/Formacao_UI_UX_Volume_I.pdf) chega a 281 páginas. O capítulo 20 encerra o módulo 4 nas páginas 264 a 281. Os capítulos 1 a 19 mantêm a paginação.
 - Quinze figuras comparam cores semânticas, superfícies, transparência, imagens e estados da agenda. A página 274 mostra como o horário pode desaparecer no meio da transição.
