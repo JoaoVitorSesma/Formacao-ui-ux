@@ -6,7 +6,7 @@
 
 <a href="publicacao/Formacao_UI_UX_Volume_I.pdf"><img src="volume-1/editorial/do-esboco-ao-icone.png" width="300" alt="Abrir o Volume I em PDF — Do esboço ao ícone"></a>
 
-**Novidade no Volume I · Componentes de conteúdo, páginas 282 a 299.** A primeira mensagem diz “Sala Sol”. Qual ingresso você pode indicar antes de saber a hora? [Experimente as duas listas da oficina](laboratorio/21-conteudo.html) e veja o que muda quando a segunda pista chega. A edição de 299 páginas reúne os capítulos 1 a 21.
+**Novidade no Volume I · Componentes de ação e controle, páginas 300 a 317.** O cartão destacava a hora. Você escolheu a sala e tocou em “Voltar”. O que espera encontrar quando abrir o cartão de novo? [Experimente as duas versões do editor](laboratorio/22-controles.html) e compare sua previsão com o resultado. A edição de 317 páginas reúne os capítulos 1 a 22.
 
 | Capítulo | Páginas | O que você vai praticar |
 |---|---|---|
@@ -31,8 +31,9 @@
 | 19 · Identidade visual e recursos gráficos | 246 a 263 | Reconhecer o Dérive, identificar a estufa, consultar horários e preparar as camadas do ícone. |
 | 20 · Light Mode e Dark Mode | 264 a 281 | Mudar a aparência com a confirmação aberta, medir o contraste e recuperar a edição após a perda da vaga. |
 | 21 · Componentes de conteúdo | 282 a 299 | Comparar listas por sala e por horário, escolher entre tabela e galeria e reencontrar o ingresso após reordenar. |
+| 22 · Componentes de ação e controle | 300 a 317 | Escolher um controle, recuperar uma edição após falha e testar o que a pessoa espera ao sair sem salvar. |
 
-[Experimentar os 21 laboratórios](laboratorio/) · [Resolver as 84 atividades](volume-3/)
+[Experimentar os 22 laboratórios](laboratorio/) · [Resolver as 88 atividades](volume-3/)
 
 Formação independente em UI/UX, em português, com as *Human Interface Guidelines* da Apple como referência principal. O projeto acompanha a criação do **Dérive**, um aplicativo de viagens, para estudar como decisões de interface afetam tarefas como editar um evento, consultar um roteiro ou navegar por um mapa.
 

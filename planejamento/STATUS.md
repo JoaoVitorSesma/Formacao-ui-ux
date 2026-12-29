@@ -1,10 +1,10 @@
 # Estado da formação
 
-O [PR #25](https://github.com/JoaoVitorSesma/Formacao-ui-ux/pull/25) encerrou o módulo 4. A [publicação automática](https://github.com/JoaoVitorSesma/Formacao-ui-ux/actions/runs/52435014448) gerou o Volume I com 281 páginas. O capítulo **21 · Componentes de conteúdo** abre o módulo 5, Componentes e padrões de interação.
+O [PR #26](https://github.com/JoaoVitorSesma/Formacao-ui-ux/pull/26) abriu o módulo 5, Componentes e padrões de interação. A [publicação automática](https://github.com/JoaoVitorSesma/Formacao-ui-ux/actions/runs/52444190017) gerou o Volume I com 299 páginas. O capítulo **22 · Componentes de ação e controle** retoma o ingresso K82 e apresenta o editor de um cartão de encontro.
 
 ## Para estudar
 
-[Abra o Volume I](../publicacao/Formacao_UI_UX_Volume_I.pdf). As páginas 2 a 4 apresentam o plano dos 60 capítulos. A edição de 299 páginas inclui os capítulos 1 a 21.
+[Abra o Volume I](../publicacao/Formacao_UI_UX_Volume_I.pdf). As páginas 2 a 4 apresentam o plano dos 60 capítulos. A edição de 317 páginas inclui os capítulos 1 a 22.
 
 | Capítulo | Páginas | Prática |
 |---|---|---|
@@ -29,20 +29,21 @@ O [PR #25](https://github.com/JoaoVitorSesma/Formacao-ui-ux/pull/25) encerrou o 
 | 19 · Identidade visual e recursos gráficos | 246 a 263 | Reconhecer o Dérive, identificar a estufa, consultar horários e preparar as camadas do ícone. |
 | 20 · Light Mode e Dark Mode | 264 a 281 | Mudar a aparência com a confirmação aberta, medir o contraste e recuperar a edição após a perda da vaga. |
 | 21 · Componentes de conteúdo | 282 a 299 | Comparar listas por sala e por horário, escolher entre tabela e galeria e reencontrar o ingresso após reordenar. |
+| 22 · Componentes de ação e controle | 300 a 317 | Escolher um controle, recuperar uma edição após falha e testar o que a pessoa espera ao sair sem salvar. |
 
 A [Etapa I do Dérive](../volume-4/01-diagnostico.md) reúne o diagnóstico da oficina e uma ficha para aplicar em outro fluxo. Cada capítulo disponível tem quatro [atividades com gabaritos separados](../volume-3/) e uma [demonstração offline](../laboratorio/). Consulte [como atualizar a cópia local](../volume-1/README.md) após a publicação.
 
 ## Para revisar
 
-Confira o [roteiro de revisão](../templates/REVISAO.md), a [matriz de fontes](MATRIZ-DE-COBERTURA.md) e o [estado por capítulo](capitulos.csv). O registro editorial mantém 21 textos em revisão e 39 planejados. A aprovação cabe ao mantenedor.
+Confira o [roteiro de revisão](../templates/REVISAO.md), a [matriz de fontes](MATRIZ-DE-COBERTURA.md) e o [estado por capítulo](capitulos.csv). O registro editorial mantém 22 textos em revisão e 38 planejados. A aprovação cabe ao mantenedor.
 
-O [laboratório 21](../laboratorio/21-conteudo.html) usa ingressos fictícios e guarda as escolhas apenas enquanto o ensaio está aberto. As contagens da página 296 são exemplos didáticos. Faltam a conferência do trecho de SwiftUI no Xcode, o teste em aparelho físico com VoiceOver, a leitura com participantes e a prova impressa em A4. As pendências anteriores permanecem registradas nos respectivos PRs.
+O [laboratório 22](../laboratorio/22-controles.html) mantém o cartão, a edição e o teste de saída apenas na página. A falha é simulada. As contagens da página 314 são exemplos didáticos. Faltam a conferência do trecho de SwiftUI no Xcode, o teste em aparelho físico com VoiceOver, a leitura com participantes e a prova impressa em A4. As pendências anteriores permanecem registradas nos respectivos PRs.
 
 ### Revisão curricular · UI, UX e movimento
 
 A [auditoria](AUDITORIA-CURRICULAR.md) identifica as lacunas e propõe quatro oficinas. O [percurso do Dérive](PERCURSO-DERIVE.md) indica o exemplo e a evidência de aprendizagem dos capítulos 19 a 60. O [estudo do ingresso](../laboratorio/estudo-movimento.html) acompanha a terceira oficina e não entra na contagem de capítulos.
 
-Na oficina de azulejos, registre a indicação com uma pista, a primeira abertura com duas e o desfecho. A [atividade 04](../volume-3/exercicios/cap21-q04.md) pede que o leitor inclua uma interrupção no total de participantes. Compare a troca de posição de M63 com e sem movimento na página 295 e aplique o raciocínio às viagens de trem na página 299.
+No cartão da oficina, acompanhe a mudança do interruptor com e sem movimento na página 312. Compare “Voltar” e “Cancelar” na página 313. Registre a primeira ação e a previsão antes de mostrar o resultado. A [atividade 04](../volume-3/exercicios/cap22-q04.md) separa o cumprimento da tarefa da compreensão do efeito. Transfira o raciocínio para o bilhete de trem na página 317.
 
 ### Marco de Fundamentos
 
@@ -50,4 +51,4 @@ A [edição integrada após o PR #17](https://github.com/JoaoVitorSesma/Formacao
 
 ## Próxima etapa
 
-Depois do merge, conferir a publicação de 299 páginas e os links do laboratório 21 e das atividades na base integrada. No [capítulo 22 · Componentes de ação e controle](SUMARIO.md), distinguir abrir um ingresso, selecionar uma opção e salvar a mudança. Verificar qual valor permanece depois de cancelar.
+Depois do merge, conferir a publicação de 317 páginas, o laboratório 22 e os links das [88 atividades](../volume-3/) na base integrada. No [capítulo 23 · Navegação e arquitetura da informação](SUMARIO.md), agrupar cartões com termos das entrevistas e testar a busca do ingresso em uma árvore de menus só com texto. Registrar o primeiro caminho e os retornos.
