@@ -219,3 +219,12 @@ Experimente os valores da segunda questão no [laboratório](../laboratorio/). P
 | [02 · Cinco minutos depois da meia-noite](exercicios/cap24-q02.md) | Calcular o limite com data e hora e verificar os dois lados da fronteira. | [Gabarito 02](gabaritos/cap24-q02.md) |
 | [03 · Dois erros e uma nota](exercicios/cap24-q03.md) | Corrigir pelo teclado e distinguir a proposta do registro salvo. | [Gabarito 03](gabaritos/cap24-q03.md) |
 | [04 · Salvou, mas cumpriu a tarefa?](exercicios/cap24-q04.md) | Interpretar um teste de correção com ajuda, interrupção e um salvamento válido fora do objetivo. | [Gabarito 04](gabaritos/cap24-q04.md) |
+
+## Capítulo 25 · Apresentação de interfaces
+
+| Atividade | O que você vai praticar | Depois de resolver |
+|---|---|---|
+| [01 · Uma entrada para cada tarefa](exercicios/cap25-q01.md) | Escolher a apresentação, a origem e o caminho de volta. | [Gabarito 01](gabaritos/cap25-q01.md) |
+| [02 · O dedo passou do limite](exercicios/cap25-q02.md) | Prever o resultado de um arrasto pela altura inicial e pelo ponto de soltura. | [Gabarito 02](gabaritos/cap25-q02.md) |
+| [03 · Duas camadas, dois retornos](exercicios/cap25-q03.md) | Rastrear o foco, o rascunho e o registro da agenda durante a saída. | [Gabarito 03](gabaritos/cap25-q03.md) |
+| [04 · Quem voltou à nota?](exercicios/cap25-q04.md) | Separar uso do botão, retomada independente, ajuda e descarte. | [Gabarito 04](gabaritos/cap25-q04.md) |

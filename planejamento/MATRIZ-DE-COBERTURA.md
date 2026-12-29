@@ -346,3 +346,17 @@ Consulta em 29 de dezembro de 2026. As [fontes](../referencias/fontes.csv) disti
 | Explicar e corrigir | GOV.UK · Error message e Error summary. WAI · User Notification. WCAG · 1.4.1, 3.3.1 e 3.3.3 | Comparar mensagem local com resumo vinculado. Preservar os campos corretos e repetir a tentativa. |
 | Orientar o retorno | Apple HIG · Feedback e Motion. SwiftUI · FocusState. WCAG · 2.4.3, 2.4.11, 2.3.3 e 4.1.3 | Alcançar Hora pelo teclado, ler o erro e acompanhar a mudança de foco com ou sem movimento. |
 | Medir a correção | GOV.UK Service Manual · teste moderado | Separar o primeiro acerto sem ajuda do salvamento permitido e identificar retornos, ajuda ou interrupção. |
+
+## Capítulo 25 · Apresentação de interfaces
+
+Consulta em 29 de dezembro de 2026. O registro de [fontes](../referencias/fontes.csv) separa as HIG, as APIs da Apple e a implementação web. Os limiares do gesto, os rótulos e os resultados de UX são exemplos fictícios do Dérive.
+
+| Decisão | Referências | Como verificar |
+|---|---|---|
+| Escolher a apresentação | HIG · Sheets e Modality. SwiftUI · sheet e fullScreenCover | Retomar o encontro depois de editar uma nota e comparar com um fluxo de várias etapas. |
+| Estabelecer alturas | WWDC21 · Customize and resize sheets in UIKit. SwiftUI · PresentationDetent e presentationDetents | Alternar duas alturas, rolar texto e verificar o caso de altura compacta. |
+| Oferecer ações no contexto | HIG · Popovers, Context menus, Action sheets e Alerts. SwiftUI · presentationCompactAdaptation e confirmationDialog | Localizar a âncora, adaptar o conteúdo e distinguir uma ação intencional de um problema. |
+| Proteger a edição | SwiftUI · interactiveDismissDisabled e dismiss. UIKit · presentationControllerDidAttemptToDismiss | Tentar sair com e sem alteração, continuar, descartar e salvar. Explicar a diferença entre bloquear e confirmar. |
+| Permitir desistência | MDN · setPointerCapture e pointercancel. WCAG · 2.5.2 e 2.5.7 | Ultrapassar o limiar e voltar antes de soltar. Repetir o percurso com botões. |
+| Retomar o foco | ARIA APG · Dialog. MDN · showModal e cancel. WCAG · 2.4.3 e 2.4.11. HIG · Motion. WCAG · 2.3.3 | Voltar ao campo ou à agenda com teclado, texto ampliado e movimento reduzido. |
+| Avaliar o rótulo | GOV.UK · teste moderado | Separar a retomada pelo botão do retorno por Escape e da conclusão orientada. |

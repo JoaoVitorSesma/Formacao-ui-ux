@@ -1,6 +1,13 @@
 # Histórico de alterações
 
-## Em preparação · Capítulo 24 · Formulários e entrada de dados
+## Em preparação · Capítulo 25 · Apresentação de interfaces
+
+- O [Volume I](publicacao/Formacao_UI_UX_Volume_I.pdf) chega a 371 páginas. O capítulo 25 ocupa as páginas 354 a 371. Os capítulos 1 a 24 mantêm a paginação.
+- Quinze figuras mostram como escolher uma apresentação, mudar a altura da folha, desistir de um arrasto e decidir entre preservar e descartar um rascunho. Um trecho de SwiftUI distingue bloqueio do gesto e confirmação explícita.
+- O [laboratório 25](laboratorio/25-apresentacao.html) permite editar a nota do encontro e acompanhar o foco no retorno à agenda. O teste separado compara Cancelar com Continuar editando e registra retomadas pelo botão ou com Escape.
+- O [Volume III](volume-3/) chega a 100 atividades com gabaritos. As quatro novas abordam a escolha da apresentação, o deslocamento antes da soltura, o foco entre camadas e a interpretação de um teste de rótulos.
+
+## Capítulo 24 · Formulários e entrada de dados · Integrado em 29 de dezembro de 2026
 
 - O [Volume I](publicacao/Formacao_UI_UX_Volume_I.pdf) chega a 353 páginas. O capítulo 24 ocupa as páginas 336 a 353. Os capítulos 1 a 23 mantêm a paginação.
 - Quinze figuras acompanham a edição de um encontro antes da oficina. O leitor escolhe campos e teclados, avalia o autopreenchimento, calcula o limite de horário e acompanha o foco durante a correção.

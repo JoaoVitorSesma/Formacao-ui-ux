@@ -1,0 +1,499 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Uma nota sobre a agenda · Laboratório 25</title>
+<style>
+* { box-sizing: border-box; min-width: 0 }
+[hidden] { display: none !important }
+:root {
+  color-scheme: light dark;
+  --bg: #edf2fa; --paper: white; --text: #101b31; --soft: #47566d; --blue: #214fca; --on: white;
+  --green: #08645b; --light: #daf5ef; --line: #c3d0e2; --error: #952f22; --rose: #fff0eb;
+  font: 100%/1.5 system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0e1626; --paper: #1a283e; --text: #f7f9ff; --soft: #c6d4e9; --blue: #abcbff;
+    --on: #101b31; --green: #91e2d9; --light: #123e40; --line: #526885;
+    --error: #ffb9ad; --rose: #3d2529;
+  }
+}
+body { margin: 0; background: var(--bg); color: var(--text); overflow-wrap: anywhere; accent-color: var(--blue);
+  font-variant-numeric: tabular-nums }
+main, noscript article { width: min(64rem,94%); margin: auto; padding-block: 4vh }
+h1,h2,h3,p,fieldset,legend,dl,dd,ol,ul { margin: 0; padding: 0; border: 0 }
+h1,h2,h3 { line-height: 1.16; letter-spacing: -.025em; text-wrap: balance }
+h1 { font-size: clamp(1.8rem,4.2vw,2.65rem) }
+h2,legend { font-size: 1.4rem; font-weight: 720 }
+legend { margin-bottom: .8rem }
+ul,ol { padding-inline-start: 1.4rem }
+li+li, dt:not(:first-child) { margin-top: .6rem }
+p, small, dt, footer { color: var(--soft) }
+label, dd, button, summary { font-weight: 650 }
+small, .rotulo { font-size: .875rem }
+.rotulo { color: var(--green); font-weight: 750; letter-spacing: .07em; text-transform: uppercase }
+.pilha, .colunas { display: grid; gap: 1.1rem; align-content: start }
+.colunas { align-items: start }
+.curta { gap: .65rem }
+.linha, .acoes, .opcao { display: flex; gap: .75rem; align-items: center; flex-wrap: wrap }
+.linha { justify-content: space-between }
+.painel { background: var(--paper); border-radius: 1.5rem; padding: clamp(1rem,3vw,2rem) }
+.separar { border-top: 1px solid var(--line); padding-top: 1.1rem }
+button,input,textarea { font: inherit; margin: 0; max-width: 100%; color: inherit }
+button, textarea {
+  background: var(--paper); border: 1px solid var(--soft); border-radius: .95rem; padding: .65rem .9rem }
+button, input[type=range], summary, .opcao { min-height: 48px }
+input[type=range], textarea { width: 100% }
+input[type=checkbox] { height: 1.25rem; width: 1.25rem; flex: none }
+button,summary,.opcao,input[type=checkbox],input[type=range] { cursor: pointer }
+button { color: var(--blue); border-color: currentColor; font-weight: 650 }
+button.principal { color: var(--on); background: var(--blue); border-color: var(--blue) }
+summary { padding: .7rem 0; color: var(--blue) }
+button:enabled:hover, summary:hover { text-decoration: underline }
+button:enabled:active { color: var(--paper); background: var(--text) }
+button:disabled { color: var(--soft); background: var(--bg); cursor: default; border-style: dashed }
+:focus-visible, [tabindex="-1"]:focus { outline: 3px dashed var(--blue); outline-offset: 4px }
+.aviso { color: var(--green); font-weight: 650 }
+.aviso:empty { display: none }
+#cartao { background: #154584; color: white; border-radius: 1.18rem; padding: min(5vw,1.25rem) }
+#cartao p { color: white }
+#salva, #copia, #fimNota { white-space: pre-wrap }
+#cartao time { font-size: 1.75rem; font-weight: 700; line-height: 1.2 }
+#cartao button { background: white; color: #154584; border: 0 }
+#passe { padding: min(5vw,1.2rem); background: var(--light); color: var(--green); border-radius: 1.18rem }
+.opcao { flex-wrap: nowrap }
+#escolha label { padding: .65rem; border: 2px solid transparent; background: var(--bg); border-radius: 1rem }
+#escolha input { width: 1.25rem; height: 1.25rem; flex: none }
+#escolha label:has(:checked) { border-color: var(--blue) }
+.acoes > button { flex: 1 1 7rem }
+#comandos button { flex-basis: 5.8rem; padding-inline: min(2vw,.65rem) }
+dialog { width: min(94%,30rem); max-width: none; max-height: 94dvh; border: 0; border-radius: 1.7rem;
+  color: var(--text); background: var(--paper); padding: min(5vw,1.6rem); overscroll-behavior: contain;
+  box-shadow: 0 1.3rem 5rem #07132836 }
+dialog::backdrop { background: rgb(5 18 40 / .43) }
+body:has(dialog[open]) { overflow: hidden }
+dialog h2 { scroll-margin-block: 1rem }
+#folha { position: fixed; inset: auto 0 0; margin: auto; width: min(100%,38rem); border-radius: 1.75rem 1.75rem 0 0;
+  --altura: 56dvh; height: clamp(25dvh,calc(var(--altura) - var(--dy, 0px)),94dvh);
+  padding: 0; overflow: hidden }
+#folha[open] { display: flex; flex-direction: column }
+#folha.ampla { --altura: 90dvh }
+#alca { display: grid; place-items: center; text-align: center; padding: .45rem 4vw; gap: .25rem; font-size: .875rem;
+  font-weight: 650; color: var(--soft); cursor: ns-resize; user-select: none; flex: none;
+  touch-action: none; min-height: 52px; border-bottom: 1px solid var(--line) }
+#alca::before { content: ""; width: 3.4rem; height: .34rem; background: currentColor; border-radius: 2rem }
+#folha.arrastando #alca { color: var(--blue) }
+#conteudo { overflow-y: auto; overscroll-behavior: contain; padding: 1rem min(5vw,1.8rem) 2rem;
+  scroll-padding-block: 1rem; scrollbar-gutter: stable }
+#nota { min-height: 5.4rem; resize: vertical; border-radius: 1rem; scroll-margin-block: .6rem }
+#impacto { background: var(--rose); color: var(--error); padding: .9rem; border-radius: 1rem }
+#descartar { color: var(--error) }
+#cartao button:focus-visible { outline-color: white }
+#pergunta .pilha > button { width: 100% }
+#continuar:focus { outline: 3px dashed var(--blue); outline-offset: 4px }
+#continuar { display: grid; place-items: center }
+#continuar span { grid-area: 1 / 1 }
+#continuar .medida { visibility: hidden }
+#folha:has(#ver:not([hidden])) #alca { display: none }
+body:has(#pergunta[open]) #ver { visibility: hidden }
+@media (max-height: 26rem) { #folha { --altura: 74dvh } #alca span { display: none } }
+#cena { height: 15rem; position: relative; border-radius: 1.2rem; background: #c9e1fe; color: #101b31;
+  text-align: center; padding-top: 1rem; overflow: hidden }
+#plano { position: absolute; inset: auto 0 0; height: 42%; border-radius: 1.3rem 1.3rem 0 0;
+  background: #153f75; color: white; padding: .7rem; display: grid; justify-items: center; gap: .8rem; align-content: start }
+#plano::before { content: ""; width: 3rem; height: .3rem; background: white; border-radius: 2rem }
+#cena[data-passo="1"] #plano { height: 66% }
+#cena[data-passo="2"] #plano { height: 90% }
+@media (min-width: 49rem) { .colunas { grid-template-columns: 1fr 1fr } }
+@media (max-width: 24rem) {
+  .painel { padding-inline: min(1rem,4vw) }
+  button, textarea { padding-inline: min(.9rem,3vw) }
+  h1 { font-size: 1.5rem }
+}
+@media (forced-colors: active) {
+  dialog, #cartao, #passe, #plano, #escolha label:has(:checked), #cartao button { border: 2px solid Highlight }
+  #alca::before, #plano::before { background: ButtonText }
+}
+</style>
+</head>
+<body>
+<noscript><article class="pilha">
+  <h1>Ensaio em papel</h1>
+  <p>Na primeira ficha escreva Reunir o grupo, Fonte, 18 de maio às 14:50 e Levar água. Na segunda, copie a nota e acrescente “e chapéu”. Deslize a segunda sobre a primeira e compare os dois percursos da figura 25.9.</p>
+  <p>Ao pedir saída, cubra a cópia com uma terceira ficha. Mostre só um lado da figura 25.14. Marque o foco com a ponta de um lápis. Retomar remove apenas a pergunta. Descartar remove também a cópia. Salvar substitui a nota da agenda.</p>
+  <p>Compare a figura 25.12 com a troca direta. Registre o caminho, a ajuda e o resultado antes de reiniciar.</p>
+</article></noscript>
+<main id="app" class="pilha" hidden>
+  <header class="linha">
+    <div><p class="rotulo">Dérive · Laboratório 25</p><h1>Uma nota sobre a agenda</h1></div>
+    <strong>18 de maio</strong>
+  </header>
+  <div class="colunas">
+    <section class="painel pilha">
+      <h2>Agenda</h2>
+      <article id="cartao" class="pilha curta">
+        <div class="linha"><time>14:50</time><button id="editar" aria-haspopup="dialog">Editar</button></div>
+        <h3>Reunir o grupo</h3>
+        <p>Fonte · Ala oeste</p>
+        <p id="salva"></p>
+      </article>
+      <div class="pilha curta" id="passe"><strong>15:00 · Oficina de azulejos</strong><span>Sala Sol · Ingresso K82</span></div>
+      <p id="retorno" class="aviso" role="status"></p>
+      <p>Acrescente “e chapéu” à nota e experimente sair. A nota é pessoal. O ingresso e o horário da oficina continuam iguais.</p>
+    </section>
+    <div class="pilha">
+      <section class="painel pilha">
+        <h2>Como mover a folha</h2>
+        <p>Arraste pela alça ou use os botões. Suba para ampliar. Desça para recolher e, a partir da altura média, desça para sair.</p>
+        <p>Solte a pelo menos <strong>72 px CSS</strong> do início. Para desistir, volte para perto do ponto de partida antes de soltar. Esse limite pertence ao ensaio web.</p>
+        <p>Escape pede saída no editor e cancela apenas a pergunta se ela estiver aberta. O fundo fica inativo.</p>
+      </section>
+      <section class="painel pilha">
+        <h2>Teste de retomada</h2>
+        <p>Mostre uma versão por pessoa. Inicie antes de entregar a tela. A rodada usa uma cópia independente.</p>
+        <fieldset id="escolha" class="pilha curta">
+          <legend>Primeiro botão</legend>
+          <label class="opcao"><input type="radio" id="a" name="versao" checked>A · Cancelar</label>
+          <label class="opcao"><input type="radio" id="b" name="versao">B · Continuar editando</label>
+        </fieldset>
+        <button id="iniciar" aria-haspopup="dialog">Iniciar teste</button>
+      </section>
+    </div>
+  </div>
+  <details id="movimento" class="painel">
+    <summary>Figura 25.12 · Ampliar a folha</summary>
+    <div class="colunas separar">
+      <div class="pilha">
+        <p>A agenda fica parada. A ilustração é independente do editor.</p>
+        <div id="cena" aria-hidden="true"><strong>14:50</strong><div id="plano"><strong>Nota</strong></div></div>
+        <strong id="estado" role="status"></strong>
+      </div>
+      <div class="pilha curta">
+        <label for="quadro">Instante do percurso</label>
+        <input id="quadro" type="range" min="0" max="2" step="1" value="0">
+        <div class="acoes"><button id="tocar">Reproduzir</button><button id="inicio">Voltar ao início</button></div>
+        <label class="opcao"><input id="reduzir" type="checkbox">Reduzir movimento</label>
+        <small id="modo"></small>
+      </div>
+    </div>
+  </details>
+  <footer class="pilha curta">
+    <button id="restaurar">Restaurar ensaio</button>
+    <small>Simulação web com dados fictícios. Recarregar apaga as escolhas. Não há gravação em servidor.</small>
+  </footer>
+</main>
+
+<dialog id="folha" aria-labelledby="tituloEditor">
+  <div id="alca" aria-hidden="true"><span id="distancia">Arraste aqui</span></div>
+  <section class="pilha" id="conteudo">
+    <div class="linha"><h2 tabindex="-1" id="tituloEditor" autofocus>Editar nota</h2><strong id="altura">Altura média</strong></div>
+    <div class="acoes" id="comandos"><button id="sair">Sair</button><button id="tamanho">Ampliar</button><button id="salvar" class="principal">Salvar</button></div>
+    <div class="pilha curta">
+      <label for="nota">Nota</label>
+      <textarea id="nota" rows="2" autocomplete="off" aria-describedby="mudanca"></textarea>
+      <small id="mudanca" role="status"></small>
+      <button id="ver" hidden>Ver resultado</button>
+    </div>
+    <div class="pilha curta separar">
+      <strong>Reunir o grupo · 14:50</strong>
+      <p>Fonte · 18 de maio</p>
+      <p>Nota salva na agenda</p>
+      <strong id="copia"></strong>
+    </div>
+  </section>
+</dialog>
+<dialog id="preparo" aria-labelledby="enunciado">
+  <section class="pilha">
+    <h2 id="enunciado" tabindex="-1" autofocus>Um detalhe a mais</h2>
+    <p>A nota dizia “Levar água”. Você acrescentou “e chapéu” e pediu para sair. Agora lembrou de outro detalhe. Volte ao campo com o acréscimo intacto. Não salve ainda.</p>
+    <button id="comecar" class="principal">Começar</button>
+    <button id="voltar">Voltar ao laboratório</button>
+  </section>
+</dialog>
+<dialog id="pergunta" aria-labelledby="tituloPergunta" aria-describedby="impacto">
+  <div class="pilha">
+    <h2 id="tituloPergunta">Descartar alterações?</h2>
+    <p id="impacto">A nota editada será perdida.</p>
+    <button id="continuar" class="principal" autofocus><span class="medida" aria-hidden="true">Continuar editando</span><span id="rotulo">Continuar editando</span></button>
+    <button id="descartar">Descartar alterações</button>
+    <div id="observador" class="pilha curta separar" hidden>
+      <small>Observação</small>
+      <button id="ajuda">Registrar ajuda</button>
+      <button id="parar">Interromper teste</button>
+      <small id="apoio" role="status"></small>
+    </div>
+  </div>
+</dialog>
+<dialog id="resultado" aria-labelledby="fim">
+  <div class="pilha">
+    <h2 tabindex="-1" id="fim" autofocus>Resultado</h2>
+    <dl>
+      <dt>Primeira resposta</dt><dd id="caminho"></dd>
+      <dt>Orientação</dt><dd id="orientacao"></dd>
+      <dt>Retomou sem ajuda</dt><dd id="independente"></dd>
+      <dt>Nota salva no início da rodada</dt><dd>Levar água</dd>
+      <dt>Rascunho ao terminar</dt><dd id="fimNota"></dd>
+    </dl>
+    <p id="leitura" class="aviso"></p>
+    <p>Copie o resultado antes de voltar. O encontro da edição livre continua intacto.</p>
+    <button id="fechar">Voltar ao laboratório</button>
+  </div>
+</dialog>
+<script>
+"use strict";
+const el = id => document.getElementById(id);
+const folha = el("folha"), pergunta = el("pergunta"), nota = el("nota"), alca = el("alca");
+const original = "Levar água";
+const proposta = original + " e chapéu";
+let salva = original, rodada = null, gesto = null;
+const base = () => rodada ? original : salva;
+const exibir = valor => valor || "Sem nota";
+
+function focar(alvo) {
+  alvo.focus({preventScroll:true});
+  alvo.scrollIntoView({block:"nearest"});
+}
+function abrir(dialogo, alvo) {
+  pausar();
+  dialogo.showModal();
+  dialogo.scrollTop = 0;
+  focar(alvo);
+}
+// O diálogo do topo é a única camada disponível enquanto estiver aberto.
+for (const d of document.querySelectorAll("dialog")) {
+  d.onkeydown = evento => {
+    if (evento.key !== "Tab") return;
+    const ordem = [...d.querySelectorAll("button:enabled, textarea")].filter(c => c.getClientRects().length);
+    const anterior = evento.shiftKey;
+    const borda = anterior ? ordem[0] : ordem.at(-1);
+    if (document.activeElement === borda || (anterior && !ordem.includes(document.activeElement))) {
+      evento.preventDefault();
+      focar(anterior ? ordem.at(-1) : ordem[0]);
+    }
+  };
+}
+function aoCancelar(dialogo, acao) {
+  dialogo.oncancel = evento => {
+    evento.preventDefault();
+    acao();
+  };
+}
+function altura(ampla) {
+  folha.classList.toggle("ampla",ampla);
+  el("altura").textContent = ampla ? "Ampliada" : "Altura média";
+  el("tamanho").textContent = ampla ? "Recolher" : "Ampliar";
+}
+function conferir() {
+  el("mudanca").textContent = nota.value === base() ? "Sem alterações." : "Alteração ainda não salva.";
+}
+nota.oninput = conferir;
+function editar() {
+  nota.value = rodada ? proposta : salva;
+  nota.readOnly = Boolean(rodada);
+  el("comandos").hidden = Boolean(rodada);
+  el("ver").hidden = !rodada;
+  el("copia").textContent = exibir(base());
+  el("retorno").textContent = "";
+  altura(false);
+  conferir();
+  abrir(folha,el("tituloEditor"));
+  el("conteudo").scrollTop = 0;
+}
+function fecharEditor(mensagem) {
+  cancelarGesto();
+  folha.close();
+  nota.value = "";
+  el("salva").textContent = exibir(salva);
+  el("retorno").textContent = mensagem;
+  focar(el("editar"));
+}
+function pedirSaida() {
+  cancelarGesto();
+  if (nota.value === base()) return fecharEditor("Edição encerrada sem alterações.");
+  el("rotulo").textContent = rodada?.versao === "A" ? "Cancelar" : "Continuar editando";
+  el("observador").hidden = !rodada;
+  el("ajuda").disabled = false;
+  el("apoio").textContent = "";
+  abrir(pergunta,el("continuar"));
+}
+function continuar(caminho) {
+  pergunta.close();
+  if (rodada) {
+    rodada.caminho = caminho;
+    el("mudanca").textContent = "Fim da rodada. Confira a cópia antes de ver o resultado.";
+  }
+  focar(nota);
+  nota.setSelectionRange(nota.value.length,nota.value.length);
+  nota.scrollTop = nota.scrollHeight;
+}
+el("editar").onclick = editar;
+el("tamanho").onclick = () => altura(!folha.classList.contains("ampla"));
+el("salvar").onclick = () => {
+  salva = nota.value;
+  fecharEditor("Nota salva na agenda.");
+};
+el("sair").onclick = pedirSaida;
+el("continuar").onclick = () => continuar("Botão");
+el("descartar").onclick = () => {
+  pergunta.close();
+  if (rodada) return resultado("Descarte");
+  fecharEditor("Alteração descartada. A nota salva foi mantida.");
+};
+aoCancelar(pergunta,() => continuar("Escape"));
+aoCancelar(folha,() => rodada ? resultado(rodada.caminho) : pedirSaida());
+
+// Um gesto muda no máximo uma altura. O limiar considera só a soltura.
+const limiar = 72;
+function cancelarGesto() {
+  if (!gesto) return;
+  const id = gesto.id;
+  gesto = null;
+  if (alca.hasPointerCapture(id)) alca.releasePointerCapture(id);
+  folha.style.removeProperty("--dy");
+  folha.classList.remove("arrastando");
+  el("distancia").textContent = "Arraste aqui";
+}
+// A alça só arrasta. Separe o gesto do toque seguinte, mesmo se a folha fechar na soltura.
+alca.addEventListener("touchstart",evento => {
+  if (evento.cancelable && evento.touches.length === 1) evento.preventDefault();
+},{passive:false});
+alca.onpointerdown = evento => {
+  if (gesto || rodada || evento.button !== 0 || !evento.isPrimary) return;
+  alca.setPointerCapture(evento.pointerId);
+  gesto = {id:evento.pointerId,y:evento.clientY};
+  folha.classList.add("arrastando");
+};
+alca.onpointermove = evento => {
+  if (gesto?.id !== evento.pointerId) return;
+  const dy = evento.clientY - gesto.y;
+  if (!reduzido()) folha.style.setProperty("--dy",dy+"px");
+  el("distancia").textContent = Math.round(Math.abs(dy)) + " px " + (dy >= 0 ? "abaixo" : "acima") +
+    (Math.abs(dy) >= limiar ? " · Limiar atingido" : "");
+};
+alca.onpointerup = evento => {
+  if (gesto?.id !== evento.pointerId) return;
+  const dy = evento.clientY - gesto.y;
+  cancelarGesto();
+  if (dy <= -limiar) altura(true);
+  if (dy >= limiar) {
+    if (folha.classList.contains("ampla")) altura(false);
+    else pedirSaida();
+  }
+};
+alca.onlostpointercapture = alca.onpointercancel = evento => {
+  if (evento.pointerId === gesto?.id) cancelarGesto();
+};
+window.addEventListener("blur",cancelarGesto);
+
+// Teste isolado. A escolha encerra a medição antes de mostrar o resultado.
+el("iniciar").onclick = () => {
+  el("app").hidden = true;
+  abrir(el("preparo"),el("enunciado"));
+};
+el("voltar").onclick = () => {
+  el("preparo").close();
+  el("app").hidden = false;
+  focar(el("iniciar"));
+};
+aoCancelar(el("preparo"),el("voltar").onclick);
+el("comecar").onclick = () => {
+  el("preparo").close();
+  rodada = {versao:el("a").checked ? "A" : "B",ajuda:false};
+  editar();
+  pedirSaida();
+};
+el("ajuda").onclick = () => {
+  rodada.ajuda = true;
+  el("ajuda").disabled = true;
+  el("apoio").textContent = "Orientação registrada antes da escolha.";
+  focar(el("continuar"));
+};
+el("parar").onclick = () => {
+  pergunta.close();
+  resultado("Interrupção");
+};
+el("ver").onclick = () => resultado(rodada.caminho);
+function resultado(caminho) {
+  const retomou = caminho === "Botão" || caminho === "Escape";
+  const parou = caminho === "Interrupção";
+  el("fim").textContent = "Resultado · Versão " + rodada.versao;
+  el("caminho").textContent = caminho;
+  el("orientacao").textContent = rodada.ajuda ? "Com ajuda" : "Sem ajuda";
+  el("independente").textContent = retomou && !rodada.ajuda ? "Sim" : "Não";
+  el("fimNota").textContent = retomou ? nota.value : parou ? "Sem decisão" : "Descartado";
+  el("leitura").textContent = parou ? "Inclua a interrupção no total de quem começou." :
+    !retomou ? "O acréscimo foi descartado." : rodada.ajuda ? "Retomada com orientação." :
+    caminho === "Escape" ? "Retomada sem ajuda com Escape." : "Retomada sem ajuda pelo botão.";
+  folha.close();
+  nota.value = "";
+  rodada = null;
+  abrir(el("resultado"),el("fim"));
+}
+el("fechar").onclick = () => {
+  el("resultado").close();
+  el("app").hidden = false;
+  for (const id of ["fim","caminho","orientacao","independente","fimNota","leitura","apoio"])
+    el(id).replaceChildren();
+  focar(el("iniciar"));
+};
+aoCancelar(el("resultado"),el("fechar").onclick);
+
+const sistema = matchMedia("(prefers-reduced-motion: reduce)");
+const reduzido = () => sistema.matches || el("reduzir").checked;
+let relogio;
+function desenhar(n) {
+  const quadro = reduzido() && n === 1 ? 2 : n;
+  el("cena").dataset.passo = quadro;
+  const nome = ["Média","Em ampliação","Ampliada"][quadro];
+  const estado = (50*n) + "% · " + nome;
+  el("estado").textContent = estado;
+  el("quadro").value = n;
+  el("quadro").setAttribute("aria-valuetext",estado);
+}
+function pausar() {
+  clearInterval(relogio);
+  relogio = null;
+  el("tocar").textContent = "Reproduzir";
+}
+function ajustarMovimento() {
+  pausar();
+  el("tocar").disabled = reduzido();
+  el("modo").textContent = reduzido() ? "Movimento reduzido. Use a barra para ir direto da média à ampliada." :
+    "850 ms por quadro para observação. Pause ou percorra os quadros com as setas.";
+  desenhar(+el("quadro").value);
+}
+el("tocar").onclick = () => {
+  if (relogio || reduzido()) return pausar();
+  if (+el("quadro").value === 2) desenhar(0);
+  el("tocar").textContent = "Pausar";
+  relogio = setInterval(() => {
+    desenhar(+el("quadro").value + 1);
+    if (+el("quadro").value === 2) pausar();
+  },850);
+};
+el("quadro").oninput = () => { pausar(); desenhar(+el("quadro").value); };
+el("inicio").onclick = () => { pausar(); desenhar(0); };
+el("movimento").ontoggle = () => { if (!el("movimento").open) pausar(); };
+el("reduzir").onchange = ajustarMovimento;
+sistema.addEventListener("change",ajustarMovimento);
+document.addEventListener("visibilitychange",() => { if (document.hidden) pausar(); });
+function restaurar() {
+  salva = original;
+  el("salva").textContent = salva;
+  el("retorno").textContent = "";
+  el("a").checked = true;
+  el("movimento").open = false;
+  el("quadro").value = 0;
+  el("reduzir").checked = false;
+  ajustarMovimento();
+  focar(el("editar"));
+  window.scrollTo(0,0);
+}
+el("app").hidden = false;
+el("restaurar").onclick = restaurar;
+restaurar();
+</script>
+</body>
+</html>

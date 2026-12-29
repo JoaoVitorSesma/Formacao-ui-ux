@@ -1,10 +1,10 @@
 # Estado da formação
 
-O [PR #28](https://github.com/JoaoVitorSesma/Formacao-ui-ux/pull/28) integrou o capítulo 23 sobre navegação e arquitetura da informação. A [publicação automática](https://github.com/JoaoVitorSesma/Formacao-ui-ux/actions/runs/52556003477) gerou o Volume I com 335 páginas. O capítulo **24 · Formulários e entrada de dados** acompanha a correção do encontro antes da oficina de azulejos.
+O [PR #29](https://github.com/JoaoVitorSesma/Formacao-ui-ux/pull/29) integrou o capítulo 24 sobre formulários e entrada de dados. A [publicação automática](https://github.com/JoaoVitorSesma/Formacao-ui-ux/actions/runs/52581152026) gerou o Volume I com 353 páginas. O capítulo **25 · Apresentação de interfaces** acompanha a edição de uma nota sobre a agenda e o retorno ao encontro.
 
 ## Para estudar
 
-[Abra o Volume I](../publicacao/Formacao_UI_UX_Volume_I.pdf). As páginas 2 a 4 apresentam o plano dos 60 capítulos. A edição de 353 páginas inclui os capítulos 1 a 24.
+[Abra o Volume I](../publicacao/Formacao_UI_UX_Volume_I.pdf). As páginas 2 a 4 apresentam o plano dos 60 capítulos. A edição de 371 páginas inclui os capítulos 1 a 25.
 
 | Capítulo | Páginas | Prática |
 |---|---|---|
@@ -32,20 +32,21 @@ O [PR #28](https://github.com/JoaoVitorSesma/Formacao-ui-ux/pull/28) integrou o 
 | 22 · Componentes de ação e controle | 300 a 317 | Escolher um controle, recuperar uma edição após falha e testar o que a pessoa espera ao sair sem salvar. |
 | 23 · Navegação e arquitetura da informação | 318 a 335 | Agrupar cartões, testar a árvore de menus e recuperar o ingresso sem perder a busca ou o foco. |
 | 24 · Formulários e entrada de dados | 336 a 353 | Corrigir o horário de um encontro, preservar o rascunho e verificar se o resultado atende ao pedido. |
+| 25 · Apresentação de interfaces | 354 a 371 | Escolher entre folha e tela cheia, interromper o arrasto e voltar à nota ou à agenda sem perder o contexto. |
 
 A [Etapa I do Dérive](../volume-4/01-diagnostico.md) reúne o diagnóstico da oficina e uma ficha para aplicar em outro fluxo. Cada capítulo disponível tem quatro [atividades com gabaritos separados](../volume-3/) e uma [demonstração offline](../laboratorio/). Consulte [como atualizar a cópia local](../volume-1/README.md) após a publicação.
 
 ## Para revisar
 
-Confira o [roteiro de revisão](../templates/REVISAO.md), a [matriz de fontes](MATRIZ-DE-COBERTURA.md) e o [estado por capítulo](capitulos.csv). O registro editorial mantém 24 textos em revisão e 36 planejados. A aprovação cabe ao mantenedor.
+Confira o [roteiro de revisão](../templates/REVISAO.md), a [matriz de fontes](MATRIZ-DE-COBERTURA.md) e o [estado por capítulo](capitulos.csv). O registro editorial mantém 25 textos em revisão e 35 planejados. A aprovação cabe ao mantenedor.
 
-O [laboratório 24](../laboratorio/24-formularios.html) separa a edição livre de um teste de correção. A pessoa pode salvar um horário válido e ainda assim deixar de cumprir a tarefa. Os dados da página 350 são fictícios. As escolhas ficam apenas na página. Faltam a conferência do trecho de SwiftUI no Xcode, o teste em aparelho físico com VoiceOver, a leitura com participantes e a prova impressa em A4. As pendências anteriores permanecem registradas nos respectivos PRs.
+O [laboratório 25](../laboratorio/25-apresentacao.html) permite ampliar, recolher e fechar uma folha de edição. Há também um teste independente de retomada. O limite de 72 px CSS serve ao exercício web. Os dados da página 368 são fictícios. Faltam a conferência do trecho de SwiftUI no Xcode, o teste em aparelho físico com VoiceOver, a leitura com participantes e a prova impressa em A4. As pendências anteriores permanecem registradas nos respectivos PRs.
 
 ### Revisão curricular · UI, UX e movimento
 
 A [auditoria](AUDITORIA-CURRICULAR.md) identifica as lacunas e propõe quatro oficinas. O [percurso do Dérive](PERCURSO-DERIVE.md) indica o exemplo e a evidência de aprendizagem dos capítulos 19 a 60. O [estudo do ingresso](../laboratorio/estudo-movimento.html) acompanha a terceira oficina e não entra na contagem de capítulos.
 
-Mostre a cada pessoa apenas uma das versões da página 346. Observe onde ela retoma a edição e se consegue corrigir a hora sem perder a nota. Acompanhe nos três quadros da página 349 como o foco sai do resumo e chega ao campo. Use a [atividade 04](../volume-3/exercicios/cap24-q04.md) para distinguir primeiro acerto, recuperação com ou sem ajuda e salvamento fora do objetivo.
+Reproduza os gestos da página 362 e verifique se a nota sobrevive ao recuo. Compare os três quadros da página 365 com a troca direta. Para testar os rótulos da página 367, mostre apenas uma versão por pessoa. Use a [atividade 04](../volume-3/exercicios/cap25-q04.md) para distinguir retomada pelo botão, uso de Escape, ajuda e descarte.
 
 ### Marco de Fundamentos
 
@@ -53,4 +54,4 @@ A [edição integrada após o PR #17](https://github.com/JoaoVitorSesma/Formacao
 
 ## Próxima etapa
 
-Depois do merge, conferir a publicação de 353 páginas, o laboratório 24 e os links das [96 atividades](../volume-3/) na base integrada. No [capítulo 25 · Apresentação de interfaces](SUMARIO.md), abrir o editor sobre a agenda, arrastar a folha e desistir da edição. Verificar quando confirmar o descarte, como preservar o rascunho e para onde devolver o foco.
+Depois do merge, conferir a publicação de 371 páginas, o laboratório 25 e os links das [100 atividades](../volume-3/) na base integrada. No [capítulo 26 · Padrões de experiência](SUMARIO.md), acompanhar a jornada do hotel à oficina. Mapear a responsabilidade do aplicativo, do emissor e da equipe de entrada pela recuperação do ingresso e avaliar quando oferecer ou dispensar um lembrete.

@@ -374,13 +374,35 @@ Na figura 24.14, reproduza o percurso do resumo ao campo Hora a 850 ms por quadr
 
 Copie o encontro em duas fichas. Reserve uma para o roteiro e mude o dia para 18 na outra. Mostre um lado da figura 24.11 e use um lápis para indicar o foco. Registre a primeira tentativa, as correções, a ajuda e o desfecho. Só substitua a ficha do roteiro depois de aceitar a proposta na edição livre.
 
+## 25 · Apresentação de interfaces
+
+Baixe [25-apresentacao.html](25-apresentacao.html) e abra no navegador. Acompanhe as páginas 354 a 371 do [Volume I](../publicacao/Formacao_UI_UX_Volume_I.pdf). O laboratório simula uma folha de edição na web, com dados fictícios e sem conexão. Recarregar ou usar **Restaurar ensaio** devolve a nota original.
+
+### Edição e gesto
+
+1. Na agenda de 18 de maio, localize **Editar** na linha do encontro das 14:50. Compare essa entrada com as alternativas da [atividade 01](../volume-3/exercicios/cap25-q01.md).
+2. Abra o editor e acrescente “e chapéu” à nota. Compare o campo com a nota salva. Arraste pela alça superior. O deslocamento vertical é medido em pixels CSS, com sinal positivo para baixo. A distância na soltura determina o resultado. A velocidade não entra na conta.
+3. A partir da altura média, desça 96 px e suba 76 px antes de soltar. A folha continua aberta. Ao descer 72 px ou mais e soltar, aparece a pergunta de descarte. Volte à edição. Subir pelo menos 72 px amplia a folha. Descer a mesma distância na altura ampliada apenas a recolhe. Teste os limites da [atividade 02](../volume-3/exercicios/cap25-q02.md).
+4. Sem arrastar, use **Ampliar**, **Recolher** e **Sair**. No editor, Escape pede saída. Na pergunta, Escape devolve o foco à nota e preserva a cópia. Percorra as ações com Tab e Shift mais Tab. Salve e depois tente descartar outra alteração. Confira os dois destinos de foco na [atividade 03](../volume-3/exercicios/cap25-q03.md).
+5. Abra a figura 25.12. Reproduza a ampliação a 850 ms por quadro, pause e recue com as setas. A opção **Reduzir movimento** do sistema ou da página desativa a reprodução e permite comparar as alturas diretamente. O arrasto passa a responder na soltura sem acompanhar a posição do dedo.
+
+### Teste de retomada
+
+Escolha A ou B e acione **Iniciar teste** antes de entregar a tela. Mostre uma só versão por pessoa. A tarefa usa uma nova cópia com “e chapéu” e começa no pedido de saída. Se houver orientação, marque **Registrar ajuda** antes da resposta. Use **Interromper teste** se a pessoa parar.
+
+A primeira decisão encerra a observação. Quem retoma encontra a cópia em modo de leitura para conferir o texto. Use **Ver resultado**. Descartes e interrupções levam diretamente ao resultado. Copie o registro antes de voltar. Compare as contagens fictícias da [atividade 04](../volume-3/exercicios/cap25-q04.md) e confira se a rodada preservou o encontro da edição livre.
+
+### Alternativa no papel
+
+Escreva a nota em duas fichas. Altere apenas a cópia. Coloque sobre ela uma terceira ficha com um dos lados da figura 25.14. Ao cancelar o descarte, retire só a pergunta. Ao descartar, retire também a cópia. Ao salvar a edição, atualize a primeira ficha. Use a ponta de um lápis para marcar o foco em cada etapa.
+
 ## Escopo dos laboratórios
 
 O código original segue a licença [MIT](../LICENSES/MIT.txt). Os exemplos funcionam sem servidor. A escolha dos arquivos locais não define a tecnologia do futuro site. Liquid Glass, rolagem e outras experiências serão estudados nos respectivos capítulos.
 
 ### Testes dos laboratórios
 
-A verificação dos pull requests usa Chrome no Ubuntu 24.04 e registra a versão no log. Para reproduzir com Chrome instalado, instale `playwright==1.56.0` em um ambiente Python separado. Na raiz, execute `python3 scripts/testar_cap01.py`, `python3 scripts/testar_cap02.py`, `python3 scripts/testar_cap03.py`, `python3 scripts/testar_cap04.py`, `python3 scripts/testar_cap05.py`, `python3 scripts/testar_cap06.py`, `python3 scripts/testar_cap07.py`, `python3 scripts/testar_cap08.py`, `python3 scripts/testar_cap09.py`, `python3 scripts/testar_cap10.py`, `python3 scripts/testar_cap11.py`, `python3 scripts/testar_cap12.py`, `python3 scripts/testar_cap13.py`, `python3 scripts/testar_cap14.py`, `python3 scripts/testar_cap15.py`, `python3 scripts/testar_cap16.py`, `python3 scripts/testar_cap17.py`, `python3 scripts/testar_cap18.py`, `python3 scripts/testar_cap19.py`, `python3 scripts/testar_cap20.py`, `python3 scripts/testar_cap21.py`, `python3 scripts/testar_cap22.py`, `python3 scripts/testar_cap23.py` e `python3 scripts/testar_cap24.py`.
+A verificação dos pull requests usa Chrome no Ubuntu 24.04 e registra a versão no log. Para reproduzir com Chrome instalado, instale `playwright==1.56.0` em um ambiente Python separado. Na raiz, execute `python3 scripts/testar_cap01.py`, `python3 scripts/testar_cap02.py`, `python3 scripts/testar_cap03.py`, `python3 scripts/testar_cap04.py`, `python3 scripts/testar_cap05.py`, `python3 scripts/testar_cap06.py`, `python3 scripts/testar_cap07.py`, `python3 scripts/testar_cap08.py`, `python3 scripts/testar_cap09.py`, `python3 scripts/testar_cap10.py`, `python3 scripts/testar_cap11.py`, `python3 scripts/testar_cap12.py`, `python3 scripts/testar_cap13.py`, `python3 scripts/testar_cap14.py`, `python3 scripts/testar_cap15.py`, `python3 scripts/testar_cap16.py`, `python3 scripts/testar_cap17.py`, `python3 scripts/testar_cap18.py`, `python3 scripts/testar_cap19.py`, `python3 scripts/testar_cap20.py`, `python3 scripts/testar_cap21.py`, `python3 scripts/testar_cap22.py`, `python3 scripts/testar_cap23.py`, `python3 scripts/testar_cap24.py` e `python3 scripts/testar_cap25.py`.
 
 - [Capítulo 1](../scripts/testar_cap01.py) — gravação, segundo acionamento, retorno ao roteiro, conservação do rascunho, nova tentativa e restauração durante a espera.
 - [Capítulo 2](../scripts/testar_cap02.py) — seleção, foco, marcador, convite, histórico, mapa oculto, retorno à edição e restauração com redução de movimento. Também verifica o estado final após a animação.
@@ -406,5 +428,6 @@ A verificação dos pull requests usa Chrome no Ubuntu 24.04 e registra a versã
 - [Capítulo 22](../scripts/testar_cap22.py) — cópia de edição, limites dos ajustes, falha, nova tentativa, versões de saída, previsão, ajuda, interrupção e movimento do interruptor.
 - [Capítulo 23](../scripts/testar_cap23.py) — grupos livres, equivalência das posições nas duas árvores, voltas, ajuda, interrupção, filtros, retorno do foco e movimento da linha de K82.
 - [Capítulo 24](../scripts/testar_cap24.py) — formatos de hora, limite por dia, preservação do rascunho, links do resumo, foco, tentativas, ajuda, interrupção e movimento.
+- [Capítulo 25](../scripts/testar_cap25.py) — alça e controles de altura, soltura e interrupção do gesto, Escape por camada, rascunho, descarte, retomada, ajuda e troca direta.
 
-Os testes verificam funcionamento offline, teclado e foco em 1280 px, toque simulado em 320 e 390 px, ampliação de texto em 320 px e alternativa sem JavaScript. Em telas estreitas, os testes iniciam com movimento reduzido. Os capítulos 18 a 24 também verificam o movimento permitido e a opção local para desativá-lo. A simulação não substitui a leitura com VoiceOver nem o uso em telefone físico.
+Os testes verificam funcionamento offline, teclado e foco em 1280 px, toque simulado em 320 e 390 px, ampliação de texto em 320 px e alternativa sem JavaScript. Em telas estreitas, os testes iniciam com movimento reduzido. Os capítulos 18 a 25 também verificam o movimento permitido e a opção local para desativá-lo. A simulação não substitui a leitura com VoiceOver nem o uso em telefone físico.
