@@ -1,0 +1,204 @@
+% Diagramas originais do Dérive. Coordenadas em milímetros de impressão.
+\definecolor{NoiteQ}{HTML}{153F75}
+\definecolor{VerdeQ}{HTML}{075C53}
+\definecolor{GeloQ}{HTML}{CCF0E9}
+\definecolor{RioQ}{HTML}{C9E1FE}
+\definecolor{AlertaQ}{HTML}{932E22}
+\definecolor{ClaroQ}{HTML}{FFE2D9}
+\tikzset{planoQ/.style={x=1mm,y=1mm,inner sep=0pt,line cap=round,line join=round,
+  text=Tinta,font=\tipo{11}{13}},forteQ/.style={font=\bfseries\tipo{11.5}{13}},
+  miniQ/.style={font=\tipo{10}{12}},cantoQ/.style={rounded corners=2mm}}
+\newcommand{\quadroQ}[1]{%
+ \begin{tikzpicture}[planoQ]
+  \fill[Nevoa,rounded corners=3mm] (0,0) rectangle (79,53);
+  #1
+ \end{tikzpicture}}
+\newcommand{\boxQ}[3]{\fill[#3,cantoQ] (4,#1) rectangle (75,#2);}
+\newcommand{\esqQ}[3]{\node[anchor=west] at (#1,#2) {#3};}
+\newcommand{\dirQ}[2]{\node[anchor=east,miniQ] at (71,#1) {#2};}
+\newcommand{\forteQ}[3]{\node[anchor=west,forteQ] at (#1,#2) {#3};}
+\newcommand{\meioQ}[2]{\node[miniQ] at (39.5,#1) {#2};}
+\newcommand{\acaoQ}[3]{%
+  \boxQ{#1-5}{#1+5}{#2}
+  \node[text=white,forteQ] at (39.5,#1) {#3};}
+\newcommand{\anelQ}[4]{\draw[NoiteQ,line width=.9pt,dashed,cantoQ] (#1,#2) rectangle (#3,#4);}
+\newcommand{\alcaQ}[1]{\draw[Secundaria,line width=1.3pt] (33,#1)--(46,#1);}
+\newcommand{\agendaQ}{%
+  \forteQ{5}{46}{18 de maio}\dirQ{46}{Agenda}
+  \boxQ{25}{40}{RioQ}
+  \forteQ{8}{35}{Reunir o grupo}\dirQ{35}{14:50}
+  \esqQ{8}{29}{Fonte}\dirQ{29}{Editar}
+  \boxQ{6}{21}{GeloQ}
+  \forteQ{8}{16}{Oficina de azulejos}\dirQ{16}{15:00}
+  \esqQ{8}{10}{Sala Sol}\dirQ{10}{K82}}
+\newcommand{\painelQ}[1]{%
+  \fill[NoiteQ!24,cantoQ] (1,1) rectangle (78,#1);
+  \fill[white,cantoQ] (1,1) rectangle (78,#1-1);
+  \alcaQ{#1-4}
+  \esqQ{7}{#1-10}{Sair}\node[forteQ] at (39.5,#1-10) {Editar nota};\dirQ{#1-10}{Salvar}
+  \boxQ{#1-24}{#1-15}{Nevoa}
+  \esqQ{8}{#1-19.5}{Levar água}}
+\newcommand{\origemQ}[1]{\quadroQ{%
+  \agendaQ
+  \ifnum#1=1 \anelQ{55}{25.5}{74}{33}
+  \else \painelQ{27}\fi}}
+\newcommand{\modalQ}[1]{\quadroQ{%
+  \ifnum#1=1 \boxQ{31}{48}{RioQ}\else \boxQ{31}{48}{Linha}\fi
+  \forteQ{8}{42}{18 de maio}
+  \dirQ{42}{Dia seguinte}
+  \ifnum#1=1 \esqQ{8}{35.5}{Agenda disponível}
+  \else \esqQ{8}{35.5}{Agenda bloqueada}\fi
+  \boxQ{4}{28}{white}\alcaQ{25}
+  \forteQ{8}{19}{Editar nota}\dirQ{19}{Sair}
+  \esqQ{8}{10}{Levar água e chapéu}}}
+\newcommand{\alturaQ}[1]{\quadroQ{%
+  \agendaQ
+  \ifnum#1=1 \painelQ{27}
+  \else \painelQ{49}
+    \esqQ{8}{18}{Reunir o grupo · 14:50}
+    \esqQ{8}{10}{Fonte · 18 de maio}
+  \fi}}
+\newcommand{\telaQ}[1]{\quadroQ{%
+  \ifnum#1=1 \agendaQ\painelQ{33}
+  \else
+   \boxQ{3}{50}{white}
+   \esqQ{8}{44}{Sair}\dirQ{44}{Salvar}
+   \forteQ{8}{34}{Editar nota}
+   \boxQ{14}{28}{Nevoa}\esqQ{8}{21}{Levar água}
+   \meioQ{8}{Reunir o grupo}
+  \fi}}
+\newcommand{\popQ}[1]{\quadroQ{%
+  \forteQ{5}{46}{Reunir o grupo}
+  \fill[NoiteQ] (68,46) circle (4);
+  \node[text=white,forteQ] at (68,46) {i};
+  \ifnum#1=1
+   \fill[white,cantoQ] (15,11) rectangle (75,36);
+   \fill[white] (64,35)--(68,40)--(72,35)--cycle;
+   \forteQ{20}{29}{Ponto de encontro}
+   \esqQ{20}{22}{Fonte · Ala oeste}
+   \esqQ{20}{16}{10 min até a Sala Sol}
+  \else
+   \boxQ{3}{34}{white}\alcaQ{31}
+   \forteQ{8}{25}{Ponto de encontro}\dirQ{25}{Fechar}
+   \esqQ{8}{17}{Fonte · Ala oeste}
+   \esqQ{8}{10}{10 min até a Sala Sol}
+  \fi}}
+\newcommand{\menuQ}[1]{\quadroQ{%
+  \boxQ{30}{48}{RioQ}\forteQ{8}{42}{Reunir o grupo}\dirQ{42}{14:50}
+  \esqQ{8}{35}{Fonte}\dirQ{35}{Editar}
+  \ifnum#1=1
+    \anelQ{55}{31}{74}{39}
+    \draw[->,NoiteQ,thick] (64,28)--(64,18);
+    \forteQ{9}{14}{Abrir a nota}
+    \esqQ{9}{7}{Ação visível na linha}
+  \else
+    \fill[white,cantoQ] (32,4) rectangle (75,28);
+    \esqQ{37}{22}{Editar nota}
+    \draw[Linha] (36,16)--(71,16);
+    \esqQ{37}{10}{Copiar local}
+    \draw[NoiteQ,thick] (27,35) circle (3);
+    \draw[NoiteQ] (27,35) circle (4);
+    \node[miniQ] at (17,17) {Pressão};
+    \node[miniQ] at (17,11) {longa};
+  \fi}}
+\newcommand{\escolhaQ}[1]{\quadroQ{%
+   \boxQ{30}{49}{white}
+   \ifnum#1=1
+    \forteQ{8}{43}{Descartar alterações?}
+    \esqQ{8}{35.5}{A nota editada será perdida.}
+    \acaoQ{22}{NoiteQ}{Continuar editando}
+    \acaoQ{9}{AlertaQ}{Descartar alterações}
+   \else
+    \forteQ{8}{43}{A nota mudou em outro local}
+    \esqQ{8}{35.5}{Há duas versões para rever.}
+    \acaoQ{22}{NoiteQ}{Comparar versões}
+    \acaoQ{9}{VerdeQ}{Voltar à edição}
+   \fi}}
+\newcommand{\copiaQ}[1]{\quadroQ{%
+   \boxQ{32}{49}{RioQ}
+   \forteQ{8}{44}{Agenda · Salvo}\esqQ{8}{37}{Levar água}
+   \boxQ{13}{30}{white}
+   \forteQ{8}{25}{Editor · Rascunho}
+   \esqQ{8}{18}{Levar água\ifnum#1=2 \space e chapéu\fi}
+   \meioQ{7}{\ifnum#1=1 Textos iguais · sair\else Textos diferentes · perguntar\fi}}}
+\newcommand{\gestoQ}[1]{\quadroQ{%
+  \forteQ{6}{46}{Deslocamento para baixo}
+  \draw[Secundaria,->] (14,40) -- (14,6);
+  \foreach \y/\v in {39/0,21/72,15/96,9/120} \node[anchor=east,miniQ] at (12,\y) {\v};
+  \draw[AlertaQ,dashed,thick] (15,21)--(74,21);
+  \node[anchor=east,text=AlertaQ,miniQ] at (74,25) {Limiar};
+  \draw[NoiteQ,line width=1.2pt,->] (21,39)--(40,15);
+  \ifnum#1=1
+    \draw[VerdeQ,line width=1.2pt,->] (40,15)--(58,34);
+    \fill[VerdeQ] (58,34) circle (1.35);
+    \node[miniQ] at (46,7) {Soltou em 20 px};
+  \else
+    \fill[AlertaQ] (40,15) circle (1.35);
+    \node[miniQ] at (46,7) {Soltou em 96 px};
+  \fi}}
+\newcommand{\saidaQ}[1]{\quadroQ{%
+  \acaoQ{45}{NoiteQ}{\ifnum#1=1 Sair sem mudança\else Sair com mudança\fi}
+  \draw[->,thick] (39.5,39)--(39.5,34);
+  \ifnum#1=1
+   \boxQ{20}{33}{white}\meioQ{26.5}{Fechar o editor}
+   \draw[->,thick] (39.5,19)--(39.5,14);
+   \boxQ{3}{13}{GeloQ}\meioQ{8}{Agenda · Editar}
+  \else
+   \boxQ{20}{33}{white}\meioQ{26.5}{Descartar alterações?}
+   \foreach \x in {20,59} \draw[->,thick] (\x,19)--(\x,14);
+   \fill[GeloQ,cantoQ] (3,2) rectangle (37,13);
+   \fill[ClaroQ,cantoQ] (42,2) rectangle (76,13);
+   \node[miniQ] at (20,7.5) {Voltar à nota};
+   \node[miniQ] at (59,7.5) {Descartar};
+  \fi}}
+\newcommand{\focoQ}[1]{\quadroQ{%
+  \agendaQ
+  \ifnum#1=1 \painelQ{32}\anelQ{3}{7}{76}{18}
+  \else \anelQ{55}{25.5}{74}{33}\fi}}
+\newcommand{\instanteQ}[3]{%
+  \begin{scope}[shift={(#1,11)}]
+   \clip[cantoQ] (0,0) rectangle (21,29);
+   \fill[RioQ] (0,0) rectangle (21,29);
+   \node[miniQ] at (10.5,24.5) {14:50};
+   \fill[NoiteQ,cantoQ] (0,-3) rectangle (21,#2);
+   \draw[white,thick] (8,#2-2)--(13,#2-2);
+   \node[miniQ,text=white] at (10.5,#2-7) {Nota};
+  \end{scope}
+  \node[miniQ] at (#1+10.5,5) {#3};}
+\newcommand{\movQ}[1]{\quadroQ{%
+  \forteQ{5}{46}{\ifnum#1=1 Ampliar · percurso\else Ampliar · troca direta\fi}
+  \instanteQ{4}{12}{0\%}
+  \ifnum#1=1 \instanteQ{29}{19}{50\%}\else\instanteQ{29}{26}{50\%}\fi
+  \instanteQ{54}{26}{100\%}}}
+\newcommand{\teclaQ}[1]{\quadroQ{%
+  \boxQ{4}{50}{white}
+  \esqQ{8}{45}{Sair}\node[forteQ] at (39.5,45) {Editar nota};\dirQ{45}{Salvar}
+  \ifnum#1=1
+   \esqQ{8}{35}{18 de maio · Fonte}
+   \esqQ{8}{26}{Reunir o grupo}
+   \anelQ{6}{8}{73}{19}
+  \else
+   \esqQ{8}{36}{Nota}
+   \esqQ{9}{27}{Levar água e chapéu}
+   \anelQ{6}{22}{73}{32}
+  \fi
+  \fill[NoiteQ,cantoQ] (2,2) rectangle (77,20);
+  \foreach \x in {10,22,34,46,58,70}
+     \fill[white,cantoQ] (\x-4,12) rectangle (\x+4,17);
+  \node[text=white,miniQ] at (39.5,7) {Teclado na tela};}}
+\newcommand{\rotuloQ}[1]{\quadroQ{%
+  \boxQ{32}{49}{white}
+  \forteQ{8}{43}{Descartar alterações?}
+  \esqQ{8}{36.5}{A nota editada será perdida.}
+  \acaoQ{23}{NoiteQ}{\ifnum#1=1 Cancelar\else Continuar editando\fi}
+  \anelQ{3}{17}{76}{29}
+  \acaoQ{9}{AlertaQ}{Descartar alterações}}}
+\newcommand{\pessoasQ}[3]{%
+  \esqQ{6}{#1+5}{#2}\dirQ{#1+5}{#3 de 8}
+  \foreach \x in {1,...,8}{
+   \ifnum\x>#3 \draw[Secundaria] (8.8*\x,#1-2.7) circle (2.3);
+   \else \fill[VerdeQ] (8.8*\x,#1-2.7) circle (2.3);\fi}}
+\newcommand{\dadosQ}[1]{\quadroQ{%
+  \forteQ{5}{46}{\ifnum#1=1 Cancelar\else Continuar editando\fi}
+  \ifnum#1=1 \pessoasQ{32}{Pelo botão}{3}\pessoasQ{13}{Por botão ou Escape}{5}
+  \else \pessoasQ{32}{Pelo botão}{5}\pessoasQ{13}{Por botão ou Escape}{6}\fi}}
