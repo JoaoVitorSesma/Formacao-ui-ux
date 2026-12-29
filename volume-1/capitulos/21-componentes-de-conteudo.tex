@@ -1,6 +1,369 @@
-% Capítulo 21: Componentes de conteúdo
-% Estado: planejado. Consulte planejamento/SUMARIO.md.
-% Produzir a partir do modelo em templates/capitulo.tex.
+% Estado: em revisão. Oficina, medidas e resultados fictícios para o estudo.
 \chapter{Componentes de conteúdo}
 \label{cap:componentes-de-conteudo}
-\emph{Capítulo planejado. Conteúdo e referências ainda serão desenvolvidos e validados.}
+\begingroup
+\input{figuras/cap21.tex}
+\newcommand{\pagLista}[3]{%
+  \clearpage\pdfbookmark[1]{#3}{oficina-#1}%
+  \rotulo{#2}\par\vspace{2mm}\tituloPagina{#3}\vspace{3mm}}
+\newcommand{\relerL}[2]{\hyperlink{oficina-#1.1}{\textcolor{Azul}{#2}}}
+\newcommand{\capL}[2]{\hyperref[cap:#1]{\textcolor{Azul}{#2}}}
+\newcommand{\sepL}{\quad / \quad}
+\abertura{Você chega à Oficina de azulejos. A mensagem diz “Sala Sol”. A fila anda e chega outro aviso, “15h”. Em qual das duas listas você começaria a procurar? Cubra a outra antes de decidir.}
+
+\comparacao{fig:21-grupo}
+  {Dérive · Quatro sessões da mesma oficina em 18 de maio. Só mudam o agrupamento e a ordem das linhas.}
+  {\variante{\grupoL{1}}{Por sala}{Cada seção reúne os dois horários de uma sala. O segundo aviso distingue as linhas da seção Sol.}}
+  {\variante{\grupoL{2}}{Por horário}{Cada seção reúne as duas salas de um mesmo horário. Onde estão as opções da Sala Sol?}}
+
+\intertitulo{A pista que chega primeiro}
+No capítulo 12, havia duas sessões. Agora o grupo leva quatro ingressos no mesmo telefone. Saber a sala ainda ajuda, mas já não basta para apresentar o documento certo.
+
+\intertitulo{A tarefa decide o componente}
+Na figura~\ref{fig:21-grupo}, a última linha resolve a busca nas duas versões. A diferença aparece antes de chegar lá. Com a sala em mãos, A permite examinar um grupo. Com a hora em mãos, B oferece o mesmo atalho.
+
+\intertitulo{Como estudar}
+Retome a hierarquia do capítulo 9. Vamos usar a mesma oficina para escolher entre uma lista, uma tabela e uma galeria. Ao final, você vai testar a escolha antes de defendê-la.
+
+\vfill\nota{\fonteEstudo{https://developer.apple.com/design/human-interface-guidelines/lists-and-tables}{HIG · Listas}\sepL \capL{processo-de-criacao-de-interfaces}{Capítulo 12 · Ingresso}\sepL \capL{composicao-e-hierarquia-visual}{Hierarquia}\sepL \relerL{ensaio}{Fazer o ensaio}}
+
+\pagLista{pista}{CONTEÚDO / IDENTIFICAÇÃO}{O que você já pode descartar?}
+\abertura{Tape os códigos. Siga a coluna Sol de cima para baixo. Quantas respostas continuam possíveis? Agora descubra só a linha das 15h.}
+
+\comparacao{fig:21-pista}
+  {Os códigos fictícios permitem acompanhar as sessões ao mudar a ordem. A pessoa na fila conhece a sala e a hora.}
+  {\variante{\pistaL{1}}{Uma pista}{O contorno reúne S24 e K82. Indicar qualquer um dos dois é compatível com a pista disponível.}}
+  {\variante{\pistaL{2}}{Duas pistas}{O encontro de Sol com 15h deixa apenas K82. Agora faz sentido avaliar a primeira abertura exata.}}
+
+\intertitulo{O que existe antes da tela}
+Uma sessão reúne data, sala, início e motivo do azulejo. Um ingresso dá acesso a uma sessão. Neste exercício há um ingresso por sessão no telefone. R41 e K82 vêm do caso inicial. M63 e S24 pertencem às duas turmas acrescentadas.
+
+\intertitulo{A condição que torna a escolha única}
+Na figura~\ref{fig:21-pista}, sala e hora funcionam juntas porque o dia e a oficina são os mesmos. Se dois visitantes tiverem ingressos diferentes na mesma turma, esse par também se repete. A lista precisará de outra pista, como um nome curto autorizado pelo titular.
+
+\intertitulo{Como evitar um falso erro}
+Pergunte quais turmas servem. Depois revele a outra pista e peça o documento. Avalie cada resposta com base na informação disponível naquele momento.
+
+\vfill\nota{\capL{processo-de-criacao-de-interfaces}{Capítulo 12 · Diagnóstico}\sepL \capL{pesquisa-e-experiencia-do-usuario}{Pesquisa}\sepL \fonteEstudo{https://www.gov.uk/service-manual/user-research/using-moderated-usability-testing}{GOV.UK · Tarefas}\sepL \fonteEstudo{https://www.w3.org/WAI/WCAG22/Understanding/info-and-relationships.html}{WCAG · Relações}}
+
+\pagLista{nome}{LINHAS / RÓTULOS}{Duas linhas com o mesmo nome}
+\abertura{Imagine que alguém lê apenas o conteúdo de uma linha pelo telefone. O que você precisa ouvir para distinguir as sessões sem ver o cabeçalho?}
+
+\comparacao{fig:21-nome}
+  {A mesma seção da Sala Sol. Leia a segunda linha sem consultar o título acima dela.}
+  {\variante{\nomeL{1}}{A hora ficou no detalhe}{A repetição do nome da oficina não permite distinguir as turmas. A seta indica que há outra tela.}}
+  {\variante{\nomeL{2}}{A hora vem antes da sala}{A informação que distingue as duas sessões aparece antes de abrir o ingresso. O alvo da linha continua igual.}}
+
+\intertitulo{O papel de um rótulo}
+A Apple usa o termo label para um texto curto de leitura. Na figura~\ref{fig:21-nome}, “Sala Sol” identifica o lugar. O controle que abre os detalhes é a linha inteira. Uma seta por si só não explica o que vai abrir.
+
+\intertitulo{Dê um nome à ação}
+Faça uma leitura em voz alta. “Oficina de azulejos, 15h, Sala Sol” distingue essa opção entre as quatro. Se a tecnologia assistiva já anuncia o papel de botão, evite repetir “botão” no nome. Confira a frase no aparelho.
+
+\intertitulo{Quando o texto aumenta}
+Permita que o nome ocupe outra linha. Confira se a hora e a sala ainda ficam juntas e se o começo de uma sessão não parece a continuação da anterior. Repita com uma oficina de nome mais longo.
+
+\vfill\nota{\fonteEstudo{https://developer.apple.com/design/human-interface-guidelines/labels}{HIG · Labels}\sepL \fonteEstudo{https://developer.apple.com/design/human-interface-guidelines/lists-and-tables}{HIG · Conteúdo}\sepL \fonteEstudo{https://developer.apple.com/design/human-interface-guidelines/typography}{Tipografia}\sepL \capL{tipografia-da-apple}{Capítulo 16}\sepL \fonteEstudo{https://www.w3.org/WAI/WCAG22/Understanding/meaningful-sequence.html}{WCAG · Ordem}}
+
+\pagLista{linha}{LINHAS / SEPARADORES}{Onde termina uma sessão?}
+\abertura{Siga o traço entre Arcos e Rosácea. Em qual versão ele atravessa a lista de uma margem à outra? A que imagem pertence o segundo título?}
+
+\comparacao{fig:21-linha}
+  {A altura, os textos, as imagens e o tom do traço são iguais. Só varia o ponto de partida do separador.}
+  {\variante{\linhaL{1}}{Separador completo}{O traço atravessa também a faixa das miniaturas. Ele marca toda a largura da divisão.}}
+  {\variante{\linhaL{2}}{Separador recuado}{O início da linha coincide com o início dos textos. O espaço entre os azulejos continua visível.}}
+
+\intertitulo{Teste sem o traço}
+Na figura~\ref{fig:21-linha}, cubra o traço com uma tira branca. Você ainda vê duas unidades? Ajuste a distância entre título e imagem antes de aumentar a separação entre as linhas.
+
+\intertitulo{Dois níveis de divisão}
+O traço separa itens vizinhos. O cabeçalho explica por que estão juntos. Marque “Sala Sol” como título do grupo para que essa relação também possa ser anunciada.
+
+\intertitulo{Na Apple}
+Em SwiftUI, Section reúne itens sob um título. O modificador listRowSeparator indica a borda desejada. O estilo da lista também influencia o resultado. Confira em cada plataforma.
+
+\vfill\nota{\fonteEstudo{https://developer.apple.com/documentation/swiftui/section}{SwiftUI · Section}\sepL \fonteEstudo{https://developer.apple.com/documentation/swiftui/view/listrowseparator(_:edges:)}{Separadores}\sepL \fonteEstudo{https://www.w3.org/WAI/WCAG22/Understanding/info-and-relationships.html}{WCAG · Relações}\sepL \capL{layout-e-espacamentos}{Espaçamento}}
+
+\pagLista{cartao}{COMPARAÇÃO / LISTA E CARTÃO}{Uma sessão ou um painel?}
+\abertura{Primeiro procure a sala. Depois imagine que vai escolher uma estampa para revestir uma parede. Observe a junção das pétalas entre dois azulejos.}
+
+\comparacao{fig:21-cartao}
+  {Dois estudos da Rosácea. O painel repete o mesmo motivo três vezes. Continua sendo uma única sessão.}
+  {\variante{\cartaoL{1}}{Linha de uma lista}{O desenho identifica a opção. Hora e sala ficam perto dos mesmos campos nas linhas vizinhas.}}
+  {\variante{\cartaoL{2}}{Cartão com amostra}{A repetição permite inspecionar a emenda. Um cartão reúne a amostra, o nome e os dados de uma opção.}}
+
+\intertitulo{O que justifica a área maior}
+Um cartão, ou card, pode apresentar uma unidade de conteúdo que faz sentido sozinha. Na figura~\ref{fig:21-cartao}, a área adicional responde a uma pergunta sobre o encaixe do desenho. Repetir esse painel para cada ingresso também empurra os horários seguintes para baixo.
+
+\intertitulo{Duas referências de projeto}
+As HIG da Apple favorecem linhas para percorrer texto e coleções para explorar itens visuais. A documentação do Material Design em Compose descreve Card como um contêiner para uma unidade coerente. Os desenhos são interpretações próprias para a oficina.
+
+\intertitulo{Uma escolha para o Dérive}
+Na fila, mantenha os horários em lista. Durante a escolha da oficina, mostre a amostra ampliada no detalhe. Reconsidere se os visitantes relatarem que só reconhecem a turma pela estampa.
+
+\vfill\nota{\fonteEstudo{https://developer.apple.com/design/human-interface-guidelines/lists-and-tables}{HIG · Listas}\sepL \fonteEstudo{https://developer.apple.com/design/human-interface-guidelines/collections}{Coleções}\sepL \fonteEstudo{https://developer.android.com/develop/ui/compose/components/card}{Material · Card}\sepL \capL{composicao-e-hierarquia-visual}{Hierarquia visual}}
+
+\pagLista{tabela}{TABELAS / LEITURA EM DUAS DIREÇÕES}{Qual turma termina primeiro?}
+\abertura{Você pode chegar às 15h e precisa sair antes das 15h40. Descubra qual sala serve. Anote se precisou voltar ao início de uma linha para confirmar o horário.}
+
+\comparacao{fig:21-tabela}
+  {Durações fictícias da oficina. As quatro sessões começam pontualmente no exemplo.}
+  {\variante{\tabelaL{1}}{Uma descrição por sala}{Cada sala apresenta dois pares de hora e duração. É preciso reencontrar 15h dentro de cada descrição.}}
+  {\variante{\tabelaL{2}}{Uma coluna por horário}{Siga a coluna das 15h. Leia o tempo de cada sessão e volte até o nome da sala na mesma linha.}}
+
+\intertitulo{Resolva antes de desenhar}
+Na figura~\ref{fig:21-tabela}, 45 minutos levam a turma Mar até 15h45. A turma Sol termina às 15h30. Sobram dez minutos antes do limite. Se o compromisso exige deslocamento, ainda falta verificar se esses minutos bastam.
+
+\intertitulo{Quando uma tabela compensa}
+A lista organiza uma sequência. A tabela permite percorrer a mesma propriedade em várias linhas. A Apple recomenda títulos de coluna descritivos. No GOV.UK, a tabela também serve à comparação entre linhas e colunas.
+
+\intertitulo{Como ouvir uma célula}
+Ao encontrar “30 min”, pergunte quais cabeçalhos a explicam. Há dois valores iguais em posições distintas. Na web, use um título de tabela e células de cabeçalho associadas às linhas e às colunas. Verifique se a leitura recupera Sol e 15h.
+
+\vfill\nota{\fonteEstudo{https://developer.apple.com/design/human-interface-guidelines/lists-and-tables}{Apple HIG · Colunas}\sepL \fonteEstudo{https://design-system.service.gov.uk/components/table/}{GOV.UK · Table}\sepL \fonteEstudo{https://www.w3.org/WAI/tutorials/tables/two-headers/}{WAI · Dois cabeçalhos}\sepL \fonteEstudo{https://www.w3.org/WAI/WCAG22/Understanding/info-and-relationships.html}{WCAG · Relações}}
+
+\pagLista{estreita}{ADAPTAÇÃO / LARGURA COMPACTA}{Quando só cabe uma coluna}
+\abertura{A janela encolheu. Você ainda quer sair antes das 15h40. Em qual versão consegue calcular a hora de saída de cada turma das 15h?}
+
+\comparacao{fig:21-estreita}
+  {Recorte das sessões das 15h. A consulta das 10h precisa continuar acessível pela escolha de horário.}
+  {\variante{\estreitaL{1}}{Só o nome da sala}{A primeira coluna continha apenas o local. As durações deixaram de aparecer na consulta compacta.}}
+  {\variante{\estreitaL{2}}{Primeira coluna adaptada}{O horário consultado e sua duração acompanham a sala. O segundo dado ocupa uma linha própria.}}
+
+\intertitulo{Um comportamento concreto}
+Em largura compacta, Table em SwiftUI pode ocultar os cabeçalhos e todas as colunas após a primeira. A figura~\ref{fig:21-estreita} mostra o efeito. A equipe escolhe o que incluir em B.
+
+\intertitulo{Escolha o que preservar}
+Se a pessoa escolheu 15h, repita a hora junto da duração. Para comparar todas as turmas, use uma linha por sessão ou exiba as duas durações com seus horários em cada sala.
+
+\intertitulo{Na web}
+Teste a largura equivalente a 320 pixels CSS. A regra de refluxo admite exceções para partes que exigem duas dimensões. Preserve a leitura do título, da explicação e dos controles.
+
+\vfill\nota{\fonteEstudo{https://developer.apple.com/documentation/swiftui/table}{SwiftUI · Table}\sepL \fonteEstudo{https://www.w3.org/WAI/WCAG22/Understanding/reflow.html}{WCAG · Refluxo}\sepL \relerL{tabela}{Ver a tabela}\sepL \capL{layout-e-espacamentos}{Layout}}
+
+\pagLista{galeria}{COLEÇÕES / GALERIAS}{O convite veio com uma flor}
+\abertura{Você recebeu a foto de um azulejo com quatro pétalas claras e miolo redondo. A mensagem seguinte diz “Rosácea”. Localize o horário com e sem miniaturas.}
+
+\comparacao{fig:21-galeria}
+  {Quatro motivos originais. Os vazios de B representam arquivos indisponíveis durante a viagem.}
+  {\variante{\galeriaL{1}}{Com as estampas}{A galeria permite comparar a forma. O nome e o horário ajudam a confirmar a escolha sem abrir cada desenho.}}
+  {\variante{\galeriaL{2}}{Sem os arquivos}{A busca pelo nome continua possível. Só a descrição das pétalas já não basta para reconhecer a opção pela imagem.}}
+
+\intertitulo{Separe a coleção da disposição}
+A coleção reúne os quatro itens. A grade, ou grid, distribui as células em linhas e colunas. A galeria serve à exploração visual. Ela também pode apresentar uma imagem por vez, com uma maneira clara de ir à próxima e voltar.
+
+\intertitulo{O que a imagem acrescenta}
+Na figura~\ref{fig:21-galeria}, a flor identifica a turma das 15h na Sala Sol. Se reconhecer o desenho importa, ofereça uma descrição da forma. Se uma miniatura apenas repete uma identificação já escrita, evite que a mesma informação seja lida duas vezes.
+
+\intertitulo{Abra o detalhe e volte}
+Para resolver a dúvida sobre o encaixe, abra a amostra maior da página do cartão. Ao voltar, a pessoa deve reencontrar a estampa que acabou de examinar.
+
+\vfill\nota{\fonteEstudo{https://developer.apple.com/design/human-interface-guidelines/collections}{HIG · Collections}\sepL \fonteEstudo{https://www.w3.org/WAI/tutorials/images/decision-tree/}{WAI · Imagens}\sepL \relerL{cartao}{Ver o painel}\sepL \capL{identidade-visual-e-recursos-graficos}{Identidade visual}}
+
+\pagLista{largura}{GRADE / GEOMETRIA}{Por que um ponto muda a grade?}
+\abertura{Imagine que cada célula precisa de pelo menos 108 pt e que o vão entre vizinhas mede 10 pt. A largura útil já desconta as margens. Qual é o menor espaço para três colunas?}
+
+\comparacao{fig:21-largura}
+  {Primeira linha de uma grade didática. O azulejo mantém o mesmo tamanho dentro da célula.}
+  {\variante{\larguraL{1}}{Três células no limite}{Os dois intervalos ocupam 20 pt. Sobram 324 pt para três células de 108 pt.}}
+  {\variante{\larguraL{2}}{A terceira passa para baixo}{Um intervalo ocupa 10 pt. As duas colunas dividem os 333 pt restantes e a próxima estampa inicia outra linha.}}
+
+\intertitulo{Conte os espaços internos}
+Três colunas pedem três larguras e dois intervalos. Na figura~\ref{fig:21-largura}, o mínimo é $3 \times 108 + 2 \times 10 = 344$ pt. Em 343 pt, insistir nas três daria $(343 - 20)/3 \approx 107{,}67$ pt por célula, abaixo do mínimo escolhido.
+
+\intertitulo{Uma regra para repetir}
+Para $n$ colunas iguais de largura mínima $m$ e vão $g$, procure o maior inteiro positivo que satisfaça $nm + (n-1)g \leq W$. Se nem uma coluna couber, reveja a composição. As medidas aqui são escolhas do exercício em pontos de interface.
+
+\intertitulo{O limite real}
+Experimente o maior nome e o tamanho de texto ampliado. Se o título quebrar, deixe a célula crescer ou mude a grade. Os 108 pt só fazem sentido se o conteúdo continuar utilizável.
+
+\vfill\nota{\fonteEstudo{https://developer.apple.com/documentation/swiftui/grid}{SwiftUI · Grid}\sepL \fonteEstudo{https://developer.apple.com/design/human-interface-guidelines/collections}{Apple HIG · Coleções}\sepL \capL{layout-e-espacamentos}{Layout}\sepL \capL{tipografia-da-apple}{Tipografia}}
+
+\pagLista{densidade}{DENSIDADE / ALTURA}{Quantas linhas cabem?}
+\abertura{Considere 280 pt livres para as sessões, já sem título nem barra. Conte apenas linhas de sessão inteiras. Em que versão a Rosácea exige rolar?}
+
+\comparacao{fig:21-densidade}
+  {Duas hipóteses de composição com o mesmo conteúdo. Em B, o texto maior ocupa duas linhas por sessão.}
+  {\variante{\densidadeL{1}}{Quatro linhas de 64 pt}{Três vãos de 8 pt completam a área. As quatro sessões aparecem por inteiro.}}
+  {\variante{\densidadeL{2}}{Três linhas de 88 pt}{Dois vãos de 8 pt completam a mesma altura. A sessão das 15h na Sala Sol vem logo abaixo.}}
+
+\intertitulo{Refaça a conta na vertical}
+Na figura~\ref{fig:21-densidade}, a primeira tela usa $4 \times 64 + 3 \times 8 = 280$ pt. Na outra, $3 \times 88 + 2 \times 8 = 280$ pt. Os blocos têm altura uniforme só para facilitar a conta.
+
+\intertitulo{Uma lista real varia}
+Se a segunda sessão ocupar mais 18 pt, o primeiro cenário exigirá 298 pt. Some as alturas efetivas e os intervalos. Inclua cabeçalhos de seção se eles ocuparem a mesma janela. Evite encolher a letra para fazer uma conta fechar.
+
+\intertitulo{Qual resultado observar}
+Peça que a pessoa localize Rosácea e leia a hora. Registre se rolou, se confundiu salas e se conseguiu terminar. Mostrar quatro linhas enquanto se perde o dado decisivo é uma troca ruim.
+
+\vfill\nota{\fonteEstudo{https://developer.apple.com/design/human-interface-guidelines/typography}{HIG · Typography}\sepL \fonteEstudo{https://www.w3.org/WAI/WCAG22/Understanding/resize-text.html}{WCAG · Ampliar texto}\sepL \capL{tipografia-da-apple}{Capítulo 16}\sepL \relerL{largura}{Grade}}
+
+\pagLista{janela}{ROLAGEM / CONTEÚDO}{A janela termina antes da lista}
+\abertura{Observe a borda inferior da primeira captura. Que pista de continuação sobra quando o indicador lateral desaparece?}
+
+\comparacao{fig:21-janela}
+  {Dois instantes de uma rolagem vertical. As quatro linhas pertencem ao mesmo conjunto ordenado.}
+  {\variante{\janelaL{1}}{No início}{O indicador está no alto. O começo de outra linha junto da borda reforça que a lista continua.}}
+  {\variante{\janelaL{2}}{No fim}{A janela exibe as turmas da Sala Sol. O título e o dia continuam no mesmo lugar.}}
+
+\intertitulo{Separe a moldura do conteúdo}
+Uma área de rolagem, ou scroll view, expõe uma parte do conteúdo. Na figura~\ref{fig:21-janela}, a janela mantém a altura e a lista muda de posição. Em SwiftUI, List já oferece rolagem. ScrollView permite compor outra sequência de elementos.
+
+\intertitulo{Quem recebe o gesto?}
+A Apple orienta evitar áreas de rolagem aninhadas na mesma direção. Se é difícil sair da lista, experimente reunir introdução e sessões em um único percurso vertical.
+
+\intertitulo{Uma galeria no meio}
+Uma faixa horizontal de estampas pode coexistir com a página vertical. Teste o gesto diagonal e ofereça acesso às opções também por botões e pelo teclado.
+
+\vfill\nota{\fonteEstudo{https://developer.apple.com/design/human-interface-guidelines/scroll-views}{HIG · Scroll views}\sepL \fonteEstudo{https://developer.apple.com/documentation/swiftui/scrollview}{SwiftUI · ScrollView}\sepL \fonteEstudo{https://developer.apple.com/documentation/swiftui/list}{List}\sepL \relerL{galeria}{Galeria}}
+
+\pagLista{foco}{ROLAGEM / BARRAS E FOCO}{O teclado chegou. E o olhar?}
+\abertura{O foco avançou para a sessão das 15h. Procure o contorno tracejado. A barra Meu roteiro está na frente do conteúdo nas duas versões.}
+
+\comparacao{fig:21-foco}
+  {A barra permanece na mesma posição. O traço azul indica o foco da última linha e fica completamente encoberto em A.}
+  {\variante{\focoL{1}}{A barra cobre o destino}{A linha focada ficou inteiramente atrás da barra. O teclado chegou a um item que a pessoa não vê.}}
+  {\variante{\focoL{2}}{O destino ficou livre}{A área de leitura termina antes da barra. O contorno e o horário completo ficam visíveis.}}
+
+\intertitulo{Dois problemas diferentes}
+O efeito de borda de rolagem da Apple ajuda a separar conteúdo e controles flutuantes. Na figura~\ref{fig:21-foco}, nem uma borda mais marcada revelaria a hora escondida. Reserve espaço para a barra e permita que a última linha suba até a região livre.
+
+\intertitulo{Confira pelo teclado}
+Na web, o critério 2.4.11 das WCAG 2.2 pede que o componente focado não fique totalmente oculto por conteúdo criado pelo autor. Para o Dérive, vamos exigir que também apareçam a linha inteira e a indicação de foco, quando couberem.
+
+\intertitulo{Repita em outra direção}
+Avance até a última linha e volte até a primeira. A barra inferior pode esconder a ida e um cabeçalho fixo pode esconder a volta. Repita com texto maior e em uma janela mais baixa.
+
+\vfill\nota{\fonteEstudo{https://developer.apple.com/design/human-interface-guidelines/scroll-views}{HIG · Bordas}\sepL \fonteEstudo{https://www.w3.org/WAI/WCAG22/Understanding/focus-not-obscured-minimum.html}{WCAG · Foco encoberto}\sepL \fonteEstudo{https://www.w3.org/WAI/WCAG22/Understanding/focus-order.html}{Ordem do foco}\sepL \capL{light-mode-e-dark-mode}{Aparência}}
+
+\pagLista{chave}{DADOS / IDENTIDADE}{A segunda linha mudou de dono}
+\abertura{Desta vez, acompanhe o ingresso M63 da Sala Mar às 15h. Guarde o número da linha. Troque a ordem e veja qual ingresso ocuparia aquele lugar se o app voltasse pela posição.}
+
+\comparacao{fig:21-chave}
+  {Ordem das quatro linhas sem os cabeçalhos. A moldura acompanha o ingresso de código M63.}
+  {\variante{\chaveL{1}}{Por sala}{M63 vem depois da sessão das 10h na mesma sala. A posição atual é a segunda.}}
+  {\variante{\chaveL{2}}{Por horário}{S24 ocupa agora a segunda posição. M63 aparece na terceira linha e continua ligado à mesma sessão.}}
+
+\intertitulo{Guarde o que a pessoa abriu}
+Na figura~\ref{fig:21-chave}, guardar a posição 2 levaria à Sala Sol às 10h. Guarde o código único e estável do ingresso. Em produção, use o identificador persistente da fonte de dados.
+
+\intertitulo{A identidade tem um alcance}
+ForEach distingue os elementos pelo identificador. Mover uma linha entre seções pode mudar sua posição na estrutura do SwiftUI. Guarde a escolha fora das seções que serão recriadas.
+
+\intertitulo{E se ele sumir?}
+ScrollViewReader ajuda a rolar até um item conhecido. Se M63 sumir, avise e leve o foco ao título da lista. Abrir o novo ocupante da segunda posição trocaria a escolha em silêncio.
+
+\vfill\nota{\fonteEstudo{https://developer.apple.com/videos/play/wwdc2021/10022/}{WWDC21 · Identidade}\sepL \fonteEstudo{https://developer.apple.com/documentation/swiftui/foreach}{SwiftUI · ForEach}\sepL \fonteEstudo{https://developer.apple.com/documentation/swiftui/scrollviewreader}{ScrollViewReader}\sepL \capL{componentes-de-conteudo}{Listas}}
+
+\pagLista{troca}{MOVIMENTO / REORDENAÇÃO}{Como acompanhar a troca?}
+\abertura{M63 passa para a linha seguinte. Cubra o quadro central e explique o que aconteceu. Depois revele o meio. O que a trajetória acrescenta?}
+
+\comparacao{fig:21-troca}
+  {Detalhe ampliado da figura 21.13. A sequência não estabelece duração para o aplicativo.}
+  {\variante{\trocaL{1}}{Com deslocamento}{O cartão percorre o espaço entre as posições. Os três recortes representam origem, passagem e destino.}}
+  {\variante{\trocaL{2}}{Com movimento reduzido}{A nova posição aparece de uma vez. A mensagem identifica a reorganização e a marca continua no item.}}
+
+\intertitulo{Escolha o que precisa continuar}
+Na figura~\ref{fig:21-troca}, acompanhe M63. A Apple sugere animar mudanças nas coleções. Para quem prefere menos movimento, o código e o destaque continuam a identificar a turma.
+
+\intertitulo{Interrompa a sequência}
+Abra a comparação e use Reproduzir. Pause no quadro do meio e volte ao início. Se o movimento estiver reduzido, use as setas na barra. A sequência de M63 é independente da lista ao lado.
+
+\intertitulo{Verifique o destino real}
+Reagrupe a lista e peça para reencontrar M63. Repita sem animação. Se o contorno apontar para S24 em alguma versão, corrija a identidade antes de experimentar uma curva diferente.
+
+\vfill\nota{\fonteEstudo{https://developer.apple.com/design/human-interface-guidelines/motion}{HIG · Movimento}\sepL \fonteEstudo{https://developer.apple.com/design/human-interface-guidelines/collections}{Coleções}\sepL \relerL{chave}{Identidade}\sepL \relerL{ensaio}{Laboratório}}
+
+\pagLista{dados}{UX / LEITURA DE RESULTADOS}{Oito acertos escondem o quê?}
+\abertura{Dados fictícios. Dois grupos receberam “Sala Sol” e depois “15h”. Só o agrupamento variou. Cada marca preenchida indica uma pessoa que atingiu a meta do quadro.}
+
+\comparacao{fig:21-dados}
+  {Exemplo inventado para estudo. Cada linha representa um grupo de oito pessoas.}
+  {\variante{\dadosL{1}}{Primeira abertura sem ajuda}{Cinco de oito abriram K82 de primeira na lista por sala. Foram três de oito na lista por horário.}}
+  {\variante{\dadosL{2}}{Ao final, com ou sem ajuda}{Todos chegaram a K82. O total esconde as tentativas extras e as dicas recebidas.}}
+
+\intertitulo{Nomeie o denominador}
+Na figura~\ref{fig:21-dados}, a primeira abertura ocorreu depois da segunda pista. O resultado foi $5/8 = 62{,}5\%$ por sala e $3/8 = 37{,}5\%$ por horário. A diferença observada é de 25 pontos percentuais. No fim, os dois grupos empataram. E se uma pessoa tivesse parado antes de abrir o ingresso? Ela ainda faria parte do grupo de oito.
+
+\intertitulo{O que não dá para concluir}
+Quantas pessoas se corrigiram sozinhas? Quantas precisaram de ajuda? As contagens também não explicam o que aconteceria se a hora chegasse primeiro.
+
+\intertitulo{Como rever a proposta}
+Inverta as pistas com novos participantes. Se os nomes parecerem iguais, reveja os rótulos. Se a pessoa encontra a sessão e falta o arquivo, investigue a cópia separadamente.
+
+\vfill\nota{\fonteEstudo{https://www.gov.uk/service-manual/user-research/using-moderated-usability-testing}{GOV.UK · Teste moderado}\sepL \capL{pesquisa-e-experiencia-do-usuario}{Pesquisa}\sepL \relerL{nome}{Rótulos}\sepL \relerL{pista}{Pistas}}
+
+\pagLista{codigo}{APLICAÇÃO / SWIFTUI}{Da sessão à linha}
+\abertura{Como implementar duas listas sem manter duas cópias de cada ingresso? Experimente a seguinte estrutura em um projeto SwiftUI. A decisão sobre o agrupamento vem antes da construção das linhas.}
+
+\intertitulo{01\quad Um registro por ingresso}
+Use uma coleção com os quatro ingressos. Cada registro contém um identificador estável, a sala, a hora e o motivo. Para a lista A, agrupe por sala e ordene as sessões por hora. Para B, agrupe por hora e ordene as salas pelo nome. Ordene também os próprios grupos.
+
+\intertitulo{02\quad Uma linha que funciona nos dois grupos}
+O trecho pressupõe grupos e ingressos que adotam \texttt{Identifiable}. Cada grupo oferece um título e seus itens. Cada item fornece três textos já formatados para exibição.
+
+\begin{flushleft}
+\ttfamily\tipo{11}{14}
+List(grupos) \{ grupo in\\
+\hspace*{5mm}Section(grupo.titulo) \{\\
+\hspace*{10mm}ForEach(grupo.itens) \{ item in\\
+\hspace*{15mm}VStack(alignment: .leading) \{\\
+\hspace*{20mm}Text(item.motivo).font(.headline)\\
+\hspace*{20mm}Text(item.hora + " · " + item.sala)\\
+\hspace*{15mm}\}\\
+\hspace*{10mm}\}\\
+\hspace*{5mm}\}\\
+\}
+\end{flushleft}
+O exemplo exibe os dados. A abertura do ingresso será tratada no estudo dos controles. Para outro idioma, localize a frase inteira e confira a ordem das informações.
+
+\intertitulo{03\quad Quando adiar a criação das células}
+Para as quatro estampas, comece com \texttt{Grid}. Ele cria todas as células e pode considerar o conjunto no cálculo do layout. Com muitas miniaturas, meça o custo no aparelho. Avalie \texttt{LazyVGrid} se a criação antecipada for um problema. Ela monta as células conforme a necessidade.
+
+\vfill\nota{\fonteEstudo{https://developer.apple.com/documentation/swiftui/list}{SwiftUI · List}\sepL \fonteEstudo{https://developer.apple.com/documentation/swiftui/section}{Section}\sepL \fonteEstudo{https://developer.apple.com/documentation/swiftui/foreach}{ForEach}\sepL \fonteEstudo{https://developer.apple.com/documentation/swiftui/grid}{Grid}\sepL \relerL{chave}{Identidade}}
+
+\pagLista{ensaio}{LABORATÓRIO 21 / DÉRIVE}{Uma pista de cada vez}
+\abertura{Baixe o HTML do laboratório 21. Para observar alguém, apresente uma só versão antes de mostrar as respostas. Use a outra versão com uma pessoa diferente.}
+
+\intertitulo{01\quad Prepare a rodada}
+Escolha a lista por sala ou por horário e a pista que chega primeiro. Inicie a rodada. A pessoa vê quatro opções. Peça que indique uma sessão compatível com a mensagem. Se precisar orientar a busca, registre a ajuda antes de prosseguir.
+
+\intertitulo{02\quad Revele a segunda pista}
+A primeira indicação revela a outra pista. Peça que a pessoa abra o ingresso. Se ela parar, use \textbf{Encerrar sem concluir}. Compare a indicação inicial, a primeira abertura e o desfecho. Uma etapa sem resposta deve ficar separada de uma escolha incorreta.
+
+\intertitulo{03\quad Confira o retorno}
+No resultado, abra a comparação. Acompanhe M63 e troque o agrupamento. Observe a posição e o código. Percorra os quadros, pause e volte. Com movimento reduzido, avance pelos quadros estáticos. Desative as imagens e procure a Rosácea.
+
+\intertitulo{04\quad Mude a condição}
+Repita com texto ampliado. Tente voltar do ingresso usando só o teclado. Se a primeira tentativa falhar, anote a linha escolhida e pergunte qual informação orientou a decisão. Volte ao resultado e anote os dados antes de restaurar o ensaio.
+
+\intertitulo{Sem navegador}
+Cubra uma coluna da figura 21.1. Entregue “Sala Sol” e só depois “15h” em tiras de papel. Use a figura 21.2 para conferir as duas etapas. Mova a tira M63 como na figura 21.13, mantendo o código à vista.
+
+\vfill\nota{\fonteEstudo{\urlProjeto/tree/main/laboratorio}{Laboratório 21 · Conteúdo}\sepL \capL{componentes-de-conteudo}{Listas}\sepL \relerL{pista}{Duas pistas}\sepL \relerL{dados}{Resultados}}
+
+\pagLista{revisao}{REVISÃO / COMPONENTES DE CONTEÚDO}{E se o grupo for de trem?}
+\abertura{O Dérive precisa mostrar quatro partidas. Dois trens saem às 8h e dois às 9h. Em cada horário há um trem para o Porto e outro para a Serra. Uma viajante só lembra o destino. O acompanhante sabe a hora.}
+
+\intertitulo{01\quad Dê uma pista a cada pessoa}
+Desenhe as duas listas. Depois cubra os cabeçalhos. Que rótulo ainda identifica a viagem de cada um? Agora acrescente uma segunda passagem para a mesma partida. Que informação falta para cada viajante abrir o próprio bilhete?
+
+\nota{\capL{componentes-de-conteudo}{Abertura}\sepL \relerL{pista}{Identificação}\sepL \relerL{nome}{Rótulos}\sepL \relerL{linha}{Separadores}\sepL \relerL{cartao}{Cartão}}
+
+\intertitulo{02\quad Mude a pergunta}
+A viagem mais curta também é a mais barata? Esboce uma tabela com duração e preço. Em uma janela estreita, confira se os dois valores continuam associados à partida. Se a tarefa passar a ser reconhecer o vagão por uma foto, que componente você usaria?
+
+\nota{\relerL{tabela}{Tabela}\sepL \relerL{estreita}{Largura}\sepL \relerL{galeria}{Galeria}\sepL \relerL{largura}{Colunas}\sepL \relerL{densidade}{Densidade}\sepL \relerL{codigo}{SwiftUI}}
+
+\intertitulo{03\quad Verifique a volta}
+Abra a segunda partida e ordene a lista pelo preço. Como reencontrar a mesma passagem? Mostre a volta com e sem deslocamento. Defina o que observar na primeira tentativa e o que justificaria rever o agrupamento.
+
+\nota{\relerL{janela}{Rolagem}\sepL \relerL{foco}{Foco}\sepL \relerL{chave}{Identidade}\sepL \relerL{troca}{Movimento}\sepL \relerL{dados}{Evidência}\sepL \relerL{ensaio}{Ensaio}}
+
+\intertitulo{O que acontece ao tocar?}
+Na oficina, abrir K82 permite conferir a sessão. No capítulo 22, vamos separar três ações que podem parecer iguais na tela. A pessoa vai abrir um ingresso, selecionar uma opção e decidir se quer salvar a mudança.
+
+\vfill\nota{\fonteEstudo{\urlProjeto/tree/main/volume-3}{Volume III · Exercícios}\sepL \fonteEstudo{\urlProjeto/tree/main/laboratorio}{Laboratório 21 · Conteúdo}\sepL \capL{componentes-de-conteudo}{Início do capítulo}}
+
+\voltarAoPlano
+\endgroup
