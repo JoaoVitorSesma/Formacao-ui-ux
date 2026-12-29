@@ -360,3 +360,16 @@ Consulta em 29 de dezembro de 2026. O registro de [fontes](../referencias/fontes
 | Permitir desistência | MDN · setPointerCapture e pointercancel. WCAG · 2.5.2 e 2.5.7 | Ultrapassar o limiar e voltar antes de soltar. Repetir o percurso com botões. |
 | Retomar o foco | ARIA APG · Dialog. MDN · showModal e cancel. WCAG · 2.4.3 e 2.4.11. HIG · Motion. WCAG · 2.3.3 | Voltar ao campo ou à agenda com teclado, texto ampliado e movimento reduzido. |
 | Avaliar o rótulo | GOV.UK · teste moderado | Separar a retomada pelo botão do retorno por Escape e da conclusão orientada. |
+
+## Capítulo 26 · Padrões de experiência
+
+Consulta em 29 de dezembro de 2026. As [fontes](../referencias/fontes.csv) distinguem as recomendações da Apple, os recursos nativos, as práticas web e os métodos de UX. O atendimento, os horários, as regras de conferência e os dados do ensaio são fictícios.
+
+| Decisão | Referências | Como verificar |
+|---|---|---|
+| Começar ou retomar | HIG · Launching, Onboarding, Managing accounts e Settings | Abrir o dia da oficina sem cadastro obrigatório e retomar a tarefa depois da orientação. |
+| Dividir ou guardar | HIG · Collaboration and sharing, Activity views, Privacy e File management. SwiftUI · FileDocument, ShareLink e Toggle | Conferir o conteúdo de uma cópia, distinguir convite e arquivo e verificar o que permanece no aparelho. |
+| Ajudar e avisar | HIG · Offering help, Writing, Feedback, Notifications e Ratings and reviews. UserNotifications · autorização, agendamento e cancelamento. StoreKit · RequestReviewAction | Dispensar o aviso, simular recusa do sistema e localizar ajuda sem interromper a entrada com uma avaliação. |
+| Escolher incentivos | Center for Self-Determination Theory · teoria e necessidades psicológicas básicas | Comparar uma conquista ligada à tarefa com pressão para ativar avisos. |
+| Desenhar o serviço | Nielsen Norman Group · Journey Mapping 101 e Service Blueprints. GOV.UK · Creating an experience map | Acompanhar a viagem no tempo e relacionar cada contato com a operação de bastidores. |
+| Verificar a retomada | HIG · Motion. WCAG · 2.3.3, 2.4.3, 3.2.6 e 4.1.3. GOV.UK · teste moderado | Comparar um rótulo, separar apresentação de autorização e distinguir primeira escolha, recuperação e ajuda. |

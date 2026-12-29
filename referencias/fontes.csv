@@ -524,3 +524,34 @@ capitulo,titulo,url,data_consulta,versao,status,observacoes
 25,Understanding SC 2.4.11 Focus Not Obscured (Minimum),https://www.w3.org/WAI/WCAG22/Understanding/focus-not-obscured-minimum.html,2026-12-29,W3C · WCAG 2.2,verificado,Componente em foco não totalmente coberto pelo conteúdo do autor
 25,Understanding SC 2.3.3 Animation from Interactions,https://www.w3.org/WAI/WCAG22/Understanding/animation-from-interactions.html,2026-12-29,W3C · WCAG 2.2,verificado,Alternativa à animação não essencial
 25,Using moderated usability testing,https://www.gov.uk/service-manual/user-research/using-moderated-usability-testing,2026-12-29,GOV.UK · Service Manual,verificado,Propor uma tarefa sem antecipar a escolha e observar o caminho
+26,Launching,https://developer.apple.com/design/human-interface-guidelines/launching,2026-12-29,Apple HIG,verificado,Abrir sem demora desnecessária e retomar o contexto
+26,Onboarding,https://developer.apple.com/design/human-interface-guidelines/onboarding,2026-12-29,Apple HIG,verificado,Ensinar durante a tarefa e permitir pular a orientação
+26,Managing accounts,https://developer.apple.com/design/human-interface-guidelines/managing-accounts,2026-12-29,Apple HIG,verificado,Distinguir uso local de uma função que exige conta
+26,Settings,https://developer.apple.com/design/human-interface-guidelines/settings,2026-12-29,Apple HIG,verificado,Oferecer padrões úteis e acesso às escolhas gerais
+26,Collaboration and sharing,https://developer.apple.com/design/human-interface-guidelines/collaboration-and-sharing,2026-12-29,Apple HIG,verificado,Diferenciar envio de cópia e convite para colaborar
+26,Activity views,https://developer.apple.com/design/human-interface-guidelines/activity-views,2026-12-29,Apple HIG,verificado,Escolher o conteúdo antes de apresentar o compartilhamento
+26,File management,https://developer.apple.com/design/human-interface-guidelines/file-management,2026-12-29,Apple HIG,verificado,Nomes e localização dos documentos
+26,Offering help,https://developer.apple.com/design/human-interface-guidelines/offering-help,2026-12-29,Apple HIG,verificado,Ajuda relacionada à etapa em que surgiu a dúvida
+26,Notifications,https://developer.apple.com/design/human-interface-guidelines/notifications,2026-12-29,Apple HIG,verificado,Evitar dados privados e avisos sem utilidade
+26,Ratings and reviews,https://developer.apple.com/design/human-interface-guidelines/ratings-and-reviews,2026-12-29,Apple HIG,verificado,Pedir avaliação após envolvimento e em momento oportuno
+26,Writing,https://developer.apple.com/design/human-interface-guidelines/writing,2026-12-29,Apple HIG,verificado,Texto objetivo adequado à situação
+26,Privacy,https://developer.apple.com/design/human-interface-guidelines/privacy,2026-12-29,Apple HIG,verificado,Pedir acesso no contexto e preservar a escolha
+26,Motion,https://developer.apple.com/design/human-interface-guidelines/motion,2026-12-29,Apple HIG,verificado,Preservar a informação na ausência de movimento
+26,Feedback,https://developer.apple.com/design/human-interface-guidelines/feedback,2026-12-29,Apple HIG,verificado,Resultado perceptível no contexto da ação
+26,Toggle,https://developer.apple.com/documentation/swiftui/toggle,2026-12-29,Apple SwiftUI,verificado,Preferência booleana ligada a um controle
+26,ShareLink,https://developer.apple.com/documentation/swiftui/sharelink,2026-12-29,Apple SwiftUI · iOS 16 ou posterior,verificado,Abrir a interface de compartilhamento com um item de texto
+26,FileDocument,https://developer.apple.com/documentation/swiftui/filedocument,2026-12-29,Apple SwiftUI,verificado,Representação de documentos em arquivo
+26,Asking permission to use notifications,https://developer.apple.com/documentation/usernotifications/asking-permission-to-use-notifications,2026-12-29,Apple UserNotifications,verificado,Autorização do sistema em contexto
+26,Scheduling a notification locally from your app,https://developer.apple.com/documentation/usernotifications/scheduling-a-notification-locally-from-your-app,2026-12-29,Apple UserNotifications,verificado,Agendamento de um pedido local
+26,removePendingNotificationRequests(withIdentifiers:),https://developer.apple.com/documentation/usernotifications/unusernotificationcenter/removependingnotificationrequests(withidentifiers:),2026-12-29,Apple UserNotifications,verificado,Remover solicitações pendentes por identificador
+26,RequestReviewAction,https://developer.apple.com/documentation/storekit/requestreviewaction,2026-12-29,Apple StoreKit,verificado,A solicitação não garante exibição
+26,Theory,https://selfdeterminationtheory.org/theory/,2026-12-29,Center for Self-Determination Theory,verificado,Autonomia e motivação em contexto social
+26,Basic Psychological Needs,https://selfdeterminationtheory.org/topics/application-basic-psychological-needs/,2026-12-29,Center for Self-Determination Theory,verificado,Autonomia e competência e vínculo
+26,Journey Mapping 101,https://www.nngroup.com/articles/journey-mapping-101/,2026-12-29,Nielsen Norman Group,verificado,Ator e cenário e fases da experiência
+26,Service Blueprints: Definition,https://www.nngroup.com/articles/service-blueprints-definition/,2026-12-29,Nielsen Norman Group,verificado,Linha de visibilidade e operações de apoio
+26,Creating an experience map,https://www.gov.uk/service-manual/user-research/creating-an-experience-map,2026-12-29,GOV.UK · Service Manual,verificado,Separar experiência observada e hipótese de pesquisa
+26,Using moderated usability testing,https://www.gov.uk/service-manual/user-research/using-moderated-usability-testing,2026-12-29,GOV.UK · Service Manual,verificado,Preparar tarefas neutras e acompanhar caminhos
+26,Understanding SC 4.1.3 Status Messages,https://www.w3.org/WAI/WCAG22/Understanding/status-messages.html,2026-12-29,W3C · WCAG 2.2,verificado,Comunicar estados na web sem desviar o foco
+26,Understanding SC 2.3.3 Animation from Interactions,https://www.w3.org/WAI/WCAG22/Understanding/animation-from-interactions.html,2026-12-29,W3C · WCAG 2.2,verificado,Permitir reduzir animações não essenciais
+26,Understanding SC 2.4.3 Focus Order,https://www.w3.org/WAI/WCAG22/Understanding/focus-order.html,2026-12-29,W3C · WCAG 2.2,verificado,Preservar a sequência ao retornar do ingresso
+26,Understanding SC 3.2.6 Consistent Help,https://www.w3.org/WAI/WCAG22/Understanding/consistent-help.html,2026-12-29,W3C · WCAG 2.2,verificado,Ordem relativa da ajuda repetida em páginas web
