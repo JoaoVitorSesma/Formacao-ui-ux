@@ -1,0 +1,541 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>O caminho até a portaria · Laboratório 23</title>
+<style>
+* { box-sizing: border-box; min-width: 0 }
+[hidden] { display: none !important }
+:root {
+  color-scheme: light dark;
+  --bg: #edf2fa; --paper: #fff; --text: #101b31; --soft: #47566d; --blue: #214fca;
+  --on: #fff; --green: #08645b; --light: #daf5ef; --line: #c3d0e2;
+  font: 100%/1.5 system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0e1626; --paper: #1a283e; --text: #f7f9ff; --soft: #c6d4e9; --blue: #abcbff;
+    --on: #101b31; --green: #91e2d9; --light: #123e40; --line: #526885;
+  }
+}
+body { margin: 0; background: var(--bg); color: var(--text); overflow-wrap: anywhere;
+  font-variant-numeric: tabular-nums; accent-color: var(--blue) }
+main, noscript article { width: min(65rem, 94%); margin: auto; padding-block: 4vh }
+h1,h2,h3,p,ul,ol,fieldset,legend,dl,dd { margin: 0; padding: 0; border: 0 }
+h1,h2,h3 { line-height: 1.14; letter-spacing: -.025em; text-wrap: balance }
+h1 { font-size: clamp(1.85rem, 4.2vw, 2.75rem) }
+h2 { font-size: 1.5rem }
+ul,ol { padding-inline-start: 1.4rem }
+li+li { margin-top: .3rem }
+p, small, dt, footer { color: var(--soft) }
+dd, legend, label { font-weight: 650 }
+dt:not(:first-child) { margin-top: .65rem }
+small, .rotulo { font-size: .875rem }
+.rotulo { color: var(--green); font-weight: 750; letter-spacing: .07em; text-transform: uppercase }
+.pilha, .colunas, .fichas { display: grid; gap: 1.15rem; align-content: start }
+.colunas { align-items: start }
+.curta, .fichas { gap: .6rem }
+.fichas { grid-template-columns: repeat(auto-fit,minmax(min(100%,13rem),1fr)) }
+.linha, label, .acoes { display: flex; gap: .7rem; align-items: center; flex-wrap: wrap }
+.linha { justify-content: space-between }
+.painel { border-radius: 1.5rem; background: var(--paper); padding: clamp(1rem,3vw,2rem) }
+.separar { border-top: 1px solid var(--line); padding-top: 1.15rem }
+button, input, select { margin: 0; font: inherit; cursor: pointer; color: inherit; max-width: 100% }
+button, input:not([type=checkbox],[type=range]), select {
+  border: 1px solid currentColor; border-radius: 1rem; background: var(--paper); padding: .65rem .9rem;
+}
+button, label, select, input:not([type=checkbox]), summary { min-height: 48px }
+input:not([type=checkbox]), select { width: 100% }
+input[type=search], input[type=text] { cursor: text; font-weight: 450 }
+input[type=checkbox] { height: 1.25rem; width: 1.25rem; flex: none }
+button { color: var(--blue); font-weight: 650 }
+button.principal { color: var(--on); background: var(--blue); border-color: var(--blue) }
+summary { padding: .7rem 0; color: var(--blue); font-weight: 700; cursor: pointer }
+button:enabled:hover, summary:hover { text-decoration: underline }
+button:enabled:active { color: var(--paper); background: var(--text) }
+button:disabled { color: var(--soft); background: var(--bg); cursor: default; border-style: dashed }
+:focus-visible, [tabindex="-1"]:focus { outline: 3px dashed var(--blue); outline-offset: 4px }
+#grupos > article, .fichas label { border-radius: 1rem; padding: .75rem; background: var(--bg) }
+.fichas label { flex-wrap: nowrap; border: 2px solid transparent; cursor: pointer }
+.fichas label:has(:checked) { background: var(--light); border-color: var(--green) }
+#grupos > article { padding: 1.1rem }
+.aviso { color: var(--green); font-weight: 650 }
+.aviso:empty { display: none }
+#rodada { width: min(100%,35rem); margin-inline: auto }
+#percurso { container-type: inline-size }
+#tarefa { font-size: 1.45rem }
+#nivel { font-size: 1.16rem }
+@container (max-width: 15em) { #nivel { min-height: 2.28em } }
+@container (max-width: 11em) { #nivel { min-height: 4.56em } }
+#opcoes button, #resultados button { text-align: left; width: 100%; padding: .9rem 1rem }
+#opcoes button { min-height: 4.8em }
+#opcoes { container-type: inline-size }
+@container (max-width: 13em) { #opcoes button { min-height: 7.6em } }
+#busca, #cartoes { scroll-margin-top: .6rem }
+#passe { background: #154584; color: white; padding: 1.3rem; border-radius: 1.25rem }
+#passe strong { font-size: 1.5rem }
+#passe svg { width: min(5rem,100%) }
+#cena { display: grid; grid-template-rows: 1fr 1fr 1fr; gap: .6rem; padding: .6rem;
+  height: 12rem; position: relative; background: var(--bg); border-radius: 1.1rem }
+#cena span { display: grid; place-items: center; border-radius: .75rem; background: var(--paper) }
+#alvo { position: absolute; inset: 36% .6rem; border-radius: .75rem; color: white; background: #154584;
+  display: grid; place-items: center; font-weight: 750; font-size: 1.25rem }
+#cena[data-passo="1"] #alvo { inset: 18% .3rem }
+#cena[data-passo="2"] #alvo { inset: 0 }
+@media (min-width: 49rem) {
+  .colunas { grid-template-columns: 1fr 1fr }
+  #painelBusca { grid-template-columns: 1.3fr 1fr }
+}
+@media (forced-colors: active) {
+  #alvo, #passe, .fichas label:has(:checked) { border: 2px solid Highlight }
+  #alvo { background: Canvas }
+}
+</style>
+</head>
+<body>
+<noscript><article class="pilha">
+  <h1>Ensaio em papel</h1>
+  <p>Escreva seis fichas com os itens da página 319. Agrupe e dê nome a cada conjunto. Use outras pessoas para avaliar os nomes do menu.</p>
+  <p>Mostre apenas uma versão da figura 23.5. Entregue uma lista por vez. Anote a primeira seção, cada volta, a folha escolhida, a ajuda e uma eventual interrupção. Confira o resultado pela página 323.</p>
+  <p>Na figura 23.11, cubra o filtro e refaça a busca. Percorra os quadros da figura 23.14 com uma régua.</p>
+</article></noscript>
+<main id="app" hidden class="pilha">
+  <div id="oficina" class="pilha">
+    <header class="linha">
+      <div><p class="rotulo">Dérive · Laboratório 23</p><h1>O caminho até a portaria</h1></div>
+      <strong>18 de maio</strong>
+    </header>
+    <div class="colunas">
+      <section class="painel pilha">
+        <p class="rotulo">01 · Explorar</p>
+        <h2>Organização de cartões</h2>
+        <p>O que você procuraria no mesmo lugar? Junte as fichas e só então escolha nomes para os conjuntos.</p>
+        <button id="organizar">Organizar seis cartões</button>
+      </section>
+      <section class="painel pilha">
+        <p class="rotulo">02 · Avaliar</p>
+        <h2>Teste de árvore</h2>
+        <p>Use uma versão por pessoa. Entregue a tela depois de iniciar, sem mostrar os cartões nem a busca.</p>
+        <label>Versão do menu<select id="versao"><option>A</option><option>B</option></select></label>
+        <button class="principal" id="iniciar">Iniciar teste</button>
+      </section>
+    </div>
+    <section id="cartoes" class="painel pilha" hidden>
+      <h2 id="tituloCartoes" tabindex="-1">O que combina?</h2>
+      <p>Marque um ou mais cartões. Forme um grupo e escreva o nome que você daria a ele. Deixe soltos os itens que geram dúvida.</p>
+      <fieldset class="pilha curta">
+        <legend>Cartões soltos</legend>
+        <div class="fichas" id="soltos"></div>
+        <p id="quantos"></p>
+        <div class="acoes">
+          <button id="formar" class="principal">Formar grupo</button>
+          <button id="misturar">Misturar os soltos</button>
+        </div>
+      </fieldset>
+      <p id="aviso" class="aviso" role="status"></p>
+      <div id="grupos" class="pilha"></div>
+      <div class="acoes">
+        <button id="copiar">Conferir organização</button>
+        <button id="sairCartoes">Fechar cartões</button>
+      </div>
+      <article id="painelResumo" hidden class="pilha curta separar">
+        <h3 id="tituloResumo" tabindex="-1">Sua organização</h3><ul id="resumo"></ul>
+        <p>Registre sua justificativa em papel. Esta organização não muda a árvore do teste.</p>
+      </article>
+    </section>
+    <section class="painel pilha" id="busca">
+      <p class="rotulo">03 · Aplicar</p>
+      <h2>Busca na viagem</h2>
+      <p>Procure oficina e selecione Bilhete. Retire a restrição e abra um dos resultados. Ao voltar, confira a consulta e o foco.</p>
+      <div id="lista" class="pilha">
+        <div class="colunas" id="painelBusca">
+          <label>Palavra no título<input type="search" id="consulta" autocomplete="off"></label>
+          <label>Tipo<select id="tipo"><option value="">Todos</option><option>Bilhete</option><option>Ingresso</option><option>Horário</option><option>Local</option></select></label>
+        </div>
+        <div class="linha">
+          <span id="total" role="status"></span>
+          <button id="limpar" hidden>Remover filtro</button>
+        </div>
+        <div id="resultados" class="pilha curta"></div>
+      </div>
+      <article id="detalhe" hidden class="pilha">
+        <h3 id="tituloItem" tabindex="-1"></h3>
+        <div id="passe" class="linha" hidden>
+          <svg viewBox="0 0 100 100" role="img" aria-label="Rosácea de quatro pétalas">
+            <path fill="white" d="M50 50 Q15 21 50 3 Q85 21 50 50 Q79 15 97 50 Q79 85 50 50 Q85 79 50 97 Q15 79 50 50 Q21 85 3 50 Q21 15 50 50"/>
+            <circle fill="#ffcc73" cx="50" cy="50" r="13"/>
+          </svg>
+          <div><strong>K82 · Rosácea</strong><div>15h · Sala Sol</div></div>
+        </div>
+        <p id="conteudo"></p>
+        <details id="sobre"><summary>Sobre a atividade</summary><p>Oficina de azulejos · Duração de 30 minutos</p></details>
+        <div><button id="retomar">Voltar aos resultados</button></div>
+      </article>
+    </section>
+    <details class="painel" id="movimento">
+      <summary>Figura 23.14 · Da lista ao detalhe</summary>
+      <div class="colunas separar">
+        <div class="pilha">
+          <h2>Acompanhe K82</h2>
+          <p>Esta demonstração é independente da busca. Observe a posição do código no início, no meio e no fim.</p>
+          <div id="cena" aria-hidden="true"><span>M63</span><span></span><span>S24</span><div id="alvo">K82</div></div>
+          <strong id="estado" role="status"></strong>
+        </div>
+        <div class="pilha curta">
+          <label for="quadro">Instante da abertura</label>
+          <input id="quadro" type="range" min="0" max="2" step="1" value="0">
+          <div class="acoes"><button id="tocar">Reproduzir</button><button id="inicio">Voltar ao início</button></div>
+          <label><input type="checkbox" id="reduzir">Reduzir movimento</label>
+          <small id="modo"></small>
+        </div>
+      </div>
+    </details>
+  </div>
+  <section id="rodada" class="painel pilha" hidden>
+    <div class="pilha" id="percurso">
+      <p class="rotulo">Viagem · 18 de maio</p>
+      <h1 id="tarefa" tabindex="-1">Você chegou à oficina de azulejos. O que abriria para mostrar na portaria e entrar?</h1>
+      <h2 id="nivel" tabindex="-1"></h2>
+      <div id="opcoes" class="pilha curta"></div>
+      <div><button id="recuar" hidden>Voltar ao início</button></div>
+      <div class="pilha curta separar">
+        <p class="rotulo">Observação</p>
+        <div class="acoes"><button id="ajuda">Registrar ajuda</button><button id="parar">Interromper teste</button></div>
+        <small id="assistencia" role="status"></small>
+      </div>
+    </div>
+    <div id="resultado" class="pilha" hidden>
+      <h2 id="fim" tabindex="-1"></h2>
+      <dl>
+        <dt>Primeira seção</dt><dd id="primeira"></dd>
+        <dt>Retornos ao início</dt><dd id="voltas"></dd>
+        <dt>Destino escolhido</dt><dd id="folha"></dd>
+        <dt>Primeira ajuda</dt><dd id="apoio"></dd>
+      </dl>
+      <h3>Percurso</h3>
+      <ol id="registro"></ol>
+      <p class="aviso" id="leitura"></p>
+      <small>Copie o registro antes de voltar. Inclua no total quem precisou de ajuda ou interrompeu a tarefa.</small>
+      <button id="voltar">Voltar ao laboratório</button>
+    </div>
+  </section>
+  <footer class="linha">
+    <small>Dados fictícios, sem envio de respostas. Recarregar apaga as escolhas.</small>
+    <button id="restaurar">Restaurar ensaio</button>
+  </footer>
+</main>
+<script>
+"use strict";
+const el = id => document.getElementById(id);
+const itens = [
+  ["Horário da oficina","Horário","Oficina de azulejos · 18 de maio às 15h"],
+  ["Ponto de encontro","Local","Fonte · Grupo de três pessoas"],
+  ["Ingresso da oficina","Ingresso","Oficina de azulejos · 18 de maio"],
+  ["Bilhete de trem","Bilhete","Estação Central · 18 de maio às 10h"],
+  ["Mapa da estação","Local","Estação Central · Saída para a praça pelo lado leste"],
+  ["Endereço do hotel","Local","Hotel Primavera · Rua do Sol, 42"]
+];
+const texto = i => itens[i][0];
+function criar(tag, nome) {
+  const e = document.createElement(tag);
+  e.textContent = nome;
+  return e;
+}
+function botao(nome, acao) {
+  const b = criar("button",nome);
+  b.onclick = acao;
+  return b;
+}
+function mostrar(parte, foco) {
+  el(parte).hidden = false;
+  el(foco).focus({preventScroll:true});
+  el(parte).scrollIntoView({block:"start"});
+}
+
+// A organização livre e a árvore avaliada não compartilham a distribuição dos itens.
+let soltos, grupos;
+const marcados = new Set();
+function esconderResumo() {
+  el("painelResumo").hidden = true;
+  el("resumo").replaceChildren();
+}
+function contar() {
+  el("quantos").textContent = soltos.length ? "Selecionados · " + marcados.size + " de " + soltos.length :
+    "Todos os cartões estão em grupos. Use Soltar para reorganizar.";
+  el("formar").disabled = marcados.size === 0;
+  el("misturar").disabled = soltos.length < 2;
+  for (const b of document.querySelectorAll(".juntar")) b.disabled = marcados.size === 0;
+}
+function misturar() {
+  for (let i=soltos.length-1; i>0; i--) {
+    const j = Math.floor(Math.random()*(i+1));
+    [soltos[i],soltos[j]] = [soltos[j],soltos[i]];
+  }
+}
+function agrupar(g) {
+  if (!marcados.size) return;
+  if (!g) {
+    g = {nome:"", fichas:[]};
+    grupos.push(g);
+  }
+  g.fichas.push(...marcados);
+  soltos = soltos.filter(i => !marcados.has(i));
+  marcados.clear();
+  desenharGrupos();
+  el("aviso").textContent = "Cartões reunidos. Dê um nome ao grupo ou revise o nome atual.";
+  el("nome"+grupos.indexOf(g)).focus();
+}
+function soltar(g,i) {
+  g.fichas = g.fichas.filter(x => x !== i);
+  if (!g.fichas.length) grupos = grupos.filter(x => x !== g);
+  soltos.push(i);
+  desenharGrupos();
+  el("aviso").textContent = texto(i) + " voltou aos cartões soltos.";
+  el("ficha"+i).focus();
+}
+function desenharGrupos() {
+  esconderResumo();
+  el("soltos").replaceChildren();
+  el("grupos").replaceChildren();
+  for (const i of soltos) {
+    const rotulo = criar("label","");
+    const caixa = document.createElement("input");
+    caixa.type = "checkbox";
+    caixa.id = "ficha"+i;
+    caixa.checked = marcados.has(i);
+    caixa.onchange = () => {
+      if (caixa.checked) marcados.add(i);
+      else marcados.delete(i);
+      el("aviso").textContent = "";
+      contar();
+    };
+    rotulo.append(caixa,criar("span",texto(i)));
+    el("soltos").append(rotulo);
+  }
+  grupos.forEach((g,n) => {
+    const grupo = criar("article","");
+    grupo.className = "pilha curta";
+    const rotulo = criar("label","Nome do grupo " + (n+1));
+    const campo = document.createElement("input");
+    campo.id = "nome"+n;
+    campo.type = "text";
+    campo.maxLength = 60;
+    campo.autocomplete = "off";
+    campo.value = g.nome;
+    campo.oninput = () => { g.nome = campo.value; esconderResumo(); };
+    rotulo.append(campo);
+    grupo.append(rotulo);
+    for (const i of g.fichas) {
+      const linha = criar("div","");
+      linha.className = "linha";
+      const liberar = botao("Soltar",() => soltar(g,i));
+      liberar.setAttribute("aria-label","Soltar " + texto(i));
+      linha.append(criar("strong",texto(i)),liberar);
+      grupo.append(linha);
+    }
+    const juntar = botao("Adicionar seleção ao grupo " + (n+1),() => agrupar(g));
+    juntar.className = "juntar";
+    grupo.append(juntar);
+    el("grupos").append(grupo);
+  });
+  contar();
+}
+el("organizar").onclick = () => mostrar("cartoes","tituloCartoes");
+el("sairCartoes").onclick = () => { el("cartoes").hidden = true; el("organizar").focus(); };
+el("formar").onclick = () => agrupar(null);
+el("misturar").onclick = () => { misturar(); desenharGrupos(); el("aviso").textContent = "Cartões soltos embaralhados."; };
+el("copiar").onclick = () => {
+  const lista = el("resumo");
+  lista.replaceChildren();
+  for (const g of grupos) lista.append(criar("li",(g.nome.trim() || "Sem nome")+" · "+g.fichas.map(texto).join(", ")));
+  if (soltos.length) lista.append(criar("li","Soltos · " + soltos.map(texto).join(", ")));
+  mostrar("painelResumo","tituloResumo");
+};
+
+// O mesmo par de folhas ocupa cada ramo nas duas versões.
+const ramos = [[0,1],[2,3],[4,5]];
+let teste;
+function nivel(indice, voltar = false) {
+  const anterior = teste.atual;
+  teste.atual = indice;
+  const raiz = indice === null;
+  const opcoes = el("opcoes");
+  opcoes.replaceChildren();
+  el("nivel").textContent = raiz ? "Início" : teste.secoes[indice];
+  el("recuar").hidden = raiz;
+  if (raiz) {
+    teste.secoes.forEach((nome,i) => {
+      opcoes.append(botao(nome,() => {
+        if (teste.primeira === null) teste.primeira = nome;
+        teste.passos.push(nome);
+        nivel(i);
+      }));
+    });
+  } else {
+    for (const i of ramos[indice]) opcoes.append(botao(texto(i),() => encerrar(i)));
+  }
+  if (voltar) opcoes.children[anterior].focus();
+  else if (!raiz) el("nivel").focus();
+}
+el("iniciar").onclick = () => {
+  pausar();
+  const versao = el("versao").value;
+  teste = {versao, secoes:["Roteiro",versao === "A" ? "Documentos" : "Ingressos e bilhetes","Lugares"],
+    passos:[], primeira:null, atual:null, voltas:0, ajuda:""};
+  el("oficina").hidden = el("resultado").hidden = true;
+  el("percurso").hidden = false;
+  el("assistencia").textContent = "";
+  el("ajuda").disabled = false;
+  nivel(null);
+  mostrar("rodada","tarefa");
+};
+el("recuar").onclick = () => {
+  teste.voltas++;
+  teste.passos.push("Voltar ao início");
+  nivel(null,true);
+};
+el("ajuda").onclick = () => {
+  teste.ajuda = teste.atual !== null ? "Em " + teste.secoes[teste.atual] :
+    (teste.primeira === null ? "Antes da primeira seção" : "No início após voltar");
+  teste.passos.push("Ajuda · " + teste.ajuda);
+  el("assistencia").textContent = "Ajuda registrada · " + teste.ajuda;
+  el("ajuda").disabled = true;
+  el("nivel").focus();
+};
+function encerrar(folha) {
+  const parou = folha === null;
+  teste.passos.push(parou ? "Interrupção" : texto(folha));
+  el("fim").textContent = (parou ? "Interrupção" : "Resultado") + " · Versão " + teste.versao;
+  el("primeira").textContent = teste.primeira ?? "Sem escolha";
+  el("voltas").textContent = teste.voltas;
+  el("folha").textContent = parou ? "Sem destino" : texto(folha);
+  el("apoio").textContent = teste.ajuda || "Sem ajuda";
+  el("registro").replaceChildren(...teste.passos.map(p => criar("li",p)));
+  const leitura = [];
+  if (teste.primeira) leitura.push(teste.primeira === teste.secoes[1] ?
+    "Começou na seção correta." : "Começou em outra seção.");
+  if (parou) leitura.push("A rodada terminou antes da escolha do destino.");
+  else if (folha !== 2) leitura.push("Escolheu outro item. O alvo era Ingresso da oficina.");
+  else if (teste.ajuda) leitura.push("Chegou ao ingresso com ajuda.");
+  else leitura.push(teste.voltas ? "Acerto após retorno, sem ajuda." : "Acerto direto sem ajuda.");
+  el("leitura").textContent = leitura.join(" ");
+  el("percurso").hidden = true;
+  mostrar("resultado","fim");
+}
+el("parar").onclick = () => encerrar(null);
+function sair() {
+  teste = null;
+  el("rodada").hidden = el("resultado").hidden = true;
+  el("oficina").hidden = false;
+  for (const id of ["primeira","voltas","folha","apoio","registro","leitura","fim","opcoes","assistencia","nivel"])
+    el(id).replaceChildren();
+}
+el("voltar").onclick = () => { sair(); el("versao").focus(); };
+
+// A consulta e o tipo são mantidos enquanto o documento está aberto.
+let origem;
+function abrir(i) {
+  origem = i;
+  el("tituloItem").textContent = texto(i);
+  el("conteudo").textContent = itens[i][2];
+  el("passe").hidden = el("sobre").hidden = i !== 2;
+  el("sobre").open = false;
+  el("lista").hidden = true;
+  mostrar("detalhe","tituloItem");
+}
+function buscar() {
+  const palavra = el("consulta").value.trim().toLocaleLowerCase("pt-BR");
+  const tipo = el("tipo").value;
+  const lista = el("resultados");
+  lista.replaceChildren();
+  itens.forEach(([nome,classe],i) => {
+    if (tipo && classe !== tipo) return;
+    if (!nome.toLocaleLowerCase("pt-BR").includes(palavra)) return;
+    const abrirItem = botao(nome,() => abrir(i));
+    abrirItem.id = "item"+i;
+    lista.append(abrirItem);
+  });
+  const n = lista.childElementCount;
+  el("total").textContent = n ? (tipo || "Todos os tipos") + " · " + n + (n===1 ? " resultado" : " resultados") :
+    (tipo ? "Nenhum resultado. Experimente remover o filtro." : "Nenhum resultado. Tente outra palavra.");
+  el("limpar").hidden = !tipo;
+}
+el("consulta").oninput = el("tipo").onchange = buscar;
+el("limpar").onclick = () => {
+  el("tipo").value = "";
+  buscar();
+  el("tipo").focus();
+};
+el("retomar").onclick = () => {
+  el("detalhe").hidden = true;
+  el("lista").hidden = false;
+  (el("item"+origem) || el("consulta")).focus();
+};
+
+const sistema = matchMedia("(prefers-reduced-motion: reduce)");
+const reduzido = () => sistema.matches || el("reduzir").checked;
+let relogio;
+function desenhar(n) {
+  const quadro = reduzido() && n === 1 ? 2 : n;
+  el("cena").dataset.passo = quadro;
+  const nome = ["Lista","Expansão","Detalhe"][quadro];
+  const estado = (50*n) + "% · K82 · " + nome;
+  el("estado").textContent = estado;
+  el("quadro").value = n;
+  el("quadro").setAttribute("aria-valuetext",estado);
+}
+function pausar() {
+  clearInterval(relogio);
+  relogio = null;
+  el("tocar").textContent = "Reproduzir";
+}
+function ajustarMovimento() {
+  pausar();
+  el("tocar").disabled = reduzido();
+  el("modo").textContent = reduzido() ? "Movimento reduzido. Use a barra para comparar lista e detalhe sem expansão." :
+    "850 ms por quadro para observação. Pause ou percorra os quadros com as setas.";
+  desenhar(+el("quadro").value);
+}
+el("tocar").onclick = () => {
+  if (relogio || reduzido()) return pausar();
+  if (+el("quadro").value === 2) desenhar(0);
+  el("tocar").textContent = "Pausar";
+  relogio = setInterval(() => {
+    desenhar(+el("quadro").value + 1);
+    if (+el("quadro").value === 2) pausar();
+  },850);
+};
+el("quadro").oninput = () => { pausar(); desenhar(+el("quadro").value); };
+el("inicio").onclick = () => { pausar(); desenhar(0); };
+el("movimento").ontoggle = () => { if (!el("movimento").open) pausar(); };
+el("reduzir").onchange = ajustarMovimento;
+sistema.addEventListener("change",ajustarMovimento);
+document.addEventListener("visibilitychange",() => { if (document.hidden) pausar(); });
+function restaurar() {
+  sair();
+  el("versao").value = "A";
+  soltos = itens.map((_,i) => i);
+  grupos = [];
+  marcados.clear();
+  misturar();
+  desenharGrupos();
+  el("aviso").textContent = "";
+  el("cartoes").hidden = el("detalhe").hidden = true;
+  el("lista").hidden = false;
+  el("consulta").value = el("tipo").value = "";
+  origem = null;
+  buscar();
+  el("movimento").open = el("sobre").open = false;
+  el("quadro").value = 0;
+  el("reduzir").checked = false;
+  ajustarMovimento();
+  el("organizar").focus({preventScroll:true});
+  window.scrollTo(0,0);
+}
+el("app").hidden = false;
+el("restaurar").onclick = restaurar;
+restaurar();
+</script>
+</body>
+</html>
