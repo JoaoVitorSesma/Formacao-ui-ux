@@ -295,3 +295,16 @@ Fontes consultadas em 28 de dezembro de 2026. Veja os registros do capítulo 20 
 | Implementação | SwiftUI · colorScheme e colorSchemeContrast, Android Developers · dark theme e configuração | Conferir a aparência efetiva, o contraste e a preservação da escolha durante uma mudança de configuração. |
 | Avaliação | WCAG 2.2 · 1.4.1, 1.4.3, 1.4.11, 2.4.7 e 4.1.3 | Medir os pares efetivos e inspecionar os quadros intermediários. Conferir o foco e os avisos sem a cor de destaque. |
 | Laboratório web | CSS Color Adjustment, Media Queries e técnica C39 | Combinar aparência, contraste e transparência. Preservar o uso sem movimento, com paleta forçada e sem JavaScript por meio da atividade impressa. |
+
+## Capítulo 21 · Componentes de conteúdo
+
+Fontes consultadas em 29 de dezembro de 2026 e registradas em [fontes.csv](../referencias/fontes.csv). A oficina amplia o conjunto de duas sessões do capítulo 12 para quatro. As turmas, estampas, medidas e contagens são fictícias.
+
+| Tema | Fonte ou comparação | Como verificar |
+|---|---|---|
+| Linhas e seções | Apple HIG · Lists and tables, Labels e Typography. SwiftUI · List, Section e listRowSeparator | Reagrupar os mesmos registros. Confirmar se cada linha conserva a hora e a sala fora da seção. |
+| Cartão e tabela | Material Design em Compose, GOV.UK, W3C WAI e SwiftUI · Table | Comparar uma unidade autônoma com uma coluna de valores. Conferir o que sobra quando só aparece a primeira coluna. |
+| Grade e galeria | Apple HIG · Collections. SwiftUI · Grid. WAI · Imagens | Reconhecer o motivo do azulejo e localizar o horário com a imagem ausente. Avaliar custo antes de adotar criação sob demanda. |
+| Rolagem e retorno | Apple HIG · Scroll views e Motion. SwiftUI · ScrollView, ScrollViewReader, ForEach e WWDC21 · 10022 | Reencontrar a sessão por identidade após reordenar. Repetir sem deslocamento animado e sem cobrir o foco. |
+| Acessibilidade web | WCAG 2.2 · 1.3.1, 1.3.2, 1.4.4, 1.4.10, 2.4.3 e 2.4.11 | Conferir estrutura, leitura, texto ampliado, largura estreita e foco visível. |
+| Avaliação | GOV.UK Service Manual · teste moderado | Separar a escolha compatível com uma pista da identificação exata com duas. Anotar ajuda, erro e recuperação. |
