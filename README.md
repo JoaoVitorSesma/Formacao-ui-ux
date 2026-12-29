@@ -6,7 +6,7 @@
 
 <a href="publicacao/Formacao_UI_UX_Volume_I.pdf"><img src="volume-1/editorial/do-esboco-ao-icone.png" width="300" alt="Abrir o Volume I em PDF — Do esboço ao ícone"></a>
 
-**Novidade no Volume I · Componentes de ação e controle, páginas 300 a 317.** O cartão destacava a hora. Você escolheu a sala e tocou em “Voltar”. O que espera encontrar quando abrir o cartão de novo? [Experimente as duas versões do editor](laboratorio/22-controles.html) e compare sua previsão com o resultado. A edição de 317 páginas reúne os capítulos 1 a 22.
+**Novidade no Volume I · Navegação e arquitetura da informação, páginas 318 a 335.** Você chegou à oficina de azulejos. Onde procuraria o que precisa mostrar na portaria? [Organize os cartões e teste a árvore de menus](laboratorio/23-navegacao.html). A edição de 335 páginas reúne os capítulos 1 a 23.
 
 | Capítulo | Páginas | O que você vai praticar |
 |---|---|---|
@@ -32,8 +32,9 @@
 | 20 · Light Mode e Dark Mode | 264 a 281 | Mudar a aparência com a confirmação aberta, medir o contraste e recuperar a edição após a perda da vaga. |
 | 21 · Componentes de conteúdo | 282 a 299 | Comparar listas por sala e por horário, escolher entre tabela e galeria e reencontrar o ingresso após reordenar. |
 | 22 · Componentes de ação e controle | 300 a 317 | Escolher um controle, recuperar uma edição após falha e testar o que a pessoa espera ao sair sem salvar. |
+| 23 · Navegação e arquitetura da informação | 318 a 335 | Agrupar cartões, testar a árvore de menus e recuperar o ingresso sem perder a busca ou o foco. |
 
-[Experimentar os 22 laboratórios](laboratorio/) · [Resolver as 88 atividades](volume-3/)
+[Experimentar os 23 laboratórios](laboratorio/) · [Resolver as 92 atividades](volume-3/)
 
 Formação independente em UI/UX, em português, com as *Human Interface Guidelines* da Apple como referência principal. O projeto acompanha a criação do **Dérive**, um aplicativo de viagens, para estudar como decisões de interface afetam tarefas como editar um evento, consultar um roteiro ou navegar por um mapa.
 

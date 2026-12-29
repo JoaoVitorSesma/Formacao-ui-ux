@@ -1,6 +1,13 @@
 # Histórico de alterações
 
-## Em preparação · Capítulo 22 · Componentes de ação e controle
+## Em preparação · Capítulo 23 · Navegação e arquitetura da informação
+
+- O [Volume I](publicacao/Formacao_UI_UX_Volume_I.pdf) chega a 335 páginas. O capítulo 23 ocupa as páginas 318 a 335. Os capítulos 1 a 22 mantêm a paginação.
+- Quinze figuras acompanham o caminho até o ingresso K82. O leitor extrai cartões de três relatos, compara nomes de seções e acompanha a seleção ao mudar de tela, de largura ou de forma de entrada.
+- O [laboratório 23](laboratorio/23-navegacao.html) permite organizar os cartões e testar uma árvore de menus só com texto. Registra a primeira escolha, as voltas, a ajuda e o desfecho. A busca preserva a consulta ao voltar do ingresso.
+- O [Volume III](volume-3/) reúne 92 atividades com gabaritos. As quatro novas tratam de agrupamento, pilhas de navegação, recuperação de busca e contagem de percursos.
+
+## Capítulo 22 · Componentes de ação e controle · Integrado em 29 de dezembro de 2026
 
 - O [Volume I](publicacao/Formacao_UI_UX_Volume_I.pdf) chega a 317 páginas. O capítulo 22 ocupa as páginas 300 a 317. A paginação dos capítulos 1 a 21 permanece igual.
 - Quinze figuras mostram como escolher controles para o cartão da oficina. As páginas 312 a 314 tratam do movimento do interruptor e da diferença entre acertar a saída e prever seu efeito.
