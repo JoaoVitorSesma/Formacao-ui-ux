@@ -1,0 +1,396 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Uma pista de cada vez · Laboratório 21</title>
+<style>
+* { box-sizing: border-box; min-width: 0 }
+[hidden] { display: none !important }
+:root {
+  color-scheme: light dark;
+  --fundo: #e9eff8; --papel: #fff; --tinta: #101b31; --cinza: #47566d;
+  --linha: #c2cde0; --azul: #214fca; --forte: #fff; --verde: #09615b;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --fundo: #101727; --papel: #19263b; --tinta: #f6f8ff; --cinza: #cad5e6;
+    --linha: #51627d; --azul: #a9c8ff; --forte: #101727; --verde: #85e1cf;
+  }
+}
+body {
+  margin: 0; background: var(--fundo); color: var(--tinta);
+  font: 1rem/1.5 system-ui, sans-serif; overflow-wrap: anywhere;
+  accent-color: var(--azul); font-variant-numeric: tabular-nums;
+}
+main, noscript > section { width: min(64rem, 94%); margin: auto; padding: 4vh 0 }
+h1, h2, h3, p, ul, dl, dd, figure { margin: 0 }
+h1, h2, h3 { line-height: 1.16; text-wrap: balance; letter-spacing: -.025em }
+h1 { font-size: clamp(1.65rem, 4.3vw, 2.8rem) }
+h2 { font-size: 1.42rem }
+h3, dt { font-size: 1rem; font-weight: 700 }
+p, dt, footer { color: var(--cinza) }
+small, .rotulo { color: var(--verde); font-weight: 700; font-size: .875rem }
+.rotulo { letter-spacing: .07em; text-transform: uppercase }
+header, footer, .acoes, .linha, label { display: flex; gap: .6rem; align-items: center; flex-wrap: wrap }
+header, footer, .linha { justify-content: space-between }
+header { margin-bottom: 1.4rem }
+footer { margin-top: 1.5rem; font-size: .92rem }
+header > div { flex: 1 1 16rem }
+.pilha { display: grid; gap: 1rem; align-content: start }
+.colunas { display: grid; gap: 1.2rem; align-items: start }
+@media (min-width: 48rem) {
+  .colunas { grid-template-columns: 1fr 1.1fr }
+  #config { align-items: center; padding: 3rem }
+}
+.painel, dialog { background: var(--papel); color: inherit; border: 0; border-radius: 1.2rem; padding: clamp(14px, 3vw, 2rem) }
+button, select, input { font: inherit; max-width: 100%; color: inherit }
+button, select {
+  cursor: pointer; background: var(--papel); color: var(--azul); font-weight: 600;
+  padding: .55rem .9rem; min-height: 48px; border-radius: .8rem; border: 1px solid currentColor;
+}
+label { min-height: 48px; cursor: pointer; font-weight: 600 }
+select { width: 100%; color: var(--tinta); padding-inline: .4rem }
+input { margin: 0 }
+input[type=checkbox] { width: 1.25rem; height: 1.25rem }
+input[type=range] { width: 100%; min-height: 48px; cursor: pointer }
+button.principal, .bilhete { background: var(--azul); color: var(--forte); border-color: var(--azul) }
+:disabled { cursor: default; color: var(--cinza); border-style: dashed }
+:focus-visible, [tabindex="-1"]:focus { outline: 3px dashed var(--azul); outline-offset: 3px }
+button:enabled:hover { text-decoration: underline }
+.mosaico, .galeria { display: grid; grid-template-columns: repeat(2, 1fr); gap: .35rem }
+.mosaico { width: min(100%, 17rem); justify-self: center; border-radius: 1rem; overflow: hidden }
+svg { display: block; width: 100%; background: #174584; aspect-ratio: 1 }
+.galeria { grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr)); gap: .9rem }
+.galeria svg { width: min(100%, 7.5rem); border-radius: .65rem; margin-bottom: .4rem }
+figcaption strong, small { display: block }
+ul { list-style: none; padding: 0 }
+.lista h3 { margin: .4rem 0; color: var(--cinza) }
+li + li { border-top: 1px solid var(--linha) }
+.linha { border: 0; width: 100%; color: inherit; padding: .85rem .5rem; text-align: left }
+.linha[aria-pressed=true] { box-shadow: inset 0 0 0 2px var(--azul) }
+.seta { color: var(--azul); font-size: 1.4rem; line-height: 1 }
+dialog { width: min(92%, 24rem) }
+dialog::backdrop { background: rgb(8 21 43 / .54) }
+dd { margin-bottom: .85rem }
+.bilhete { display: block; border-radius: .5rem; padding: .4rem; font-weight: bold; width: fit-content }
+.trilho { display: grid; grid-template-rows: repeat(2, 1fr); padding: .5rem; border-radius: .8rem; background: var(--fundo) }
+.trilho > div { display: flex; gap: .8rem; align-items: center; padding: .45rem 0 }
+.trilho > div + div { border-top: 1px dotted var(--cinza) }
+@media (forced-colors: active) {
+  .linha[aria-pressed=true], .bilhete { border: 2px solid CanvasText }
+  :focus-visible { outline-color: Highlight }
+}
+</style>
+</head>
+<body>
+<noscript>
+  <section class="painel pilha">
+    <h1>Ensaio em papel</h1>
+    <p>Cubra uma lista na figura 21.1. Entregue “Sala Sol” e peça uma sessão possível. Entregue “15h” e anote o primeiro ingresso aberto, as ajudas e o desfecho. Confira na figura 21.2.</p>
+    <p>Mova o ingresso M63 da segunda para a terceira linha da figura 21.13. Cubra as imagens na figura 21.8 e procure a Rosácea pelas legendas.</p>
+  </section>
+</noscript>
+<main id="estudo" hidden>
+  <header>
+    <div><p class="rotulo">Dérive · Laboratório 21</p><h1>Oficina de azulejos</h1></div>
+    <strong>18 de maio</strong>
+  </header>
+  <section id="config" class="colunas painel">
+    <div class="pilha">
+      <h2>Uma pista de cada vez</h2>
+      <p>Quem observa prepara a rodada. Entregue a tela à outra pessoa depois de iniciar. Se orientar a escolha, registre a ajuda antes do toque. Use só uma lista por participante.</p>
+      <label>Lista
+        <select id="lista"><option value="sala">A · Por sala</option><option value="hora">B · Por hora</option></select>
+      </label>
+      <label>Primeira pista
+        <select id="pista"><option value="sala">Sala</option><option value="hora">Horário</option></select>
+      </label>
+      <button class="principal" id="iniciar">Iniciar rodada</button>
+    </div>
+    <div id="mosaico" class="mosaico" aria-hidden="true"></div>
+  </section>
+  <div id="rodada" class="colunas" hidden>
+    <section class="pilha painel">
+      <p id="etapa" class="rotulo"></p>
+      <h2 id="aviso" tabindex="-1" aria-describedby="tarefa"></h2>
+      <p id="tarefa"></p>
+      <div class="acoes"><button id="ajuda">Registrar ajuda</button><small role="status" id="registro"></small></div>
+    </section>
+    <div id="opcoes" class="lista painel pilha"></div>
+  </div>
+  <dialog id="ingresso" aria-labelledby="aberto" aria-describedby="dados convite">
+    <div class="pilha">
+      <h2 id="aberto"></h2>
+      <strong id="dados"></strong>
+      <p id="convite">Essa sessão não reúne as duas pistas. Volte à lista e tente de novo.</p>
+      <button class="principal" id="voltar" autofocus>Voltar à lista</button>
+    </div>
+  </dialog>
+  <section id="resultado" class="painel pilha" hidden>
+    <p class="rotulo">Rodada concluída</p>
+    <h2 id="acerto" tabindex="-1">Ingresso K82 · 15h · Sala Sol</h2>
+    <p id="condicao"></p>
+    <dl>
+      <dt>Indicação com uma pista</dt><dd id="indicacao"></dd>
+      <dt>Primeira abertura com as duas pistas</dt><dd id="primeira"></dd>
+      <dt>Conclusão</dt><dd id="fim"></dd>
+    </dl>
+    <p>Uma indicação compatível pode levar a dois ingressos. Só a segunda mensagem permite identificar um único bilhete. Para comparar listas, reúna rodadas de pessoas diferentes com a mesma ordem das pistas.</p>
+    <div class="acoes"><button id="comparar" class="principal">Abrir comparação</button></div>
+  </section>
+  <div id="estacoes" class="pilha" hidden>
+    <div class="colunas">
+      <section class="painel pilha">
+        <h2 id="titulo" tabindex="-1">Onde está M63?</h2>
+        <p>Marque um ingresso como referência. Troque a ordem e confira se o código continua com a mesma sessão.</p>
+        <div class="acoes"><button id="agrupar">Trocar agrupamento</button><button id="localizar">Ir à referência</button></div>
+        <strong id="posicao" role="status"></strong>
+        <div id="ordem" class="lista pilha"></div>
+      </section>
+      <section class="painel pilha">
+        <p class="rotulo">Figura 21.14</p>
+        <h2>A mudança em três quadros</h2>
+        <p>A sequência usa sempre o mesmo ingresso. Siga M63 ao passar da lista A para a B. O quadro do meio representa a passagem entre as linhas.</p>
+        <div class="trilho" aria-hidden="true">
+          <div>2ª <span id="cartao" class="bilhete">M63</span></div><div>3ª</div>
+        </div>
+        <label for="tempo">Quadro de M63</label>
+        <input type="range" min="0" max="2" step="1" value="0" id="tempo">
+        <strong id="quadro" role="status"></strong>
+        <div class="acoes"><button id="tocar">Reproduzir</button><button id="inicio">Voltar ao início</button></div>
+        <label><input type="checkbox" id="reduzir">Reduzir movimento</label>
+        <p id="modo"></p>
+      </section>
+    </div>
+    <section class="painel pilha">
+      <h2>Qual sessão tem a Rosácea?</h2>
+      <label><input type="checkbox" id="imagens" checked>Mostrar imagens</label>
+      <div id="galeria" class="galeria"></div>
+    </section>
+  </div>
+  <footer>
+    <span>Estudo web com dados fictícios. A rodada fica apenas nesta página.</span>
+    <button id="restaurar">Restaurar ensaio</button>
+  </footer>
+</main>
+<script>
+"use strict";
+const el = id => document.getElementById(id);
+const sessoes = [
+  {id:"R41", sala:"Sala Mar", hora:"10h", motivo:"Ondas", minutos:30},
+  {id:"M63", sala:"Sala Mar", hora:"15h", motivo:"Folhas", minutos:45},
+  {id:"S24", sala:"Sala Sol", hora:"10h", motivo:"Arcos", minutos:60},
+  {id:"K82", sala:"Sala Sol", hora:"15h", motivo:"Rosácea", minutos:30}
+];
+const alvo = sessoes.find(s => s.id === "K82");
+const rotulo = s => s.hora + " · " + s.sala;
+const ordem = tipo => tipo === "sala" ? sessoes : [...sessoes].sort((a,b) => a.hora.localeCompare(b.hora));
+const tipos = {sala:"A · Por sala", hora:"B · Por hora"};
+let grupo, pista, indicacao, aberturas, ajudas, referencia;
+
+function mostrar(id, foco) {
+  for (const fase of ["config","rodada","resultado","estacoes"]) el(fase).hidden = fase !== id;
+  el(foco).focus();
+}
+function listar(destino, comparar = false) {
+  const raiz = el(destino);
+  raiz.replaceChildren();
+  const itens = ordem(grupo);
+  for (const nome of new Set(itens.map(s => s[grupo]))) {
+    const secao = document.createElement("section");
+    const titulo = document.createElement("h3");
+    titulo.textContent = nome;
+    const lista = document.createElement("ul");
+    secao.append(titulo, lista);
+    raiz.append(secao);
+    for (const s of itens.filter(t => t[grupo] === nome)) {
+      const linha = document.createElement("li");
+      const botao = document.createElement("button");
+      botao.className = "linha";
+      const nomeLinha = document.createElement("span");
+      nomeLinha.textContent = (comparar ? s.id + " · " : "") + rotulo(s);
+      botao.append(nomeLinha);
+      if (comparar) {
+        botao.id = s.id;
+        botao.onclick = () => marcar(s.id);
+      } else {
+        botao.insertAdjacentHTML("beforeend", '<span class="seta" aria-hidden="true">›</span>');
+        botao.onclick = () => escolher(s);
+      }
+      linha.append(botao);
+      lista.append(linha);
+    }
+  }
+  if (comparar) marcar(referencia);
+}
+
+function instruir() {
+  el("etapa").textContent = indicacao ? "Mensagem completa" : "Primeira mensagem";
+  el("aviso").textContent = indicacao ? alvo.sala + " · " + alvo.hora : alvo[pista];
+  el("tarefa").textContent = indicacao
+    ? "Abra o ingresso que corresponde às duas pistas."
+    : "Indique uma sessão compatível com a mensagem. Depois você receberá a segunda pista.";
+  el("ajuda").disabled = false;
+  el("registro").textContent = "";
+  if (indicacao) el("aviso").focus();
+}
+el("iniciar").onclick = () => {
+  grupo = el("lista").value;
+  pista = el("pista").value;
+  indicacao = null;
+  aberturas = [];
+  ajudas = [];
+  listar("opcoes");
+  instruir();
+  mostrar("rodada","aviso");
+};
+el("ajuda").onclick = () => {
+  ajudas.push(indicacao ? aberturas.length + 1 : 0);
+  el("registro").textContent = "Ajuda registrada nesta etapa.";
+  el("ajuda").disabled = true;
+  el("aviso").focus();
+};
+el("voltar").onclick = () => el("ingresso").close();
+
+function escolher(s) {
+  if (!indicacao) {
+    indicacao = s;
+    instruir();
+    return;
+  }
+  aberturas.push(s);
+  if (s !== alvo) {
+    el("aberto").textContent = "Ingresso " + s.id;
+    el("dados").textContent = rotulo(s) + " · " + s.motivo;
+    el("ingresso").showModal();
+    el("ajuda").disabled = false;
+    el("registro").textContent = "";
+    return;
+  }
+  const comAjuda = etapa => ajudas.some(n => n <= etapa) ? "com ajuda" : "sem ajuda";
+  const primeira = aberturas[0];
+  el("condicao").textContent = tipos[grupo] + " · Primeiro aviso com " + alvo[pista] + " · " + alvo.motivo;
+  el("indicacao").textContent = indicacao.id + " · " + rotulo(indicacao)
+    + (indicacao[pista] === alvo[pista] ? " · compatível " : " · incompatível ") + comAjuda(0);
+  el("primeira").textContent = primeira.id + " · " + rotulo(primeira)
+    + (primeira === alvo ? " · correta " : " · incorreta ") + comAjuda(1);
+  el("fim").textContent = (primeira === alvo ? "Acerto direto " : "Recuperação ")
+    + comAjuda(aberturas.length) + " · Aberturas (" + aberturas.length + ") · "
+    + aberturas.map(t => t.id).join(" → ");
+  mostrar("resultado","acerto");
+}
+
+function marcar(id) {
+  referencia = id;
+  const itens = ordem(grupo);
+  for (const s of itens) {
+    const linha = el(s.id);
+    linha.setAttribute("aria-pressed", String(s.id === id));
+    linha.querySelector("small")?.remove();
+    if (s.id === id) linha.insertAdjacentHTML("beforeend", "<small>Referência</small>");
+  }
+  const pos = itens.findIndex(s => s.id === id) + 1;
+  el("posicao").textContent = tipos[grupo] + " · " + id + " na " + pos + "ª linha";
+}
+el("comparar").onclick = () => {
+  grupo = "sala";
+  referencia = "M63";
+  listar("ordem", true);
+  mostrar("estacoes","titulo");
+};
+el("agrupar").onclick = () => {
+  grupo = grupo === "sala" ? "hora" : "sala";
+  listar("ordem", true);
+  el("agrupar").focus();
+};
+el("localizar").onclick = () => el(referencia).focus();
+
+// As quatro estampas reproduzem os desenhos próprios da figura 21.8.
+function estampa(motivo) {
+  const repetir = (passos, forma) => passos.map(forma).join("");
+  const desenhos = {
+    Ondas: repetir([10,35,60,85], y =>
+      '<path transform="translate(0 ' + y + ')" d="M-6 0 Q18 -20 50 0 T106 0" fill="none" stroke="#99e4dc" stroke-width="5"/>'),
+    Folhas: repetir([0,180], a =>
+      '<g transform="rotate(' + a + ' 50 50)"><path fill="#99e4dc" d="M12 88Q4 5 88 12Q35 34 12 88"/><path fill="white" d="M50 56Q56 87 94 88Q75 55 50 56"/></g>')
+      + '<path d="M6 94L94 6" stroke="#ffc66d" stroke-width="2"/>',
+    Arcos: repetir([13,31,50,69], r =>
+      '<circle cx="50" cy="100" r="' + r + '" stroke="white" fill="none" stroke-width="3"/>')
+      + '<circle cx="50" cy="17" r="10" fill="#ffc66d"/>',
+    Rosácea: repetir([0,90,180,270], a =>
+      '<g transform="rotate(' + a + ' 50 50)"><path fill="white" d="M50 50Q23 33 50 4Q77 33 50 50"/><path fill="#99e4dc" d="M63 37C65 11 88 18 94 6C82 12 89 35 63 37"/></g>')
+      + '<circle cx="50" cy="50" r="12" fill="#ffc66d"/>'
+  };
+  return '<svg viewBox="0 0 100 100" aria-hidden="true">' + desenhos[motivo] + '</svg>';
+}
+for (const s of sessoes) {
+  const desenho = estampa(s.motivo);
+  el("mosaico").insertAdjacentHTML("beforeend", desenho);
+  el("galeria").insertAdjacentHTML("beforeend", "<figure>" + desenho + "<figcaption><strong>"
+    + s.motivo + "</strong>" + rotulo(s) + "<small>" + s.minutos + " min</small></figcaption></figure>");
+}
+function ilustrar() {
+  for (const svg of el("galeria").querySelectorAll("svg")) svg.toggleAttribute("hidden", !el("imagens").checked);
+}
+el("imagens").onchange = ilustrar;
+
+const sistema = matchMedia("(prefers-reduced-motion: reduce)");
+const reduzido = () => sistema.matches || el("reduzir").checked;
+let timer = null;
+function desenhar(n) {
+  const descricao = ["Início · M63 na 2ª linha",
+    reduzido() ? "Nova ordem · M63 na 3ª linha" : "Meio · M63 entre a 2ª e a 3ª linha",
+    "Fim · M63 na 3ª linha"][n];
+  el("quadro").textContent = descricao;
+  el("tempo").value = n;
+  el("tempo").setAttribute("aria-valuetext", descricao);
+  const passo = reduzido() && n === 1 ? 2 : n;
+  el("cartao").style.transform = "translateY(calc(" + passo * 50 + "% + " + passo * .45 + "rem))";
+}
+function pausar() {
+  clearInterval(timer);
+  timer = null;
+  el("tocar").textContent = "Reproduzir";
+}
+function preferencia() {
+  pausar();
+  el("tocar").disabled = reduzido();
+  el("modo").textContent = reduzido()
+    ? "Movimento reduzido. Use a barra ou as setas para ver os quadros estáticos. A posição muda de uma vez."
+    : "A reprodução avança a cada 850 ms. Pause ou use as setas na barra para voltar um quadro.";
+  desenhar(+el("tempo").value);
+}
+el("tempo").oninput = () => { pausar(); desenhar(+el("tempo").value); };
+el("inicio").onclick = () => { pausar(); desenhar(0); };
+el("tocar").onclick = () => {
+  if (timer !== null || reduzido()) return pausar();
+  if (+el("tempo").value === 2) desenhar(0);
+  el("tocar").textContent = "Pausar";
+  timer = setInterval(() => {
+    desenhar(+el("tempo").value + 1);
+    if (+el("tempo").value === 2) pausar();
+  }, 850);
+};
+sistema.addEventListener("change", preferencia);
+el("reduzir").onchange = preferencia;
+document.addEventListener("visibilitychange", () => { if (document.hidden) pausar(); });
+function restaurar() {
+  for (const id of ["lista","pista"]) el(id).selectedIndex = 0;
+  for (const id of ["indicacao","primeira","fim","condicao","opcoes","ordem","registro","posicao"]) el(id).replaceChildren();
+  indicacao = null;
+  aberturas = [];
+  ajudas = [];
+  el("imagens").checked = true;
+  el("reduzir").checked = false;
+  el("tempo").value = 0;
+  ilustrar();
+  preferencia();
+  mostrar("config","lista");
+}
+el("restaurar").onclick = restaurar;
+el("estudo").hidden = false;
+restaurar();
+</script>
+</body>
+</html>

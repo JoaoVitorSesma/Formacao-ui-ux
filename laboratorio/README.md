@@ -303,6 +303,20 @@ Baixe [20-aparencia.html](20-aparencia.html) e abra no navegador. Acompanhe as p
 
 Use duas cópias da agenda da figura 20.1 e cartões para os horários salvo e escolhido. Alterne a folha e tente salvar depois de cobrir 17h com “Lotado”. Na figura 20.11, cubra e revele as colunas uma a uma.
 
+## 21 · Componentes de conteúdo
+
+Baixe [21-conteudo.html](21-conteudo.html) e abra no navegador. Acompanhe as páginas 282 a 299 do [Volume I](../publicacao/Formacao_UI_UX_Volume_I.pdf). Os quatro ingressos são fictícios. O ensaio não envia nem salva respostas fora da página.
+
+1. Escolha a lista e a primeira pista. Entregue a tela após iniciar. Se precisar orientar a busca, use **Registrar ajuda** antes da próxima escolha. Mostre uma versão por pessoa.
+2. Indique uma sessão possível. Leia as duas pistas e abra um ingresso. Para testar a recuperação, abra um incompatível e volte pelo botão ou com Escape. Confira o resultado e resolva a [atividade 04](../volume-3/exercicios/cap21-q04.md).
+3. Em **Abrir comparação**, siga M63 enquanto troca o agrupamento. Localize a referência pelo teclado, marque S24 e repita. Compare com a [atividade 03](../volume-3/exercicios/cap21-q03.md).
+4. A sequência mostra M63 da segunda para a terceira linha. Use as setas na barra ou reproduza a 850 ms por quadro. Pause e volte. **Reduzir movimento** no sistema ou na página mantém o controle manual e mostra a nova posição de uma vez.
+5. Desmarque **Mostrar imagens** e procure a Rosácea. Amplie o texto. **Restaurar ensaio** apaga o resultado, interrompe a sequência e leva o foco à escolha da lista.
+
+### Alternativa no papel
+
+Cubra uma das listas da figura 21.1. Entregue uma pista por vez e registre as escolhas. Confira a figura 21.2. Use tiras de papel na figura 21.13 para acompanhar um código. Na figura 21.8, cubra só as estampas e leia as legendas.
+
 ## Escopo dos laboratórios
 
 O código original segue a licença [MIT](../LICENSES/MIT.txt). Os exemplos funcionam sem servidor. A escolha dos arquivos locais não define a tecnologia do futuro site. Liquid Glass, rolagem e outras experiências serão estudados nos respectivos capítulos.
