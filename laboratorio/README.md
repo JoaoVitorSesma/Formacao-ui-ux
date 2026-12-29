@@ -309,13 +309,14 @@ Baixe [21-conteudo.html](21-conteudo.html) e abra no navegador. Acompanhe as pá
 
 1. Escolha a lista e a primeira pista. Entregue a tela após iniciar. Se precisar orientar a busca, use **Registrar ajuda** antes da próxima escolha. Mostre uma versão por pessoa.
 2. Indique uma sessão possível. Leia as duas pistas e abra um ingresso. Para testar a recuperação, abra um incompatível e volte pelo botão ou com Escape. Confira o resultado e resolva a [atividade 04](../volume-3/exercicios/cap21-q04.md).
-3. Em **Abrir comparação**, siga M63 enquanto troca o agrupamento. Localize a referência pelo teclado, marque S24 e repita. Compare com a [atividade 03](../volume-3/exercicios/cap21-q03.md).
-4. A sequência mostra M63 da segunda para a terceira linha. Use as setas na barra ou reproduza a 850 ms por quadro. Pause e volte. **Reduzir movimento** no sistema ou na página mantém o controle manual e mostra a nova posição de uma vez.
-5. Desmarque **Mostrar imagens** e procure a Rosácea. Amplie o texto. **Restaurar ensaio** apaga o resultado, interrompe a sequência e leva o foco à escolha da lista.
+3. Se a pessoa parar, use **Encerrar sem concluir**. Anote a etapa alcançada e inclua a rodada no total de participantes. Uma indicação compatível pode ficar sem abertura.
+4. Em **Abrir comparação**, siga M63 enquanto troca o agrupamento. Localize a referência pelo teclado, marque S24 e repita. Compare com a [atividade 03](../volume-3/exercicios/cap21-q03.md).
+5. A sequência mostra M63 da segunda para a terceira linha. Use as setas na barra ou reproduza a 850 ms por quadro. Pause e volte. **Reduzir movimento** no sistema ou na página mantém o controle manual e mostra a nova posição de uma vez.
+6. Desmarque **Mostrar imagens** e procure a Rosácea. Amplie o texto. Use **Voltar ao resultado** para consultar o registro. **Restaurar ensaio** apaga o resultado, interrompe a sequência e leva o foco à escolha da lista.
 
 ### Alternativa no papel
 
-Cubra uma das listas da figura 21.1. Entregue uma pista por vez e registre as escolhas. Confira a figura 21.2. Use tiras de papel na figura 21.13 para acompanhar um código. Na figura 21.8, cubra só as estampas e leia as legendas.
+Cubra uma das listas da figura 21.1. Entregue uma pista por vez e registre as escolhas. Se a pessoa parar, anote em que etapa. Confira a figura 21.2. Use tiras de papel na figura 21.13 para acompanhar um código. Na figura 21.8, cubra só as estampas e leia as legendas.
 
 ## Escopo dos laboratórios
 
@@ -323,7 +324,7 @@ O código original segue a licença [MIT](../LICENSES/MIT.txt). Os exemplos func
 
 ### Testes dos laboratórios
 
-A verificação dos pull requests usa Chrome no Ubuntu 24.04 e registra a versão no log. Para reproduzir com Chrome instalado, instale `playwright==1.56.0` em um ambiente Python separado. Na raiz, execute `python3 scripts/testar_cap01.py`, `python3 scripts/testar_cap02.py`, `python3 scripts/testar_cap03.py`, `python3 scripts/testar_cap04.py`, `python3 scripts/testar_cap05.py`, `python3 scripts/testar_cap06.py`, `python3 scripts/testar_cap07.py`, `python3 scripts/testar_cap08.py`, `python3 scripts/testar_cap09.py`, `python3 scripts/testar_cap10.py`, `python3 scripts/testar_cap11.py`, `python3 scripts/testar_cap12.py`, `python3 scripts/testar_cap13.py`, `python3 scripts/testar_cap14.py`, `python3 scripts/testar_cap15.py`, `python3 scripts/testar_cap16.py`, `python3 scripts/testar_cap17.py`, `python3 scripts/testar_cap18.py`, `python3 scripts/testar_cap19.py` e `python3 scripts/testar_cap20.py`.
+A verificação dos pull requests usa Chrome no Ubuntu 24.04 e registra a versão no log. Para reproduzir com Chrome instalado, instale `playwright==1.56.0` em um ambiente Python separado. Na raiz, execute `python3 scripts/testar_cap01.py`, `python3 scripts/testar_cap02.py`, `python3 scripts/testar_cap03.py`, `python3 scripts/testar_cap04.py`, `python3 scripts/testar_cap05.py`, `python3 scripts/testar_cap06.py`, `python3 scripts/testar_cap07.py`, `python3 scripts/testar_cap08.py`, `python3 scripts/testar_cap09.py`, `python3 scripts/testar_cap10.py`, `python3 scripts/testar_cap11.py`, `python3 scripts/testar_cap12.py`, `python3 scripts/testar_cap13.py`, `python3 scripts/testar_cap14.py`, `python3 scripts/testar_cap15.py`, `python3 scripts/testar_cap16.py`, `python3 scripts/testar_cap17.py`, `python3 scripts/testar_cap18.py`, `python3 scripts/testar_cap19.py`, `python3 scripts/testar_cap20.py` e `python3 scripts/testar_cap21.py`.
 
 - [Capítulo 1](../scripts/testar_cap01.py) — gravação, segundo acionamento, retorno ao roteiro, conservação do rascunho, nova tentativa e restauração durante a espera.
 - [Capítulo 2](../scripts/testar_cap02.py) — seleção, foco, marcador, convite, histórico, mapa oculto, retorno à edição e restauração com redução de movimento. Também verifica o estado final após a animação.
@@ -345,5 +346,6 @@ A verificação dos pull requests usa Chrome no Ubuntu 24.04 e registra a versã
 - [Capítulo 18](../scripts/testar_cap18.py) — largura e peso dentro de um alvo fixo, horários com e sem imagem, contagem por setores e dados, falha, retomada e fim com e sem movimento.
 - [Capítulo 19](../scripts/testar_cap19.py) — primeiras ações, reencontro, caminhos e cores dos SVGs da oficina, tamanhos, comandos da luz e mudança de preferência durante a reprodução.
 - [Capítulo 20](../scripts/testar_cap20.py) — troca de aparência com a confirmação aberta, preservação da seleção, lotação, oito configurações do mapa e leitura do quadro intermediário.
+- [Capítulo 21](../scripts/testar_cap21.py) — quatro combinações de lista e pista, interrupções, ajuda antes e depois do erro, retorno ao ingresso por código, descrições das estampas e três quadros.
 
-Os testes verificam funcionamento offline, teclado e foco em 1280 px, toque simulado em 320 e 390 px, ampliação de texto em 320 px e alternativa sem JavaScript. Os testes iniciam com movimento reduzido. Os capítulos 18, 19 e 20 também verificam o movimento permitido e a opção local para desativá-lo. A simulação não substitui a leitura com VoiceOver nem o uso em telefone físico.
+Os testes verificam funcionamento offline, teclado e foco em 1280 px, toque simulado em 320 e 390 px, ampliação de texto em 320 px e alternativa sem JavaScript. Os testes iniciam com movimento reduzido. Os capítulos 18 a 21 também verificam o movimento permitido e a opção local para desativá-lo. A simulação não substitui a leitura com VoiceOver nem o uso em telefone físico.
