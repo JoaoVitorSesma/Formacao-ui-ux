@@ -335,13 +335,30 @@ Use Tab para percorrer os controles, setas para trocar a seleção ou ajustar a 
 
 Faça duas fichas com **Hora · Fonte · 2 pessoas**. Altere apenas a cópia. Ao cancelar, descarte a cópia. Ao salvar, substitua a ficha original. Para simular uma falha, mantenha as duas. Na figura 22.14, cubra uma versão e registre a previsão antes de mostrar a ficha que ficou.
 
+## 23 · Navegação e arquitetura da informação
+
+Baixe [23-navegacao.html](23-navegacao.html) e abra no navegador. Siga as páginas 318 a 335 do [Volume I](../publicacao/Formacao_UI_UX_Volume_I.pdf). O exercício usa seis conteúdos fictícios. A página funciona offline e não guarda as escolhas depois de recarregar.
+
+1. Em **Organizar seis cartões**, marque os itens relacionados. Forme um grupo e escreva um nome. Use **Soltar** para liberar uma ficha. Marque-a de novo e adicione a outro grupo. Confira a organização e registre as dúvidas na [atividade 01](../volume-3/exercicios/cap23-q01.md).
+2. Para um teste de árvore com outra pessoa, comece por **Iniciar teste** sem mostrar os cartões ou a busca. Escolha uma versão por pessoa e entregue a tela já na tarefa. Os grupos criados na primeira atividade ficam separados da árvore do teste.
+3. Registre a primeira ajuda no momento em que ocorrer. A pessoa pode voltar de uma seção para o início. Escolher um item da seção encerra a rodada. Se a pessoa parar, use **Interromper teste**. Anote o caminho antes de voltar ao laboratório.
+4. Depois da observação, experimente abrir Lugares, voltar, abrir Roteiro, voltar e escolher o ingresso na segunda seção. Compare as duas voltas de uma única pessoa com os totais da [atividade 04](../volume-3/exercicios/cap23-q04.md).
+5. Em **Busca na viagem**, procure oficina com o filtro Bilhete. Retire o filtro e abra o ingresso. Expanda **Sobre a atividade**, volte aos resultados e confira o foco e a consulta. Faça a [atividade 03](../volume-3/exercicios/cap23-q03.md).
+6. Na figura 23.14, reproduza a abertura a 850 ms por quadro. Pause, recue com as setas e volte ao início. Com **Reduzir movimento** no sistema ou na página, a reprodução automática fica desativada e a barra permite comparar os extremos diretamente.
+
+Use Tab e Shift com Tab para percorrer os controles. Espaço marca um cartão e Enter aciona os botões. **Restaurar ensaio** limpa a rodada, os grupos e a busca.
+
+### Alternativa no papel
+
+Recorte seis fichas com os nomes da página 319. Agrupe e nomeie os conjuntos. No teste de árvore, use outra pessoa e mostre apenas uma versão da figura 23.5. Troque cada seção pela lista de seus dois itens e marque uma volta sempre que precisar mostrar novamente o primeiro nível. Anote o primeiro caminho e o desfecho separadamente.
+
 ## Escopo dos laboratórios
 
 O código original segue a licença [MIT](../LICENSES/MIT.txt). Os exemplos funcionam sem servidor. A escolha dos arquivos locais não define a tecnologia do futuro site. Liquid Glass, rolagem e outras experiências serão estudados nos respectivos capítulos.
 
 ### Testes dos laboratórios
 
-A verificação dos pull requests usa Chrome no Ubuntu 24.04 e registra a versão no log. Para reproduzir com Chrome instalado, instale `playwright==1.56.0` em um ambiente Python separado. Na raiz, execute `python3 scripts/testar_cap01.py`, `python3 scripts/testar_cap02.py`, `python3 scripts/testar_cap03.py`, `python3 scripts/testar_cap04.py`, `python3 scripts/testar_cap05.py`, `python3 scripts/testar_cap06.py`, `python3 scripts/testar_cap07.py`, `python3 scripts/testar_cap08.py`, `python3 scripts/testar_cap09.py`, `python3 scripts/testar_cap10.py`, `python3 scripts/testar_cap11.py`, `python3 scripts/testar_cap12.py`, `python3 scripts/testar_cap13.py`, `python3 scripts/testar_cap14.py`, `python3 scripts/testar_cap15.py`, `python3 scripts/testar_cap16.py`, `python3 scripts/testar_cap17.py`, `python3 scripts/testar_cap18.py`, `python3 scripts/testar_cap19.py`, `python3 scripts/testar_cap20.py`, `python3 scripts/testar_cap21.py` e `python3 scripts/testar_cap22.py`.
+A verificação dos pull requests usa Chrome no Ubuntu 24.04 e registra a versão no log. Para reproduzir com Chrome instalado, instale `playwright==1.56.0` em um ambiente Python separado. Na raiz, execute `python3 scripts/testar_cap01.py`, `python3 scripts/testar_cap02.py`, `python3 scripts/testar_cap03.py`, `python3 scripts/testar_cap04.py`, `python3 scripts/testar_cap05.py`, `python3 scripts/testar_cap06.py`, `python3 scripts/testar_cap07.py`, `python3 scripts/testar_cap08.py`, `python3 scripts/testar_cap09.py`, `python3 scripts/testar_cap10.py`, `python3 scripts/testar_cap11.py`, `python3 scripts/testar_cap12.py`, `python3 scripts/testar_cap13.py`, `python3 scripts/testar_cap14.py`, `python3 scripts/testar_cap15.py`, `python3 scripts/testar_cap16.py`, `python3 scripts/testar_cap17.py`, `python3 scripts/testar_cap18.py`, `python3 scripts/testar_cap19.py`, `python3 scripts/testar_cap20.py`, `python3 scripts/testar_cap21.py`, `python3 scripts/testar_cap22.py` e `python3 scripts/testar_cap23.py`.
 
 - [Capítulo 1](../scripts/testar_cap01.py) — gravação, segundo acionamento, retorno ao roteiro, conservação do rascunho, nova tentativa e restauração durante a espera.
 - [Capítulo 2](../scripts/testar_cap02.py) — seleção, foco, marcador, convite, histórico, mapa oculto, retorno à edição e restauração com redução de movimento. Também verifica o estado final após a animação.
@@ -365,5 +382,6 @@ A verificação dos pull requests usa Chrome no Ubuntu 24.04 e registra a versã
 - [Capítulo 20](../scripts/testar_cap20.py) — troca de aparência com a confirmação aberta, preservação da seleção, lotação, oito configurações do mapa e leitura do quadro intermediário.
 - [Capítulo 21](../scripts/testar_cap21.py) — quatro combinações de lista e pista, interrupções, ajuda antes e depois do erro, retorno ao ingresso por código, descrições das estampas e três quadros.
 - [Capítulo 22](../scripts/testar_cap22.py) — cópia de edição, limites dos ajustes, falha, nova tentativa, versões de saída, previsão, ajuda, interrupção e movimento do interruptor.
+- [Capítulo 23](../scripts/testar_cap23.py) — grupos livres, equivalência das posições nas duas árvores, voltas, ajuda, interrupção, filtros, retorno do foco e movimento da linha de K82.
 
-Os testes verificam funcionamento offline, teclado e foco em 1280 px, toque simulado em 320 e 390 px, ampliação de texto em 320 px e alternativa sem JavaScript. Em telas estreitas, os testes iniciam com movimento reduzido. Os capítulos 18 a 22 também verificam o movimento permitido e a opção local para desativá-lo. A simulação não substitui a leitura com VoiceOver nem o uso em telefone físico.
+Os testes verificam funcionamento offline, teclado e foco em 1280 px, toque simulado em 320 e 390 px, ampliação de texto em 320 px e alternativa sem JavaScript. Em telas estreitas, os testes iniciam com movimento reduzido. Os capítulos 18 a 23 também verificam o movimento permitido e a opção local para desativá-lo. A simulação não substitui a leitura com VoiceOver nem o uso em telefone físico.

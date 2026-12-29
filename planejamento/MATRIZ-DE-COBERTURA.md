@@ -320,3 +320,16 @@ Consulta em 29 de dezembro de 2026. As [fontes](../referencias/fontes.csv) separ
 | Alcançar e entender | Apple HIG · Accessibility. WCAG 2.2 · 2.1.1, 2.4.7, 2.5.2, 2.5.7, 2.5.8 e 4.1.2. WAI APG · Slider | Separar alvo, foco e seleção. Conferir nome, valor, teclas, toque e cancelamento do ponteiro. |
 | Conservar o cartão | Apple HIG · Feedback e Motion. SwiftUI · State, Binding e accessibilityReduceMotion. WCAG 2.2 · 4.1.3 | Voltar ao cartão salvo, simular falha e tentar de novo. Interromper a demonstração e ler os estados sem deslocamento. |
 | Avaliar o rótulo de saída | GOV.UK · teste moderado | Comparar Voltar e Cancelar. Registrar a primeira ação e o que a pessoa prevê antes de mostrar o resultado. |
+
+## Capítulo 23 · Navegação e arquitetura da informação
+
+Consulta em 29 de dezembro de 2026. As [fontes](../referencias/fontes.csv) orientam o estudo da navegação. Os relatos, a classificação de seis cartões, os percursos e as contagens do Dérive são fictícios.
+
+| Decisão | Referências | Como verificar |
+|---|---|---|
+| Descobrir grupos e escolher termos | NN/g · Taxonomy 101, Card Sorting e Card Sorting vs. Tree Testing | Extrair seis itens de três relatos, agrupá-los e só então nomear os conjuntos. |
+| Testar a árvore | NN/g · Tree Testing e Interpreting the Results. GOV.UK · teste moderado | Variar apenas o nome da segunda seção. Distinguir primeira escolha, retornos, destino, ajuda e interrupção. |
+| Separar destino e comando | Apple HIG · Tab bars, Toolbars e Sidebars. SwiftUI · NavigationSplitView | Distinguir troca de seção, retorno e ação. Manter K82 ao reduzir a largura. |
+| Procurar e revelar | Apple HIG · Searching, Search fields e Disclosure controls. NN/g · Progressive Disclosure. WAI APG · Disclosure | Retirar o filtro que esconde K82 e conferir o que continua legível com os detalhes fechados. |
+| Voltar ao contexto | SwiftUI · NavigationStack, Understanding the navigation stack e Bringing robust navigation structure to your SwiftUI app. WWDC22 · 10054 | Prever a pilha depois de abrir o ingresso por um resultado e comparar com um link direto. |
+| Orientar com e sem movimento | Apple HIG · Accessibility e Motion. WCAG 2.2 · 1.4.10, 2.1.1, 2.3.3, 2.4.3, 2.4.7, 2.5.7 e 3.2.3 | Seguir o foco pelo teclado, formar grupos sem arrastar e ler os quadros com movimento reduzido. |

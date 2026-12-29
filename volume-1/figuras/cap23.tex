@@ -1,0 +1,241 @@
+% Desenhos do Dérive. As dimensões em milímetros servem à impressão.
+\definecolor{MarN}{HTML}{154584}
+\definecolor{VerdeN}{HTML}{08645B}
+\definecolor{ClaroN}{HTML}{D4F3ED}
+\definecolor{OuroN}{HTML}{FFCC73}
+\definecolor{TijoloN}{HTML}{973923}
+\tikzset{quadroN/.style={x=1mm,y=1mm,inner sep=0pt,line cap=round,line join=round,
+  text=Tinta,font=\tipo{11}{13}},forteN/.style={font=\bfseries\tipo{11.5}{13}},
+  miniN/.style={font=\tipo{10}{12}},cantoN/.style={rounded corners=2mm}}
+\newcommand{\fundoN}{\fill[Nevoa,rounded corners=3mm] (0,0) rectangle (79,53);}
+\newcommand{\faixaN}[3]{\fill[#3,cantoN] (4,#1) rectangle (75,#2);}
+\newcommand{\nomeN}[3]{\node[anchor=west,forteN] at (#1,#2) {#3};}
+\newcommand{\txtN}[3]{\node[anchor=west] at (#1,#2) {#3};}
+\newcommand{\fimN}[3]{\node[anchor=east,miniN] at (#1,#2) {#3};}
+\newcommand{\meioN}[2]{\node[miniN] at (39.5,#1) {#2};}
+\newcommand{\linhaN}[2]{%
+  \faixaN{#1-5}{#1+5}{white}\txtN{8}{#1}{#2}
+  \draw[Azul,line width=1pt] (68,#1+1.5)--(69.5,#1)--(68,#1-1.5);}
+\newcommand{\rosaN}[2]{%
+  \begin{scope}[shift={(#1,#2)}]
+   \foreach \a in {0,90,180,270}{\fill[white,rotate=\a] (0,0) .. controls
+     (-3.7,2) and (-1.9,5.4) .. (0,7) .. controls (1.9,5.4) and (3.7,2) .. (0,0);}
+   \fill[OuroN] (0,0) circle (1.9);
+  \end{scope}}
+\newcommand{\passeN}[1]{%
+  \faixaN{#1-11}{#1+11}{MarN}\rosaN{15}{#1}
+  \draw[white,dashed] (26,#1-9)--(26,#1+9);
+  \node[anchor=west,text=white,forteN] at (30,#1+3.3) {K82 · Rosácea};
+  \node[anchor=west,text=white] at (30,#1-3.3) {15h · Sala Sol};}
+\newcommand{\entradaN}[1]{%
+ \begin{tikzpicture}[quadroN]\fundoN
+  \nomeN{5}{46}{Oficina de azulejos}\fimN{74}{46}{18 de maio}
+  \ifnum#1=1
+   \faixaN{15}{37}{white}
+   \nomeN{9}{30}{Cartão de encontro}\txtN{9}{22}{Fonte · 3 pessoas}
+   \meioN{8}{Anotação no roteiro}
+  \else
+   \passeN{26}\meioN{8}{Ingresso da oficina}
+  \fi
+ \end{tikzpicture}}
+\newcommand{\falasN}[1]{%
+ \begin{tikzpicture}[quadroN]\fundoN
+  \nomeN{5}{46}{\ifnum#1=1 Na conversa\else No inventário\fi}
+  \ifnum#1=1
+   \faixaN{10}{39}{white}
+   \txtN{8}{32}{“Olhei a hora da oficina.}
+   \txtN{8}{25}{Na porta, pediram o}
+   \txtN{8}{18}{ingresso para entrar.”}
+   \fill[white] (11,12)--(11,6)--(18,12)--cycle;
+  \else
+   \faixaN{24}{39}{white}\faixaN{6}{21}{white}
+   \foreach \y/\n in {31.5/1,13.5/2}{
+     \fill[VerdeN] (11,\y) circle (4);
+     \node[text=white,forteN] at (11,\y) {\n};}
+   \nomeN{19}{31.5}{Horário da oficina}
+   \nomeN{19}{13.5}{Ingresso da oficina}
+  \fi
+ \end{tikzpicture}}
+\newcommand{\parN}[3]{%
+ \faixaN{#1-8}{#1+8}{white}\fill[VerdeN,cantoN] (6,#1-6) rectangle (9,#1+6);
+ \txtN{13}{#1+3.1}{#2}\txtN{13}{#1-3.1}{#3}}
+\newcommand{\gruposN}[1]{%
+ \begin{tikzpicture}[quadroN]\fundoN
+  \ifnum#1=1
+   \nomeN{5}{46}{Na oficina}
+   \parN{33}{Horário da oficina}{Ingresso da oficina}
+   \nomeN{5}{19}{Na estação}
+   \parN{9}{Mapa da estação}{Bilhete de trem}
+  \else
+   \nomeN{5}{46}{Para mostrar}
+   \parN{33}{Ingresso da oficina}{Bilhete de trem}
+   \nomeN{5}{19}{Para consultar}
+   \parN{9}{Mapa da estação}{Horário da oficina}
+  \fi
+ \end{tikzpicture}}
+\newcommand{\taxN}[1]{%
+ \begin{tikzpicture}[quadroN]\fundoN
+  \ifnum#1=1
+   \nomeN{5}{46}{Dados de K82}
+   \foreach \y/\k/\v in {34/Tipo/Ingresso,22/Atividade/Oficina,10/Dia/18 de maio}{
+    \faixaN{\y-5}{\y+5}{white}\txtN{8}{\y}{\k}
+    \node[anchor=east,forteN] at (70,\y) {\v};}
+  \else
+   \nomeN{5}{46}{Dois acessos}
+   \foreach \x/\t in {20/Roteiro,59/Documentos}{
+    \fill[white,cantoN] (\x-17,30) rectangle (\x+17,40);
+    \node[miniN] at (\x,35) {\t};
+    \draw[Azul,line width=1pt] (\x,30)--(\x,25)--(39.5,25);}
+   \draw[Azul,line width=1pt,->] (39.5,25)--(39.5,19);
+   \faixaN{4}{18}{MarN}
+   \node[text=white,forteN] at (39.5,11) {K82 · Rosácea};
+  \fi
+ \end{tikzpicture}}
+\newcommand{\arvoreN}[1]{%
+ \begin{tikzpicture}[quadroN]\fundoN
+  \nomeN{5}{46}{Viagem · 18 de maio}
+  \linhaN{34}{Roteiro}
+  \linhaN{22}{\ifnum#1=1 Documentos\else Ingressos e bilhetes\fi}
+  \linhaN{10}{Lugares}
+ \end{tikzpicture}}
+\newcommand{\barraN}[3]{%
+ \txtN{6}{#1+5}{#2}\fimN{73}{#1+5}{#3 de 10}
+ \foreach \x in {1,...,10}{
+   \ifnum\x>#3
+    \draw[Secundaria] (2+6.8*\x,#1-2.7) circle (2.2);
+   \else
+    \fill[VerdeN] (2+6.8*\x,#1-2.7) circle (2.2);
+   \fi}}
+\newcommand{\dadosN}[1]{%
+ \begin{tikzpicture}[quadroN]\fundoN
+  \nomeN{5}{46}{\ifnum#1=1 Documentos\else Ingressos e bilhetes\fi}
+  \ifnum#1=1 \barraN{32}{Acerto direto}{4}\barraN{13}{Total sem ajuda}{6}
+  \else \barraN{32}{Acerto direto}{6}\barraN{13}{Total sem ajuda}{8}\fi
+ \end{tikzpicture}}
+\newcommand{\abasN}[1]{%
+ \begin{tikzpicture}[quadroN]\fundoN
+  \nomeN{5}{46}{Documentos}
+  \ifnum#1=2 \node[anchor=east,text=Azul] at (74,46) {Filtrar};\fi
+  \passeN{29}
+  \faixaN{3}{15}{white}
+  \fill[ClaroN,rounded corners=3mm] (21,4) rectangle (55,14);
+  \node[miniN] at (13,9) {Roteiro};
+  \node[font=\bfseries\tipo{10}{12}] at (38,9) {Documentos};
+  \node[miniN] at (65,9) {\ifnum#1=1 Filtrar\else Lugares\fi};
+ \end{tikzpicture}}
+\newcommand{\topoN}[1]{%
+ \begin{tikzpicture}[quadroN]\fundoN
+  \faixaN{37}{49}{white}
+  \draw[Azul,line width=1.2pt] (10,45)--(8,43)--(10,41);
+  \node[anchor=west,text=Azul,miniN] at (12,43) {Voltar};
+  \node[forteN] at (39.5,43) {Ingresso};
+  \node[anchor=east,text=Azul,miniN] at (72,43) {Ampliar};
+  \passeN{22}
+  \ifnum#1=1
+   \draw[VerdeN,line width=1pt,cantoN] (5,38) rectangle (24,48);
+   \meioN{5}{Retorno à lista}
+  \else
+   \draw[VerdeN,line width=1pt,cantoN] (54,38) rectangle (74,48);
+   \meioN{5}{Ação sobre o ingresso}
+  \fi
+ \end{tikzpicture}}
+\newcommand{\pilhaN}[1]{%
+ \begin{tikzpicture}[quadroN]\fundoN
+  \nomeN{5}{46}{\ifnum#1=1 Antes de voltar\else Após uma volta\fi}
+  \faixaN{4}{14}{white}\txtN{9}{9}{Documentos}\fimN{70}{9}{Raiz}
+  \ifnum#1=1
+   \faixaN{17}{27}{white}\txtN{9}{22}{Oficinas}
+   \faixaN{30}{40}{MarN}
+   \node[anchor=west,text=white,forteN] at (9,35) {K82};
+   \node[anchor=east,text=white,miniN] at (70,35) {Topo};
+  \else
+   \faixaN{17}{27}{MarN}
+   \node[anchor=west,text=white,forteN] at (9,22) {Oficinas};
+   \node[anchor=east,text=white,miniN] at (70,22) {Topo};
+   \draw[Secundaria,dashed,cantoN] (4,30) rectangle (75,40);
+   \meioN{35}{K82 saiu da pilha}
+  \fi
+ \end{tikzpicture}}
+\newcommand{\lateralN}[1]{%
+ \begin{tikzpicture}[quadroN]\fundoN
+  \ifnum#1=1
+   \fill[white,cantoN] (3,3) rectangle (33,50);
+   \nomeN{6}{43}{Viagem}
+   \fill[ClaroN,cantoN] (4,22) rectangle (32,31);
+   \node[anchor=west,miniN] at (6,35) {Roteiro};
+   \node[anchor=west,miniN] at (6,26.5) {Documentos};
+   \node[anchor=west,miniN] at (6,18) {Lugares};
+   \fill[MarN,cantoN] (36,3) rectangle (76,50);
+   \rosaN{56}{38}
+   \node[text=white,forteN] at (56,23) {K82};
+   \node[text=white] at (56,13) {15h · Sala Sol};
+  \else
+   \draw[Azul,line width=1pt] (10,47)--(8,45)--(10,43);
+   \node[text=Azul,anchor=west] at (13,45) {Documentos};
+   \passeN{26}\meioN{7}{Ingresso da oficina}
+  \fi
+ \end{tikzpicture}}
+\newcommand{\buscaN}[1]{%
+ \begin{tikzpicture}[quadroN]\fundoN
+  \faixaN{39}{49}{white}
+  \draw[Secundaria,line width=1pt] (10,45) circle (2.2) (11.6,43.4)--(13.5,41.5);
+  \txtN{18}{44}{oficina}\fimN{71}{44}{Na viagem}
+  \ifnum#1=1
+   \nomeN{5}{32}{Tipo · Bilhete}\fimN{74}{32}{0 resultados}
+   \meioN{21}{Nenhum bilhete encontrado}
+   \faixaN{5}{15}{MarN}
+   \node[text=white,forteN] at (39.5,10) {Remover filtro};
+  \else
+   \nomeN{5}{32}{Todos os tipos}\fimN{74}{32}{2 resultados}
+   \linhaN{21}{Horário da oficina}\linhaN{9}{Ingresso da oficina}
+  \fi
+ \end{tikzpicture}}
+\newcommand{\detalheN}[1]{%
+ \begin{tikzpicture}[quadroN]\fundoN
+  \passeN{38}
+  \faixaN{4}{24}{white}
+  \nomeN{8}{19}{Sobre a atividade}
+  \ifnum#1=1
+   \draw[Azul,line width=1pt] (67,21)--(69,19)--(67,17);
+   \txtN{8}{10}{Oficina de azulejos}
+  \else
+   \draw[Azul,line width=1pt] (66,20)--(68,18)--(70,20);
+   \txtN{8}{12}{Oficina de azulejos}
+   \txtN{8}{6.8}{Duração · 30 minutos}
+  \fi
+ \end{tikzpicture}}
+\newcommand{\origemN}[1]{%
+ \begin{tikzpicture}[quadroN]\fundoN
+  \nomeN{5}{46}{\ifnum#1=1 Pela busca\else Por link direto\fi}
+  \passeN{29}
+  \draw[VerdeN,line width=1.1pt,->] (39.5,18)--(39.5,14);
+  \faixaN{3}{13}{white}
+  \meioN{8}{\ifnum#1=1 Voltar aos resultados\else Ver documentos\fi}
+ \end{tikzpicture}}
+\newcommand{\quadroN}[3]{%
+  \begin{scope}[shift={(#1,12)}]
+    \fill[white,cantoN] (0,0) rectangle (21,28);
+    \foreach \y in {4,13,22}{\fill[Linha,cantoN] (2,\y-2.5) rectangle (19,\y+2.5);}
+    \fill[MarN,cantoN] (2-2*#2,10-10*#2) rectangle (19+2*#2,18+10*#2);
+    \node[text=white,font=\bfseries\tipo{10}{12}] at (10.5,14) {K82};
+    \node[miniN] at (10.5,-6) {#3};
+  \end{scope}}
+\newcommand{\moverN}[1]{%
+ \begin{tikzpicture}[quadroN]\fundoN
+  \nomeN{5}{46}{\ifnum#1=1 Expansão\else Troca direta\fi}
+  \quadroN{4}{0}{0\%}
+  \ifnum#1=1 \quadroN{29}{0.5}{50\%}\else\quadroN{29}{1}{50\%}\fi
+  \quadroN{54}{1}{100\%}
+ \end{tikzpicture}}
+\newcommand{\focoN}[1]{%
+ \begin{tikzpicture}[quadroN]\fundoN
+  \nomeN{5}{46}{Resultados}\fimN{74}{46}{oficina}
+  \linhaN{34}{Horário da oficina}\linhaN{22}{Ingresso da oficina}
+  \ifnum#1=1
+   \draw[TijoloN,line width=1pt,dashed,cantoN] (3,40.5) rectangle (33,51);
+   \meioN{8}{Foco no título}
+  \else
+   \draw[VerdeN,line width=1pt,dashed,cantoN] (3,16) rectangle (76,28);
+   \meioN{8}{Foco na origem}
+  \fi
+ \end{tikzpicture}}

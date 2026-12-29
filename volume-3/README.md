@@ -201,3 +201,12 @@ Experimente os valores da segunda questão no [laboratório](../laboratorio/). P
 | [02 · As nove posições do trilho](exercicios/cap22-q02.md) | Calcular a escala e oferecer um ajuste sem arrastar. | [Gabarito 02](gabaritos/cap22-q02.md) |
 | [03 · O segundo cancelamento](exercicios/cap22-q03.md) | Rastrear a edição nas etapas de falha, confirmação e nova tentativa. | [Gabarito 03](gabaritos/cap22-q03.md) |
 | [04 · O toque certo e a previsão errada](exercicios/cap22-q04.md) | Interpretar um teste de saída com ajuda e interrupção. | [Gabarito 04](gabaritos/cap22-q04.md) |
+
+## Capítulo 23 · Navegação e arquitetura da informação
+
+| Atividade | O que você vai praticar | Depois de resolver |
+|---|---|---|
+| [01 · Seis cartões e duas lógicas](exercicios/cap23-q01.md) | Distinguir um item do inventário, uma regra de agrupamento e um nome de seção. | [Gabarito 01](gabaritos/cap23-q01.md) |
+| [02 · Uma volta, duas origens](exercicios/cap23-q02.md) | Prever o destino da volta em uma pilha e em uma apresentação temporária. | [Gabarito 02](gabaritos/cap23-q02.md) |
+| [03 · Cadê a oficina?](exercicios/cap23-q03.md) | Recuperar uma busca sem perder a consulta e o foco. | [Gabarito 03](gabaritos/cap23-q03.md) |
+| [04 · A pessoa acertou de primeira?](exercicios/cap23-q04.md) | Separar a primeira escolha, a chegada direta e o acerto após retorno. | [Gabarito 04](gabaritos/cap23-q04.md) |

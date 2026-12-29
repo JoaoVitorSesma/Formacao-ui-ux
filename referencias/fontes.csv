@@ -434,3 +434,31 @@ capitulo,titulo,url,data_consulta,versao,status,observacoes
 22,Using moderated usability testing,https://www.gov.uk/service-manual/user-research/using-moderated-usability-testing,2026-12-29,GOV.UK Service Manual,verificado,Objetivo da tarefa e intervenção de quem modera
 22,Slider Pattern,https://www.w3.org/WAI/ARIA/apg/patterns/slider/,2026-12-29,W3C · APG,verificado,Teclas para percorrer valores e limites
 22,Input type range,https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/input/range,2026-12-29,MDN Web Docs,verificado,Limites e granularidade de input range
+23,Tab bars,https://developer.apple.com/design/human-interface-guidelines/tab-bars,2026-12-29,Apple HIG,verificado,Seções de primeiro nível e preservação do estado de cada seção
+23,Toolbars,https://developer.apple.com/design/human-interface-guidelines/toolbars,2026-12-29,Apple HIG,verificado,Ações sobre o conteúdo e barra de navegação no iOS
+23,Sidebars,https://developer.apple.com/design/human-interface-guidelines/sidebars,2026-12-29,Apple HIG,verificado,Hierarquia e adaptação ao espaço disponível
+23,Searching,https://developer.apple.com/design/human-interface-guidelines/searching,2026-12-29,Apple HIG,verificado,Escopo da busca e filtragem dos resultados
+23,Search fields,https://developer.apple.com/design/human-interface-guidelines/search-fields,2026-12-29,Apple HIG,verificado,Consulta e comportamento do campo de busca
+23,Disclosure controls,https://developer.apple.com/design/human-interface-guidelines/disclosure-controls,2026-12-29,Apple HIG,verificado,Detalhes adicionais e estado de expansão
+23,Motion,https://developer.apple.com/design/human-interface-guidelines/motion,2026-12-29,Apple HIG,verificado,Orientação e resposta a preferências de movimento
+23,Accessibility,https://developer.apple.com/design/human-interface-guidelines/accessibility,2026-12-29,Apple HIG,verificado,Navegação acessível e redução de movimento
+23,NavigationStack,https://developer.apple.com/documentation/swiftui/navigationstack,2026-12-29,Apple SwiftUI · iOS 16 ou posterior,verificado,Raiz e apresentação de destinos por valor
+23,Understanding the navigation stack,https://developer.apple.com/documentation/swiftui/understanding-the-navigation-stack,2026-12-29,Apple SwiftUI,verificado,Caminho e correspondência de valores a destinos
+23,NavigationSplitView,https://developer.apple.com/documentation/swiftui/navigationsplitview,2026-12-29,Apple SwiftUI · iPadOS 16 ou posterior,verificado,Seleção e recolhimento das colunas
+23,Bringing robust navigation structure to your SwiftUI app,https://developer.apple.com/documentation/swiftui/bringing-robust-navigation-structure-to-your-swiftui-app,2026-12-29,Apple SwiftUI,verificado,Links diretos e restauração do estado
+23,The SwiftUI cookbook for navigation,https://developer.apple.com/videos/play/wwdc2022/10054/,2026-12-29,Apple WWDC22 · 10054,verificado,Pilha por valores e construção de caminhos
+23,"Taxonomy 101: Definition, Best Practices, and How It Complements Other IA Work",https://www.nngroup.com/articles/taxonomy-101/,2026-12-29,Nielsen Norman Group,verificado,Classificação de conteúdo e relação com a navegação visível
+23,Card Sorting: Uncover Users' Mental Models,https://www.nngroup.com/articles/card-sorting-definition/,2026-12-29,Nielsen Norman Group,verificado,Agrupamento aberto e nomes dados pelos participantes
+23,Card Sorting vs. Tree Testing,https://www.nngroup.com/articles/card-sorting-tree-testing-differences/,2026-12-29,Nielsen Norman Group,verificado,Distinguir exploração de grupos e avaliação de uma estrutura
+23,Tree Testing: Evaluate Menu Labels and Categories,https://www.nngroup.com/articles/tree-testing/,2026-12-29,Nielsen Norman Group,verificado,Tarefa de localização com a hierarquia textual
+23,Tree Testing Part 2: Interpreting the Results,https://www.nngroup.com/articles/interpreting-tree-test-results/,2026-12-29,Nielsen Norman Group,verificado,Primeira escolha e sucesso direto ou com retorno
+23,Progressive Disclosure,https://www.nngroup.com/articles/progressive-disclosure/,2026-12-29,Nielsen Norman Group,verificado,Adiar detalhes menos frequentes sem encobrir a tarefa principal
+23,Using moderated usability testing,https://www.gov.uk/service-manual/user-research/using-moderated-usability-testing,2026-12-29,GOV.UK Service Manual,verificado,Tarefas sem pistas e observação do percurso
+23,Disclosure (Show/Hide) Pattern,https://www.w3.org/WAI/ARIA/apg/patterns/disclosure/,2026-12-29,W3C · WAI APG,verificado,Botão de expansão e estado anunciado
+23,Understanding SC 2.4.3 Focus Order,https://www.w3.org/WAI/WCAG22/Understanding/focus-order.html,2026-12-29,W3C · WCAG 2.2,verificado,Ordem de foco com significado
+23,Understanding SC 2.4.7 Focus Visible,https://www.w3.org/WAI/WCAG22/Understanding/focus-visible.html,2026-12-29,W3C · WCAG 2.2,verificado,Indicação do foco de teclado
+23,Understanding SC 2.1.1 Keyboard,https://www.w3.org/WAI/WCAG22/Understanding/keyboard.html,2026-12-29,W3C · WCAG 2.2,verificado,Acesso aos comandos por teclado
+23,Understanding SC 1.4.10 Reflow,https://www.w3.org/WAI/WCAG22/Understanding/reflow.html,2026-12-29,W3C · WCAG 2.2,verificado,Reorganização da página em largura estreita
+23,Understanding SC 2.5.7 Dragging Movements,https://www.w3.org/WAI/WCAG22/Understanding/dragging-movements.html,2026-12-29,W3C · WCAG 2.2,verificado,Alternativa por ponteiro sem arrastar
+23,Understanding SC 3.2.3 Consistent Navigation,https://www.w3.org/WAI/WCAG22/Understanding/consistent-navigation.html,2026-12-29,W3C · WCAG 2.2,verificado,Ordem relativa de mecanismos de navegação repetidos
+23,Understanding SC 2.3.3 Animation from Interactions,https://www.w3.org/WAI/WCAG22/Understanding/animation-from-interactions.html,2026-12-29,W3C · WCAG 2.2,verificado,Desativação de movimento não essencial disparado por interação
