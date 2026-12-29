@@ -1,6 +1,374 @@
-% Capítulo 25: Apresentação de interfaces
-% Estado: planejado. Consulte planejamento/SUMARIO.md.
-% Produzir a partir do modelo em templates/capitulo.tex.
+% Estado: rascunho. Agenda, nota, gestos e resultados de UX fictícios.
 \chapter{Apresentação de interfaces}
 \label{cap:apresentacao-de-interfaces}
-\emph{Capítulo planejado. Conteúdo e referências ainda serão desenvolvidos e validados.}
+\begingroup
+\input{figuras/cap25.tex}
+\newcommand{\pagFolha}[3]{%
+  \clearpage\pdfbookmark[1]{#3}{folha-#1}%
+  \rotulo{#2}\par\vspace{2mm}\tituloPagina{#3}\vspace{3mm}}
+\newcommand{\relerQ}[2]{\hyperlink{folha-#1.1}{\textcolor{Azul}{#2}}}
+\newcommand{\capQ}[2]{\hyperref[cap:#1]{\textcolor{Azul}{#2}}}
+\newcommand{\sepQ}{\quad / \quad}
+\abertura{Você acrescentou “e chapéu” à nota do encontro. Ao puxar a folha para baixo, percebe que ainda falta um detalhe. Em que instante o texto corre risco?}
+
+\comparacao{fig:25-origem}
+  {Dois planos da mesma agenda. O tracejado marca o controle que abriu a edição.}
+  {\variante{\origemQ{1}}{Antes de abrir}{Editar pertence a Reunir o grupo. A oficina das 15h tem outro horário e outro registro.}}
+  {\variante{\origemQ{2}}{Durante a edição}{O encontro permanece à vista. A folha começa com uma cópia da nota e pode cobrir parte do dia.}}
+
+\intertitulo{O que fica por baixo?}
+No capítulo 24, o grupo marcou o encontro na Fonte às 14:50 de 18 de maio. Repare na linha azul da figura~\ref{fig:25-origem}. A edição pertence a esse compromisso. Ela não altera o ingresso K82 nem envia mensagens.
+
+\intertitulo{Qual é a nova tarefa?}
+Uma folha (\textit{sheet}) apresenta uma tarefa ligada à tela de origem. Para acrescentar duas palavras, você precisa reconhecer a nota certa, alterar a cópia e decidir quando atualizar a agenda.
+
+\intertitulo{Experimente antes de ler}
+Imagine que a pessoa recue sem soltar o dedo, que solte e escolha continuar, ou que descarte a alteração. Em cada caso, preveja o texto da agenda, o texto do editor e o próximo destino do foco.
+
+\vfill\nota{\fonteEstudo{https://developer.apple.com/design/human-interface-guidelines/sheets}{HIG · Sheets}\sepQ \fonteEstudo{https://developer.apple.com/documentation/swiftui/view/sheet(ispresented:ondismiss:content:)}{SwiftUI · sheet}\sepQ \capQ{formularios-e-entrada-de-dados}{Capítulo 24}\sepQ \relerQ{ensaio}{Praticar}}
+
+\pagFolha{modal}{APRESENTAÇÃO / MODALIDADE}{A agenda ainda recebe toques?}
+\abertura{Cubra a parte de baixo dos dois desenhos. Ao tocar em Dia seguinte, você espera ver outra data? Agora descubra a nota que está em edição.}
+
+\comparacao{fig:25-modal}
+  {O editor ocupa o mesmo espaço. Os textos sobre a agenda indicam se ela aceita comandos.}
+  {\variante{\modalQ{1}}{Agenda disponível}{A pessoa pode consultar outro dia. O editor precisa manter visível a qual encontro pertence a nota.}}
+  {\variante{\modalQ{2}}{Agenda bloqueada}{Para trocar o dia, a pessoa precisa terminar a edição ou sair dela. A nota fica ligada a uma única origem.}}
+
+\intertitulo{Modalidade é uma regra de interação}
+Uma apresentação modal impede a interação com a tela de origem enquanto a tarefa está aberta. Uma folha também pode ser não modal. A porção visível da agenda na figura~\ref{fig:25-modal}, sozinha, não revela qual regra está ativa.
+
+\intertitulo{Quando manter o fundo disponível}
+Pense num mapa com uma lista de pontos de encontro. Mover o mapa enquanto consulta a lista pode ser parte da mesma tarefa. Bloquear o mapa obrigaria a sair e voltar a cada consulta.
+
+\intertitulo{Por que bloquear aqui}
+Para editar uma nota pessoal, o Dérive mantém o dia e o encontro fixos. No laboratório, tente chegar à agenda com Tab enquanto o editor está aberto. Nenhum comando do fundo deve responder.
+
+\vfill\nota{\fonteEstudo{https://developer.apple.com/design/human-interface-guidelines/modality}{HIG · Modalidade}\sepQ \fonteEstudo{https://developer.apple.com/design/human-interface-guidelines/sheets}{HIG · Folhas}\sepQ \fonteEstudo{https://developer.mozilla.org/en-US/docs/Web/API/HTMLDialogElement/showModal}{MDN · showModal}\sepQ \relerQ{foco}{Foco}}
+
+\pagFolha{altura}{APRESENTAÇÃO / ALTURA}{Quanto espaço a nota precisa?}
+\abertura{A pessoa começou com uma frase e agora quer conferir onde o grupo vai se reunir. Procure o local sem sair do editor.}
+
+\comparacao{fig:25-altura}
+  {No exemplo, a altura muda e o texto continua no mesmo rascunho. As proporções são ilustrativas.}
+  {\variante{\alturaQ{1}}{Folha média}{O encontro ainda aparece acima do editor. A nota curta cabe sem ocupar toda a altura disponível.}}
+  {\variante{\alturaQ{2}}{Folha ampliada}{O detalhe do encontro entra na área de leitura. O conteúdo inferior também pode ser alcançado por rolagem.}}
+
+\intertitulo{Escolha os pontos de repouso}
+A Apple chama de \textit{detent} cada altura em que a folha pode parar. No SwiftUI, \texttt{.medium} ocupa aproximadamente metade da altura da tela e fica inativo em altura compacta. \texttt{.large} oferece a altura maior.
+
+\intertitulo{Distinga rolar de redimensionar}
+Na figura~\ref{fig:25-altura}, ampliar revela mais conteúdo de uma vez. Rolar desloca o conteúdo dentro da área de leitura. No iOS, a relação entre esses gestos depende da configuração da folha. Teste também com a lista já rolada.
+
+\intertitulo{Use uma altura só quando bastar}
+Se o campo e as ações nunca couberem juntos na altura menor, experimente começar na maior. No laboratório, a alça muda a altura e o corpo da folha permite rolar o texto.
+
+\vfill\nota{\fonteEstudo{https://developer.apple.com/documentation/swiftui/presentationdetent}{SwiftUI · Alturas}\sepQ \fonteEstudo{https://developer.apple.com/documentation/swiftui/view/presentationdetents(_:)}{presentationDetents}\sepQ \fonteEstudo{https://developer.apple.com/videos/play/wwdc2021/10063/}{WWDC21 · UIKit}\sepQ \relerQ{tecla}{Teclado}}
+
+\pagFolha{tela}{APRESENTAÇÃO / TELA CHEIA}{Quando ocupar a tela inteira?}
+\abertura{Imagine que um colega mostre só a imagem B. Como você descobriria a qual compromisso o texto pertence? O que teria de acrescentar à tela?}
+
+\comparacao{fig:25-tela}
+  {Mesma edição em duas apresentações modais. Em B o próprio editor precisa identificar o encontro.}
+  {\variante{\telaQ{1}}{Folha sobre a agenda}{O horário e a linha de origem ficam próximos. A pessoa corrige a nota e volta ao mesmo dia.}}
+  {\variante{\telaQ{2}}{Tela cheia}{O editor assume a área disponível. O título do encontro precisa acompanhar a tarefa dentro desse espaço.}}
+
+\intertitulo{Escolha pela extensão da tarefa}
+As HIG sugerem considerar uma apresentação modal em tela cheia para conteúdo imersivo ou tarefas complexas. Pense em digitalizar um documento, recortar a imagem, corrigir dados e conferir uma prévia.
+
+\intertitulo{Compare o custo de sair}
+Na figura~\ref{fig:25-tela}, a frase ocupa uma linha. Em um processo longo, sair pode exigir decidir o destino de imagens, correções e escolhas intermediárias.
+
+\intertitulo{Uma distinção útil no SwiftUI}
+Uma folha em \texttt{.large} continua sendo uma folha. Já \texttt{fullScreenCover} pede a maior área possível para a apresentação modal. Mude a altura disponível e compare.
+
+\vfill\nota{\fonteEstudo{https://developer.apple.com/design/human-interface-guidelines/modality}{HIG · Modalidade}\sepQ \fonteEstudo{https://developer.apple.com/documentation/swiftui/view/fullscreencover(ispresented:ondismiss:content:)}{SwiftUI · Tela cheia}\sepQ \relerQ{altura}{Alturas}\sepQ \relerQ{saida}{Saída}}
+
+\pagFolha{pop}{APRESENTAÇÃO / CONTEXTO}{De onde veio essa informação?}
+\abertura{O grupo quer conferir qual é a Fonte. Siga a ponta do pequeno painel e observe qual controle explica seu aparecimento.}
+
+\comparacao{fig:25-pop}
+  {Informação auxiliar do mesmo encontro em dois espaços disponíveis. A referência à Fonte permanece.}
+  {\variante{\popQ{1}}{Painel ancorado}{Quando há espaço, a ponta do popover liga o detalhe ao botão de informação. A linha continua legível.}}
+  {\variante{\popQ{2}}{Apresentação compacta}{Uma folha acomoda a mesma orientação. O título e o nome do local ajudam a reconhecer o assunto.}}
+
+\intertitulo{Mostre a relação com o controle}
+Um \textit{popover} exibe conteúdo temporário junto à origem. Na figura~\ref{fig:25-pop}A, a ponta indica o botão de informação. Preserve à vista o controle e o dado a comparar.
+
+\intertitulo{Antecipe outra apresentação}
+No SwiftUI, em largura compacta um popover costuma se adaptar a uma folha. Em altura compacta a apresentação pode ocupar a tela toda. A aparência efetiva depende da plataforma e da adaptação configurada.
+
+\intertitulo{Faça o teste sem a seta}
+Cubra o triângulo de A e leia a mensagem em B. “Aqui” perdeu o significado? Escreva o nome do lugar. Ao fechar, confira se ainda consegue localizar o botão.
+
+\vfill\nota{\fonteEstudo{https://developer.apple.com/design/human-interface-guidelines/popovers}{HIG · Popovers}\sepQ \fonteEstudo{https://developer.apple.com/documentation/swiftui/view/presentationcompactadaptation(_:)}{SwiftUI · Adaptação}\sepQ \relerQ{tela}{Tela cheia}\sepQ \relerQ{foco}{Retorno}}
+
+\pagFolha{menu}{APRESENTAÇÃO / AÇÕES}{Onde fica o comando Editar?}
+\abertura{Uma pessoa acabou de abrir o Dérive. Outra já conhece o gesto de manter a linha pressionada. Como as duas chegam à mesma nota?}
+
+\comparacao{fig:25-menu}
+  {O atalho contextual pertence ao encontro. O botão Editar continua disponível nas duas situações.}
+  {\variante{\menuQ{1}}{Ação visível}{O botão identifica a ação junto ao encontro. Com teclado ou toque, a pessoa encontra uma entrada direta.}}
+  {\variante{\menuQ{2}}{Menu contextual}{Uma pressão longa sobre o encontro abre ações relacionadas a ele. Copiar local usa o valor Fonte.}}
+
+\intertitulo{Escolha comandos do objeto}
+O menu contextual (\textit{context menu}) depende do item acionado. Na figura~\ref{fig:25-menu}B, Editar nota opera sobre o encontro. Renomear a viagem inteira ali confundiria o alcance da ação.
+
+\intertitulo{Dê uma entrada que se possa descobrir}
+As HIG recomendam tornar as ações do menu disponíveis também na interface principal. Mantenha Editar na linha. Para copiar o local, ofereça a ação no detalhe da Fonte. No Mac, confira também o clique secundário.
+
+\intertitulo{Guarde uma origem durável}
+Quando a edição termina, o item do menu já desapareceu. Devolva o foco a um destino estável, como Editar na mesma linha. É a entrada usada no laboratório.
+
+\vfill\nota{\fonteEstudo{https://developer.apple.com/design/human-interface-guidelines/context-menus}{HIG · Menus contextuais}\sepQ \relerQ{pop}{Informação}\sepQ \relerQ{foco}{Foco}\sepQ \relerQ{ensaio}{Prática}}
+
+\pagFolha{escolha}{APRESENTAÇÃO / DECISÃO}{A pessoa pediu para sair?}
+\abertura{Leia primeiro os títulos. Em qual situação a pessoa iniciou a decisão? Em qual o aplicativo precisa interromper a tarefa para explicar um problema?}
+
+\comparacao{fig:25-escolha}
+  {Dois motivos para interromper a mesma edição. O conflito de versões é uma hipótese para discussão.}
+  {\variante{\escolhaQ{1}}{Escolhas após pedir saída}{A pessoa tocou em Sair depois de mudar o texto. Pode retomar a edição ou abrir mão da mudança.}}
+  {\variante{\escolhaQ{2}}{Um problema novo}{Outra versão apareceu durante a edição. Se continuar puder sobrescrever dados, é preciso explicar o risco.}}
+
+\intertitulo{Ofereça ações ligadas ao pedido}
+Uma folha de ações (\textit{action sheet}) reúne opções após uma iniciativa da pessoa. Na figura~\ref{fig:25-escolha}A, a consequência de descartar está no texto. No SwiftUI, \texttt{confirmationDialog} oferece esse tipo de escolha com aparência adaptada ao ambiente.
+
+\intertitulo{Reserve o alerta para o que exige atenção}
+Um alerta (\textit{alert}) pode interromper para explicar um problema importante e oferecer saídas úteis. Em B, comparar permite investigar o conflito sem substituir uma versão às cegas.
+
+\intertitulo{Evite perguntar por hábito}
+Se a pessoa apenas leu a nota e pediu para sair, nada se perdeu. Feche o editor. Se salvou com êxito, mostre o novo texto na agenda. Uma confirmação a cada leitura aumentaria o trabalho sem proteger informação.
+
+\vfill\nota{\fonteEstudo{https://developer.apple.com/design/human-interface-guidelines/action-sheets}{HIG · Ações}\sepQ \fonteEstudo{https://developer.apple.com/design/human-interface-guidelines/alerts}{HIG · Alertas}\sepQ \fonteEstudo{https://developer.apple.com/documentation/swiftui/view/confirmationdialog(_:ispresented:titlevisibility:actions:)}{SwiftUI · Confirmação}\sepQ \relerQ{copia}{Cópia}}
+
+\pagFolha{copia}{ESTADO / RASCUNHO}{Ainda há algo a perder?}
+\abertura{A pessoa escreveu “e chapéu” e depois apagou o acréscimo. Antes de pedir confirmação, compare os dois textos que existem agora.}
+
+\comparacao{fig:25-copia}
+  {A nota salva aparece acima. A comparação considera o valor atual do rascunho ao pedir para sair.}
+  {\variante{\copiaQ{1}}{A cópia voltou ao original}{Houve digitação, mas a nota é idêntica à que a pessoa abriu. A saída pode ser direta.}}
+  {\variante{\copiaQ{2}}{A cópia tem uma diferença}{A agenda ainda diz Levar água. Fechar e destruir a cópia agora faria desaparecer o acréscimo.}}
+
+\intertitulo{Guarde os valores em lugares distintos}
+Ao abrir o editor, copie a nota salva para o rascunho. Edite só a cópia. Trocar de altura, abrir a pergunta de descarte e voltar ao campo devem preservar esse valor.
+
+\intertitulo{Compare aquilo que seria gravado}
+Neste exemplo, espaços e quebras de linha fazem parte da nota. Na figura~\ref{fig:25-copia}, basta verificar se os textos são diferentes. Uma marca que diz apenas “alguém digitou” produziria um aviso desnecessário em A.
+
+\intertitulo{Declare o limite dessa regra}
+A simulação tem uma só pessoa e grava localmente em memória. Se outra pessoa puder alterar a mesma nota, preserve também a versão lida na abertura e detecte o conflito antes de substituir o dado salvo.
+
+\vfill\nota{\capQ{formularios-e-entrada-de-dados}{Capítulo 24}\sepQ \relerQ{escolha}{Conflito}\sepQ \relerQ{saida}{Saída}\sepQ \relerQ{codigo}{SwiftUI}}
+
+\pagFolha{gesto}{GESTO / SOLTURA}{E se o dedo voltar?}
+\abertura{Nos dois desenhos, o dedo desce 96 px a partir da alça da folha média. Procure o ponto final do gesto antes de prever a resposta.}
+
+\comparacao{fig:25-gesto}
+  {Modelo do laboratório em pixels CSS. O eixo vertical cresce para baixo. A horizontal indica a sequência.}
+  {\variante{\gestoQ{1}}{Desistência}{Depois de descer 96 px, a pessoa sobe 76 px. Ao soltar, o deslocamento é de apenas 20 px para baixo.}}
+  {\variante{\gestoQ{2}}{Pedido de saída}{O dedo percorre 96 px até a soltura. Ao soltar, a folha média recebe um pedido de saída. O texto ainda está intacto.}}
+
+\intertitulo{Calcule no instante de soltar}
+Subtraia a posição inicial da final. O limiar de 72 px CSS é didático e ignora a velocidade. Na figura~\ref{fig:25-gesto}A, $96-76=20$. Em B, $96\geq72$. O modelo não descreve a física do iOS.
+
+\intertitulo{Mude uma altura por vez}
+Subir 72 px ou mais amplia a folha média. Descer o mesmo tanto na ampliada recolhe a folha. Só descer a partir da média pede saída. Com 71 px nada muda. Um evento \texttt{pointercancel} interrompe a tentativa.
+
+\intertitulo{Ofereça o mesmo resultado sem arrastar}
+Capture o ponteiro para acompanhar o dedo fora da alça. Distinga soltura e cancelamento. Ofereça Ampliar, Recolher e Sair por toque simples e teclado.
+
+\vfill\nota{\fonteEstudo{https://developer.mozilla.org/en-US/docs/Web/API/Element/setPointerCapture}{MDN · Captura}\sepQ \fonteEstudo{https://developer.mozilla.org/en-US/docs/Web/API/Element/pointercancel_event}{Interrupção}\sepQ \fonteEstudo{https://www.w3.org/WAI/WCAG22/Understanding/pointer-cancellation.html}{WCAG · 2.5.2}\sepQ \fonteEstudo{https://www.w3.org/WAI/WCAG22/Understanding/dragging-movements.html}{2.5.7}\sepQ \relerQ{saida}{Saída}}
+
+\pagFolha{saida}{ESTADO / SAÍDA}{O que cada saída faz com a nota?}
+\abertura{Comece sempre com a mesma pergunta. Se a folha desaparecesse agora, que informação deixaria de existir?}
+
+\comparacao{fig:25-saida}
+  {Um pedido de saída passa pela comparação de valores. Salvar tem um caminho próprio.}
+  {\variante{\saidaQ{1}}{Sem diferença}{A folha fecha sem outra pergunta. A agenda mostra a nota original e o foco volta a Editar.}}
+  {\variante{\saidaQ{2}}{Com diferença}{A pessoa pode ficar com a cópia no editor ou descartá-la e voltar ao compromisso original.}}
+
+\intertitulo{Faça os caminhos convergirem}
+No laboratório, Sair, Escape no editor e o arrasto completo a partir da altura média consultam a mesma regra da figura~\ref{fig:25-saida}. Tocar no fundo não executa ações. No diálogo, Escape cancela apenas a pergunta.
+
+\intertitulo{Acompanhe a escrita}
+Continuar editando mantém “Levar água e chapéu” no campo e “Levar água” na agenda. Descartar alterações fecha as duas camadas e mantém o texto antigo. Salvar troca o texto da agenda pelo do campo e fecha a folha.
+
+\intertitulo{Não confunda sumir com salvar}
+Se a gravação depender de uma resposta remota, uma saída visual não comprova êxito. Enquanto o resultado for incerto, preserve a cópia e permita conferir o que aconteceu antes de tentar de novo.
+
+\vfill\nota{\fonteEstudo{https://developer.mozilla.org/en-US/docs/Web/API/HTMLDialogElement/cancel_event}{MDN · cancel}\sepQ \relerQ{copia}{Comparar}\sepQ \relerQ{gesto}{Soltar}\sepQ \relerQ{codigo}{SwiftUI}}
+
+\pagFolha{foco}{ACESSIBILIDADE / TECLADO}{Onde o foco reaparece?}
+\abertura{A pergunta de descarte sumiu. Antes de usar o teclado, localize o contorno tracejado. Ele está na agenda ou dentro do editor?}
+
+\comparacao{fig:25-foco}
+  {O destino do foco depende de qual camada terminou. O contorno marca quem receberá a próxima tecla.}
+  {\variante{\focoQ{1}}{Continuar editando}{Sai a pergunta, fica a folha. O foco vai para Nota. A próxima letra pertence ao rascunho.}}
+  {\variante{\focoQ{2}}{Descartar alterações}{Saem a pergunta e a folha. O foco volta a Editar na linha do encontro. O valor salvo continua o mesmo.}}
+
+\intertitulo{Entre pela tarefa certa}
+Na web, dê nome ao diálogo e mova o foco para dentro dele. O editor começa no título para anunciar o contexto. Na confirmação, o primeiro foco fica na opção que preserva a cópia. Evite deixar Enter apagar a nota por acidente.
+
+\intertitulo{Mantenha a navegação na camada ativa}
+Com a pergunta aberta, percorra as ações com Tab e Shift mais Tab. A agenda e a folha abaixo ficam indisponíveis. Feche só a pergunta. A figura~\ref{fig:25-foco}A mostra a escolha do Dérive para retomar imediatamente a escrita.
+
+\intertitulo{E se o botão tiver desaparecido?}
+Se a origem ainda existe, volte a ela. Se a ação removeu o objeto, procure um sucessor lógico, como a próxima linha ou o título do dia quando a lista fica vazia.
+
+\vfill\nota{\fonteEstudo{https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/}{WAI · Diálogo modal}\sepQ \fonteEstudo{https://www.w3.org/WAI/WCAG22/Understanding/focus-order.html}{WCAG · 2.4.3}\sepQ \relerQ{menu}{Origem}\sepQ \relerQ{tecla}{Visibilidade}}
+
+\pagFolha{mov}{MOVIMENTO / CONTINUIDADE}{Qual plano se desloca?}
+\abertura{Fixe os olhos no horário. A folha sobe e passa a cobri-lo. Que pista ajuda a reconhecer que a nota continua aberta no mesmo compromisso?}
+
+\comparacao{fig:25-mov}
+  {Quadros didáticos da ampliação. As porcentagens marcam posições no ensaio, sem medir tempo do sistema.}
+  {\variante{\movQ{1}}{Percurso visível}{A borda superior da folha sobe. A linha 14:50 fica parada atrás dela. A nota acompanha o plano da frente.}}
+  {\variante{\movQ{2}}{Troca direta}{O segundo quadro já mostra a altura final. Título, texto e comandos continuam identificando a tarefa.}}
+
+\intertitulo{Desenhe os planos separadamente}
+Mova uma ficha opaca sobre uma agenda. Na figura~\ref{fig:25-mov}, a folha cobre o horário. Se a agenda também se deslocar, pode parecer que a lista rolou e mudou a origem da edição.
+
+\intertitulo{Pare e volte}
+No laboratório, pause no quadro intermediário e recue ao início. A barra controla apenas a ilustração. Na edição real do exercício, voltar antes de soltar mantém a altura inicial, sem criar uma nova cópia da nota.
+
+\intertitulo{Reduza o movimento}
+Ative Reduzir movimento. Compare os extremos sem reprodução contínua. O gesto e os botões continuam disponíveis no editor. Confira a nota e o foco nos dois modos.
+
+\vfill\nota{\fonteEstudo{https://developer.apple.com/design/human-interface-guidelines/motion}{HIG · Movimento}\sepQ \fonteEstudo{https://www.w3.org/WAI/WCAG22/Understanding/animation-from-interactions.html}{WCAG · 2.3.3}\sepQ \relerQ{gesto}{Arrasto}\sepQ \relerQ{ensaio}{Ensaio}}
+
+\pagFolha{tecla}{ACESSIBILIDADE / ESPAÇO}{O foco ficou atrás do teclado?}
+\abertura{A pessoa voltou ao campo e começou a escrever. A letra apareceu, mas ela consegue enxergar o que acabou de digitar?}
+
+\comparacao{fig:25-tecla}
+  {O mesmo teclado ocupa a parte inferior. Em B, o conteúdo foi rolado para revelar o campo.}
+  {\variante{\teclaQ{1}}{Campo encoberto}{O foco está na área de edição, por trás das teclas. Sem ver a linha, a pessoa pode digitar duas vezes.}}
+  {\variante{\teclaQ{2}}{Campo à vista}{O rótulo, o trecho em edição e o controle de salvar estão visíveis. A posição do cursor pode ser conferida.}}
+
+\intertitulo{Verifique o que ficou visível}
+Na figura~\ref{fig:25-tecla}, saber qual controle recebeu foco resolve só parte do problema. Em uma janela baixa, amplie a área útil ou permita rolagem até a linha que contém o cursor. Evite achatar o texto para fazê-lo caber.
+
+\intertitulo{Teste o que a página controla}
+Na web, o critério 2.4.11 da WCAG 2.2 exige que o componente em foco não fique inteiramente oculto por conteúdo criado pelo autor. Uma barra fixa da própria página é um exemplo. O teclado do sistema merece um teste adicional no aparelho.
+
+\intertitulo{Repita com texto maior}
+Aumente o texto, use uma nota de várias linhas e atravesse os controles nos dois sentidos. Ao voltar da pergunta, confira o fim da nota, o comando de saída e se ainda é possível alcançar Salvar.
+
+\vfill\nota{\fonteEstudo{https://www.w3.org/WAI/WCAG22/Understanding/focus-not-obscured-minimum.html}{WCAG · 2.4.11}\sepQ \relerQ{foco}{Teclado}\sepQ \relerQ{altura}{Altura}\sepQ \relerQ{ensaio}{Testar}}
+
+\pagFolha{rotulo}{PESQUISA / LINGUAGEM}{Cancelar o quê?}
+\abertura{Você pediu para sair, mas lembrou de um detalhe. Quer voltar ao campo com o acréscimo intacto, sem salvar ainda. Qual botão escolheria?}
+
+\comparacao{fig:25-rotulo}
+  {Teste proposto. Mudamos apenas o texto da primeira ação. Posição, foco inicial e consequência são iguais.}
+  {\variante{\rotuloQ{1}}{Cancelar}{A palavra pode significar desistir da saída ou desistir da edição. Anote como a pessoa interpreta o comando.}}
+  {\variante{\rotuloQ{2}}{Continuar editando}{O verbo indica o que será possível fazer em seguida. Confira se a pessoa espera encontrar o texto que digitou.}}
+
+\intertitulo{Faça uma previsão que possa falhar}
+Prevemos mais retomadas pelo primeiro botão sem ajuda em B. Se a proporção não crescer ou houver mais perdas, reavalie o rótulo. Compare os textos na figura~\ref{fig:25-rotulo}.
+
+\intertitulo{Prepare uma única versão por pessoa}
+Use o mesmo dispositivo, texto e área disponível. Distribua as versões sem mostrar a outra. A tarefa diz o que a pessoa quer preservar. Evite ler os nomes das ações ou apontar o controle esperado.
+
+\intertitulo{Observe também o caminho}
+Anote botão ou Escape, ajuda e interrupções. Pergunte “O que você esperava encontrar ao voltar?”. A resposta pode explicar uma escolha que o clique sozinho não revela.
+
+\vfill\nota{\fonteEstudo{https://www.gov.uk/service-manual/user-research/using-moderated-usability-testing}{GOV.UK · Teste moderado}\sepQ \relerQ{dados}{Contagem}\sepQ \relerQ{ensaio}{Praticar}}
+
+\pagFolha{dados}{PESQUISA / INTERPRETAÇÃO}{O botão explicou a diferença?}
+\abertura{Dados fictícios para praticar a leitura de um teste. Oito pessoas começaram em cada versão. Conte primeiro quem retomou a edição sem ajuda.}
+
+\comparacao{fig:25-dados}
+  {Cada linha usa o mesmo grupo de oito. A segunda inclui a primeira. Somá-las contaria pessoas duas vezes.}
+  {\variante{\dadosQ{1}}{Três pelo botão e duas por Escape}{Cinco retomaram sem ajuda. Uma precisou de orientação, uma descartou a alteração e uma interrompeu.}}
+  {\variante{\dadosQ{2}}{Cinco pelo botão e uma por Escape}{Seis retomaram sem ajuda. Uma precisou de orientação e uma descartou a alteração. Ninguém interrompeu.}}
+
+\intertitulo{Compare a mesma medida}
+Na figura~\ref{fig:25-dados}, pelo botão sem ajuda, A tem $3/8=37{,}5\%$ e B tem $5/8=62{,}5\%$. Os 25 pontos percentuais de diferença correspondem a duas pessoas.
+
+\intertitulo{Conte também quem usou o teclado}
+Se importa recuperar a nota por qualquer caminho sem orientação, compare $5/8$ e $6/8$. A diferença cai para 12,5 pontos percentuais. Escape preservou o texto sem exigir uma escolha entre os dois rótulos.
+
+\intertitulo{Confira a perda que ainda existe}
+Um descarte em cada versão não prova que B evita perdas. Investigue o que a pessoa pensou que perderia. Inclua as interrupções no total inicial.
+
+\vfill\nota{\relerQ{rotulo}{Rótulos}\sepQ \relerQ{foco}{Retorno}\sepQ \relerQ{ensaio}{Teste}\sepQ \relerQ{revisao}{Rever}}
+
+\pagFolha{codigo}{APLICAÇÃO / SWIFTUI}{Bloquear já faz a pergunta?}
+\abertura{Teste a saída em iOS 16 ou posterior. O exemplo usa uma nota fixa, sem gravação.}
+
+\intertitulo{01\quad Apresente a folha}
+Importe SwiftUI e declare \texttt{@State private var aberta = false} na tela de origem. Faça Editar atribuir \texttt{true} a \texttt{aberta} e aplique à tela este modificador.
+\par{\ttfamily\tipo{10.5}{13}.sheet(isPresented: \$aberta) \{ Nota() \}\par}
+
+\intertitulo{02\quad Leia a ação de saída dentro da folha}
+\begingroup\ttfamily\tipo{10.5}{12.5}
+struct Nota: View \{\\
+\hspace*{4mm}@Environment(\textbackslash.dismiss) private var sair\\
+\hspace*{4mm}@State private var texto = "Levar água"\\
+\hspace*{4mm}@State private var perguntar = false\\
+\hspace*{4mm}var mudou: Bool \{ texto != "Levar água" \}\\
+\hspace*{4mm}var body: some View \{\\
+\hspace*{8mm}Form \{\\
+\hspace*{12mm}TextField("Nota", text: \$texto)\\
+\hspace*{12mm}Button("Sair") \{\\
+\hspace*{16mm}if mudou \{ perguntar = true \} else \{ sair() \}\\
+\hspace*{12mm}\}\\
+\hspace*{12mm}.confirmationDialog("Descartar alterações?",\\
+\hspace*{16mm}isPresented: \$perguntar, titleVisibility: .visible) \{\\
+\hspace*{16mm}Button("Descartar alterações", role: .destructive) \{ sair() \}\\
+\hspace*{16mm}Button("Continuar editando", role: .cancel) \{ \}\\
+\hspace*{12mm}\}\\
+\hspace*{8mm}\}\\
+\hspace*{8mm}.presentationDetents([.medium, .large])\\
+\hspace*{8mm}.interactiveDismissDisabled(mudou)\\
+\hspace*{4mm}\}\\
+\}
+\par\endgroup
+
+\intertitulo{03\quad Compare gesto e botão}
+Se o texto divergir, só Sair abre a pergunta. O gesto fica bloqueado. No UIKit, um delegado pode receber a tentativa impedida. Na web, o arrasto também abre o aviso.
+
+\vfill\nota{\fonteEstudo{https://developer.apple.com/documentation/swiftui/view/interactivedismissdisabled(_:)}{SwiftUI · Bloqueio}\sepQ \fonteEstudo{https://developer.apple.com/documentation/swiftui/environmentvalues/dismiss}{dismiss}\sepQ \fonteEstudo{https://developer.apple.com/documentation/swiftui/view/confirmationdialog(_:ispresented:titlevisibility:actions:)}{Diálogo}\sepQ \fonteEstudo{https://developer.apple.com/documentation/uikit/uiadaptivepresentationcontrollerdelegate/presentationcontrollerdidattempttodismiss(_:)}{UIKit · Tentativa}}
+
+\pagFolha{ensaio}{LABORATÓRIO / DÉRIVE}{Como sair sem perder a nota?}
+\abertura{Baixe o laboratório 25 e abra o arquivo HTML no navegador. O encontro das 14:50 está na agenda. A oficina continua marcada para as 15h.}
+
+\intertitulo{01\quad Faça uma edição que desaparece}
+Abra Editar, acrescente “e chapéu” à nota e apague apenas o acréscimo. Escolha Sair. O editor deve fechar sem perguntar. Reabra e deixe a alteração no campo. Antes de prosseguir, escreva em duas linhas o valor salvo e a cópia.
+
+\intertitulo{02\quad Arraste e volte}
+Na altura média, puxe a alça para baixo até ultrapassar 72 px e volte para menos de 72 px antes de soltar. A folha deve ficar aberta. Agora solte depois do limite. Volte à edição pela opção que preserva a nota. Use Ampliar e Recolher e verifique se o texto se manteve. Repita com movimento reduzido.
+
+\intertitulo{03\quad Feche uma camada por vez}
+Com a nota alterada, pressione Escape. Pressione de novo na pergunta. Qual controle recebe o foco? Salve e confira o texto na agenda. Reabra, apague a nota, escolha Sair e descarte a alteração. Qual versão sobreviveu? Confira também o ingresso.
+
+\intertitulo{04\quad Observe sem dar a resposta}
+Com outra pessoa, use Iniciar teste antes de entregar a tela. Escolha uma única versão. A rodada parte de uma cópia pronta e independe da edição livre. Registre qualquer orientação antes da escolha e anote o resultado antes de voltar. Se a pessoa parar, inclua a interrupção no total.
+
+\intertitulo{Sem navegador}
+Escreva a agenda e a cópia em duas fichas. Cubra a cópia com uma terceira ficha ao pedir saída. Mostre só um lado da figura~\ref{fig:25-rotulo}. Mova um lápis para marcar o foco e retire apenas as fichas que a decisão encerra. Guarde a agenda original para comparar.
+
+\vfill\nota{\fonteEstudo{\urlProjeto/tree/main/laboratorio}{Laboratório 25}\sepQ \relerQ{gesto}{Gesto}\sepQ \relerQ{foco}{Foco}\sepQ \relerQ{rotulo}{Rótulo}\sepQ \relerQ{dados}{Contagem}}
+
+\pagFolha{revisao}{REVISÃO / TRANSFERÊNCIA}{E se o encontro sair da lista?}
+\abertura{A agenda mostra somente compromissos sem nota. A pessoa abre um encontro, escreve a primeira nota e salva. O item deixa de atender ao filtro e desaparece.}
+
+\intertitulo{01\quad Escolha a apresentação}
+Para conferir o local sem alterar nada, que informação pode surgir junto ao botão de origem? E se a pessoa precisar revisar uma foto, recortar e nomear o arquivo? Justifique a apresentação em cada tarefa. Qual comando precisa continuar visível fora do menu contextual?
+\par\nota{\capQ{apresentacao-de-interfaces}{Início}\sepQ \relerQ{modal}{Modalidade}\sepQ \relerQ{altura}{Alturas}\sepQ \relerQ{tela}{Tela cheia}\sepQ \relerQ{pop}{Popover}\sepQ \relerQ{menu}{Menu}}
+
+\intertitulo{02\quad Reconstrua a saída}
+Desenhe o texto salvo e a cópia durante um arrasto interrompido. O que acontece ao soltar 72 px abaixo do início na altura ampliada? E na média? Mostre qual ação pode eliminar a cópia. Por que bloquear o gesto, sozinho, não explica como terminar a edição?
+\par\nota{\relerQ{escolha}{Ações}\sepQ \relerQ{copia}{Rascunho}\sepQ \relerQ{gesto}{Gesto}\sepQ \relerQ{saida}{Saída}\sepQ \relerQ{codigo}{SwiftUI}}
+
+\intertitulo{03\quad Encontre uma nova origem}
+O botão Editar desapareceu ao salvar. Com outros encontros na lista, tente a linha seguinte. Com a lista vazia, use o título do dia ou o controle do filtro. Como explicaria que a nota foi salva e o compromisso ainda existe? Confira a leitura com teclado e com movimento reduzido.
+\par\nota{\relerQ{foco}{Foco}\sepQ \relerQ{mov}{Movimento}\sepQ \relerQ{tecla}{Espaço}\sepQ \relerQ{rotulo}{Rótulos}\sepQ \relerQ{dados}{UX}\sepQ \relerQ{ensaio}{Ensaio}}
+
+\intertitulo{Quem precisa resolver o próximo problema?}
+No capítulo 26, acompanhe a viagem do hotel à entrada da oficina. Se o ingresso não estiver disponível, o que cabe ao aplicativo, ao emissor e à equipe da portaria?
+
+\vfill\nota{\fonteEstudo{\urlProjeto/tree/main/volume-3}{Volume III · Exercícios}\sepQ \fonteEstudo{\urlProjeto/tree/main/laboratorio}{Laboratório 25}\sepQ \capQ{apresentacao-de-interfaces}{Início do capítulo}}
+
+\voltarAoPlano
+\endgroup
