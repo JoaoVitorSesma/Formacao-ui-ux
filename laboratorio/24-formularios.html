@@ -1,0 +1,484 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Editar o encontro · Laboratório 24</title>
+<style>
+* { box-sizing: border-box; min-width: 0 }
+[hidden] { display: none !important }
+:root {
+  color-scheme: light dark;
+  --bg: #edf2fa; --paper: white; --text: #101b31; --soft: #47566d; --blue: #214fca; --on: white;
+  --green: #08645b; --light: #daf5ef; --line: #c3d0e2; --error: #952f22; --rose: #fff0eb;
+  font: 100%/1.5 system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0e1626; --paper: #1a283e; --text: #f7f9ff; --soft: #c6d4e9; --blue: #abcbff;
+    --on: #101b31; --green: #91e2d9; --light: #123e40; --line: #526885;
+    --error: #ffb9ad; --rose: #3d2529;
+  }
+}
+body { margin: 0; background: var(--bg); color: var(--text); overflow-wrap: anywhere; accent-color: var(--blue);
+  font-variant-numeric: tabular-nums }
+main, noscript article { width: min(64rem,94%); margin: auto; padding-block: 4vh }
+h1,h2,h3,p,fieldset,legend,dl,dd,ol,ul { margin: 0; padding: 0; border: 0 }
+h1,h2,h3 { line-height: 1.16; letter-spacing: -.025em; text-wrap: balance }
+h1 { font-size: clamp(1.8rem,4.2vw,2.65rem) }
+h2,legend { font-size: 1.4rem; font-weight: 720 }
+legend { margin-bottom: .8rem }
+ul,ol { padding-inline-start: 1.4rem }
+li+li, dt:not(:first-child) { margin-top: .6rem }
+p, small, dt, footer { color: var(--soft) }
+label, dd, button, summary { font-weight: 650 }
+small, .rotulo { font-size: .875rem }
+.rotulo { color: var(--green); font-weight: 750; letter-spacing: .07em; text-transform: uppercase }
+.pilha, .colunas { display: grid; gap: 1.1rem; align-content: start }
+.colunas { align-items: start }
+.curta { gap: .65rem }
+.linha, .acoes, .opcao { display: flex; gap: .75rem; align-items: center; flex-wrap: wrap }
+.linha { justify-content: space-between }
+.painel { background: var(--paper); border-radius: 1.5rem; padding: clamp(1rem,3vw,2rem) }
+.separar { border-top: 1px solid var(--line); padding-top: 1.1rem }
+button,input,textarea,select { font: inherit; margin: 0; max-width: 100%; color: inherit }
+button, input[type=text], textarea, select {
+  background: var(--paper); border: 1px solid var(--soft); border-radius: .95rem; padding: .65rem .9rem }
+button, input[type=text], input[type=range], select, summary, .opcao, #links a { min-height: 48px }
+input[type=text], input[type=range], select, textarea { width: 100% }
+input[type=checkbox] { height: 1.25rem; width: 1.25rem; flex: none }
+textarea { resize: vertical }
+button,select,summary,.opcao,input[type=checkbox],input[type=range] { cursor: pointer }
+button { color: var(--blue); border-color: currentColor; font-weight: 650 }
+button.principal { color: var(--on); background: var(--blue); border-color: var(--blue) }
+summary { padding: .7rem 0; color: var(--blue) }
+button:enabled:hover, summary:hover { text-decoration: underline }
+button:enabled:active { color: var(--paper); background: var(--text) }
+button:disabled { color: var(--soft); background: var(--bg); cursor: default; border-style: dashed }
+:focus-visible, [tabindex="-1"]:focus, [aria-invalid=true]:focus { outline: 3px dashed var(--blue); outline-offset: 4px }
+input, select, textarea, #resumo { scroll-margin-block: 4rem }
+.aviso { color: var(--green); font-weight: 650 }
+.aviso:empty, .erro:empty { display: none }
+.erro, #resumo h2 { font-weight: 700; color: var(--error) }
+input[aria-invalid=true] { border: 2px solid var(--error) }
+#resumo { background: var(--rose); padding: 1.1rem; border-radius: 1rem; border-inline-start: .35rem solid var(--error) }
+#links a { display: flex; align-items: center; color: var(--text); font-weight: 650; text-underline-offset: .16em }
+#cartao { background: #154584; color: white; border-radius: 1.1rem; padding: 1.2rem }
+#cartao p { color: white; white-space: pre-wrap }
+#cartao strong { font-size: 1.75rem; line-height: 1.2 }
+#passe { border-radius: 1rem; background: var(--light); color: var(--green); padding: 1rem }
+#escolha label { border-radius: 1rem; padding: .5rem .75rem; background: var(--bg); border: 2px solid transparent }
+#escolha label:has(:checked) { border-color: var(--green); background: var(--light) }
+#escolha input { width: 1.25rem; height: 1.25rem; flex: none }
+#escolha .opcao { flex-wrap: nowrap }
+#formulario { width: min(100%,39rem); margin-inline: auto }
+#editor, #resultado, #preparo { width: min(100%,39rem); margin-inline: auto }
+#cena { height: 13rem; border-radius: 1.1rem; overflow: hidden; background: var(--bg); position: relative }
+#folha { position: absolute; top: .6rem; inset-inline: .6rem; display: grid; gap: .8rem }
+#folha span { height: 1.5rem; background: var(--line); border-radius: .4rem }
+#folha strong { height: 4rem; display: grid; place-items: center; border-radius: .8rem; background: var(--rose); color: var(--error) }
+#folha strong:last-child { background: #154584; color: white }
+#cena[data-passo="1"] #folha { top: -8rem }
+#cena[data-passo="2"] #folha { top: -11.1rem }
+@media (max-width: 24rem) {
+  .painel { padding-inline: min(1rem,4vw) }
+  input[type=text], select, textarea { padding-inline: min(.9rem,3vw) }
+}
+@media (min-width: 49rem) {
+  .colunas { grid-template-columns: 1fr 1fr }
+  #principal.edicao { grid-template-columns: 1fr 1.3fr }
+}
+@media (forced-colors: active) {
+  #passe, #cartao, #folha strong, #escolha label:has(:checked) { border: 2px solid Highlight }
+}
+</style>
+</head>
+<body>
+<noscript><article class="pilha">
+  <h1>Ensaio em papel</h1>
+  <p>Escreva em uma ficha Reunir o grupo, Fonte, 17 de maio, 15:10 e Levar água. Copie em outra e altere o dia para 18. O grupo precisa de dez minutos para chegar à oficina das 15h.</p>
+  <p>Mostre apenas um lado da figura 24.11. Marque a posição do foco com um lápis e peça a correção para o último horário permitido. Guarde a cópia recusada. Substitua o original só depois de um horário válido.</p>
+  <p>Registre a primeira tentativa, a ajuda e o resultado. Consulte a página 350 e compare os três quadros da página 349.</p>
+</article></noscript>
+<main id="app" class="pilha" hidden>
+  <header id="cabecalho" class="linha">
+    <div><p class="rotulo">Dérive · Laboratório 24</p><h1>Editar o encontro</h1></div>
+    <strong>Oficina de azulejos</strong>
+  </header>
+  <div id="principal" class="colunas">
+    <section id="roteiro" class="painel pilha">
+      <h2>No roteiro</h2>
+      <article id="cartao" class="pilha curta">
+        <h3 id="salvoTitulo"></h3>
+        <div class="linha"><span id="salvoDia"></span><strong id="salvoHora"></strong></div>
+        <p id="salvoLocal"></p><p id="salvoNota"></p>
+      </article>
+      <div id="passe" class="pilha curta">
+        <strong>Ingresso K82 · Rosácea</strong>
+        <span>18 de maio · 15h · Sala Sol</span>
+      </div>
+      <p>O encontro é uma anotação pessoal. Nenhuma alteração muda o ingresso ou envia um aviso ao grupo.</p>
+      <p role="status" id="confirmacao" class="aviso"></p>
+    </section>
+    <section id="preparar" class="painel pilha">
+      <fieldset id="escolha" class="pilha curta">
+        <legend>Correção de erros</legend>
+        <label class="opcao"><input type="radio" name="versao" id="a" value="A" checked>A · Aviso no campo</label>
+        <label class="opcao"><input type="radio" name="versao" id="b" value="B">B · Resumo e aviso no campo</label>
+      </fieldset>
+      <button class="principal" id="editar">Editar encontro</button>
+      <p>Experimente passar para 18 de maio sem mudar a hora. Salve, confira a mensagem e corrija sem perder a nota.</p>
+      <div class="pilha curta separar">
+        <h2>Teste de correção</h2>
+        <p>O teste parte de uma proposta independente. Mostre uma versão por pessoa. Entregue a tela depois de iniciar.</p>
+        <button id="iniciar">Iniciar teste</button>
+      </div>
+    </section>
+    <section id="editor" hidden class="painel pilha">
+      <h2 id="tituloEditor" tabindex="-1">Editar encontro</h2>
+      <p id="tarefa" hidden>Mantenha o dia 18 e escolha o último horário permitido. Preserve título, local e nota.</p>
+      <section id="resumo" class="pilha curta" tabindex="-1" aria-labelledby="tituloResumo" hidden>
+        <h2 id="tituloResumo"></h2>
+        <ul id="links"></ul>
+      </section>
+      <form id="formulario" class="pilha" autocomplete="off" novalidate>
+        <fieldset class="pilha">
+          <legend>Encontro</legend>
+          <div class="pilha curta">
+            <label for="titulo">Título</label>
+            <input type="text" id="titulo" required aria-describedby="erroTitulo">
+            <p id="erroTitulo" class="erro"></p>
+          </div>
+          <div class="pilha curta">
+            <label for="local">Local</label>
+            <input type="text" id="local" required aria-describedby="erroLocal">
+            <p id="erroLocal" class="erro"></p>
+          </div>
+        </fieldset>
+        <fieldset class="pilha separar">
+          <legend>Quando</legend>
+          <p>Hora local da oficina. Reserve pelo menos dez minutos para chegar à sessão das 15h de 18 de maio.</p>
+          <div class="pilha curta">
+            <label for="dia">Dia</label>
+            <select id="dia"><option value="17">17 de maio</option><option value="18">18 de maio</option></select>
+          </div>
+          <div class="pilha curta">
+            <label for="hora">Hora</label>
+            <small id="formato">Use quatro algarismos ou dois-pontos, como 0930 ou 9:30.</small>
+            <input type="text" inputmode="numeric" id="hora" required aria-describedby="formato limite erroHora">
+            <p id="erroHora" class="erro"></p>
+            <small id="limite"></small>
+          </div>
+        </fieldset>
+        <div class="pilha curta separar">
+          <label for="nota">Nota (opcional)</label>
+          <textarea id="nota" rows="2"></textarea>
+        </div>
+        <div class="acoes">
+          <button type="submit" id="salvar" class="principal">Salvar encontro</button>
+          <button type="button" id="cancelar">Cancelar</button>
+        </div>
+        <small id="tentativas" role="status"></small>
+      </form>
+      <div class="pilha curta separar" id="observador" hidden>
+        <p class="rotulo">Observação</p>
+        <div class="acoes"><button id="ajuda">Registrar ajuda</button><button id="parar">Interromper teste</button></div>
+        <small id="apoio" role="status"></small>
+      </div>
+    </section>
+  </div>
+  <section id="preparo" class="painel pilha" hidden>
+    <p class="rotulo">18 de maio · Oficina de azulejos</p>
+    <h1 id="enunciado" tabindex="-1">Qual é o último horário possível?</h1>
+    <p>O grupo mudou o encontro para o dia da oficina. A tentativa anterior foi recusada. Mantenha o dia 18, escolha o último horário permitido e salve sem alterar título, local ou nota.</p>
+    <button id="corrigir" class="principal">Começar a correção</button>
+    <button id="sair">Voltar ao laboratório</button>
+  </section>
+  <section id="resultado" hidden class="painel pilha">
+    <h2 id="fim" tabindex="-1"></h2>
+    <p class="aviso" id="leitura"></p>
+    <dl>
+      <dt>Primeira tentativa</dt><dd id="primeira"></dd>
+      <dt>Salvamento aceito</dt><dd id="aceito"></dd>
+      <dt>Objetivo cumprido</dt><dd id="objetivo"></dd>
+      <dt>Primeira ajuda</dt><dd id="orientacao"></dd>
+      <dt>Usos dos links do resumo</dt><dd id="usos"></dd>
+    </dl>
+    <h3>Tentativas após a entrega</h3>
+    <ol id="historico"></ol>
+    <p>Copie o resultado antes de voltar. Registre as interrupções no total de pessoas. O teste não altera o encontro do roteiro.</p>
+    <button id="voltar">Voltar ao laboratório</button>
+  </section>
+  <details class="painel" id="movimento">
+    <summary>Figura 24.14 · Do resumo ao campo</summary>
+    <div class="colunas separar">
+      <div class="pilha">
+        <p>Use os três quadros para observar o percurso. No formulário, o link leva diretamente ao campo.</p>
+        <div id="cena" aria-hidden="true">
+          <div id="folha"><strong>Resumo</strong><span></span><span></span><span></span><span></span><strong>Hora</strong></div>
+        </div>
+        <strong id="estado" role="status"></strong>
+      </div>
+      <div class="pilha curta">
+        <label for="quadro">Instante do percurso</label>
+        <input id="quadro" type="range" min="0" max="2" step="1" value="0">
+        <div class="acoes"><button id="tocar">Reproduzir</button><button id="inicio">Voltar ao início</button></div>
+        <label class="opcao"><input type="checkbox" id="reduzir">Reduzir movimento</label>
+        <small id="modo"></small>
+      </div>
+    </div>
+  </details>
+  <footer class="linha">
+    <small>Exemplo offline. Use dados fictícios. Recarregar a página apaga as escolhas.</small>
+    <button id="restaurar">Restaurar ensaio</button>
+  </footer>
+</main>
+<script>
+"use strict";
+const el = id => document.getElementById(id);
+const inicial = {titulo:"Reunir o grupo", local:"Fonte", dia:"17", hora:"15:10", nota:"Levar água"};
+const campos = {titulo:"Título", local:"Local", hora:"Hora"};
+let salvo, versao, tentativas, teste, revisando;
+const ler = () => Object.fromEntries(Object.keys(inicial).map(id => [id,el(id).value]));
+function focar(id) {
+  const alvo = el(id);
+  alvo.focus({preventScroll:true});
+  alvo.scrollIntoView({block:"center"});
+}
+function mostrarSalvo() {
+  el("salvoTitulo").textContent = salvo.titulo;
+  el("salvoDia").textContent = salvo.dia + " de maio";
+  el("salvoHora").textContent = salvo.hora;
+  el("salvoLocal").textContent = salvo.local;
+  el("salvoNota").textContent = salvo.nota || "Sem nota";
+}
+
+// O relógio local é o mesmo para os dois dias fictícios.
+function conferirHora(entrada,dia) {
+  const valor = entrada.trim();
+  if (!valor) return {erro:"Informe a hora."};
+  const par = /^(\d{2})(\d{2})$/.exec(valor) || /^(\d{1,2}):(\d{2})$/.exec(valor);
+  if (!par) return {erro:"Use quatro algarismos ou uma hora como 9:30."};
+  const h = Number(par[1]), m = Number(par[2]);
+  if (h > 23) return {erro:"Use horas de 00 a 23."};
+  if (m > 59) return {erro:"Use minutos de 00 a 59."};
+  if (dia === "18" && h*60 + m > 15*60 - 10)
+    return {erro:"Em 18 de maio, escolha 14:50 ou antes."};
+  return {hora:par[1].padStart(2,"0") + ":" + par[2]};
+}
+function validar() {
+  const dados = ler();
+  const erros = {};
+  if (!dados.titulo.trim()) erros.titulo = "Informe o título.";
+  if (!dados.local.trim()) erros.local = "Informe o local.";
+  const hora = conferirHora(dados.hora,dados.dia);
+  if (hora.erro) erros.hora = hora.erro;
+  else dados.hora = hora.hora;
+  return {dados,erros};
+}
+function avisos(erros) {
+  const chaves = Object.keys(erros);
+  for (const id of Object.keys(campos)) {
+    const aviso = el("erro"+id[0].toUpperCase()+id.slice(1));
+    const mensagem = erros[id] ? "Erro · " + erros[id] : "";
+    if (aviso.textContent !== mensagem) aviso.textContent = mensagem;
+    if (erros[id]) el(id).setAttribute("aria-invalid","true");
+    else el(id).removeAttribute("aria-invalid");
+  }
+  el("links").replaceChildren();
+  el("resumo").hidden = versao !== "B" || chaves.length === 0;
+  if (el("resumo").hidden) return;
+  el("tituloResumo").textContent = chaves.length === 1 ? "Revise um campo" : "Revise " + chaves.length + " campos";
+  for (const id of chaves) {
+    const linha = document.createElement("li");
+    const link = document.createElement("a");
+    link.href = "#" + id;
+    link.textContent = campos[id] + " · " + erros[id];
+    link.onclick = evento => {
+      evento.preventDefault();
+      if (teste) teste.usos++;
+      focar(id);
+    };
+    linha.append(link);
+    el("links").append(linha);
+  }
+}
+function orientar() {
+  el("limite").textContent = el("dia").value === "18" ?
+    "Dia 18 · Até 14:50, inclusive." : "Dia 17 · Qualquer horário de 00:00 a 23:59.";
+}
+function aoEditar() {
+  orientar();
+  if (revisando) avisos(validar().erros);
+}
+el("formulario").oninput = aoEditar;
+el("dia").onchange = aoEditar;
+function recusar(erros) {
+  revisando = true;
+  avisos(erros);
+  focar(versao === "B" ? "resumo" : Object.keys(erros)[0]);
+}
+function prepararEditor(dados) {
+  el("principal").hidden = el("editor").hidden = false;
+  el("preparo").hidden = el("preparar").hidden = true;
+  el("principal").className = teste ? "pilha" : "colunas edicao";
+  el("roteiro").hidden = el("cancelar").hidden = Boolean(teste);
+  el("tarefa").hidden = el("observador").hidden = !teste;
+  el("confirmacao").textContent = el("apoio").textContent = "";
+  el("ajuda").disabled = false;
+  tentativas = 0;
+  revisando = false;
+  el("tentativas").textContent = "";
+  for (const [id,valor] of Object.entries(dados)) el(id).value = valor;
+  orientar();
+  avisos({});
+  if (teste) recusar(validar().erros);
+  else focar("tituloEditor");
+}
+function voltar(foco,mensagem="") {
+  teste = null;
+  revisando = false;
+  el("formulario").reset();
+  avisos({});
+  el("editor").hidden = el("preparo").hidden = el("resultado").hidden = true;
+  el("principal").hidden = el("preparar").hidden = el("roteiro").hidden = false;
+  el("principal").className = "colunas";
+  el("cabecalho").hidden = el("movimento").hidden = false;
+  for (const id of ["historico","primeira","leitura","aceito","objetivo","orientacao","usos","fim","apoio","tentativas"])
+    el(id).replaceChildren();
+  mostrarSalvo();
+  el("confirmacao").textContent = mensagem;
+  focar(foco);
+}
+const selecionada = () => el("a").checked ? "A" : "B";
+el("editar").onclick = () => {
+  versao = selecionada();
+  prepararEditor(salvo);
+};
+el("cancelar").onclick = () => voltar("editar","Edição cancelada. O encontro do roteiro foi mantido.");
+el("formulario").onsubmit = evento => {
+  evento.preventDefault();
+  tentativas++;
+  const {dados,erros} = validar();
+  const falhou = Object.keys(erros).length > 0;
+  if (teste) {
+    const registro = falhou ? "Recusa · " + Object.keys(erros).map(id => campos[id]).join(", ") :
+      "Salvo · " + dados.dia + " de maio às " + dados.hora;
+    teste.registro.push(registro + (teste.ajuda ? " · Com ajuda" : " · Sem ajuda"));
+  }
+  if (falhou) {
+    el("tentativas").textContent = "Tentativas de salvar · " + tentativas + ". O encontro continua como estava.";
+    recusar(erros);
+    return;
+  }
+  if (teste) return encerrar(dados);
+  salvo = dados;
+  voltar("editar","Encontro salvo em " + salvo.dia + " de maio às " + salvo.hora + ". Tentativas · " + tentativas);
+};
+
+// A proposta recusada faz parte da preparação e não entra nas tentativas.
+el("iniciar").onclick = () => {
+  pausar();
+  versao = selecionada();
+  el("principal").hidden = el("cabecalho").hidden = el("movimento").hidden = true;
+  el("preparo").hidden = false;
+  focar("enunciado");
+};
+el("sair").onclick = el("voltar").onclick = () => voltar("iniciar");
+el("corrigir").onclick = () => {
+  teste = {ajuda:"", usos:0, registro:[]};
+  prepararEditor({...inicial,dia:"18"});
+};
+el("ajuda").onclick = () => {
+  teste.ajuda = tentativas ? "Após " + tentativas + (tentativas === 1 ? " tentativa" : " tentativas") :
+    "Antes da primeira tentativa";
+  el("apoio").textContent = "Ajuda registrada · " + teste.ajuda;
+  el("ajuda").disabled = true;
+  focar("tituloEditor");
+};
+el("parar").onclick = () => encerrar(null);
+function encerrar(dados) {
+  const mudou = dados && ["titulo","local","nota"].filter(id => dados[id] !== inicial[id]);
+  const acertou = dados && dados.dia === "18" && dados.hora === "14:50" && !mudou.length;
+  el("fim").textContent = (dados ? "Resultado" : "Rodada interrompida") + " · Versão " + versao;
+  el("primeira").textContent = teste.registro[0] || "Nenhuma tentativa";
+  el("aceito").textContent = dados ? dados.dia + " de maio às " + dados.hora : "Nenhum";
+  el("objetivo").textContent = !dados ? "Sem conclusão" : acertou ? "Sim" : "Não";
+  el("orientacao").textContent = teste.ajuda || "Sem ajuda";
+  el("usos").textContent = versao === "B" ? teste.usos : "Sem resumo nesta versão";
+  const historico = el("historico");
+  historico.replaceChildren();
+  for (const passo of teste.registro) {
+    const linha = document.createElement("li");
+    linha.textContent = passo;
+    historico.append(linha);
+  }
+  let mensagem;
+  if (!dados) mensagem = "A rodada parou sem salvar. Registre a interrupção.";
+  else if (!acertou) {
+    mensagem = "Salvamento válido, mas fora da tarefa. ";
+    if (dados.dia !== "18" || dados.hora !== "14:50") mensagem += "A tarefa pedia 18 de maio às 14:50. ";
+    if (mudou.length) mensagem += "Dados alterados · " + mudou.join(", ") + ".";
+  } else if (teste.ajuda) mensagem = "Cumpriu a tarefa com ajuda.";
+  else mensagem = tentativas === 1 ? "Acerto na primeira tentativa sem ajuda." : "Acerto após nova tentativa sem ajuda.";
+  el("leitura").textContent = mensagem;
+  el("principal").hidden = true;
+  el("resultado").hidden = false;
+  focar("fim");
+}
+
+const sistema = matchMedia("(prefers-reduced-motion: reduce)");
+const reduzido = () => sistema.matches || el("reduzir").checked;
+let relogio;
+function desenhar(n) {
+  const quadro = reduzido() && n === 1 ? 2 : n;
+  el("cena").dataset.passo = quadro;
+  const nome = ["Resumo","Deslocamento","Campo Hora"][quadro];
+  const estado = (50*n) + "% · " + nome;
+  el("estado").textContent = estado;
+  el("quadro").value = n;
+  el("quadro").setAttribute("aria-valuetext",estado);
+}
+function pausar() {
+  clearInterval(relogio);
+  relogio = null;
+  el("tocar").textContent = "Reproduzir";
+}
+function ajustarMovimento() {
+  pausar();
+  el("tocar").disabled = reduzido();
+  el("modo").textContent = reduzido() ? "Movimento reduzido. Use a barra para ir direto do resumo a Hora." :
+    "850 ms por quadro para observação. Pause ou percorra os quadros com as setas.";
+  desenhar(+el("quadro").value);
+}
+el("tocar").onclick = () => {
+  if (relogio || reduzido()) return pausar();
+  if (+el("quadro").value === 2) desenhar(0);
+  el("tocar").textContent = "Pausar";
+  relogio = setInterval(() => {
+    desenhar(+el("quadro").value + 1);
+    if (+el("quadro").value === 2) pausar();
+  },850);
+};
+el("quadro").oninput = () => { pausar(); desenhar(+el("quadro").value); };
+el("inicio").onclick = () => { pausar(); desenhar(0); };
+el("movimento").ontoggle = () => { if (!el("movimento").open) pausar(); };
+el("reduzir").onchange = ajustarMovimento;
+sistema.addEventListener("change",ajustarMovimento);
+document.addEventListener("visibilitychange",() => { if (document.hidden) pausar(); });
+function restaurar() {
+  salvo = {...inicial};
+  el("a").checked = true;
+  el("movimento").open = false;
+  el("quadro").value = 0;
+  el("reduzir").checked = false;
+  ajustarMovimento();
+  voltar("a");
+  window.scrollTo(0,0);
+}
+el("app").hidden = false;
+el("restaurar").onclick = restaurar;
+restaurar();
+</script>
+</body>
+</html>

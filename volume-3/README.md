@@ -210,3 +210,12 @@ Experimente os valores da segunda questão no [laboratório](../laboratorio/). P
 | [02 · Uma volta, duas origens](exercicios/cap23-q02.md) | Prever o destino da volta em uma pilha e em uma apresentação temporária. | [Gabarito 02](gabaritos/cap23-q02.md) |
 | [03 · Cadê a oficina?](exercicios/cap23-q03.md) | Recuperar uma busca sem perder a consulta e o foco. | [Gabarito 03](gabaritos/cap23-q03.md) |
 | [04 · A pessoa acertou de primeira?](exercicios/cap23-q04.md) | Separar a primeira escolha, a chegada direta e o acerto após retorno. | [Gabarito 04](gabaritos/cap23-q04.md) |
+
+## Capítulo 24 · Formulários e entrada de dados
+
+| Atividade | O que você vai praticar | Depois de resolver |
+|---|---|---|
+| [01 · Uma hora, três maneiras de escrever](exercicios/cap24-q01.md) | Distinguir formato de entrada, validade do relógio e regra do encontro. | [Gabarito 01](gabaritos/cap24-q01.md) |
+| [02 · Cinco minutos depois da meia-noite](exercicios/cap24-q02.md) | Calcular o limite com data e hora e verificar os dois lados da fronteira. | [Gabarito 02](gabaritos/cap24-q02.md) |
+| [03 · Dois erros e uma nota](exercicios/cap24-q03.md) | Corrigir pelo teclado e distinguir a proposta do registro salvo. | [Gabarito 03](gabaritos/cap24-q03.md) |
+| [04 · Salvou, mas cumpriu a tarefa?](exercicios/cap24-q04.md) | Interpretar um teste de correção com ajuda, interrupção e um salvamento válido fora do objetivo. | [Gabarito 04](gabaritos/cap24-q04.md) |

@@ -1,0 +1,233 @@
+% Pranchas didáticas do Dérive. Coordenadas em milímetros de impressão.
+\definecolor{MarP}{HTML}{154584}
+\definecolor{VerdeP}{HTML}{08645B}
+\definecolor{MentaP}{HTML}{D4F3ED}
+\definecolor{ErroP}{HTML}{952F22}
+\definecolor{RosaP}{HTML}{FFE4DC}
+\tikzset{pranchaP/.style={x=1mm,y=1mm,inner sep=0pt,line cap=round,line join=round,
+  text=Tinta,font=\tipo{11}{13}},forteP/.style={font=\bfseries\tipo{11.5}{13}},
+  miniP/.style={font=\tipo{10}{12}},cantoP/.style={rounded corners=2mm}}
+\newcommand{\fundoP}{\fill[Nevoa,rounded corners=3mm] (0,0) rectangle (79,53);}
+\newcommand{\caixaP}[3]{\fill[#3,cantoP] (4,#1) rectangle (75,#2);}
+\newcommand{\nomeP}[3]{\node[anchor=west,forteP] at (#1,#2) {#3};}
+\newcommand{\txtP}[3]{\node[anchor=west] at (#1,#2) {#3};}
+\newcommand{\fimP}[3]{\node[anchor=east,miniP] at (#1,#2) {#3};}
+\newcommand{\meioP}[2]{\node[miniP] at (39.5,#1) {#2};}
+\newcommand{\avisoP}[2]{\node[anchor=west,text=ErroP,miniP] at (7,#1) {#2};}
+\newcommand{\rowP}[3]{%
+  \caixaP{#1-5.5}{#1+5.5}{white}
+  \txtP{8}{#1}{#2}\node[anchor=east,forteP] at (70,#1) {#3};}
+\newcommand{\focoP}[2]{\draw[#2,line width=1pt,dashed,cantoP] (3,#1-6.5) rectangle (76,#1+6.5);}
+\newcommand{\tagP}[3]{%
+  \caixaP{#1-5}{#1+5}{#2}
+  \node[text=white,forteP] at (39.5,#1) {#3};}
+\newcommand{\limiteP}[1]{%
+ \begin{tikzpicture}[pranchaP]\fundoP
+   \nomeP{5}{46}{Reunir o grupo}\fimP{74}{46}{Fonte}
+   \rowP{33}{Dia}{\ifnum#1=1 17 de maio\else 18 de maio\fi}
+   \rowP{20}{Hora}{15:10}
+   \ifnum#1=1 \tagP{8}{VerdeP}{Encontro permitido}
+   \else \tagP{8}{ErroP}{Depois do limite}\fi
+ \end{tikzpicture}}
+\newcommand{\blocoP}[3]{%
+   \txtP{8}{#1}{#2}\node[anchor=east,forteP] at (70,#1) {#3};}
+\newcommand{\grupoP}[1]{%
+ \begin{tikzpicture}[pranchaP]\fundoP
+   \ifnum#1=1
+    \caixaP{4}{49}{white}
+    \blocoP{43}{Título}{Reunir o grupo}
+    \blocoP{32}{Dia}{17 de maio}
+    \blocoP{21}{Local}{Fonte}
+    \blocoP{10}{Hora}{15:10}
+    \foreach \y in {15.5,26.5,37.5} \draw[Linha] (8,\y)--(71,\y);
+   \else
+    \caixaP{28}{50}{white}\caixaP{3}{25}{white}
+    \blocoP{44}{Título}{Reunir o grupo}
+    \blocoP{34}{Local}{Fonte}
+    \blocoP{19}{Dia}{17 de maio}
+    \blocoP{9}{Hora}{15:10}
+    \foreach \y in {14,39} \draw[Linha] (8,\y)--(71,\y);
+   \fi
+ \end{tikzpicture}}
+\newcommand{\rotulosP}[1]{%
+ \begin{tikzpicture}[pranchaP]\fundoP
+  \nomeP{5}{46}{Reunir o grupo}
+  \ifnum#1=1
+   \caixaP{25}{38}{white}\txtP{8}{31.5}{Fonte}
+   \caixaP{8}{21}{white}\txtP{8}{14.5}{Levar água}
+  \else
+   \rowP{31.5}{Local}{Fonte}\rowP{14.5}{Nota}{Levar água}
+  \fi
+ \end{tikzpicture}}
+\newcommand{\teclasP}[1]{%
+ \begin{tikzpicture}[pranchaP]\fundoP
+   \nomeP{5}{46}{Hora}\fimP{74}{46}{Quatro algarismos}
+   \caixaP{28}{40}{white}\txtP{8}{34}{14}
+   \draw[Azul,line width=1pt] (13.5,31)--(13.5,37);
+   \ifnum#1=1
+    \foreach \x/\c in {0/Q,1/W,2/E,3/R,4/T,5/Y}{
+      \fill[white,cantoP] (4+12*\x,15) rectangle (14+12*\x,25);
+      \node at (9+12*\x,20) {\c};}
+    \fill[MarP,cantoP] (4,3) rectangle (26,13);
+    \node[text=white,forteP] at (15,8) {123};
+    \fill[white,cantoP] (28,3) rectangle (75,13);
+   \else
+    \foreach \x/\c in {0/1,1/2,2/3,3/4,4/5,5/6,6/7,7/8,8/9,9/0}{
+      \pgfmathsetmacro{\xx}{4+14.5*mod(\x,5)}
+      \pgfmathsetmacro{\yy}{15-12*int(\x/5)}
+      \fill[white,cantoP] (\xx,\yy) rectangle (\xx+13,\yy+10);
+      \node at (\xx+6.5,\yy+5) {\c};}
+   \fi
+ \end{tikzpicture}}
+\newcommand{\autoP}[1]{%
+ \begin{tikzpicture}[pranchaP]\fundoP
+  \nomeP{5}{46}{Editar encontro}
+  \ifnum#1=1
+    \rowP{33}{Título}{\textcolor{Secundaria}{Preencher}}
+    \rowP{20}{Local}{\textcolor{Secundaria}{Preencher}}
+    \meioP{8}{Redigitar o que já existe}
+  \else
+    \rowP{33}{Título}{Reunir o grupo}
+    \rowP{20}{Local}{Fonte}
+    \meioP{8}{Revisar e alterar se preciso}
+  \fi
+ \end{tikzpicture}}
+\newcommand{\mascaraP}[1]{%
+ \begin{tikzpicture}[pranchaP]\fundoP
+  \nomeP{5}{46}{Entrada de hora}
+  \ifnum#1=1 \rowP{34}{Digitado}{1450}
+  \else \rowP{34}{Colado}{14:50}\fi
+  \draw[Azul,line width=1pt,->] (39.5,27.5)--(39.5,22);
+  \rowP{15}{Ao salvar}{14:50}
+  \meioP{5}{14 horas e 50 minutos}
+ \end{tikzpicture}}
+\newcommand{\dataP}[1]{%
+ \begin{tikzpicture}[pranchaP]\fundoP
+  \nomeP{5}{46}{Quando}
+  \ifnum#1=1
+    \rowP{34}{Data}{05/06}
+    \rowP{21}{Hora}{2:50}
+    \meioP{8}{Dia e período a confirmar}
+  \else
+    \rowP{34}{Data}{5 de junho}
+    \rowP{21}{Hora}{14:50}
+    \meioP{8}{Hora local do evento}
+  \fi
+ \end{tikzpicture}}
+\newcommand{\contaP}[1]{%
+ \begin{tikzpicture}[pranchaP]\fundoP
+   \nomeP{5}{46}{18 de maio}\fimP{74}{46}{Oficina às 15h}
+   \fill[MentaP] (7,26) rectangle (39.5,33);
+   \fill[RosaP] (39.5,26) rectangle (72,33);
+   \draw[Secundaria] (7,29.5)--(72,29.5);
+   \foreach \x in {7,39.5,72} \draw[Tinta] (\x,25)--(\x,34);
+   \txtP{5}{20}{14:40}\node at (39.5,20) {14:50};\fimP{74}{20}{15:00}
+   \ifnum#1=1
+    \fill[VerdeP] (39.5,29.5) circle (2.3);
+    \tagP{8}{VerdeP}{14:50 · Sobram 10 min}
+   \else
+    \fill[ErroP] (42.75,29.5) circle (2.3);
+    \tagP{8}{ErroP}{14:51 · Sobram 9 min}
+   \fi
+ \end{tikzpicture}}
+\newcommand{\momentoP}[1]{%
+ \begin{tikzpicture}[pranchaP]\fundoP
+  \nomeP{5}{46}{18 de maio}\fimP{74}{46}{Editando}
+  \rowP{33}{Hora}{14:}
+  \ifnum#1=1
+   \draw[ErroP,line width=1pt,cantoP] (4,27.5) rectangle (75,38.5);
+   \avisoP{20}{Erro · Hora incompleta.}
+   \avisoP{12}{Informe os minutos.}
+  \else
+   \focoP{33}{Azul}
+   \txtP{7}{20}{Exemplo · 14:30}
+   \txtP{7}{12}{Neste dia, até 14:50.}
+  \fi
+ \end{tikzpicture}}
+\newcommand{\msgP}[1]{%
+ \begin{tikzpicture}[pranchaP]\fundoP
+  \nomeP{5}{46}{18 de maio}\fimP{74}{46}{Após tentar salvar}
+  \rowP{33}{Hora}{15:10}
+  \draw[ErroP,line width=1pt,cantoP] (4,27.5) rectangle (75,38.5);
+  \ifnum#1=1
+   \avisoP{20}{Erro · Valor inválido.}
+  \else
+   \avisoP{20}{Erro · Em 18 de maio, escolha}
+   \avisoP{13}{14:50 ou antes.}
+  \fi
+ \end{tikzpicture}}
+\newcommand{\resumoP}[1]{%
+ \begin{tikzpicture}[pranchaP]\fundoP
+  \ifnum#1=1
+    \nomeP{5}{45}{Quando}
+    \rowP{34}{Dia}{18 de maio}
+    \focoP{20}{Azul}
+  \else
+    \caixaP{29}{50}{RosaP}
+    \draw[Azul,dashed,line width=1pt,cantoP] (3,28) rectangle (76,51);
+    \nomeP{7}{45}{Revise a hora}
+    \node[text=Azul,anchor=west,miniP] at (7,37.5) {Hora · Em 18 de maio, escolha};
+    \node[text=Azul,anchor=west,miniP] at (7,32.5) {14:50 ou antes.};
+    \draw[Azul] (7,30.4)--(30,30.4);
+  \fi
+  \rowP{20}{Hora}{15:10}
+  \avisoP{9}{Erro · Em 18 de maio, escolha}
+  \avisoP{4}{14:50 ou antes.}
+ \end{tikzpicture}}
+\newcommand{\tecladoP}[1]{%
+ \begin{tikzpicture}[pranchaP]\fundoP
+   \ifnum#1=1
+     \rowP{44}{Dia}{18 de maio}\rowP{30}{Hora}{15:10}\focoP{30}{Azul}
+     \avisoP{20}{Erro · Em 18 de maio, escolha}
+     \avisoP{15}{14:50 ou antes.}
+   \else
+     \rowP{44}{Hora}{15:10}\focoP{44}{Azul}
+     \avisoP{33}{Erro · Em 18 de maio, escolha}
+     \avisoP{27}{14:50 ou antes.}
+   \fi
+   \fill[MarP,cantoP] (2,2) rectangle (77,22);
+   \foreach \x in {10,22,34,46,58,70}
+      \fill[white,cantoP] (\x-4,13) rectangle (\x+4,19);
+   \node[text=white,miniP] at (39.5,7) {Teclado na tela};
+ \end{tikzpicture}}
+\newcommand{\copiaP}[1]{%
+ \begin{tikzpicture}[pranchaP]\fundoP
+  \nomeP{5}{46}{\ifnum#1=1 Após o erro\else Após a correção salva\fi}
+  \caixaP{24}{40}{white}
+  \blocoP{35}{Editor}{\ifnum#1=1 18 · 15:10\else 18 · 14:50\fi}
+  \blocoP{28}{Roteiro}{\ifnum#1=1 17 · 15:10\else 18 · 14:50\fi}
+  \caixaP{4}{20}{MarP}
+  \node[text=white,forteP] at (39.5,15) {Ingresso K82};
+  \node[text=white,miniP] at (39.5,8) {18 de maio · 15h · Sala Sol};
+ \end{tikzpicture}}
+\newcommand{\frameP}[3]{%
+ \begin{scope}[shift={(#1,11)}]
+   \clip[cantoP] (0,0) rectangle (21,29);
+   \fill[white] (0,0) rectangle (21,29);
+   \begin{scope}[shift={(0,#2)}]
+     \fill[RosaP,cantoP] (1,16) rectangle (20,27);
+     \node[miniP] at (10.5,21.5) {Resumo};
+     \foreach \y in {11,4,-3,-10} \fill[Linha,cantoP] (2,\y-2) rectangle (19,\y+2);
+     \fill[MarP,cantoP] (1,-23) rectangle (20,-12);
+     \node[text=white,miniP] at (10.5,-17.5) {Hora};
+   \end{scope}
+ \end{scope}
+ \node[miniP] at (#1+10.5,5) {#3};}
+\newcommand{\movP}[1]{%
+ \begin{tikzpicture}[pranchaP]\fundoP
+  \nomeP{5}{46}{\ifnum#1=1 Com percurso\else Com troca direta\fi}
+  \frameP{4}{0}{0\%}
+  \ifnum#1=1 \frameP{29}{23}{50\%}\else\frameP{29}{32}{50\%}\fi
+  \frameP{54}{32}{100\%}
+ \end{tikzpicture}}
+\newcommand{\medidaP}[3]{%
+ \txtP{6}{#1+5}{#2}\fimP{73}{#1+5}{#3 de 8}
+ \foreach \x in {1,...,8}{
+   \ifnum\x>#3 \draw[Secundaria] (8.8*\x,#1-2.7) circle (2.3);
+   \else \fill[VerdeP] (8.8*\x,#1-2.7) circle (2.3);\fi}}
+\newcommand{\dadosP}[1]{%
+ \begin{tikzpicture}[pranchaP]\fundoP
+  \nomeP{5}{46}{\ifnum#1=1 Aviso no campo\else Resumo e aviso no campo\fi}
+  \ifnum#1=1 \medidaP{32}{Na primeira tentativa}{4}\medidaP{13}{Ao final}{5}
+  \else \medidaP{32}{Na primeira tentativa}{5}\medidaP{13}{Ao final}{6}\fi
+ \end{tikzpicture}}

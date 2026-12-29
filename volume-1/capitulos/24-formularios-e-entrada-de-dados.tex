@@ -1,6 +1,371 @@
-% Capítulo 24: Formulários e entrada de dados
-% Estado: planejado. Consulte planejamento/SUMARIO.md.
-% Produzir a partir do modelo em templates/capitulo.tex.
+% Estado: em revisão. Encontro, intervalo de caminhada e resultados de UX fictícios.
 \chapter{Formulários e entrada de dados}
 \label{cap:formularios-e-entrada-de-dados}
-\emph{Capítulo planejado. Conteúdo e referências ainda serão desenvolvidos e validados.}
+\begingroup
+\input{figuras/cap24.tex}
+\newcommand{\pagForm}[3]{%
+  \clearpage\pdfbookmark[1]{#3}{form-#1}%
+  \rotulo{#2}\par\vspace{2mm}\tituloPagina{#3}\vspace{3mm}}
+\newcommand{\relerP}[2]{\hyperlink{form-#1.1}{\textcolor{Azul}{#2}}}
+\newcommand{\capP}[2]{\hyperref[cap:#1]{\textcolor{Azul}{#2}}}
+\newcommand{\sepP}{\quad / \quad}
+\abertura{O grupo adiou o encontro por um dia. Você troca 17 por 18 de maio e mantém 15:10. Por que uma hora que funcionava deixou de servir?}
+
+\comparacao{fig:24-limite}
+  {Dérive · O encontro é pessoal. O ingresso K82 continua marcado para 18 de maio às 15h.}
+  {\variante{\limiteP{1}}{Na véspera}{O grupo pode se reunir na Fonte às 15:10 de 17 de maio. A oficina é só no dia seguinte.}}
+  {\variante{\limiteP{2}}{No dia da oficina}{Às 15:10 a oficina já começou. Só o dia mudou, mas a hora precisa de revisão.}}
+
+\intertitulo{O que estamos editando?}
+No capítulo 23 você encontrou o ingresso. Agora abra o compromisso Reunir o grupo. A equipe quer dez minutos para caminhar da Fonte até a Sala Sol. Na figura~\ref{fig:24-limite}, os dois valores de hora têm o formato correto.
+
+\intertitulo{A regra do encontro}
+Neste exercício, o grupo pode se reunir em 17 de maio ou até 14:50 do dia 18. A margem de dez minutos é uma escolha fictícia do grupo.
+
+\intertitulo{O que precisa sobreviver à correção?}
+Esboce uma tela que explique o conflito, permita rever a hora e preserve título, local e nota. Depois confira como chegar ao campo com o teclado.
+
+\vfill\nota{\fonteEstudo{https://developer.apple.com/design/human-interface-guidelines/entering-data}{HIG · Entrada}\sepP \capP{navegacao-e-arquitetura-da-informacao}{Capítulo 23}\sepP \relerP{conta}{Calcular o limite}\sepP \relerP{ensaio}{Praticar}}
+
+\pagForm{grupo}{FORMULÁRIOS / AGRUPAMENTO}{O que precisa ser lido junto?}
+\abertura{Olhe primeiro para o dia. Quanto você precisa percorrer até encontrar a hora? Repita a busca depois de cobrir metade da tela.}
+
+\comparacao{fig:24-grupo}
+  {Os quatro dados são idênticos. Mudam a ordem das linhas e a divisão em blocos.}
+  {\variante{\grupoP{1}}{Uma lista contínua}{O local separa dia e hora. Para conferir a combinação, a pessoa precisa passar por um dado de outro assunto.}}
+  {\variante{\grupoP{2}}{Dois conjuntos}{Título e local identificam o encontro. Dia e hora respondem juntos à pergunta sobre quando ele acontece.}}
+
+\intertitulo{Comece pela decisão}
+Um formulário reúne controles para fornecer, revisar e confirmar dados. Antes de desenhar caixas, escreva o que a pessoa precisa decidir. Aqui, ela precisa identificar o compromisso e escolher um horário possível.
+
+\intertitulo{Dê sentido à proximidade}
+Na figura~\ref{fig:24-grupo}B, o espaço acompanha uma relação entre dados. Use títulos como Encontro e Quando se ajudarem a percorrer o formulário. Deixe a nota opcional depois dos dados necessários.
+
+\intertitulo{Confira a estrutura sem o desenho}
+Leia os campos em sequência. No SwiftUI, Form organiza controles e pode conter seções. Na web, um conjunto de campos relacionados pode receber um título comum com \texttt{fieldset} e \texttt{legend}. Mantenha também um nome próprio para cada campo.
+
+\vfill\nota{\fonteEstudo{https://developer.apple.com/documentation/swiftui/form}{SwiftUI · Form}\sepP \fonteEstudo{https://www.w3.org/WAI/tutorials/forms/grouping/}{WAI · Grupos}\sepP \fonteEstudo{https://www.w3.org/WAI/WCAG22/Understanding/focus-order.html}{WCAG · Ordem}\sepP \relerP{rotulos}{Rótulos}}
+
+\pagForm{rotulos}{CAMPOS DE TEXTO / IDENTIFICAÇÃO}{O que desaparece ao digitar?}
+\abertura{Receba o formulário já preenchido. Você consegue apontar o campo que pede o local e indicar se a segunda resposta é um título ou uma nota?}
+
+\comparacao{fig:24-rotulos}
+  {Mesmo conteúdo após o preenchimento. As dicas internas da primeira versão já desapareceram.}
+  {\variante{\rotulosP{1}}{A pista sumiu}{Uma palavra dentro do campo vazio orientou a digitação. Agora há dois valores sem identificação.}}
+  {\variante{\rotulosP{2}}{O nome permanece}{O rótulo descreve o que está sendo editado. A pessoa pode revisar o formulário sem apagar a resposta.}}
+
+\intertitulo{Três textos com papéis diferentes}
+O rótulo identifica o campo. O valor registra a resposta. Uma dica de preenchimento (placeholder) dá um exemplo enquanto o campo está vazio. A Apple lembra que a dica desaparece ao digitar. Na figura~\ref{fig:24-rotulos}, o nome externo resolve essa perda.
+
+\intertitulo{Escolha o campo pela resposta}
+Um nome curto cabe em uma linha. Se a nota puder conter várias instruções, ofereça uma área de texto com espaço para revisão. Indique que a nota é opcional e deixe visível qualquer restrição necessária para responder.
+
+\intertitulo{Faça uma leitura de volta}
+Preencha tudo e afaste o teclado. Confira o que ainda dá para identificar. Na web, associe o rótulo ao controle. Toque no nome e verifique se o foco alcança o campo correspondente.
+
+\vfill\nota{\fonteEstudo{https://developer.apple.com/design/human-interface-guidelines/text-fields}{HIG · Text fields}\sepP \fonteEstudo{https://developer.apple.com/documentation/swiftui/textfield}{SwiftUI · Texto}\sepP \fonteEstudo{https://www.w3.org/WAI/tutorials/forms/labels/}{WAI · Rótulos}\sepP \fonteEstudo{https://www.w3.org/WAI/WCAG22/Understanding/labels-or-instructions.html}{WCAG · Instruções}}
+
+\pagForm{teclas}{ENTRADA / TECLADOS}{Onde estão os algarismos?}
+\abertura{Você já digitou 14. Como termina de escrever 1450? Observe se a próxima tecla necessária está disponível no conjunto apresentado.}
+
+\comparacao{fig:24-teclas}
+  {Esquemas parciais de teclas. A distribuição é didática e pode variar conforme o teclado.}
+  {\variante{\teclasP{1}}{Troca de conjunto}{O caminho até os números exige trocar as teclas visíveis. A pessoa ainda precisa localizar o 5 e o 0.}}
+  {\variante{\teclasP{2}}{Algarismos disponíveis}{Um teclado numérico serve para o atalho de quatro dígitos. O separador precisa ser dispensável.}}
+
+\intertitulo{Peça o que é possível digitar}
+Se a única entrada aceita fosse 14:50, um teclado sem dois-pontos criaria um obstáculo. Na figura~\ref{fig:24-teclas}, o editor também aceita 1450. A pessoa consegue concluir a hora usando só algarismos.
+
+\intertitulo{Teclado e validade}
+No iOS, use \texttt{keyboardType} para pedir um teclado adequado. Na web, \texttt{inputmode} sugere a forma de entrada. A pessoa ainda pode colar letras ou usar um teclado físico. Valide o valor recebido.
+
+\intertitulo{Como sair do campo}
+Garanta que o próximo controle possa ser alcançado mesmo sem uma tecla de avanço. Teste Tab, a volta pelo teclado e o botão de salvar com o teclado na tela. Verifique o aparelho e o idioma em uso.
+
+\vfill\nota{\fonteEstudo{https://developer.apple.com/design/human-interface-guidelines/virtual-keyboards}{HIG · Teclados}\sepP \fonteEstudo{https://developer.apple.com/documentation/swiftui/view/keyboardtype(_:)}{SwiftUI · Teclado}\sepP \fonteEstudo{https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Global_attributes/inputmode}{MDN · inputmode}\sepP \relerP{mascara}{Atalhos}}
+
+\pagForm{auto}{ENTRADA / AUTOPREENCHIMENTO}{De onde veio a resposta?}
+\abertura{Você abriu um encontro existente para ajustar a hora. Por que o aplicativo pediria outra vez o título e o local que estavam no roteiro?}
+
+\comparacao{fig:24-auto}
+  {O mesmo encontro é aberto para edição. A origem dos valores é o registro salvo no roteiro.}
+  {\variante{\autoP{1}}{Repetir o cadastro}{Ao deixar os campos vazios, o editor transfere à pessoa o trabalho de reconstruir o encontro.}}
+  {\variante{\autoP{2}}{Começar com o que existe}{A cópia inicial mantém título e local disponíveis para conferência e alteração.}}
+
+\intertitulo{Separe três origens}
+Na figura~\ref{fig:24-auto}, o aplicativo lê o registro existente. Já um valor padrão é uma proposta inicial para um novo registro. No autopreenchimento (AutoFill), o sistema pode sugerir informações reconhecidas para aquele tipo de campo.
+
+\intertitulo{Informe a finalidade correta}
+Em um formulário de contato, o endereço de e-mail da própria pessoa pode usar \texttt{textContentType} no iOS ou \texttt{autocomplete} na web. A sugestão depende do sistema. A Fonte é um ponto de encontro. Preencher esse campo com o endereço residencial seria um engano.
+
+\intertitulo{Devolva o controle}
+Permita alterar uma sugestão e evite substituir texto já revisado ao voltar de outra tela. Em um mesmo processo, reaproveite dados anteriores quando apropriado. Confira a origem antes de pedir informação pessoal.
+
+\vfill\nota{\fonteEstudo{https://developer.apple.com/documentation/swiftui/view/textcontenttype(_:)-ufdv}{SwiftUI · Finalidade}\sepP \fonteEstudo{https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Attributes/autocomplete}{MDN · Sugestões}\sepP \fonteEstudo{https://www.w3.org/WAI/WCAG22/Understanding/identify-input-purpose.html}{WCAG · Propósito}\sepP \fonteEstudo{https://www.w3.org/WAI/WCAG22/Understanding/redundant-entry.html}{Reutilização}}
+
+\pagForm{mascara}{FORMATAÇÃO / EDIÇÃO}{1450 ou 14:50?}
+\abertura{Digite quatro algarismos. Depois cole a hora com o separador. Antes de salvar, tente corrigir só o primeiro algarismo dos minutos.}
+
+\comparacao{fig:24-mascara}
+  {Duas formas de entrada e uma única apresentação ao salvar.}
+  {\variante{\mascaraP{1}}{Sem separador}{Em uma sequência de quatro dígitos, leia os dois primeiros como hora e os dois últimos como minutos.}}
+  {\variante{\mascaraP{2}}{Com separador}{O sinal separa os componentes. No exemplo, 9:05 também é aceito e aparece como 09:05 depois de salvar.}}
+
+\intertitulo{Quando usar uma máscara}
+Uma máscara orienta a entrada em posições previstas e pode inserir separadores. Se for rígida, pode atrapalhar a colagem ou mover o cursor. Teste apagar, substituir no meio e colar o valor inteiro.
+
+\intertitulo{A escolha do laboratório}
+Na figura~\ref{fig:24-mascara}, o editor mantém o texto durante a edição. Aceita quatro algarismos ou os formatos 9:05 e 14:50. Só padroniza o valor ao salvar.
+
+\intertitulo{Formato não basta}
+Em 14:75, as posições estão preenchidas, mas 75 não cabe nos minutos. Em 15:10, o relógio é válido. Resta verificar a data e a regra da oficina. Não corrija para outro horário sem a pessoa escolher.
+
+\vfill\nota{\fonteEstudo{https://designsystem.digital.gov/components/input-mask/}{USWDS · Máscaras}\sepP \fonteEstudo{https://www.w3.org/WAI/tutorials/forms/validation/}{WAI · Validação}\sepP \fonteEstudo{https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/input/time}{MDN · Hora}\sepP \relerP{conta}{Regra}}
+
+\pagForm{data}{DATAS E HORAS / CONTEXTO}{Qual é o dia do encontro?}
+\abertura{Imagine uma nova viagem. Uma mensagem diz 05/06 às 2:50. Quem lê em outro país poderia escolher um dia ou período diferente?}
+
+\comparacao{fig:24-data}
+  {Exemplo independente da oficina. A intenção é 5 de junho às 14:50, na cidade do evento.}
+  {\variante{\dataP{1}}{Mais de uma leitura possível}{A ordem de mês e dia varia. Sem uma convenção de horário conhecida, pode haver dúvida sobre manhã ou tarde.}}
+  {\variante{\dataP{2}}{Data por extenso e referência}{O mês escrito elimina a inversão. A hora em formato de 24 horas distingue os períodos.}}
+
+\intertitulo{Escolha o controle pela tarefa}
+Para comparar dias da semana, a visão de calendário pode ajudar. Para ajustar minutos, um seletor de hora pode ser mais direto. No exercício principal há apenas dois dias possíveis. O Dérive os apresenta por nome e deixa a hora editável.
+
+\intertitulo{Apresente e interprete com cuidado}
+Os seletores de data (date pickers) oferecem apresentações próprias da plataforma. No SwiftUI, DatePicker permite escolher os componentes exibidos e limitar a seleção. Confira a região e as preferências de horário da pessoa.
+
+\intertitulo{Qual relógio vale?}
+A figura~\ref{fig:24-data} usa a hora da cidade do evento. Em uma viagem real, identifique o fuso e o calendário antes de comparar instantes. Inclua o ano quando o contexto não o determinar. Um campo de hora sozinho não contém essa informação.
+
+\vfill\nota{\fonteEstudo{https://developer.apple.com/design/human-interface-guidelines/pickers}{HIG · Pickers}\sepP \fonteEstudo{https://developer.apple.com/documentation/swiftui/datepicker}{SwiftUI · DatePicker}\sepP \fonteEstudo{https://developer.apple.com/documentation/foundation/datecomponents}{Foundation · Data}\sepP \relerP{conta}{Comparação}}
+
+\pagForm{conta}{REGRA LOCAL / FRONTEIRA}{Um minuto faz diferença?}
+\abertura{No dia 18, a oficina começa às 15h. O grupo decidiu reservar pelo menos dez minutos para o trajeto. Teste os dois lados do limite.}
+
+\comparacao{fig:24-conta}
+  {Escala de 14:40 a 15:00. Cada minuto ocupa a mesma distância. O ponto marca o encontro.}
+  {\variante{\contaP{1}}{No limite permitido}{Às 14:50, o intervalo até a oficina é exatamente o mínimo escolhido pelo grupo.}}
+  {\variante{\contaP{2}}{Um minuto depois}{Às 14:51, o intervalo cai para nove minutos. A hora existe, mas viola a regra desse dia.}}
+
+\intertitulo{Use a mesma unidade}
+Para dois horários do mesmo dia e sem mudança no relógio local, converta horas e minutos em minutos desde a meia-noite. O início vale $15\times60=900$. Subtraindo o trajeto, o último horário possível vale $900-10=890$ minutos.
+
+\intertitulo{Teste a igualdade}
+Às 14:50, temos $14\times60+50=890$. A condição é $t\leq890$. Usar apenas $t<890$ recusaria o próprio limite. Confira também 14:49 e 14:51 na escala da figura~\ref{fig:24-conta}.
+
+\intertitulo{Quando a data muda}
+Neste modelo, todo o dia 17 é permitido. Assim, 15:10 passa no dia 17 e falha no dia 18. Compare de novo sempre que um dos dois campos mudar. Se o intervalo atravessar a meia-noite, leve também em conta a data.
+
+\vfill\nota{\fonteEstudo{https://developer.apple.com/documentation/foundation/datecomponents}{Foundation · Componentes}\sepP \fonteEstudo{https://www.w3.org/WAI/tutorials/forms/validation/}{WAI · Validação}\sepP \relerP{momento}{Quando avisar}\sepP \relerP{ensaio}{Testar}}
+
+\pagForm{momento}{VALIDAÇÃO / MOMENTO}{Já é hora de avisar?}
+\abertura{Pare de digitar por um segundo depois dos dois-pontos. O editor já sabe que você vai deixar os minutos em branco?}
+
+\comparacao{fig:24-momento}
+  {As duas versões estão no primeiro preenchimento. A pessoa ainda não tentou salvar.}
+  {\variante{\momentoP{1}}{Aviso prematuro}{A mensagem descreve uma entrada incompleta enquanto a pessoa está a caminho de completá-la.}}
+  {\variante{\momentoP{2}}{Orientação disponível}{O exemplo e o limite permanecem à vista. A pessoa pode terminar antes de receber uma mensagem de erro.}}
+
+\intertitulo{Escolha o instante pela utilidade}
+Uma pista sobre a regra ajuda desde o início. Um erro no meio de uma sequência normal pode interromper a digitação. Na figura~\ref{fig:24-momento}, reservar o aviso para a tentativa de salvar evita tratar a pausa como falha.
+
+\intertitulo{Depois da primeira tentativa}
+No laboratório, salvar verifica todos os campos. Se houver um problema, mantenha o aviso enquanto a resposta precisar de correção. Ao alterar dia ou hora, reavalie a combinação. Evite repetir a mesma mensagem a cada tecla.
+
+\intertitulo{Quando vale antecipar}
+Verificar um nome de usuário ao sair do campo pode evitar trabalho adiante. Descarte uma resposta tardia se o nome já mudou. Antes de salvar, confira a regra de novo na fonte responsável.
+
+\vfill\nota{\fonteEstudo{https://developer.apple.com/design/human-interface-guidelines/entering-data}{HIG · Entrada}\sepP \fonteEstudo{https://www.w3.org/WAI/tutorials/forms/validation/}{WAI · Validação}\sepP \fonteEstudo{https://developer.apple.com/design/human-interface-guidelines/feedback}{HIG · Resposta}\sepP \relerP{msg}{Mensagem}}
+
+\pagForm{msg}{TEXTO DE INTERFACE / CORREÇÃO}{O que eu posso digitar agora?}
+\abertura{As duas versões recusaram o mesmo horário. Cubra o restante do formulário. Qual mensagem permite escolher uma nova hora sem adivinhar a regra?}
+
+\comparacao{fig:24-msg}
+  {Mesma posição, mesma hora e mesmo contorno. Apenas o conteúdo do aviso muda.}
+  {\variante{\msgP{1}}{O problema continua aberto}{A pessoa pode tentar retirar os dois-pontos, trocar o dia ou corrigir um número sem saber o motivo.}}
+  {\variante{\msgP{2}}{Uma correção possível}{A mensagem identifica o dia e o último horário permitido. A escolha concreta continua com a pessoa.}}
+
+\intertitulo{Encontre a causa}
+O erro na figura~\ref{fig:24-msg} é a combinação dos dados. Para 14:75, use outra mensagem, como “Use minutos de 00 a 59”. Se a hora estiver vazia, peça o preenchimento. A mesma borda pode acompanhar causas diferentes.
+
+\intertitulo{Leve a mensagem ao campo}
+Mantenha o rótulo e o valor digitado. Explique o problema em palavras e associe o aviso ao campo para que ele possa ser lido com tecnologia assistiva. Confira se o texto continua identificável em escala de cinza.
+
+\intertitulo{Evite uma correção surpresa}
+Substituir 15:10 por 14:50 sem consultar a pessoa resolve a regra numérica, mas pode criar um compromisso indesejado. Mostre o limite e espere a decisão. A confirmação precisa refletir o valor escolhido.
+
+\vfill\nota{\fonteEstudo{https://design-system.service.gov.uk/components/error-message/}{GOV.UK · Erro}\sepP \fonteEstudo{https://www.w3.org/WAI/WCAG22/Understanding/error-identification.html}{WCAG · Identificação}\sepP \fonteEstudo{https://www.w3.org/WAI/WCAG22/Understanding/error-suggestion.html}{Sugestão}\sepP \fonteEstudo{https://www.w3.org/WAI/WCAG22/Understanding/use-of-color.html}{Cor}\sepP \relerP{resumo}{Resumo}}
+
+\pagForm{resumo}{RECUPERAÇÃO / RESUMO}{Por onde começa a correção?}
+\abertura{Considere uma tela longa. Após tocar em Salvar encontro, você precisa descobrir qual resposta foi recusada e voltar a editá-la.}
+
+\comparacao{fig:24-resumo}
+  {Recortes após a tentativa. O tracejado marca o foco. O aviso junto à hora existe nas duas versões.}
+  {\variante{\resumoP{1}}{Foco no campo}{A pessoa chega diretamente a Hora e lê a mensagem local. É possível começar a corrigir ali.}}
+  {\variante{\resumoP{2}}{Foco no resumo}{O resumo apresenta o problema e um link para Hora. Ao seguir o link, a pessoa chega ao campo.}}
+
+\intertitulo{Dois percursos completos}
+A figura~\ref{fig:24-resumo}B adapta o padrão de resumo de erros do GOV.UK para a web. Use a mesma orientação no resumo e junto à resposta. Ao apresentar o resumo, leve o foco até ele. Faça cada link alcançar o campo correspondente.
+
+\intertitulo{Quando há vários problemas}
+Experimente apagar o título e manter uma hora incompatível. Em A, comece pelo primeiro campo inválido na ordem do formulário. Em B, confira se há dois links no resumo. Corrija o título e verifique se o problema da hora continua identificável.
+
+\intertitulo{O que está sendo comparado?}
+Aqui mudam a presença do resumo e o destino inicial do foco. O teste compara os dois percursos. Para isolar o texto do aviso, mantenha o foco e a apresentação constantes, como na figura~\ref{fig:24-msg}.
+
+\vfill\nota{\fonteEstudo{https://design-system.service.gov.uk/components/error-summary/}{GOV.UK · Resumo}\sepP \fonteEstudo{https://www.w3.org/WAI/tutorials/forms/notifications/}{WAI · Avisos}\sepP \fonteEstudo{https://www.w3.org/WAI/WCAG22/Understanding/focus-order.html}{WCAG · Ordem}\sepP \relerP{teclado}{Teclado}}
+
+\pagForm{teclado}{ACESSIBILIDADE / FOCO}{Dá para ler a mensagem?}
+\abertura{Tente corrigir a hora olhando apenas para a área acima do teclado. Você consegue ler o limite no mesmo instante em que edita o valor?}
+
+\comparacao{fig:24-teclado}
+  {Teclado de mesma altura. A área de conteúdo se desloca para revelar a orientação.}
+  {\variante{\tecladoP{1}}{O campo ficou visível}{O valor aparece. A mensagem está atrás do teclado e exige um deslocamento adicional.}}
+  {\variante{\tecladoP{2}}{A instrução acompanha a hora}{A área visível contém o campo, o valor e a orientação necessária para corrigir o horário.}}
+
+\intertitulo{Alcance e leitura}
+O foco indica onde uma ação de teclado vai atuar. Na figura~\ref{fig:24-teclado}, o controle recebe foco nas duas telas. O problema de A é que falta informação visível para decidir o que digitar.
+
+\intertitulo{Até onde vai o critério}
+Na web, o critério 2.4.11 da WCAG trata de um componente em foco totalmente encoberto por conteúdo criado pelo autor. Teste, por exemplo, uma barra fixa do próprio site. Confira também o teclado do sistema e a leitura da mensagem como parte da experiência.
+
+\intertitulo{Experimente sem tocar na tela}
+Em B da figura~\ref{fig:24-resumo}, pressione Tab a partir do resumo e Enter no link. Confirme que o cursor chegou a Hora. Depois percorra os controles nos dois sentidos e repita com o texto ampliado.
+
+\vfill\nota{\fonteEstudo{https://www.w3.org/WAI/WCAG22/Understanding/focus-not-obscured-minimum.html}{WCAG · Foco visível}\sepP \fonteEstudo{https://www.w3.org/WAI/WCAG22/Understanding/focus-order.html}{Ordem}\sepP \fonteEstudo{https://developer.apple.com/documentation/swiftui/focusstate}{SwiftUI · Foco}\sepP \relerP{mov}{Deslocamento}}
+
+\pagForm{copia}{ESTADO / PRESERVAÇÃO}{O que já foi salvo?}
+\abertura{Uma tentativa recusada deixou 18 de maio às 15:10 na tela. O grupo deve encontrar essa proposta no roteiro? Confira os três registros.}
+
+\comparacao{fig:24-copia}
+  {Na versão B, a pessoa escolheu 14:50 e salvou. O ingresso K82 permanece igual.}
+  {\variante{\copiaP{1}}{Proposta recusada}{O editor conserva a combinação que exige revisão. O roteiro ainda contém o encontro da véspera.}}
+  {\variante{\copiaP{2}}{Proposta aceita}{A confirmação atualiza o encontro no roteiro. A oficina continua às 15h na Sala Sol.}}
+
+\intertitulo{Separe a cópia do original}
+Ao abrir o formulário, copie os dados atuais. Edite a proposta. Se o horário estiver errado, mantenha a cópia e mostre a orientação. Na figura~\ref{fig:24-copia}, a hora só muda no roteiro depois da confirmação.
+
+\intertitulo{Verifique todos os campos}
+Acrescente uma nota antes de errar a hora. Corrija apenas o horário. Se a nota desaparecer, a tela pode estar reconstruindo o editor a partir do último valor salvo. Repita com um título longo e com a nota vazia.
+
+\intertitulo{Quando a gravação é remota}
+O laboratório confirma em memória. Em uma aplicação com servidor, diferencie uma recusa conhecida da perda de resposta. Se o resultado for incerto, preserve o rascunho e consulte o estado da operação antes de prometer que nada mudou.
+
+\vfill\nota{\capP{componentes-de-acao-e-controle}{Capítulo 22}\sepP \fonteEstudo{https://developer.apple.com/design/human-interface-guidelines/feedback}{HIG · Feedback}\sepP \fonteEstudo{https://www.w3.org/WAI/WCAG22/Understanding/redundant-entry.html}{WCAG · Dados}\sepP \relerP{codigo}{Código}}
+
+\pagForm{mov}{MOVIMENTO / ORIENTAÇÃO}{Do resumo ao campo}
+\abertura{O link para Hora foi acionado. Observe o ponto de partida e o destino antes de olhar o meio. Você precisa enxergar todo o percurso para começar a corrigir?}
+
+\comparacao{fig:24-mov}
+  {Três instantes relativos de um deslocamento didático. A janela permanece fixa.}
+  {\variante{\movP{1}}{Percurso visível}{A página sobe. As linhas entre o resumo e o campo atravessam a janela até Hora ficar visível.}}
+  {\variante{\movP{2}}{Troca direta}{A posição final aparece sem a passagem pelas linhas intermediárias. O campo de destino é o mesmo.}}
+
+\intertitulo{Explique a mudança de lugar}
+Na figura~\ref{fig:24-mov}, o movimento sugere que o campo está abaixo do resumo na mesma página. Uma transição só ajuda se o destino continuar identificável depois dela. Mantenha rótulo, valor, erro e indicação de foco.
+
+\intertitulo{Pare no meio}
+Use a sequência do laboratório. Pause no segundo quadro, volte ao início e ative a redução de movimento. A barra manual permite comparar as posições sem reproduzir o percurso. Os tempos foram ampliados para estudo.
+
+\intertitulo{Não adie a edição}
+No formulário real do laboratório, o link transfere o foco diretamente. A sequência acima é uma demonstração separada. Confira se uma pessoa que começa a digitar imediatamente altera o campo certo e se o resultado pode ser anunciado sem outra mudança de foco.
+
+\vfill\nota{\fonteEstudo{https://developer.apple.com/design/human-interface-guidelines/motion}{HIG · Motion}\sepP \fonteEstudo{https://www.w3.org/WAI/WCAG22/Understanding/animation-from-interactions.html}{WCAG · Movimento}\sepP \fonteEstudo{https://www.w3.org/WAI/WCAG22/Understanding/status-messages.html}{Mensagens de estado}\sepP \relerP{ensaio}{Simular}}
+
+\pagForm{dados}{UX / TESTE DE CORREÇÃO}{Salvar é o mesmo que acertar?}
+\abertura{Dados fictícios. Oito pessoas por versão receberam um erro já visível. A tarefa era manter o encontro no dia 18, usar o último horário permitido e preservar os demais dados.}
+
+\comparacao{fig:24-dados}
+  {Cada círculo cheio conta uma pessoa que cumpriu a tarefa sem ajuda. A segunda linha inclui a primeira.}
+  {\variante{\dadosP{1}}{Aviso no campo}{Quatro acertaram de primeira. Outra pessoa conseguiu após nova tentativa.}}
+  {\variante{\dadosP{2}}{Resumo e aviso}{Cinco acertaram de primeira. Outra pessoa conseguiu após nova tentativa.}}
+
+\intertitulo{Defina o que vale como acerto}
+O erro inicial fica fora da contagem. Conte a partir da primeira tentativa de salvar após a entrega da tarefa. Salvar 14:45 é permitido, mas a tarefa pedia o último horário possível. Registre também o que o sistema aceitou.
+
+\intertitulo{Conte quem começou}
+Na figura~\ref{fig:24-dados}, a taxa de primeiro acerto sem ajuda passa de $4/8$ a $5/8$. A diferença é de 12,5 pontos percentuais. Mantenha no total inicial quem interrompeu a tarefa ou precisou de orientação.
+
+\intertitulo{O que observar depois}
+A diferença é de uma pessoa. Observe se ela usou o link, mudou o dia ou leu a mensagem. Repita com dois erros. O exemplo compara percursos completos e não estabelece uma preferência geral.
+
+\vfill\nota{\fonteEstudo{https://www.gov.uk/service-manual/user-research/using-moderated-usability-testing}{GOV.UK · Teste moderado}\sepP \relerP{resumo}{Versões}\sepP \relerP{ensaio}{Laboratório}\sepP \relerP{revisao}{Revisão}}
+
+\pagForm{codigo}{APLICAÇÃO / SWIFTUI}{Como devolver o foco ao título?}
+\abertura{Isole o primeiro erro de um formulário. Se o título contiver apenas espaços, mantenha a resposta disponível e leve o cursor até ela.}
+
+\intertitulo{01\quad Ligue o foco ao campo}
+Trecho didático para iOS 16 ou posterior, dentro de uma estrutura que adota \texttt{View}, com SwiftUI e Foundation importados.
+
+\begin{flushleft}
+\ttfamily\tipo{10.5}{13}
+@State private var titulo = "Reunir o grupo"\\
+@State private var tentou = false\\
+@FocusState private var noTitulo: Bool\\[2mm]
+var vazio: Bool \{\\
+\hspace*{4mm}titulo.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty\\
+\}\\
+var body: some View \{\\
+\hspace*{4mm}Form \{\\
+\hspace*{8mm}TextField("Título", text: \$titulo).focused(\$noTitulo)\\
+\hspace*{8mm}if tentou \&\& vazio \{ Text("Informe o título.") \}\\
+\hspace*{8mm}Button("Conferir") \{\\
+\hspace*{12mm}tentou = true\\
+\hspace*{12mm}noTitulo = vazio\\
+\hspace*{8mm}\}\\
+\hspace*{4mm}\}\\
+\}
+\end{flushleft}
+
+\intertitulo{02\quad Observe duas mudanças}
+Apague o título e toque em Conferir. O aviso aparece e o campo recebe foco. Ao escrever uma palavra, o aviso desaparece. A verificação de espaços usa uma cópia do texto. O valor original continua editável.
+
+\intertitulo{03\quad Passe para o formulário completo}
+Para vários campos, associe cada um a um valor distinto de foco. Defina a primeira falha na ordem de leitura. O trecho apenas confere o título. A regra de hora e a gravação pertencem a outras etapas.
+
+\vfill\nota{\fonteEstudo{https://developer.apple.com/documentation/swiftui/form}{SwiftUI · Form}\sepP \fonteEstudo{https://developer.apple.com/documentation/swiftui/textfield}{TextField}\sepP \fonteEstudo{https://developer.apple.com/documentation/swiftui/focusstate}{FocusState}\sepP \relerP{teclado}{Retorno}\sepP \relerP{resumo}{Resumo}}
+
+\pagForm{ensaio}{LABORATÓRIO 24 / DÉRIVE}{Corrija sem começar de novo}
+\abertura{Baixe o HTML do laboratório 24 e abra a cópia local. Se for observar outra pessoa, comece pela etapa 3 antes de mostrar o editor livre.}
+
+\intertitulo{01\quad Provoque o conflito}
+No editor livre, mantenha a hora de 15:10. Mude a nota para Levar água e chapéu. Passe do dia 17 para o dia 18 e salve. O que aparece no roteiro? Compare com o que ainda está escrito no formulário.
+
+\intertitulo{02\quad Confira as fronteiras}
+Digite 1475 e confira a mensagem. Depois tente 14:51. Apague também o título. Em B, use o resumo para voltar aos campos. Reponha o título, digite 1450 e salve. Confira a nota e o ingresso. Reabra, mude a hora e cancele.
+
+\intertitulo{03\quad Observe uma correção}
+Escolha uma versão por pessoa e inicie o teste. A proposta já contém um erro. Peça que a pessoa mantenha o dia 18 e escolha o último horário permitido sem alterar os outros dados. Registre ajuda se precisar orientar. Copie o resultado antes de sair.
+
+\intertitulo{04\quad Teste o retorno}
+Percorra o resumo pelo teclado. Siga o link de Hora e digite sem clicar de novo. Compare os quadros de deslocamento com e sem movimento. Restaure o ensaio para voltar ao início.
+
+\intertitulo{Sem navegador}
+Escreva o roteiro em uma ficha e a proposta em outra. Cubra uma versão da figura~\ref{fig:24-resumo}. Use um marcador para indicar o foco. Substitua a ficha do roteiro só após uma tentativa válida.
+
+\vfill\nota{\fonteEstudo{\urlProjeto/tree/main/laboratorio}{Laboratório 24}\sepP \relerP{conta}{Limite}\sepP \relerP{resumo}{Resumo}\sepP \relerP{mov}{Movimento}\sepP \relerP{dados}{Medição}}
+
+\pagForm{revisao}{REVISÃO / TRANSFERÊNCIA}{E se o trem sair às 00:05?}
+\abertura{O trem parte em 19 de maio às 00:05. O grupo precisa estar na plataforma dez minutos antes. Considere a mesma cidade e um relógio sem mudança de fuso ou horário.}
+
+\intertitulo{01\quad Refaça a conta}
+Qual é o último dia e horário de encontro? Subtraia cinco minutos até a meia-noite e os cinco restantes no dia anterior. Mostre por que comparar só as horas poderia recusar um valor correto. Como exibiria as duas datas no formulário?
+\par\nota{\capP{formularios-e-entrada-de-dados}{Abertura}\sepP \relerP{grupo}{Grupos}\sepP \relerP{data}{Data}\sepP \relerP{conta}{Limite}\sepP \relerP{momento}{Validação}}
+
+\intertitulo{02\quad Preserve o que já existe}
+O bilhete informa a partida. A pessoa vai escolher outro ponto de encontro. O que pode vir preenchido? Quais campos precisam continuar identificados depois da digitação? Explique como alguém usaria um teclado sem dois-pontos e como corrigiria minutos inválidos.
+\par\nota{\relerP{rotulos}{Rótulo}\sepP \relerP{teclas}{Teclas}\sepP \relerP{auto}{Preenchimento}\sepP \relerP{mascara}{Formato}\sepP \relerP{msg}{Mensagem}\sepP \relerP{copia}{Cópia}}
+
+\intertitulo{03\quad Observe uma tentativa}
+Apague o título e provoque um conflito de horário. Onde deve ficar o foco? Como testar a volta ao campo com movimento reduzido? Escreva um exemplo em que o aplicativo aceita a resposta e a pessoa ainda descumpre a tarefa.
+\par\nota{\relerP{resumo}{Resumo}\sepP \relerP{teclado}{Foco}\sepP \relerP{mov}{Movimento}\sepP \relerP{dados}{UX}\sepP \relerP{codigo}{SwiftUI}\sepP \relerP{ensaio}{Ensaio}}
+
+\intertitulo{E se a pessoa arrastar a tela para baixo?}
+No capítulo 25, o editor aparece sobre a agenda. Vamos decidir quando fechar, como preservar o rascunho e para onde devolver o foco.
+
+\vfill\nota{\fonteEstudo{\urlProjeto/tree/main/volume-3}{Volume III · Exercícios}\sepP \fonteEstudo{\urlProjeto/tree/main/laboratorio}{Laboratório 24}\sepP \capP{formularios-e-entrada-de-dados}{Início do capítulo}}
+
+\voltarAoPlano
+\endgroup
