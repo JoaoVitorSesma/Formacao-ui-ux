@@ -289,6 +289,20 @@ Baixe [19-identidade.html](19-identidade.html) e abra no navegador. Para fazer o
 
 Cubra uma coluna da figura 19.1. Use cartões para o lugar, a ação e os horários. Troque a posição do aplicativo antes de reapresentá-lo. Compare as formas nas figuras 19.2 a 19.4 e marque onde o reflexo atravessa a figura 19.8.
 
+## 20 · Light Mode e Dark Mode
+
+Baixe [20-aparencia.html](20-aparencia.html) e abra no navegador. Acompanhe as páginas 264 a 281 do [Volume I](../publicacao/Formacao_UI_UX_Volume_I.pdf). Os horários são fictícios. A gravação dura até recarregar a página.
+
+1. Em **Sistema**, retire o destaque de cor. Leve o foco até 17h30 com Tab. Veja qual horário tem o círculo preenchido e qual tem a marca de confirmação.
+2. Em **Revisar mudança**, alterne a aparência. Cancele e confira o foco, a seleção e a placa. Abra de novo e salve. A placa deve mudar de 16h30 para 17h.
+3. **Restaurar ensaio** interrompe a reprodução, recupera as condições iniciais e devolve o foco ao seletor de aparência. Ative a simulação de lotação e tente salvar 17h. Troque a aparência, escolha 17h30 e conclua.
+4. Compare os casos da figura 20.15 na placa do mapa. O número indica as preferências efetivas da simulação. A cor de destaque e o movimento ficam fora da matriz. Resolva a [atividade 04](../volume-3/exercicios/cap20-q04.md).
+5. Arraste a barra ou use as setas nos cinco quadros. A reprodução voluntária avança a cada 650 ms. **Reduzir movimento** mantém a leitura manual. Para encontrar um instante crítico fora do centro, faça a [atividade 03](../volume-3/exercicios/cap20-q03.md).
+
+### Alternativa no papel
+
+Use duas cópias da agenda da figura 20.1 e cartões para os horários salvo e escolhido. Alterne a folha e tente salvar depois de cobrir 17h com “Lotado”. Na figura 20.11, cubra e revele as colunas uma a uma.
+
 ## Escopo dos laboratórios
 
 O código original segue a licença [MIT](../LICENSES/MIT.txt). Os exemplos funcionam sem servidor. A escolha dos arquivos locais não define a tecnologia do futuro site. Liquid Glass, rolagem e outras experiências serão estudados nos respectivos capítulos.
