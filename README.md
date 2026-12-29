@@ -6,7 +6,7 @@
 
 <a href="publicacao/Formacao_UI_UX_Volume_I.pdf"><img src="volume-1/editorial/do-esboco-ao-icone.png" width="300" alt="Abrir o Volume I em PDF — Do esboço ao ícone"></a>
 
-**Novidade no Volume I · Formulários e entrada de dados, páginas 336 a 353.** A oficina começa às 15h. O grupo precisa de dez minutos para chegar até lá. Ao mudar o dia do encontro, como corrigir a hora sem perder a nota? [Compare o aviso no campo com o resumo de erros](laboratorio/24-formularios.html). A edição de 353 páginas reúne os capítulos 1 a 24.
+**Novidade no Volume I · Apresentação de interfaces, páginas 354 a 371.** Você puxa o editor para baixo e se lembra de outro detalhe. Em que momento a sua nota pode se perder? [Experimente o gesto e compare duas formas de voltar à edição](laboratorio/25-apresentacao.html). A edição de 371 páginas reúne os capítulos 1 a 25.
 
 | Capítulo | Páginas | O que você vai praticar |
 |---|---|---|
@@ -34,8 +34,9 @@
 | 22 · Componentes de ação e controle | 300 a 317 | Escolher um controle, recuperar uma edição após falha e testar o que a pessoa espera ao sair sem salvar. |
 | 23 · Navegação e arquitetura da informação | 318 a 335 | Agrupar cartões, testar a árvore de menus e recuperar o ingresso sem perder a busca ou o foco. |
 | 24 · Formulários e entrada de dados | 336 a 353 | Corrigir o horário de um encontro, preservar o rascunho e verificar se o resultado atende ao pedido. |
+| 25 · Apresentação de interfaces | 354 a 371 | Escolher entre folha e tela cheia, interromper o arrasto e voltar à nota ou à agenda sem perder o contexto. |
 
-[Experimentar os 24 laboratórios](laboratorio/) · [Resolver as 96 atividades](volume-3/)
+[Experimentar os 25 laboratórios](laboratorio/) · [Resolver as 100 atividades](volume-3/)
 
 Formação independente em UI/UX, em português, com as *Human Interface Guidelines* da Apple como referência principal. O projeto acompanha a criação do **Dérive**, um aplicativo de viagens, para estudar como decisões de interface afetam tarefas como editar um evento, consultar um roteiro ou navegar por um mapa.
 
