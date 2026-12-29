@@ -1,0 +1,226 @@
+% Esquemas autorais da oficina. As medidas em milímetros compõem a página.
+\definecolor{AzulejoM}{HTML}{154584}
+\definecolor{MentaM}{HTML}{91E2D9}
+\definecolor{MelM}{HTML}{FFCC73}
+\definecolor{ErroM}{HTML}{A43121}
+\definecolor{VerdeM}{HTML}{08645B}
+\tikzset{quadroM/.style={x=1mm,y=1mm,inner sep=0pt,line cap=round,line join=round,
+  text=Tinta,font=\tipo{11.5}{13}},forteM/.style={font=\bfseries\tipo{11.5}{13}},
+  pequenoM/.style={font=\tipo{10.5}{12}},curvoM/.style={rounded corners=2mm}}
+\newcommand{\telaM}{\fill[Nevoa,rounded corners=3mm] (0,0) rectangle (79,53);}
+\newcommand{\linhaM}[2]{\fill[white,curvoM] (4,#1) rectangle (75,#2);}
+\newcommand{\nomeM}[3]{\node[anchor=west,forteM] at (#1,#2) {#3};}
+\newcommand{\textoM}[3]{\node[anchor=west] at (#1,#2) {#3};}
+\newcommand{\fimM}[3]{\node[anchor=east,pequenoM] at (#1,#2) {#3};}
+\newcommand{\centroM}[2]{\node[pequenoM] at (39.5,#1) {#2};}
+\newcommand{\okM}[2]{\draw[VerdeM,line width=1.2pt] (#1-1.8,#2)--(#1-.5,#2-1.3)--(#1+2,#2+1.5);}
+\newcommand{\botaoM}[5]{%
+  \fill[#4,rounded corners=4.7mm] (#1,#3-5) rectangle (#2,#3+5);
+  \node[forteM,text=white] at ({(#1+#2)/2},#3) {#5};}
+\newcommand{\florM}[3]{%
+  \begin{scope}[shift={(#1,#2)},scale=#3]
+    \fill[AzulejoM,rounded corners=1.3mm] (-8,-8) rectangle (8,8);
+    \foreach \a in {0,90,180,270}{
+      \begin{scope}[rotate=\a]
+        \fill[white] (0,0) .. controls (-3.6,2) and (-2,5.2) .. (0,7.4)
+          .. controls (2,5.2) and (3.6,2) .. (0,0);
+        \fill[MentaM] (2,2) .. controls (2.5,6) and (6,5) .. (7,7)
+          .. controls (5,6) and (6,2.5) .. (2,2);
+      \end{scope}}
+    \fill[MelM] (0,0) circle (2);
+  \end{scope}}
+\newcommand{\segmentosM}[2]{%
+  \fill[Linha,rounded corners=2.8mm] (6,#1-6) rectangle (73,#1+6);
+  \ifnum#2=1 \def\xsel{7}\else\def\xsel{40}\fi
+  \fill[white,curvoM] (\xsel,#1-5) rectangle (\xsel+32,#1+5);
+  \okM{\xsel+5}{#1}
+  \node[forteM] at (24,#1) {Hora};
+  \node[forteM] at (57,#1) {Sala};}
+\newcommand{\trilhoM}[3]{%
+  \draw[Linha,line width=1.5mm] (10,#1)--(69,#1);
+  \draw[Azul,line width=1.5mm] (10,#1)--(#2,#1);
+  \filldraw[fill=white,draw=Azul,line width=.9pt] (#2,#1) circle (3);
+  \ifnum#3=1 \foreach \x in {10,24.75,39.5,54.25,69}
+    \draw[Secundaria] (\x,#1-4.5)--(\x,#1-6);\fi}
+\newcommand{\duplaM}[2]{%
+  \node[text=Azul,forteM] at (19,11) {#1};
+  \botaoM{35}{74}{11}{Azul}{#2}}
+\newcommand{\abrirM}[1]{%
+ \begin{tikzpicture}[quadroM]\telaM
+   \nomeM{5}{46}{\ifnum#1=1 Ingresso\else Cartão em edição\fi}\fimM{74}{46}{18 de maio}
+   \linhaM{18}{40}\florM{16}{29}{1}
+   \ifnum#1=1
+     \nomeM{28}{33}{K82 · Rosácea}
+     \textoM{28}{25}{15h · Sala Sol}
+     \centroM{9}{Apenas consulta}
+   \else
+     \node[anchor=west,font=\bfseries\tipo{15}{17}] at (28,33) {Sala Sol};
+     \textoM{28}{25}{15h · Rosácea}
+     \centroM{9}{Destaque salvo · Hora}
+   \fi
+ \end{tikzpicture}}
+\newcommand{\acaoM}[1]{%
+ \begin{tikzpicture}[quadroM]\telaM
+  \nomeM{6}{46}{Cartão de encontro}
+  \linhaM{22}{39}\textoM{9}{30.5}{Destaque}\fimM{70}{30.5}{Sala}
+  \ifnum#1=1
+   \botaoM{5}{36}{11}{Azul}{Cancelar}\botaoM{38}{74}{11}{Azul}{OK}
+  \else\duplaM{Cancelar}{Salvar cartão}\fi
+ \end{tikzpicture}}
+\newcommand{\grupoM}[1]{%
+ \begin{tikzpicture}[quadroM]\telaM
+   \nomeM{6}{46}{Destaque}
+   \ifnum#1=1
+     \fill[Linha,rounded corners=2.8mm] (6,26) rectangle (73,38);
+     \fill[white,curvoM] (29,27) rectangle (50,37);
+     \node[forteM] at (17,32) {Hora};
+     \node[forteM] at (39.5,32) {Sala};
+     \node[forteM] at (62,32) {Salvar};
+     \centroM{11}{Duas opções e uma ação}
+   \else
+     \segmentosM{32}{2}\botaoM{22}{57}{11}{Azul}{Salvar cartão}
+   \fi
+ \end{tikzpicture}}
+\newcommand{\chaveM}[1]{%
+ \begin{tikzpicture}[quadroM]\telaM
+   \linhaM{32}{48}\nomeM{8}{40}{Mostrar estampa}
+   \ifnum#1=1
+    \fill[VerdeM,rounded corners=4mm] (53,36) rectangle (71,44);
+    \fill[white] (66.8,40) circle (3.2);
+    \draw[white,line width=.9pt] (57,38.5)--(57,41.5);
+   \else
+    \fill[Secundaria,rounded corners=4mm] (53,36) rectangle (71,44);
+    \fill[white] (57.2,40) circle (3.2);
+    \draw[white,line width=.8pt] (67,40) circle (1.35);
+   \fi
+   \linhaM{5}{28}\nomeM{9}{21}{Sala Sol · 15h}
+   \ifnum#1=1\florM{62}{16.5}{1.05}\textoM{9}{12}{Rosácea · 120\%}
+   \else\textoM{9}{12}{Estampa oculta}\fi
+ \end{tikzpicture}}
+\newcommand{\seletorM}[1]{%
+ \begin{tikzpicture}[quadroM]\telaM
+   \nomeM{5}{47}{Ponto de encontro}
+   \ifnum#1=1
+     \linhaM{25}{40}\nomeM{9}{32.5}{Fonte}
+     \draw[Azul,line width=1pt] (65,33.5)--(67,31.5)--(69,33.5);
+     \centroM{14}{Local anotado no cartão}
+   \else
+     \linhaM{3}{41}
+     \foreach \y/\n in {37.5/Arco,31.5/Café,25.5/Fonte,19.5/Jardim,13.5/Portão,7.5/Terraço}
+       {\textoM{10}{\y}{\n}}
+     \okM{67}{25.5}
+   \fi
+ \end{tikzpicture}}
+\newcommand{\passoM}[1]{%
+ \begin{tikzpicture}[quadroM]\telaM
+   \nomeM{5}{46}{Pessoas no encontro}
+   \linhaM{16}{39}
+   \node[font=\bfseries\tipo{17}{20}] at (17,27.5) {\ifnum#1=1 2\else 6\fi};
+   \fill[Nevoa,curvoM] (30,20) rectangle (70,35);\draw[Linha] (50,22)--(50,33);
+   \draw[Azul,line width=1.3pt] (37.5,27.5)--(42.5,27.5);
+   \ifnum#1=1\def\corMais{Azul}\else\def\corMais{Secundaria}\fi
+   \draw[\corMais,line width=1.3pt] (57.5,27.5)--(62.5,27.5) (60,25)--(60,30);
+   \ifnum#1=2\draw[Secundaria,dashed,curvoM] (53,21) rectangle (67,34);\fi
+   \centroM{8}{\ifnum#1=1 De 1 a 6 pessoas\else Limite de 6 pessoas\fi}
+ \end{tikzpicture}}
+\newcommand{\escalaM}[1]{%
+ \begin{tikzpicture}[quadroM]\telaM
+  \ifnum#1=1\florM{15}{36}{.6}\def\pontoM{10}\else\florM{15}{36}{1.4}\def\pontoM{69}\fi
+  \nomeM{31}{40}{Tamanho da estampa}
+  \textoM{31}{32}{\ifnum#1=1 60\%\else 140\%\fi}
+  \trilhoM{16}{\pontoM}{0}\textoM{6}{7}{60\%}\fimM{73}{7}{140\%}
+ \end{tikzpicture}}
+\newcommand{\calculoM}[1]{%
+ \begin{tikzpicture}[quadroM]\telaM
+   \nomeM{6}{46}{\ifnum#1=1 Posição no trilho\else Tamanho da estampa\fi}
+   \draw[Secundaria,<->] (10,36)--(54.25,36);
+   \node[fill=Nevoa,inner sep=1mm,pequenoM] at (32.125,36) {\ifnum#1=1 120 pt\else 6 passos\fi};
+   \trilhoM{25}{54.25}{1}
+   \foreach \x in {17.375,32.125,46.875,61.625}\draw[Secundaria] (\x,20.5)--(\x,19.5);
+   \ifnum#1=1
+     \textoM{7}{12}{0 pt}\fimM{73}{12}{160 pt}
+   \else
+     \textoM{6}{12}{60\%}\fimM{73}{12}{140\%}
+     \node[forteM,text=Azul] at (54.25,12) {120\%};
+   \fi
+ \end{tikzpicture}}
+\newcommand{\alvoM}[1]{%
+ \begin{tikzpicture}[quadroM]\telaM
+   \nomeM{5}{46}{Aumentar o grupo}
+   \linhaM{5}{39}
+   \ifnum#1=1\def\rM{4}\else\def\rM{11}\fi
+   \filldraw[fill=Nevoa,draw=Azul,line width=.85pt,dashed,curvoM] (22-\rM,22-\rM) rectangle (22+\rM,22+\rM);
+   \draw[Tinta,line width=1.3pt] (19,22)--(25,22) (22,19)--(22,25);
+   \fill[ErroM] (30,22) circle (1.1);
+   \draw[ErroM] (30,22)--(38,29)--(41,29);
+   \nomeM{43}{29}{Mesmo toque}
+   \textoM{43}{21}{\ifnum#1=1 Fora do alvo\else Dentro do alvo\fi}
+   \textoM{43}{13}{\ifnum#1=1 16\else 44\fi\ pt de lado}
+ \end{tikzpicture}}
+\newcommand{\focoM}[1]{%
+ \begin{tikzpicture}[quadroM]\telaM
+  \nomeM{6}{46}{Destaque}\segmentosM{32}{2}
+  \ifnum#1=1
+   \draw[Tinta,line width=.85pt,dashed,curvoM] (39,26) rectangle (73,38);
+  \else
+   \draw[Tinta,line width=.85pt,dashed,rounded corners=5.6mm] (19,5) rectangle (60,19);
+  \fi
+  \botaoM{21}{58}{12}{Azul}{Salvar cartão}
+ \end{tikzpicture}}
+\newcommand{\falhaM}[1]{%
+ \begin{tikzpicture}[quadroM]\telaM
+   \nomeM{5}{46}{\ifnum#1=1 Salvando cartão…\else Não foi possível salvar\fi}
+   \linhaM{19}{40}
+   \textoM{8}{34}{No cartão}\fimM{69}{34}{Hora}
+   \textoM{8}{25}{Na edição}\fimM{69}{25}{Sala}
+   \ifnum#1=1\centroM{10}{Aguarde a resposta}
+   \else\duplaM{Cancelar}{Tentar de novo}\fi
+ \end{tikzpicture}}
+\newcommand{\plataformaM}[1]{%
+ \begin{tikzpicture}[quadroM]\telaM
+   \ifnum#1=1
+    \nomeM{5}{46}{iPhone}\segmentosM{31}{2}
+    \centroM{12}{Uma escolha entre duas}
+   \else
+    \nomeM{5}{46}{Apple Watch}
+    \fill[Tinta,rounded corners=5mm] (19,3) rectangle (60,41);
+    \node[text=white,forteM] at (39.5,34.5) {Destaque};
+    \node[text=white] at (39.5,26) {Hora};
+    \fill[white,curvoM] (23,8) rectangle (56,20);
+    \okM{29}{14}\node[forteM] at (40,14) {Sala};
+   \fi
+ \end{tikzpicture}}
+\newcommand{\movimentoM}[1]{%
+ \begin{tikzpicture}[quadroM]\telaM
+   \foreach \x/\t/\p in {4/0/0,29/50/1,54/100/2}{
+     \node[pequenoM] at (\x+10.5,46) {\t\%};
+     \fill[white,curvoM] (\x,8) rectangle (\x+21,40);
+     \ifnum#1=1\pgfmathsetmacro{\xmov}{\x+6.5+4*\p}
+       \else\pgfmathsetmacro{\xmov}{\x+6.5+8*min(\p,1)}\fi
+     \fill[VerdeM,rounded corners=3.5mm] (\x+3,23) rectangle (\x+18,30);
+     \fill[white] (\xmov,26.5) circle (2.7);
+     \node[pequenoM] at (\x+10.5,15) {\ifnum\p=0 Não\else Sim\fi};}
+   \centroM{4}{Exibir estampa na prévia}
+ \end{tikzpicture}}
+\newcommand{\testeM}[1]{%
+ \begin{tikzpicture}[quadroM]\telaM
+   \nomeM{6}{46}{Destaque}\fimM{73}{46}{Edição}
+   \segmentosM{32}{2}
+   \ifnum#1=1\duplaM{Voltar}{Salvar cartão}\else\duplaM{Cancelar}{Salvar cartão}\fi
+ \end{tikzpicture}}
+\newcommand{\dadosM}[1]{%
+ \begin{tikzpicture}[quadroM]\telaM
+  \nomeM{5}{46}{\ifnum#1=1 Saída sem salvar\else Saída e previsão correta\fi}
+  \foreach \y/\l/\a/\b in {33/A/5/3,18/B/6/5}{
+   \nomeM{5}{\y}{\l}
+   \ifnum#1=1\def\limM{\a}\else\def\limM{\b}\fi
+   \foreach \i in {1,...,8}{
+    \pgfmathsetmacro{\xx}{8+6.65*\i}
+    \ifnum\i>\limM\relax
+      \draw[Secundaria] (\xx,\y) circle (2.35);
+    \else
+      \fill[AzulejoM] (\xx,\y) circle (2.35);
+    \fi}
+   \fimM{74}{\y}{\limM/8}}
+  \centroM{6}{Dados fictícios · sem ajuda}
+ \end{tikzpicture}}

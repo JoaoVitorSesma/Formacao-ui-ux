@@ -404,3 +404,33 @@ capitulo,titulo,url,data_consulta,versao,status,observacoes
 21,Understanding SC 2.4.11 Focus Not Obscured (Minimum),https://www.w3.org/WAI/WCAG22/Understanding/focus-not-obscured-minimum.html,2026-12-29,W3C · WCAG 2.2,verificado,Componente focado e conteúdo sobreposto
 21,Understanding SC 1.4.4 Resize Text,https://www.w3.org/WAI/WCAG22/Understanding/resize-text.html,2026-12-29,W3C · WCAG 2.2,verificado,Texto a 200 por cento sem perda de conteúdo ou função
 21,Understanding SC 2.4.3 Focus Order,https://www.w3.org/WAI/WCAG22/Understanding/focus-order.html,2026-12-29,W3C · WCAG 2.2,verificado,Percurso sequencial que preserve o sentido e a operação
+22,Buttons,https://developer.apple.com/design/human-interface-guidelines/buttons,2026-12-29,Apple HIG,verificado,Rótulos orientados à ação e resposta ao pressionar e ao aguardar
+22,Toggles,https://developer.apple.com/design/human-interface-guidelines/toggles,2026-12-29,Apple HIG,verificado,Dois estados opostos e uso do interruptor na linha de lista em iOS e iPadOS
+22,Sliders,https://developer.apple.com/design/human-interface-guidelines/sliders,2026-12-29,Apple HIG,verificado,Sentido da escala e ajuste complementar por passos
+22,Steppers,https://developer.apple.com/design/human-interface-guidelines/steppers,2026-12-29,Apple HIG,verificado,Valor visível e limites das plataformas
+22,Pickers,https://developer.apple.com/design/human-interface-guidelines/pickers,2026-12-29,Apple HIG,verificado,Ordem previsível e escolhas em contexto
+22,Segmented controls,https://developer.apple.com/design/human-interface-guidelines/segmented-controls,2026-12-29,Apple HIG,verificado,Agrupamento de escolhas relacionadas e diferenças no macOS e watchOS
+22,Selection and input,https://developer.apple.com/design/human-interface-guidelines/selection-and-input,2026-12-29,Apple HIG,verificado,Famílias de controles e seletores
+22,Accessibility,https://developer.apple.com/design/human-interface-guidelines/accessibility,2026-12-29,Apple HIG,verificado,Mobilidade · tamanhos padrão e mínimo por plataforma
+22,Motion,https://developer.apple.com/design/human-interface-guidelines/motion,2026-12-29,Apple HIG,verificado,Interromper efeitos e manter a tarefa disponível
+22,Feedback,https://developer.apple.com/design/human-interface-guidelines/feedback,2026-12-29,Apple HIG,verificado,Mostrar progresso e orientar a recuperação de falhas
+22,Button,https://developer.apple.com/documentation/swiftui/button,2026-12-29,Apple Developer · SwiftUI,verificado,Ação e rótulo
+22,Toggle,https://developer.apple.com/documentation/swiftui/toggle,2026-12-29,Apple Developer · SwiftUI,verificado,Vínculo booleano e rótulo
+22,Slider,https://developer.apple.com/documentation/swiftui/slider,2026-12-29,Apple Developer · SwiftUI,verificado,Intervalo linear limitado e passo
+22,Stepper,https://developer.apple.com/documentation/swiftui/stepper,2026-12-29,Apple Developer · SwiftUI,verificado,Incrementos e decrementos
+22,Picker,https://developer.apple.com/documentation/swiftui/picker,2026-12-29,Apple Developer · SwiftUI,verificado,Valores exclusivos e tipo das etiquetas
+22,SegmentedPickerStyle,https://developer.apple.com/documentation/swiftui/segmentedpickerstyle,2026-12-29,Apple Developer · SwiftUI,verificado,Apresentação em segmentos
+22,State,https://developer.apple.com/documentation/swiftui/state,2026-12-29,Apple Developer · SwiftUI,verificado,Valor local mantido pela interface
+22,Binding,https://developer.apple.com/documentation/swiftui/binding,2026-12-29,Apple Developer · SwiftUI,verificado,Leitura e escrita em um valor pertencente a outra origem
+22,accessibilityReduceMotion,https://developer.apple.com/documentation/swiftui/environmentvalues/accessibilityreducemotion,2026-12-29,Apple Developer · SwiftUI,verificado,Preferência do sistema por menos movimento
+22,Understanding SC 2.5.7 Dragging Movements,https://www.w3.org/WAI/WCAG22/Understanding/dragging-movements.html,2026-12-29,W3C · WCAG 2.2,verificado,Alternativa por ponteiro sem arrastar e exceções
+22,Understanding SC 2.5.8 Target Size (Minimum),https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html,2026-12-29,W3C · WCAG 2.2,verificado,Alvos em pixels CSS e exceções
+22,Understanding SC 2.5.2 Pointer Cancellation,https://www.w3.org/WAI/WCAG22/Understanding/pointer-cancellation.html,2026-12-29,W3C · WCAG 2.2,verificado,Alternativas à execução no início do toque
+22,Understanding SC 4.1.2 Name Role Value,https://www.w3.org/WAI/WCAG22/Understanding/name-role-value.html,2026-12-29,W3C · WCAG 2.2,verificado,Nome e estado acessíveis
+22,Understanding SC 4.1.3 Status Messages,https://www.w3.org/WAI/WCAG22/Understanding/status-messages.html,2026-12-29,W3C · WCAG 2.2,verificado,Comunicar mudança de estado sem exigir foco
+22,Understanding SC 2.1.1 Keyboard,https://www.w3.org/WAI/WCAG22/Understanding/keyboard.html,2026-12-29,W3C · WCAG 2.2,verificado,Operação por teclado
+22,Understanding SC 2.4.7 Focus Visible,https://www.w3.org/WAI/WCAG22/Understanding/focus-visible.html,2026-12-29,W3C · WCAG 2.2,verificado,Indicador de foco no percurso por teclado
+22,Radios,https://design-system.service.gov.uk/components/radios/,2026-12-29,GOV.UK Design System,verificado,Uma escolha entre alternativas visíveis
+22,Using moderated usability testing,https://www.gov.uk/service-manual/user-research/using-moderated-usability-testing,2026-12-29,GOV.UK Service Manual,verificado,Objetivo da tarefa e intervenção de quem modera
+22,Slider Pattern,https://www.w3.org/WAI/ARIA/apg/patterns/slider/,2026-12-29,W3C · APG,verificado,Teclas para percorrer valores e limites
+22,Input type range,https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/input/range,2026-12-29,MDN Web Docs,verificado,Limites e granularidade de input range

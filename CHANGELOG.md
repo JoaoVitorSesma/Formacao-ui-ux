@@ -1,6 +1,13 @@
 # Histórico de alterações
 
-## Em preparação · Capítulo 21 · Componentes de conteúdo
+## Em preparação · Capítulo 22 · Componentes de ação e controle
+
+- O [Volume I](publicacao/Formacao_UI_UX_Volume_I.pdf) chega a 317 páginas. O capítulo 22 ocupa as páginas 300 a 317. A paginação dos capítulos 1 a 21 permanece igual.
+- Quinze figuras mostram como escolher controles para o cartão da oficina. As páginas 312 a 314 tratam do movimento do interruptor e da diferença entre acertar a saída e prever seu efeito.
+- No [laboratório 22](laboratorio/22-controles.html), o leitor pode cancelar uma edição, simular uma falha e tentar novamente. Um teste independente compara “Voltar” e “Cancelar” e registra a previsão antes de revelar o resultado.
+- O [Volume III](volume-3/) reúne 88 atividades com gabaritos. As quatro novas tratam da escolha de controles, da escala de um ajuste, de cancelamentos sucessivos e de resultados com ajuda ou interrupção.
+
+## Capítulo 21 · Componentes de conteúdo · Integrado em 29 de dezembro de 2026
 
 - O [Volume I](publicacao/Formacao_UI_UX_Volume_I.pdf) chega a 299 páginas. O módulo 5 começa na página 282, com as quatro sessões da Oficina de azulejos. A paginação dos capítulos 1 a 20 permanece igual.
 - Quinze figuras comparam listas, cartões, tabelas, galerias e grades. Acompanhe M63 nas páginas 294 e 295 e confira se a referência sobrevive à mudança de grupo.

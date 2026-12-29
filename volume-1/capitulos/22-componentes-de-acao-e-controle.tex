@@ -1,6 +1,367 @@
-% Capítulo 22: Componentes de ação e controle
-% Estado: planejado. Consulte planejamento/SUMARIO.md.
-% Produzir a partir do modelo em templates/capitulo.tex.
+% Estado: em revisão. Sessão, cartão, medidas de estudo e dados de UX fictícios.
 \chapter{Componentes de ação e controle}
 \label{cap:componentes-de-acao-e-controle}
-\emph{Capítulo planejado. Conteúdo e referências ainda serão desenvolvidos e validados.}
+\begingroup
+\input{figuras/cap22.tex}
+\newcommand{\pagControle}[3]{%
+  \clearpage\pdfbookmark[1]{#3}{controle-#1}%
+  \rotulo{#2}\par\vspace{2mm}\tituloPagina{#3}\vspace{3mm}}
+\newcommand{\relerM}[2]{\hyperlink{controle-#1.1}{\textcolor{Azul}{#2}}}
+\newcommand{\capM}[2]{\hyperref[cap:#1]{\textcolor{Azul}{#2}}}
+\newcommand{\sepM}{\quad / \quad}
+\abertura{Você encontrou K82. Abra o ingresso e escolha Sala no editor do cartão. Se cancelar, qual dado voltará a aparecer em destaque?}
+
+\comparacao{fig:22-abrir}
+  {Dérive · O ingresso identifica a turma. O cartão é uma anotação pessoal no roteiro.}
+  {\variante{\abrirM{1}}{Abrir o ingresso}{Confira o código, a hora e a sala. Feche a consulta para voltar ao roteiro.}}
+  {\variante{\abrirM{2}}{Selecionar um destaque}{A prévia mostra Sala Sol em destaque. O cartão guardado ainda destaca Hora.}}
+
+\intertitulo{Três verbos e três efeitos}
+No capítulo 21, a questão era qual linha abrir. Agora observe a figura~\ref{fig:22-abrir}. Abrir revela um documento. Selecionar muda uma proposta. Salvar cartão confirma a proposta no roteiro. Nenhuma dessas ações remarca a oficina.
+
+\intertitulo{O teste do cancelamento}
+Imagine que o cartão tinha 15h em destaque. Escolha Sala e cancele. Ao reabrir, você deve encontrar 15h em destaque. Se salvar a escolha, deverá ler Sala Sol primeiro. A sessão continua a mesma.
+
+\intertitulo{Como escolher um controle}
+Complete a frase “Depois deste toque, muda…”. Diga qual dado muda, onde ele aparece e até quando deve durar.
+
+\vfill\nota{\fonteEstudo{https://developer.apple.com/design/human-interface-guidelines/selection-and-input}{HIG · Controles}\sepM \capM{componentes-de-conteudo}{Capítulo 21 · Ingresso}\sepM \relerM{ensaio}{Fazer o ensaio}}
+
+\pagControle{acao}{BOTÕES / INTENÇÃO}{O que vai acontecer ao tocar?}
+\abertura{Cubra a parte superior dos quadros. Lendo apenas os comandos, você consegue dizer o que será salvo?}
+
+\comparacao{fig:22-acao}
+  {Os dois botões da direita salvam a edição. Mudam o rótulo e a hierarquia visual.}
+  {\variante{\acaoM{1}}{Prioridade indefinida}{OK pode significar que você leu uma mensagem, fechou a tela ou confirmou uma alteração.}}
+  {\variante{\acaoM{2}}{Uma ação em destaque}{Salvar cartão nomeia a operação e o objeto. Cancelar permanece disponível ao lado.}}
+
+\intertitulo{Comece pelo resultado}
+Um botão, ou button, inicia uma ação. A Apple recomenda que a finalidade seja evidente e sugere começar por um verbo quando isso ajudar. “Abrir ingresso” e “Salvar cartão” separam duas operações que acontecem perto uma da outra.
+
+\intertitulo{Escolha a prioridade}
+Na figura~\ref{fig:22-acao}, o destaque de Salvar cartão pressupõe que a intenção mais comum ao terminar a edição é guardar a proposta. Para distinguir a opção preferida, a Apple recomenda variar o estilo e manter tamanhos coerentes.
+
+\intertitulo{Não atribua tudo à palavra}
+B mudou duas coisas. Se for mais fácil localizar Salvar cartão, a cor também pode ter ajudado. Para investigar apenas um rótulo, mantenha a composição e troque uma palavra, como no ensaio deste capítulo.
+
+\vfill\nota{\fonteEstudo{https://developer.apple.com/design/human-interface-guidelines/buttons}{HIG · Botões}\sepM \fonteEstudo{https://developer.apple.com/documentation/swiftui/button}{SwiftUI · Button}\sepM \relerM{teste}{Comparar rótulos}\sepM \relerM{foco}{Estados}}
+
+\pagControle{grupo}{CONTROLES SEGMENTADOS / ESCOLHA}{Salvar é um terceiro destaque?}
+\abertura{Complete “Quero destacar…” com cada segmento. O que acontece ao tocar na opção já marcada?}
+
+\comparacao{fig:22-grupo}
+  {A mesma proposta com o comando de gravação dentro e fora do grupo.}
+  {\variante{\grupoM{1}}{Funções misturadas}{Hora e Sala respondem à pergunta sobre o destaque. Salvar encerra a edição. O que a marca passaria a indicar?}}
+  {\variante{\grupoM{2}}{Escolha e comando separados}{A marca permanece em Sala enquanto a pessoa avalia a prévia. O botão confirma o cartão inteiro.}}
+
+\intertitulo{O que os segmentos têm em comum}
+Um controle segmentado, ou segmented control, reúne opções próximas. A Apple orienta manter o mesmo tipo de interação no conjunto. No nosso cartão, só pode haver um destaque. Tocar em Sala outra vez conserva a escolha.
+
+\intertitulo{Como ler a seleção}
+Na figura~\ref{fig:22-grupo}, o fundo claro e a marca identificam Sala. Se a cor desaparecer, ainda há um sinal para localizar a opção. O nome do grupo explica o que Hora e Sala disputam. Os dois dados continuam legíveis no cartão.
+
+\intertitulo{Quando os nomes crescem}
+Experimente “Horário da oficina” e “Sala da atividade” com texto ampliado. Se as opções deixarem de caber, mostre uma alternativa por linha. O padrão de opções exclusivas do GOV.UK oferece uma referência para essa versão web.
+
+\vfill\nota{\fonteEstudo{https://developer.apple.com/design/human-interface-guidelines/segmented-controls}{HIG · Segmentos}\sepM \fonteEstudo{https://developer.apple.com/documentation/swiftui/segmentedpickerstyle}{SwiftUI · Estilo}\sepM \fonteEstudo{https://design-system.service.gov.uk/components/radios/}{GOV.UK · Radios}\sepM \relerM{plataforma}{Plataformas}}
+
+\pagControle{chave}{INTERRUPTORES / ESTADO}{O que fica ligado?}
+\abertura{O desenho ajuda o grupo a reconhecer a oficina. Como ocultá-lo sem mudar a hora nem a sala?}
+
+\comparacao{fig:22-chave}
+  {O nome do ajuste permanece estável. O indicador muda de lado e de marca.}
+  {\variante{\chaveM{1}}{Ligado}{O cartão mostra a Rosácea. A escala escolhida para a estampa é 120\%.}}
+  {\variante{\chaveM{2}}{Desligado}{A imagem sai da prévia. A hora e a sala permanecem. Ao reativar a opção, a estampa volta a 120\%.}}
+
+\intertitulo{Uma propriedade com duas respostas}
+Um toggle representa uma propriedade com dois estados opostos. Pergunte “Mostrar estampa está ligado?”. Se precisar perguntar “Qual estampa?”, já há outra decisão. Uma chave sozinha não informa qual desenho foi escolhido.
+
+\intertitulo{Onde começa o efeito}
+Na figura~\ref{fig:22-chave}, o interruptor afeta a prévia imediatamente. O título do editor delimita o alcance da mudança. Ao cancelar, todo o cartão volta ao estado salvo. Em um painel de ajustes imediatos, ligar a chave já poderia guardar a preferência.
+
+\intertitulo{A forma depende do contexto}
+Nas listas de iOS e iPadOS, a Apple orienta usar o estilo de interruptor na linha do ajuste. Fora de listas, recomenda um botão com estado para essa função. No laboratório web, uma caixa marcada controla a mesma propriedade.
+
+\vfill\nota{\fonteEstudo{https://developer.apple.com/design/human-interface-guidelines/toggles}{HIG · Toggles}\sepM \fonteEstudo{https://developer.apple.com/documentation/swiftui/toggle}{SwiftUI · Toggle}\sepM \fonteEstudo{https://www.w3.org/WAI/WCAG22/Understanding/name-role-value.html}{WCAG · Estado}\sepM \relerM{movimento}{Ver a troca}}
+
+\pagControle{seletor}{SELETORES / VALORES EXCLUSIVOS}{Onde o grupo vai se encontrar?}
+\abertura{O grupo vai à Sala Sol às 15h e se reúne antes junto à Fonte. O que muda se alguém escolher Jardim?}
+
+\comparacao{fig:22-seletor}
+  {Seis locais fictícios em ordem alfabética. A escolha só afeta o cartão.}
+  {\variante{\seletorM{1}}{Valor atual}{A linha mostra a Fonte mesmo com as opções fechadas. Ela pode ser conferida sem nova interação.}}
+  {\variante{\seletorM{2}}{Alternativas disponíveis}{A marca indica a escolha existente. Depois de escolher Jardim, a linha deve mostrar Jardim.}}
+
+\intertitulo{Escolher um valor conhecido}
+Um seletor, ou picker, permite escolher entre valores distintos. A Apple sugere considerar esse componente para listas médias ou longas e organizar os itens de modo previsível. Os seis locais são uma escolha deste exercício.
+
+\intertitulo{A ordem também ensina}
+Na figura~\ref{fig:22-seletor}, quem sabe o nome pode procurar pela inicial. Se o grupo conhece apenas a sequência do passeio, a ordem do percurso talvez seja mais útil. Observe onde a busca começa antes de mudar a classificação.
+
+\intertitulo{Evite duas fontes para a mesma resposta}
+Mantenha um único ponto na edição. O seletor e a prévia leem esse valor. No laboratório, o menu do navegador pode ter outra aparência. Ao escolher Jardim, confira os três dados separadamente. A sala continua Sol e o início continua às 15h.
+
+\vfill\nota{\fonteEstudo{https://developer.apple.com/design/human-interface-guidelines/pickers}{HIG · Pickers}\sepM \fonteEstudo{https://developer.apple.com/documentation/swiftui/picker}{SwiftUI · Picker}\sepM \relerM{grupo}{Segmentos}\sepM \relerM{codigo}{Vínculos}}
+
+\pagControle{passo}{INCREMENTO / QUANTIDADES}{Quantas pessoas são esperadas?}
+\abertura{O grupo passa de duas para três pessoas. Quantos toques são necessários para ajustar o cartão? E para voltar ao valor anterior?}
+
+\comparacao{fig:22-passo}
+  {A anotação admite de uma a seis pessoas. O ingresso continua individual.}
+  {\variante{\passoM{1}}{Uma alteração pequena}{O sinal de mais aumenta a contagem em uma unidade. O de menos desfaz esse passo.}}
+  {\variante{\passoM{2}}{Limite superior}{Com seis pessoas, o sinal de mais fica indisponível. A mensagem explica o limite. Diminuir continua possível.}}
+
+\intertitulo{Mostre o que muda}
+Um stepper aumenta ou diminui um valor em passos. A Apple recomenda deixar evidente qual valor ele altera. Na figura~\ref{fig:22-passo}, o número aparece na mesma linha dos controles. Sem ele, a pessoa teria de contar os toques.
+
+\intertitulo{Teste as duas pontas}
+Comece em dois, diminua uma vez e tente diminuir de novo. O valor mínimo continua em um. Avance até seis e repita no outro extremo. Para o Dérive, uma tentativa além do limite jamais faz a contagem voltar ao início.
+
+\intertitulo{Quando o passo custa caro}
+De dois a seis, são quatro incrementos. Se a anotação aceitasse um grupo de 42 pessoas, seriam 40. Para saltos grandes, experimente associar um campo numérico ao controle e teste a correção de uma entrada fora da faixa.
+
+\vfill\nota{\fonteEstudo{https://developer.apple.com/design/human-interface-guidelines/steppers}{HIG · Steppers}\sepM \fonteEstudo{https://developer.apple.com/documentation/swiftui/stepper}{SwiftUI · Stepper}\sepM \relerM{alvo}{Área de toque}\sepM \relerM{escala}{Ajuste visual}}
+
+\pagControle{escala}{CONTROLE DESLIZANTE / PRÉVIA}{Qual escala revela a flor?}
+\abertura{Compare as pétalas nas duas escalas. Qual delas facilita reconhecer a flor sem atrapalhar a leitura?}
+
+\comparacao{fig:22-escala}
+  {A área da amostra é fixa. A escala é relativa ao tamanho original da Rosácea.}
+  {\variante{\escalaM{1}}{No início do trilho}{A 60\%, sobra espaço ao redor da flor. Você distingue o miolo das pétalas?}}
+  {\variante{\escalaM{2}}{No fim do trilho}{A 140\%, a imagem ocupa mais espaço. A legenda continua na posição anterior.}}
+
+\intertitulo{Ajuste olhando o resultado}
+Um slider permite percorrer um intervalo limitado. Na figura~\ref{fig:22-escala}, o objetivo é encontrar uma escala confortável. A prévia acompanha o ajuste para que a pessoa compare o efeito enquanto move o indicador.
+
+\intertitulo{E se alguém pedir exatamente 120\%?}
+Os botões de ajuste oferecem passos de dez pontos percentuais. Uma pessoa que só consegue tocar em pontos fixos pode alcançar cada escala sem arrastar.
+
+\intertitulo{Mantenha a escolha ao ocultar}
+Desligue Mostrar estampa. O ajuste de tamanho fica indisponível porque não há imagem para conferir. A escala permanece na edição. Ative a estampa e verifique se a mesma flor volta com o tamanho anterior.
+
+\vfill\nota{\fonteEstudo{https://developer.apple.com/design/human-interface-guidelines/sliders}{HIG · Sliders}\sepM \fonteEstudo{https://developer.apple.com/documentation/swiftui/slider}{SwiftUI · Slider}\sepM \fonteEstudo{https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/input/range}{MDN · Range}\sepM \fonteEstudo{https://www.w3.org/WAI/WCAG22/Understanding/dragging-movements.html}{WCAG · Arrastar}}
+
+\pagControle{calculo}{GEOMETRIA / INTERVALOS}{Quanto vale cada passo?}
+\abertura{A largura útil do trilho é 160 pt, medida entre os centros extremos do indicador. O dedo parou a 120 pt da origem. Qual tamanho deve aparecer no cartão?}
+
+\comparacao{fig:22-calculo}
+  {Modelo linear de estudo. Os pontos medem distância na interface e os percentuais representam a escala da estampa.}
+  {\variante{\calculoM{1}}{Meça a posição}{A distância corresponde a três quartos do caminho. A coincidência entre 120 pt e o valor final da escala é casual.}}
+  {\variante{\calculoM{2}}{Conte os intervalos}{Há nove posições e oito intervalos. A primeira posição já vale 60\%. O sexto avanço chega a 120\%.}}
+
+\intertitulo{Comece pelos extremos}
+Na figura~\ref{fig:22-calculo}, a diferença entre 140 e 60 é 80 pontos percentuais. Com passos de 10, há $80/10=8$ intervalos de $160/8=20$ pt. Para ir do primeiro ao último valor, conte os espaços entre as marcas.
+
+\intertitulo{Faça a conversão}
+Para uma posição $x$ entre 0 e 160 pt, o percentual antes de arredondar é $60+80(x/160)$. Em $x=120$, temos $60+80(0{,}75)=120$. Em $x=80$, o centro do trilho corresponde a 100\%.
+
+\intertitulo{Experimente entre duas marcas}
+A 109 pt, o valor contínuo seria 114,5\%. Escolher o passo mais próximo leva a 110\%. Essa é a regra do modelo. A geometria interna de um controle nativo depende da plataforma. O laboratório usa os limites e o passo do controle do navegador.
+
+\vfill\nota{\fonteEstudo{https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/input/range}{MDN · Passo}\sepM \fonteEstudo{https://developer.apple.com/documentation/swiftui/slider}{SwiftUI · Intervalo}\sepM \relerM{escala}{Estampa}\sepM \relerM{passo}{Incrementos}}
+
+\pagControle{alvo}{TOQUE / ÁREA ATIVA}{O dedo precisa acertar o sinal?}
+\abertura{O toque fica 16 pt à direita do centro do sinal. Use o tracejado para prever se a contagem aumenta.}
+
+\comparacao{fig:22-alvo}
+  {O mesmo sinal e o mesmo toque em dois alvos. Desenho sem escala física.}
+  {\variante{\alvoM{1}}{Metade do lado vale 8 pt}{O toque a 16 pt do centro cai fora do alvo pequeno. Tornar o sinal mais escuro não muda esse limite.}}
+  {\variante{\alvoM{2}}{Metade do lado vale 22 pt}{O mesmo toque cai dentro. Sobram 6 pt até a borda direita. Confira também o espaço do botão vizinho.}}
+
+\intertitulo{Compare a área que recebe o toque}
+Na figura~\ref{fig:22-alvo}, o desenho fica no centro de uma região maior. Para iOS e iPadOS, a tabela de acessibilidade da Apple indica 44 por 44 pt como tamanho padrão de controle e 28 por 28 pt como mínimo. O caso A foi reduzido de propósito.
+
+\intertitulo{As unidades mudam na web}
+O critério 2.5.8 das WCAG 2.2 adota 24 por 24 pixels CSS e prevê exceções, inclusive por espaçamento. Essa referência tem escopo e unidade próprios. No ensaio web, os botões têm ao menos 48 pixels CSS de altura.
+
+\intertitulo{Quando a pessoa muda de ideia}
+Pressione Salvar cartão, arraste para fora e solte. Verifique se a edição permanece aberta. Executar o comando logo no contato impediria esse recuo. Para a web, consulte as alternativas e exceções do critério 2.5.2.
+
+\vfill\nota{\fonteEstudo{https://developer.apple.com/design/human-interface-guidelines/accessibility}{HIG · Alvos}\sepM \fonteEstudo{https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html}{WCAG · Tamanho}\sepM \fonteEstudo{https://www.w3.org/WAI/WCAG22/Understanding/pointer-cancellation.html}{Cancelar o toque}\sepM \relerM{foco}{Teclado}}
+
+\pagControle{foco}{INTERAÇÃO / TECLADO}{Onde está a escolha? E o foco?}
+\abertura{Sala está marcada. Pressione Tab. Observe o contorno escuro e depois procure a marca ao lado do nome.}
+
+\comparacao{fig:22-foco}
+  {O contorno indica onde o teclado atua. A marca pertence ao valor.}
+  {\variante{\focoM{1}}{O foco está em Sala}{O teclado alcançou a opção escolhida. As setas permitem percorrer as alternativas neste grupo da versão web.}}
+  {\variante{\focoM{2}}{O foco está em Salvar cartão}{O contorno desceu. A marca continua em Sala. Chegar ao botão não executa a gravação.}}
+
+\intertitulo{Quatro estados para distinguir}
+Na figura~\ref{fig:22-foco}, selecionado responde “qual valor?” e focado, “onde vou agir?”. Pressionado dura enquanto o botão está acionado. Indisponível indica que o comando não pode ser usado agora.
+
+\intertitulo{Faça o percurso nos dois sentidos}
+No laboratório completo há outros campos entre o grupo e o botão. Avance com Tab e volte com Shift e Tab. Na barra de tamanho, use as setas para ajustar e Home e End para atingir os extremos. Teste também por toque sem usar a barra.
+
+\intertitulo{Confira o que pode ser anunciado}
+Procure o nome do grupo, a opção marcada e o papel do controle. Em um leitor de tela, deve ser possível distinguir “Sala, selecionada” de “Salvar cartão, botão”. A frase exata varia. A conferência depende do aparelho e da tecnologia assistiva.
+
+\vfill\nota{\fonteEstudo{https://www.w3.org/WAI/WCAG22/Understanding/keyboard.html}{WCAG · Teclado}\sepM \fonteEstudo{https://www.w3.org/WAI/WCAG22/Understanding/focus-visible.html}{Foco visível}\sepM \fonteEstudo{https://www.w3.org/WAI/WCAG22/Understanding/name-role-value.html}{Nome e valor}\sepM \fonteEstudo{https://www.w3.org/WAI/ARIA/apg/patterns/slider/}{APG · Slider}}
+
+\pagControle{falha}{RESPOSTA / GRAVAÇÃO}{O que ficou salvo após a falha?}
+\abertura{Você tocou em Salvar cartão. A resposta demora. Qual linha indica o que está guardado no roteiro?}
+
+\comparacao{fig:22-falha}
+  {Falha simulada antes da gravação. Sala ainda é uma proposta.}
+  {\variante{\falhaM{1}}{Durante a espera}{Uma nova pressão não cria outra tentativa. Hora continua em destaque no cartão.}}
+  {\variante{\falhaM{2}}{Falha confirmada}{Tentar de novo reaproveita a edição. Cancelar conserva o destaque anterior.}}
+
+\intertitulo{Guarde duas versões com papéis claros}
+Ao abrir o editor, copie o cartão salvo para uma proposta. Cada controle altera a proposta. Ao salvar, aguarde o resultado. Somente o sucesso substitui o cartão guardado. A figura~\ref{fig:22-falha} mostra os dois valores enquanto essa troca ainda não ocorreu.
+
+\intertitulo{Diga o que ainda é possível}
+A Apple recomenda explicar a falha e indicar como prosseguir. No ensaio, o aviso informa que a edição foi mantida. Na web, uma região de status pode anunciar a resposta sem deslocar o foco.
+
+\intertitulo{E se a resposta se perder?}
+Uma conexão interrompida depois do envio pode deixar o resultado desconhecido. Nesse caso, confira o estado na origem antes de prometer que nada foi salvo. O laboratório simula apenas a falha anterior à gravação.
+
+\vfill\nota{\fonteEstudo{https://developer.apple.com/design/human-interface-guidelines/feedback}{HIG · Feedback}\sepM \fonteEstudo{https://developer.apple.com/design/human-interface-guidelines/buttons}{Botão em espera}\sepM \fonteEstudo{https://www.w3.org/WAI/WCAG22/Understanding/status-messages.html}{WCAG · Mensagens}\sepM \relerM{codigo}{Estado}}
+
+\pagControle{plataforma}{PLATAFORMAS / ADAPTAÇÃO}{A escolha cabe no pulso?}
+\abertura{Leve o ajuste Destaque para o relógio. Como reconhecer a escolha atual e voltar à opção anterior?}
+
+\comparacao{fig:22-plataforma}
+  {O mesmo dado em dois desenhos didáticos. Sala permanece selecionada.}
+  {\variante{\plataformaM{1}}{Duas alternativas lado a lado}{No telefone, Hora e Sala são nomes curtos para a mesma propriedade. A marca permanece visível durante a edição.}}
+  {\variante{\plataformaM{2}}{Duas linhas selecionáveis}{No relógio, as opções ficam empilhadas. O destaque e a sessão são os mesmos. A pessoa precisa de uma escolha por vez.}}
+
+\intertitulo{A mesma escolha em outra tela}
+As HIG indicam que o controle segmentado não é suportado no watchOS. O exemplo B da figura~\ref{fig:22-plataforma} usa uma lista de escolhas. Também vale avaliar um picker se surgirem mais opções. Teste se o nome e a marca permanecem legíveis no pulso.
+
+\intertitulo{E no Mac?}
+No macOS, um controle segmentado pode admitir seleção múltipla em certos usos. O cartão continua exigindo uma resposta. Se o objetivo fosse mostrar ou ocultar várias informações independentes, caixas de seleção poderiam explicitar melhor essa liberdade.
+
+\intertitulo{Mude também a forma de entrada}
+No iPad, repita a edição com toque e teclado. Para um controle remoto, reveja o ajuste da imagem. As HIG indicam que o slider não é suportado no tvOS. Uma lista de escalas permite oferecer os valores por meio de escolhas focáveis.
+
+\vfill\nota{\fonteEstudo{https://developer.apple.com/design/human-interface-guidelines/segmented-controls}{HIG · Segmentos}\sepM \fonteEstudo{https://developer.apple.com/design/human-interface-guidelines/pickers}{Seletores}\sepM \fonteEstudo{https://developer.apple.com/design/human-interface-guidelines/toggles}{Opções no Mac}\sepM \fonteEstudo{https://developer.apple.com/design/human-interface-guidelines/sliders}{Sliders}\sepM \relerM{foco}{Foco}}
+
+\pagControle{movimento}{MOVIMENTO / MUDANÇA DE ESTADO}{Quando a estampa fica visível?}
+\abertura{O indicador cruza o trilho depois do toque. No meio do caminho, existe uma estampa meio ligada?}
+
+\comparacao{fig:22-movimento}
+  {Três instantes do interruptor. Os tempos relativos servem ao estudo.}
+  {\variante{\movimentoM{1}}{Deslocamento ampliado}{No quadro central, o indicador ainda está no caminho. A estampa já está visível. A passagem ajuda a localizar a mudança.}}
+  {\variante{\movimentoM{2}}{Sem deslocamento}{O segundo quadro já mostra a posição final. A marca e a palavra Sim permitem confirmar o estado sem acompanhar uma trajetória.}}
+
+\intertitulo{Separe a resposta do desenho}
+Na figura~\ref{fig:22-movimento}, 0\% registra o instante anterior à ativação. A propriedade muda uma única vez. O desenho intermediário existe para explicar a passagem. Usar a posição do indicador como dado criaria uma ambiguidade desnecessária.
+
+\intertitulo{Pare e volte}
+No estudo em três quadros, pause em 50\% e retorne ao início. A demonstração é independente do editor. Se você desligar a estampa durante uma edição real, o último comando precisa prevalecer, mesmo que um efeito anterior ainda não tenha terminado.
+
+\intertitulo{Respeite a preferência da pessoa}
+A Apple recomenda movimento opcional e respostas breves. Em SwiftUI, consulte a preferência de movimento reduzido antes de criar um efeito próprio. Na versão web, a preferência do sistema prevalece sobre o botão de reprodução.
+
+\vfill\nota{\fonteEstudo{https://developer.apple.com/design/human-interface-guidelines/motion}{HIG · Movimento}\sepM \fonteEstudo{https://developer.apple.com/documentation/swiftui/environmentvalues/accessibilityreducemotion}{SwiftUI · Reduzir movimento}\sepM \relerM{chave}{Interruptor}\sepM \relerM{ensaio}{Ensaio}}
+
+\pagControle{teste}{UX / DUAS VERSÕES}{Voltar significa descartar?}
+\abertura{A pessoa quer experimentar Sala e manter o cartão original. Como ela vai sair? O que espera ver depois?}
+
+\comparacao{fig:22-teste}
+  {Só o texto da ação à esquerda muda. Ambas as versões descartam a edição.}
+  {\variante{\testeM{1}}{Versão A · Voltar}{A palavra descreve o destino. Pode deixar em aberto se a edição foi guardada ao sair.}}
+  {\variante{\testeM{2}}{Versão B · Cancelar}{A palavra indica interrupção. Vale observar se alguém pensa que vai cancelar o próprio ingresso.}}
+
+\intertitulo{Dê um objetivo sem ensinar o caminho}
+Leia “Experimente destacar a sala. Depois deixe o cartão como estava”. Evite pronunciar os rótulos. Use o mesmo cartão inicial e mostre uma versão por pessoa. Se a pessoa pedir orientação, registre a ajuda antes de responder.
+
+\intertitulo{Faça a pergunta no momento certo}
+Na figura~\ref{fig:22-teste}, a escolha já está em Sala. Registre o primeiro comando de saída ou gravação. Antes de revelar o resultado, pergunte qual dado virá em destaque ao reabrir o cartão. Aceite “Não sei”. A pausa serve à pesquisa e altera o fluxo normal.
+
+\intertitulo{Escute a explicação}
+Pergunte o que a pessoa achou que aconteceria com o ingresso. O mesmo toque pode acompanhar previsões opostas. Se houver receio de cancelar a oficina, experimente “Descartar edição” em outra rodada.
+
+\vfill\nota{\fonteEstudo{https://www.gov.uk/service-manual/user-research/using-moderated-usability-testing}{GOV.UK · Teste moderado}\sepM \relerM{acao}{Ação}\sepM \relerM{dados}{Resultados}\sepM \relerM{ensaio}{Laboratório}}
+
+\pagControle{dados}{UX / INTERPRETAÇÃO}{Acertar a saída basta?}
+\abertura{Dados fictícios. Oito pessoas por versão escolheram Sala. Quantas saíram sem salvar e previram o resultado sem ajuda?}
+
+\comparacao{fig:22-dados}
+  {Uma pessoa por círculo. A usa Voltar e B usa Cancelar.}
+  {\variante{\dadosM{1}}{Primeira ação adequada}{Cinco pessoas em A e seis em B saíram sem salvar na primeira tentativa, sem orientação.}}
+  {\variante{\dadosM{2}}{Ação e previsão corretas}{Dessas pessoas, três em A e cinco em B disseram que Hora continuaria em destaque.}}
+
+\intertitulo{Não confunda as duas perguntas}
+Na figura~\ref{fig:22-dados}, a taxa conjunta é $3/8=37{,}5\%$ em A e $5/8=62{,}5\%$ em B. A diferença é de 25 pontos percentuais. Entre quem saiu corretamente em A, a fração que também previu Hora é $3/5=60\%$. A pergunta mudou, por isso o denominador mudou.
+
+\intertitulo{Onde investigar}
+Duas pessoas em A e uma em B saíram sem salvar, mas não anteciparam Hora. A figura não distingue quem esperava Sala de quem respondeu “Não sei”. Registre as palavras usadas e verifique se a dúvida era sobre o cartão ou o ingresso.
+
+\intertitulo{O que justificaria redesenhar}
+Este exemplo pequeno não estabelece uma preferência universal. Se as duas versões gerarem a mesma dúvida sobre o que foi salvo, revise a indicação de estado na prévia. Teste a nova pista mantendo o comando de saída fixo.
+
+\vfill\nota{\fonteEstudo{https://www.gov.uk/service-manual/user-research/using-moderated-usability-testing}{GOV.UK · Observação}\sepM \relerM{teste}{Tarefa}\sepM \capM{componentes-de-conteudo}{Capítulo 21}\sepM \relerM{ensaio}{Ensaio}}
+
+\pagControle{codigo}{APLICAÇÃO / SWIFTUI}{Qual valor recebe a escolha?}
+\abertura{Se o seletor escrever no destaque salvo, a mudança será prematura. Acompanhe os dois valores.}
+
+\intertitulo{01\quad Separe os valores}
+Dentro de uma estrutura que adota \texttt{View}, simule o destaque em memória. Os botões demonstram as atribuições sem fechar a tela nem gravar em disco.
+
+\intertitulo{02\quad Leia a ligação antes de tocar}
+\begin{flushleft}
+\ttfamily\tipo{10.8}{13.5}
+enum Destaque: Hashable \{ case hora, sala \}\\
+@State private var salvo = Destaque.hora\\
+@State private var proposta = Destaque.hora\\[2mm]
+var body: some View \{\\
+\hspace*{4mm}VStack \{\\
+\hspace*{8mm}Picker("Destaque", selection: \$proposta) \{\\
+\hspace*{12mm}Text("Hora").tag(Destaque.hora)\\
+\hspace*{12mm}Text("Sala").tag(Destaque.sala)\\
+\hspace*{8mm}\}.pickerStyle(.segmented)\\
+\hspace*{8mm}Button("Cancelar") \{ proposta = salvo \}\\
+\hspace*{8mm}Button("Salvar cartão") \{ salvo = proposta \}\\
+\hspace*{4mm}\}\\
+\}
+\end{flushleft}
+O vínculo \texttt{\$proposta} permite ao seletor ler e atualizar a proposta. Cada etiqueta tem o mesmo tipo da seleção. Ao cancelar, a cópia vai do valor salvo para a proposta. Ao salvar, o sentido se inverte.
+
+\intertitulo{03\quad Passe do exemplo ao cartão}
+Inicie cada edição com uma cópia do cartão atual. Se a gravação puder falhar, atualize o cartão só depois do sucesso. Teste com Sala já salva para detectar uma volta indevida ao padrão Hora.
+
+\vfill\nota{\fonteEstudo{https://developer.apple.com/documentation/swiftui/state}{SwiftUI · State}\sepM \fonteEstudo{https://developer.apple.com/documentation/swiftui/binding}{Binding}\sepM \fonteEstudo{https://developer.apple.com/documentation/swiftui/picker}{Picker}\sepM \fonteEstudo{https://developer.apple.com/documentation/swiftui/segmentedpickerstyle}{Estilo}\sepM \relerM{falha}{Falha}}
+
+\pagControle{ensaio}{LABORATÓRIO 22 / DÉRIVE}{Experimente sem perder o cartão}
+\abertura{Baixe o HTML do laboratório 22 e abra a cópia no navegador. Para observar outra pessoa, comece pelo teste da etapa 4 antes de demonstrar o editor.}
+
+\intertitulo{01\quad Consulte e cancele}
+Abra K82. Confira a hora e feche o ingresso. Edite o cartão, escolha Sala e altere o encontro de Fonte para Jardim. Cancele. Antes de reabrir a edição, anote o destaque e o ponto de encontro que espera encontrar.
+
+\intertitulo{02\quad Ajuste a proposta}
+Escolha Sala outra vez. Aumente o grupo de duas para três pessoas. Leve a estampa de 100\% a 120\% sem arrastar. Oculte a imagem e volte a exibi-la. Verifique se a escala permanece. Percorra o estudo do interruptor com e sem deslocamento.
+
+\intertitulo{03\quad Provoque uma falha}
+Marque a falha da próxima gravação e salve. Compare o cartão guardado com a proposta e tente de novo. Edite mais uma vez, selecione Hora e cancele. Agora o destaque que deve sobreviver é Sala. Confira também o ingresso.
+
+\intertitulo{04\quad Observe a primeira decisão}
+Em Teste de saída, escolha uma versão e inicie. Leia a tarefa da figura 22.14 sem nomear os botões. A pessoa escolhe Sala e decide como sair. Registre eventual ajuda. Peça a previsão antes de revelar o cartão. Restaure para começar outra rodada.
+
+\intertitulo{Sem navegador}
+Escreva Hora em uma folha e copie a palavra em outra. Altere só a segunda. Use uma das versões da figura 22.14. Ao cancelar, descarte a cópia. Ao salvar, substitua a primeira folha pela segunda. Compare o resultado com a previsão.
+
+\vfill\nota{\fonteEstudo{\urlProjeto/tree/main/laboratorio}{Laboratório 22 · Controles}\sepM \relerM{teste}{Objetivo}\sepM \relerM{falha}{Gravação}\sepM \relerM{movimento}{Quadros}}
+
+\pagControle{revisao}{REVISÃO / AÇÕES E CONTROLES}{E se o cartão fosse de um trem?}
+\abertura{O bilhete informa a partida às 9h na plataforma 4. No roteiro, você quer destacar a plataforma, mostrar uma foto da estação e anotar quantas pessoas se encontram antes de embarcar.}
+
+\intertitulo{01\quad Escolha cada controle}
+Que ação permite consultar o bilhete? Como escolher um destaque entre dois dados, ajustar a foto e indicar três pessoas? Se aparecerem oito pontos de encontro com nomes longos, o que você mudaria na apresentação?
+\par\nota{\capM{componentes-de-acao-e-controle}{Abertura}\sepM \relerM{acao}{Botão}\sepM \relerM{grupo}{Segmentos}\sepM \relerM{chave}{Interruptor}\sepM \relerM{seletor}{Seletor}\sepM \relerM{passo}{Passos}\sepM \relerM{escala}{Escala}}
+
+\intertitulo{02\quad Mude as condições}
+Mostre como ajustar o tamanho da foto sem arrastar. Calcule a posição do indicador para 90\% no modelo de 160 pt. Redesenhe a escolha para o relógio. O que deve permanecer identificável ao desligar as animações e usar só o teclado no computador?
+\par\nota{\relerM{calculo}{Cálculo}\sepM \relerM{alvo}{Toque}\sepM \relerM{foco}{Foco}\sepM \relerM{plataforma}{Plataformas}\sepM \relerM{movimento}{Movimento}}
+
+\intertitulo{03\quad Teste a volta}
+Comece com Plataforma salva. Escolha Hora e simule uma falha. Descreva a prévia, o cartão e o bilhete antes e depois de cancelar. Como separar a primeira ação adequada da previsão correta? O que você perguntaria se a pessoa achasse que cancelou a viagem?
+\par\nota{\relerM{falha}{Falha}\sepM \relerM{teste}{Teste}\sepM \relerM{dados}{Resultados}\sepM \relerM{codigo}{SwiftUI}\sepM \relerM{ensaio}{Laboratório}}
+
+\intertitulo{Onde procurar o bilhete?}
+Você já sabe o que Abrir ingresso deve fazer. Falta uma decisão anterior ao toque. Onde a pessoa procuraria esse comando? No capítulo 23, vamos organizar os caminhos até o documento e testar se as pessoas conseguem encontrá-lo.
+
+\vfill\nota{\fonteEstudo{\urlProjeto/tree/main/volume-3}{Volume III · Exercícios}\sepM \fonteEstudo{\urlProjeto/tree/main/laboratorio}{Laboratório 22}\sepM \capM{componentes-de-acao-e-controle}{Início do capítulo}}
+
+\voltarAoPlano
+\endgroup
