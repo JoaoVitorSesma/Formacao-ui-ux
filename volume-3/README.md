@@ -183,3 +183,12 @@ Experimente os valores da segunda questão no [laboratório](../laboratorio/). P
 | [02 · O rótulo no painel elevado](exercicios/cap20-q02.md) | Avaliar contraste no fundo que realmente toca o texto. | [Gabarito 02](gabaritos/cap20-q02.md) |
 | [03 · A troca fora do centro](exercicios/cap20-q03.md) | Encontrar uma perda de contraste entre os quadros de controle. | [Gabarito 03](gabaritos/cap20-q03.md) |
 | [04 · Uma falha entre oito configurações](exercicios/cap20-q04.md) | Planejar um teste que separe aparência, contraste, transparência e estado. | [Gabarito 04](gabaritos/cap20-q04.md) |
+
+## Capítulo 21 · Componentes de conteúdo
+
+| Atividade | O que você vai praticar | Depois de resolver |
+|---|---|---|
+| [01 · Os dois ingressos de Sol](exercicios/cap21-q01.md) | Distinguir uma pista parcial de uma identificação única. | [Gabarito 01](gabaritos/cap21-q01.md) |
+| [02 · A grade no limite](exercicios/cap21-q02.md) | Testar colunas e alturas variáveis em uma janela. | [Gabarito 02](gabaritos/cap21-q02.md) |
+| [03 · O retorno à turma errada](exercicios/cap21-q03.md) | Preservar o documento e separar a marca do foco. | [Gabarito 03](gabaritos/cap21-q03.md) |
+| [04 · Acertou de primeira?](exercicios/cap21-q04.md) | Separar os três resultados de um teste com ajuda. | [Gabarito 04](gabaritos/cap21-q04.md) |
