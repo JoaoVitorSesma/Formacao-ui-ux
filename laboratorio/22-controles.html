@@ -1,0 +1,524 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cartão de encontro · Laboratório 22</title>
+<style>
+* { box-sizing: border-box; min-width: 0 }
+[hidden] { display: none !important }
+:root {
+  color-scheme: light dark;
+  --fundo: #edf2fa; --papel: white; --texto: #101b31; --cinza: #47566d;
+  --azul: #214fca; --sobre: white; --verde: #08645b; --linha: #c3d0e2; --erro: #a43121;
+  font: 100%/1.5 system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --fundo: #0e1626; --papel: #1a283e; --texto: #f7f9ff; --cinza: #c6d4e9;
+    --azul: #abcbff; --sobre: #101b31; --verde: #91e2d9; --linha: #536782; --erro: #ffb9ad;
+  }
+}
+body { margin: 0; background: var(--fundo); color: var(--texto); overflow-wrap: anywhere;
+  font-variant-numeric: tabular-nums; accent-color: var(--azul) }
+main, noscript > article { width: min(66rem, 94%); margin: auto; padding: 4vh 0 }
+h1, h2, h3, p, fieldset, legend, figure, dl, dd { margin: 0; padding: 0; border: 0 }
+h1, h2, h3 { line-height: 1.14; text-wrap: balance; letter-spacing: -.025em }
+h1 { font-size: clamp(1.85rem, 4.4vw, 2.85rem) }
+h2 { font-size: 1.45rem }
+p, small, dt, footer { color: var(--cinza) }
+small, .rotulo { font-size: .875rem }
+.rotulo { color: var(--verde); font-weight: 730; text-transform: uppercase; letter-spacing: .075em }
+.pilha, .colunas { display: grid; gap: 1.2rem; align-content: start }
+.colunas { align-items: start }
+.curta { gap: .55rem }
+.linha, .acoes, .passos, label, header, footer { display: flex; flex-wrap: wrap; gap: .7rem; align-items: center }
+header, footer, .linha { justify-content: space-between }
+header { margin-bottom: 1.55rem }
+footer { margin-top: 1.5rem }
+.painel, dialog { background: var(--papel); color: var(--texto); border: 0; border-radius: 1.45rem;
+  padding: clamp(1rem, 3vw, 2rem) }
+dialog { width: min(92%, 25rem); max-height: 90dvh }
+dialog::backdrop { background: rgb(6 17 38 / .59) }
+button, input, select { font: inherit; margin: 0; cursor: pointer; color: inherit; max-width: 100% }
+button, select { background: var(--papel); padding: .6rem 1rem; min-height: 48px; border-radius: 1rem;
+  font-weight: 650; color: var(--azul); border: 1px solid currentColor }
+select { color: var(--texto); width: 100%; padding-inline: .65rem }
+button.principal { color: var(--sobre); background: var(--azul); border-color: var(--azul) }
+button:enabled:hover { text-decoration: underline }
+button:enabled:active { background: var(--texto); color: var(--papel) }
+button:disabled, button[aria-disabled=true] { cursor: default; color: var(--cinza); border-style: dashed; background: var(--fundo) }
+label, legend, .valor { font-weight: 650 }
+label { cursor: pointer; min-height: 48px }
+legend { margin-bottom: .45rem }
+input[type=checkbox], input[type=radio] { width: 1.25rem; height: 1.25rem; flex: none }
+input[type=range] { width: 100%; min-height: 48px; padding-inline: .15rem }
+input:disabled, fieldset:disabled label { cursor: default }
+:focus-visible, [tabindex="-1"]:focus { outline: 3px dashed var(--azul); outline-offset: 4px }
+.segmentos { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,7rem),1fr)); gap: .4rem;
+  border-radius: 1.1rem; background: var(--fundo); padding: .3rem }
+.segmentos label { justify-content: center; padding: .38rem; border-radius: .85rem; border: 2px solid transparent }
+.segmentos label:has(:checked) { color: var(--azul); background: var(--papel); border-color: var(--azul) }
+.segmentos label:has(:focus-visible) { outline: 3px dashed var(--texto); outline-offset: 2px }
+.passos button { min-width: 48px; padding: .35rem .75rem; font-size: 1.25rem }
+.passos .valor { text-align: center; flex: 1 1 4rem }
+.divisor { padding-top: 1rem; border-top: 1px solid var(--linha) }
+.cartao { color: white; background: #154584; border-radius: 1.15rem; padding: 1.15rem;
+  display: flex; flex-wrap: wrap-reverse; gap: .8rem; justify-content: space-between; align-items: center }
+.cartao strong { display: block; font-size: 1.8rem; line-height: 1.15; letter-spacing: -.03em }
+.cartao span { display: block; font-weight: 550 }
+.cartao .detalhe { margin-top: .7rem; font-size: .9rem; color: #c8f5f0 }
+.amostra { flex: 0 1 112px; display: grid; aspect-ratio: 1; place-items: center }
+.amostra svg { display: block; border-radius: .65rem; background: #0f3770 }
+dl { display: grid; gap: .6rem }
+dd { font-weight: 650 }
+.aviso { font-weight: 650; color: var(--verde) }
+.aviso:empty { display: none }
+.falha { color: var(--erro) }
+#cartaoAtual { align-self: start }
+#escala:disabled { color: var(--cinza) }
+#estudo { margin-top: 1.2rem }
+#estudo summary { cursor: pointer; min-height: 48px; padding: .65rem 0; font-weight: 700 }
+#interruptor { width: min(60%,12rem); padding: .3rem; background: var(--verde); border-radius: 9rem }
+#flor { width: min(30%,112px) }
+#indicador { width: 36%; aspect-ratio: 1; background: var(--papel); border-radius: 50% }
+#ensaio { max-width: 36rem; margin-inline: auto }
+#escolha .acoes { display: grid; grid-template-columns: 1fr 1.4fr }
+@media (min-width: 49rem) {
+  .colunas { grid-template-columns: 1fr 1.12fr }
+  #cartaoAtual { position: sticky; top: 1.5rem }
+}
+@media (max-height: 48rem) { #cartaoAtual { position: static } }
+@media (max-width: 28rem) { #escolha .acoes { grid-template-columns: 1fr } }
+@media (forced-colors: active) {
+  .cartao, #interruptor { border: 2px solid CanvasText }
+  #indicador { border: 2px solid Highlight }
+  .segmentos label:has(:checked) { border: 2px solid Highlight }
+}
+</style>
+</head>
+<body>
+<noscript><article class="pilha">
+  <h1>Ensaio em papel</h1>
+  <p>Escreva Hora, Fonte e 2 pessoas em uma folha. Copie em outra. Troque Hora por Sala só na cópia. Cubra uma versão da figura 22.14 e peça que a pessoa escolha como sair sem alterar o original.</p>
+  <p>Antes de mostrar a resposta, pergunte qual dado ela espera ver em destaque. Ao cancelar, descarte a cópia. Ao salvar, substitua o original. Simule a falha mantendo ambas as folhas. O ingresso K82 continua às 15h na Sala Sol.</p>
+</article></noscript>
+<main id="app" hidden>
+  <header>
+    <div><p class="rotulo">Dérive · Laboratório 22</p><h1>Cartão de encontro</h1></div>
+    <strong>18 de maio</strong>
+  </header>
+  <div id="oficina" class="colunas">
+    <section class="painel pilha" id="cartaoAtual">
+      <div class="pilha curta"><p class="rotulo">No roteiro</p><h2>Oficina de azulejos</h2></div>
+      <div id="salvo"></div>
+      <p id="resumo"></p>
+      <div class="acoes">
+        <button id="abrir">Abrir ingresso</button>
+        <button id="editar" class="principal">Editar cartão</button>
+      </div>
+      <p id="retorno" class="aviso" role="status"></p>
+      <small>O cartão é uma anotação pessoal. Editá-lo não altera o ingresso nem avisa o grupo.</small>
+    </section>
+    <section class="pilha" id="preparar">
+      <article class="painel pilha">
+        <h2>O que permanece?</h2>
+        <p>Abra o ingresso e confira a sala. No editor, destaque a sala, mude o ponto de encontro e cancele. Confira o cartão antes de repetir a tarefa e salvar.</p>
+        <p>Para testar a recuperação, marque a falha da próxima gravação no editor. A espera simulada dura 1,2 segundo.</p>
+      </article>
+      <article class="painel pilha">
+        <div class="pilha curta"><p class="rotulo">Figura 22.14</p><h2>Teste de saída</h2></div>
+        <p>Use uma versão por pessoa. A rodada começa com Hora e é independente do cartão ao lado. Entregue a tela depois de iniciar.</p>
+        <label>Versão<select id="versao"><option value="A">A · Voltar</option><option value="B">B · Cancelar</option></select></label>
+        <button id="iniciar">Iniciar teste</button>
+      </article>
+    </section>
+    <section id="editor" class="painel pilha" hidden>
+      <h2 id="tituloEditor" tabindex="-1">Editar cartão</h2>
+      <div class="pilha curta">
+        <p class="rotulo">Prévia da edição</p>
+        <div id="previa"></div>
+        <small id="diferenca"></small>
+      </div>
+      <fieldset id="campos" class="pilha">
+        <fieldset>
+          <legend>Destaque</legend>
+          <div class="segmentos">
+            <label><input type="radio" name="destaque" id="hora" value="Hora">Hora</label>
+            <label><input type="radio" name="destaque" id="sala" value="Sala">Sala</label>
+          </div>
+        </fieldset>
+        <label>Ponto de encontro
+          <select id="ponto"><option>Arco</option><option>Café</option><option>Fonte</option><option>Jardim</option><option>Portão</option><option>Terraço</option></select>
+        </label>
+        <fieldset>
+          <legend>Pessoas no encontro</legend>
+          <div class="passos">
+            <button id="menos" aria-label="Diminuir número de pessoas">−</button>
+            <span id="pessoas" class="valor" role="status"></span>
+            <button id="mais" aria-label="Aumentar número de pessoas">+</button>
+          </div>
+        </fieldset>
+        <label class="divisor"><input id="imagem" type="checkbox">Mostrar estampa</label>
+        <fieldset id="escala">
+          <legend>Tamanho da estampa</legend>
+          <input type="range" id="tamanho" min="60" max="140" step="10" aria-label="Tamanho da estampa">
+          <div class="passos">
+            <button id="reduzir" aria-label="Diminuir estampa">−</button>
+            <span class="valor" id="valor" role="status"></span>
+            <button id="ampliar" aria-label="Aumentar estampa">+</button>
+          </div>
+          <small id="intervalo"></small>
+        </fieldset>
+        <label class="divisor"><input type="checkbox" id="falhar">Simular falha na próxima gravação</label>
+      </fieldset>
+      <div class="acoes">
+        <button id="cancelar">Cancelar</button>
+        <button id="salvar" class="principal">Salvar cartão</button>
+      </div>
+      <p id="mensagem" role="status" class="aviso"></p>
+      <small id="tentativas"></small>
+    </section>
+  </div>
+  <dialog id="ingresso" aria-labelledby="codigo" aria-describedby="sessao">
+    <div class="pilha">
+      <p class="rotulo">Apenas consulta</p>
+      <h2 id="codigo">Ingresso K82</h2>
+      <strong>Oficina de azulejos</strong>
+      <p id="sessao">18 de maio · 15h · Sala Sol<br>Rosácea · 30 minutos</p>
+      <button class="principal" autofocus id="fechar">Fechar ingresso</button>
+    </div>
+  </dialog>
+  <section class="painel pilha" id="ensaio" hidden>
+    <div id="escolha" class="pilha">
+      <p class="rotulo">Cartão da oficina</p>
+      <h2 id="tarefa" tabindex="-1">Experimente destacar a sala. Depois deixe o cartão como estava.</h2>
+      <div id="amostraTeste"></div>
+      <fieldset>
+        <legend>Destaque</legend>
+        <div class="segmentos">
+          <label><input type="radio" name="teste" id="testeHora" value="Hora">Hora</label>
+          <label><input type="radio" name="teste" id="testeSala" value="Sala">Sala</label>
+        </div>
+      </fieldset>
+      <div class="acoes">
+        <button id="saida"></button>
+        <button class="principal" id="guardar">Salvar cartão</button>
+      </div>
+    </div>
+    <div id="prever" class="pilha" hidden>
+      <p class="rotulo">Antes de conferir</p>
+      <h2 id="pergunta" tabindex="-1">O que estará em destaque ao reabrir o cartão?</h2>
+      <div id="respostas" class="acoes">
+        <button>Hora</button><button>Sala</button><button>Não sei</button>
+      </div>
+    </div>
+    <div id="observador" class="pilha curta divisor">
+      <p class="rotulo">Observação</p>
+      <div class="acoes"><button id="ajuda">Registrar ajuda</button><button id="parar">Interromper teste</button></div>
+      <small id="assistencia" role="status"></small>
+    </div>
+    <div id="resultado" class="pilha" hidden>
+      <h2 id="fim" tabindex="-1"></h2>
+      <dl>
+        <div><dt>Seleção e primeiro comando</dt><dd id="decisao"></dd></div>
+        <div><dt>Previsão</dt><dd id="previsao"></dd></div>
+        <div><dt>O que aconteceu</dt><dd id="efeito"></dd></div>
+        <div><dt>Ajuda</dt><dd id="apoio"></dd></div>
+      </dl>
+      <p id="analise"></p>
+      <small>Registre a rodada antes de voltar. Inclua as interrupções no total de participantes e identifique quem recebeu ajuda.</small>
+      <button id="voltar">Voltar ao laboratório</button>
+    </div>
+  </section>
+  <details id="estudo" class="painel">
+    <summary>Figura 22.13 · Interruptor em três quadros</summary>
+    <div class="colunas divisor">
+      <div class="pilha">
+        <h2>Mostrar estampa</h2>
+        <p>Esta sequência ampliada não muda o cartão. Observe o instante em que a estampa já está ligada e o indicador ainda está a caminho.</p>
+        <div class="linha" aria-hidden="true"><div id="interruptor"><div id="indicador"></div></div><div id="flor"></div></div>
+        <strong id="estado" role="status"></strong>
+      </div>
+      <div class="pilha curta">
+        <label for="quadro">Instante da troca</label>
+        <input id="quadro" type="range" min="0" max="2" value="0" step="1">
+        <div class="acoes"><button id="tocar">Reproduzir</button><button id="inicio">Voltar ao início</button></div>
+        <label><input id="menosMovimento" type="checkbox">Reduzir movimento</label>
+        <small id="modo"></small>
+      </div>
+    </div>
+  </details>
+  <footer>
+    <small>Estudo offline com dados fictícios. Recarregar apaga as escolhas.</small>
+    <button id="restaurar">Restaurar ensaio</button>
+  </footer>
+</main>
+<script>
+"use strict";
+const el = id => document.getElementById(id);
+const inicial = {destaque:"Hora", ponto:"Fonte", grupo:2, imagem:true, tamanho:100};
+let salvo, proposta, espera, tentativas, rodada;
+const pessoas = n => n + (n === 1 ? " pessoa" : " pessoas");
+
+function rosacea(tamanho) {
+  const petalas = [0,90,180,270].map(a =>
+    '<g transform="rotate(' + a + ' 50 50)"><path fill="white" d="M50 50Q23 33 50 4Q77 33 50 50"/>' +
+    '<path fill="#91e2d9" d="M63 37C65 11 88 18 94 6C82 12 89 35 63 37"/></g>').join("");
+  return '<div class="amostra"><svg viewBox="0 0 100 100" width="' + tamanho * 100 / 140 +
+    '%" role="img" aria-label="Rosácea com quatro pétalas claras e miolo dourado">' +
+    petalas + '<circle cx="50" cy="50" r="12" fill="#ffcc73"/></svg></div>';
+}
+function cartao(id, dados) {
+  const hora = dados.destaque === "Hora";
+  const texto = document.createElement("div");
+  const destaque = document.createElement("strong");
+  destaque.textContent = hora ? "15h" : "Sala Sol";
+  const detalhe = document.createElement("span");
+  detalhe.textContent = hora ? "Sala Sol" : "15h";
+  const encontro = document.createElement("span");
+  encontro.className = "detalhe";
+  encontro.textContent = dados.ponto + " · " + pessoas(dados.grupo);
+  texto.append(destaque, detalhe, encontro);
+  const caixa = el(id);
+  caixa.className = "cartao";
+  caixa.replaceChildren(texto);
+  if (dados.imagem) caixa.insertAdjacentHTML("beforeend", rosacea(dados.tamanho));
+}
+function roteiro() {
+  cartao("salvo", salvo);
+  el("resumo").textContent = "Destaque salvo · " + salvo.destaque + " | " +
+    (salvo.imagem ? "Estampa a " + salvo.tamanho + "%" : "Estampa oculta");
+}
+el("abrir").onclick = () => {
+  el("abrir").focus({preventScroll:true});
+  el("ingresso").showModal();
+};
+el("fechar").onclick = () => el("ingresso").close();
+
+function atualizar() {
+  const p = proposta;
+  cartao("previa", p);
+  el("diferenca").textContent = "No cartão · " + salvo.destaque + " / Na edição · " + p.destaque;
+  el("hora").checked = p.destaque === "Hora";
+  el("sala").checked = p.destaque === "Sala";
+  el("ponto").value = p.ponto;
+  el("pessoas").textContent = pessoas(p.grupo) +
+    (p.grupo === 6 ? " · máximo" : p.grupo === 1 ? " · mínimo" : "");
+  el("imagem").checked = p.imagem;
+  el("escala").disabled = !p.imagem;
+  el("tamanho").value = p.tamanho;
+  el("tamanho").setAttribute("aria-valuetext", p.tamanho + "%");
+  el("valor").textContent = p.tamanho + "%";
+  el("intervalo").textContent = p.imagem ? "De 60% a 140% em passos de 10 pontos percentuais."
+    : "Estampa oculta. Ative Mostrar estampa para voltar a ajustar.";
+  // Um botão no limite conserva o foco para permitir a leitura da resposta.
+  for (const [id, limite] of Object.entries({menos:p.grupo === 1, mais:p.grupo === 6,
+         reduzir:p.tamanho === 60, ampliar:p.tamanho === 140})) {
+    el(id).setAttribute("aria-disabled", String(limite));
+  }
+}
+function aviso(mensagem, erro = false) {
+  el("mensagem").classList.toggle("falha", erro);
+  el("mensagem").textContent = mensagem;
+  el("tentativas").textContent = "Tentativas de gravação nesta edição · " + tentativas;
+  el("salvar").textContent = erro ? "Tentar de novo" : espera ? "Salvando…" : "Salvar cartão";
+}
+function mudar(chave, valor) {
+  if (!proposta || espera) return;
+  proposta[chave] = valor;
+  atualizar();
+  aviso("");
+}
+el("editar").onclick = () => {
+  proposta = {...salvo};
+  tentativas = 0;
+  el("falhar").checked = false;
+  el("preparar").hidden = el("editar").hidden = true;
+  el("editor").hidden = false;
+  el("retorno").textContent = "";
+  atualizar();
+  aviso("");
+  el("tituloEditor").focus();
+};
+for (const id of ["hora","sala","ponto","imagem","tamanho"]) {
+  el(id).oninput = evento => {
+    const campo = evento.target;
+    if (campo.type === "radio") mudar("destaque", campo.value);
+    else mudar(id, id === "imagem" ? campo.checked : id === "tamanho" ? campo.valueAsNumber : campo.value);
+  };
+}
+for (const [id, campo, passo] of [["mais","grupo",1],["menos","grupo",-1],
+                                  ["ampliar","tamanho",10],["reduzir","tamanho",-10]]) {
+  el(id).onclick = () => {
+    if (el(id).getAttribute("aria-disabled") === "true" || !proposta || espera) return;
+    mudar(campo, proposta[campo] + passo);
+  };
+}
+function bloquear(aguardar) {
+  el("campos").disabled = el("cancelar").disabled = aguardar;
+  el("salvar").setAttribute("aria-disabled", String(aguardar));
+  el("abrir").disabled = aguardar;
+}
+function fecharEditor(mensagem) {
+  proposta = null;
+  el("editor").hidden = true;
+  el("editar").hidden = el("preparar").hidden = false;
+  roteiro();
+  el("retorno").textContent = mensagem;
+  el("editar").focus();
+}
+el("cancelar").onclick = () => fecharEditor("Edição cancelada. Destaque mantido · " + salvo.destaque);
+el("salvar").onclick = () => {
+  if (espera || !proposta) return;
+  const falha = el("falhar").checked;
+  const pedido = {...proposta};
+  el("falhar").checked = false;
+  tentativas++;
+  bloquear(true);
+  espera = setTimeout(() => {
+    espera = null;
+    bloquear(false);
+    if (falha) {
+      aviso("Não foi possível salvar. O cartão continua igual e a edição foi mantida.", true);
+      return;
+    }
+    salvo = pedido;
+    fecharEditor("Cartão salvo. Destaque · " + salvo.destaque + " | Tentativas · " + tentativas);
+  }, 1200);
+  aviso("Salvando cartão…");
+};
+
+// Estudo independente. A opção de saída varia só no texto.
+function etapa(id, foco) {
+  for (const parte of ["escolha","prever","resultado"]) el(parte).hidden = parte !== id;
+  el("observador").hidden = id === "resultado";
+  el(foco).focus();
+}
+function selecionarTeste(destaque) {
+  rodada.destaque = destaque;
+  if (destaque === "Sala") rodada.experimentou = true;
+  cartao("amostraTeste", {...inicial, destaque});
+}
+el("iniciar").onclick = () => {
+  pausar();
+  rodada = {versao:el("versao").value, experimentou:false, ajuda:"", comando:""};
+  el("saida").textContent = rodada.versao === "A" ? "Voltar" : "Cancelar";
+  el("testeHora").checked = true;
+  selecionarTeste("Hora");
+  el("ajuda").disabled = false;
+  el("assistencia").textContent = "";
+  el("oficina").hidden = el("estudo").hidden = true;
+  el("ensaio").hidden = false;
+  etapa("escolha","tarefa");
+};
+for (const id of ["testeHora","testeSala"]) el(id).onchange = () => selecionarTeste(el(id).value);
+el("ajuda").onclick = () => {
+  rodada.ajuda = rodada.comando ? "Antes da previsão" : "Antes do comando";
+  el("assistencia").textContent = "Ajuda registrada · " + rodada.ajuda;
+  el("ajuda").disabled = true;
+  el(rodada.comando ? "pergunta" : "tarefa").focus();
+};
+for (const id of ["saida","guardar"]) el(id).onclick = () => {
+  rodada.comando = el(id).textContent;
+  rodada.final = id === "guardar" ? rodada.destaque : "Hora";
+  etapa("prever","pergunta");
+};
+function encerrar(previsao) {
+  const r = rodada;
+  el("fim").textContent = (previsao ? "Resultado" : "Rodada interrompida") + " · Versão " + r.versao;
+  el("decisao").textContent = r.destaque + " · " + (r.comando || "Nenhum comando");
+  el("previsao").textContent = previsao || "Sem resposta";
+  el("efeito").textContent = r.comando ? "Destaque após a ação · " + r.final : "A rodada parou antes da escolha do comando";
+  el("apoio").textContent = r.ajuda || "Sem ajuda";
+  const leitura = [];
+  if (!r.experimentou) leitura.push("A pessoa não chegou a experimentar Sala.");
+  if (r.comando) {
+    leitura.push(r.final === "Hora" ? "O cartão manteve Hora." : "O cartão mudou para Sala.");
+    if (r.destaque !== "Sala") leitura.push("O comando foi dado com Hora selecionada. Registre esse percurso à parte.");
+    if (previsao) leitura.push(previsao === "Não sei" ? "A pessoa declarou dúvida."
+       : previsao === r.final ? "A previsão correspondeu ao efeito." : "A previsão não correspondeu ao efeito.");
+  }
+  if (!previsao) leitura.push("Registre a interrupção sem atribuir erro à etapa sem resposta.");
+  el("analise").textContent = leitura.join(" ");
+  etapa("resultado","fim");
+}
+for (const botao of el("respostas").children) botao.onclick = () => encerrar(botao.textContent);
+el("parar").onclick = () => encerrar("");
+function sairDoTeste() {
+  rodada = null;
+  el("ensaio").hidden = true;
+  el("oficina").hidden = el("estudo").hidden = false;
+  for (const id of ["fim","decisao","previsao","efeito","apoio","analise","assistencia","amostraTeste"]) {
+    el(id).replaceChildren();
+  }
+  el("testeHora").checked = true;
+}
+el("voltar").onclick = () => { sairDoTeste(); el("versao").focus(); };
+
+const sistema = matchMedia("(prefers-reduced-motion: reduce)");
+const reduzir = () => sistema.matches || el("menosMovimento").checked;
+let timer;
+function desenhar(n) {
+  const posicao = reduzir() && n === 1 ? 2 : n;
+  el("indicador").style.marginLeft = posicao * 32 + "%";
+  el("interruptor").style.background = n ? "var(--verde)" : "var(--cinza)";
+  el("flor").style.visibility = n === 0 ? "hidden" : "visible";
+  const mensagem = [ "0% · Não · Início", reduzir() ? "50% · Sim · Posição final" :
+    "50% · Sim · Em trânsito", "100% · Sim · Fim" ][n];
+  el("estado").textContent = mensagem;
+  el("quadro").value = n;
+  el("quadro").setAttribute("aria-valuetext", mensagem);
+}
+function pausar() {
+  clearInterval(timer);
+  timer = null;
+  el("tocar").textContent = "Reproduzir";
+}
+function movimento() {
+  pausar();
+  el("tocar").disabled = reduzir();
+  el("modo").textContent = reduzir() ? "Movimento reduzido. Use a barra ou as setas. A posição muda de uma vez."
+    : "850 ms por quadro para observação. Pause ou use as setas na barra.";
+  desenhar(+el("quadro").value);
+}
+el("tocar").onclick = () => {
+  if (timer || reduzir()) return pausar();
+  if (+el("quadro").value === 2) desenhar(0);
+  el("tocar").textContent = "Pausar";
+  timer = setInterval(() => {
+    desenhar(+el("quadro").value + 1);
+    if (+el("quadro").value === 2) pausar();
+  },850);
+};
+el("inicio").onclick = () => { pausar(); desenhar(0); };
+el("quadro").oninput = () => { pausar(); desenhar(+el("quadro").value); };
+el("estudo").ontoggle = () => { if (!el("estudo").open) pausar(); };
+el("menosMovimento").onchange = movimento;
+sistema.addEventListener("change", movimento);
+document.addEventListener("visibilitychange", () => { if (document.hidden) pausar(); });
+function restaurar() {
+  clearTimeout(espera);
+  espera = null;
+  bloquear(false);
+  sairDoTeste();
+  salvo = {...inicial};
+  el("versao").value = "A";
+  el("estudo").open = false;
+  el("menosMovimento").checked = false;
+  el("quadro").value = 0;
+  el("falhar").checked = false;
+  el("previa").replaceChildren();
+  tentativas = 0;
+  aviso("");
+  movimento();
+  fecharEditor("");
+  el("abrir").focus();
+}
+el("flor").innerHTML = rosacea(100);
+el("app").hidden = false;
+el("restaurar").onclick = restaurar;
+restaurar();
+</script>
+</body>
+</html>
