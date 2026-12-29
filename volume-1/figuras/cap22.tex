@@ -50,12 +50,12 @@
    \nomeM{5}{46}{\ifnum#1=1 Ingresso\else Cartão em edição\fi}\fimM{74}{46}{18 de maio}
    \linhaM{18}{40}\florM{16}{29}{1}
    \ifnum#1=1
-     \nomeM{28}{33}{K82 · Oficina de azulejos}
+     \nomeM{28}{33}{K82 · Rosácea}
      \textoM{28}{25}{15h · Sala Sol}
      \centroM{9}{Apenas consulta}
    \else
      \node[anchor=west,font=\bfseries\tipo{15}{17}] at (28,33) {Sala Sol};
-     \textoM{28}{25}{15h · Oficina de azulejos}
+     \textoM{28}{25}{15h · Rosácea}
      \centroM{9}{Destaque salvo · Hora}
    \fi
  \end{tikzpicture}}
@@ -107,7 +107,7 @@
    \else
      \linhaM{3}{41}
      \foreach \y/\n in {37.5/Arco,31.5/Café,25.5/Fonte,19.5/Jardim,13.5/Portão,7.5/Terraço}
-       \textoM{10}{\y}{\n}
+       {\textoM{10}{\y}{\n}}
      \okM{67}{25.5}
    \fi
  \end{tikzpicture}}
@@ -149,7 +149,7 @@
    \nomeM{5}{46}{Aumentar o grupo}
    \linhaM{5}{39}
    \ifnum#1=1\def\rM{4}\else\def\rM{11}\fi
-   \filldraw[fill=Nevoa,draw=Azul,dashed,curvoM] (22-\rM,22-\rM) rectangle (22+\rM,22+\rM);
+   \filldraw[fill=Nevoa,draw=Azul,line width=.85pt,dashed,curvoM] (22-\rM,22-\rM) rectangle (22+\rM,22+\rM);
    \draw[Tinta,line width=1.3pt] (19,22)--(25,22) (22,19)--(22,25);
    \fill[ErroM] (30,22) circle (1.1);
    \draw[ErroM] (30,22)--(38,29)--(41,29);
