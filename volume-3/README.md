@@ -228,3 +228,12 @@ Experimente os valores da segunda questão no [laboratório](../laboratorio/). P
 | [02 · O dedo passou do limite](exercicios/cap25-q02.md) | Prever o resultado de um arrasto pela altura inicial e pelo ponto de soltura. | [Gabarito 02](gabaritos/cap25-q02.md) |
 | [03 · Duas camadas, dois retornos](exercicios/cap25-q03.md) | Rastrear o foco, o rascunho e o registro da agenda durante a saída. | [Gabarito 03](gabaritos/cap25-q03.md) |
 | [04 · Quem voltou à nota?](exercicios/cap25-q04.md) | Separar uso do botão, retomada independente, ajuda e descarte. | [Gabarito 04](gabaritos/cap25-q04.md) |
+
+## Capítulo 26 · Padrões de experiência
+
+| Atividade | O que você vai praticar | Depois de resolver |
+|---|---|---|
+| [01 · Um encontro que pode mudar](exercicios/cap26-q01.md) | Escolher entre enviar texto e manter uma lista compartilhada. | [Gabarito 01](gabaritos/cap26-q01.md) |
+| [02 · A mesa sem a lista](exercicios/cap26-q02.md) | Relacionar o que a pessoa vê a quem pode resolver a falta do ingresso. | [Gabarito 02](gabaritos/cap26-q02.md) |
+| [03 · O aviso chegou a tempo?](exercicios/cap26-q03.md) | Calcular a margem e decidir quando retirar um aviso. | [Gabarito 03](gabaritos/cap26-q03.md) |
+| [04 · O que conta como acerto?](exercicios/cap26-q04.md) | Distinguir primeira escolha, recuperação independente e ajuda. | [Gabarito 04](gabaritos/cap26-q04.md) |

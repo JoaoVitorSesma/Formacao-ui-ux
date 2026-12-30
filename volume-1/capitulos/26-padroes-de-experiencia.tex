@@ -1,6 +1,404 @@
-% Capítulo 26: Padrões de experiência
-% Estado: planejado. Consulte planejamento/SUMARIO.md.
-% Produzir a partir do modelo em templates/capitulo.tex.
+% Estado: em revisão. Viagem, serviço e resultados de UX fictícios.
 \chapter{Padrões de experiência}
 \label{cap:padroes-de-experiencia}
-\emph{Capítulo planejado. Conteúdo e referências ainda serão desenvolvidos e validados.}
+\begingroup
+\input{figuras/cap26.tex}
+\newcommand{\pagViagem}[3]{%
+  \clearpage\pdfbookmark[1]{#3}{viagem-#1}%
+  \rotulo{#2}\par\vspace{2mm}\tituloPagina{#3}\vspace{3mm}}
+\newcommand{\relerR}[2]{\hyperlink{viagem-#1.1}{\textcolor{Azul}{#2}}}
+\newcommand{\capR}[2]{\hyperref[cap:#1]{\textcolor{Azul}{#2}}}
+\newcommand{\sepR}{\quad / \quad}
+\abertura{Às 13:40, no hotel, você vê “Reserva confirmada”. O carro sai às 14h. O sinal vai cair no caminho. Já dá para fechar o aplicativo?}
+
+\comparacao{fig:26-origem}
+  {Oficina de 18 de maio. Só a segunda tela mostra o ingresso aberto sem rede.}
+  {\variante{\origemR{1}}{A reserva existe}{O emissor confirmou a vaga. O botão oferece guardar o documento antes de sair do hotel.}}
+  {\variante{\origemR{2}}{O ingresso abre}{Você conferiu a cópia K82 neste aparelho. Na entrada, a equipe ainda terá de examiná-la.}}
+
+\intertitulo{O que você consegue provar?}
+Cubra a metade direita da figura~\ref{fig:26-origem}. Que dado permite afirmar que o ingresso abrirá no caminho? Falta uma verificação. Guarde a cópia e tente abri-la com o aparelho desconectado.
+
+\intertitulo{Da agenda à portaria}
+No capítulo 25, a nota “Levar água e chapéu” ficou no encontro das 14:50, na Fonte. De lá são dez minutos a pé até a Sala Sol. Descobrir a falta da cópia só às 15h deixa a equipe com pouco tempo para ajudar.
+
+\intertitulo{Uma decisão que atravessa telas}
+Um padrão de experiência é uma resposta recorrente a uma necessidade. Neste caso fictício do Dérive, procure onde ensinar a guardar, quando oferecer ajuda e quem pode autorizar a entrada.
+
+\vfill\nota{\fonteEstudo{https://developer.apple.com/design/human-interface-guidelines/feedback}{HIG · Feedback}\sepR \capR{apresentacao-de-interfaces}{Capítulo 25}\sepR \relerR{ensaio}{Prática}}
+
+\pagViagem{inicio}{INÍCIO / ORIENTAÇÃO}{A primeira tarefa}
+\abertura{O aplicativo acaba de abrir. A pessoa já sabe qual é a oficina e está com as malas prontas. O que vale a pena ensinar agora?}
+
+\comparacao{fig:26-inicio}
+  {Dois inícios para a mesma viagem. O que fica acessível no primeiro toque?}
+  {\variante{\inicioR{1}}{Uma visita obrigatória}{A pessoa precisa passar por quatro dicas antes de descobrir se há algo a preparar.}}
+  {\variante{\inicioR{2}}{Uma pista no lugar certo}{O aviso aparece na agenda, junto ao ingresso. A pessoa pode agir ou seguir para outra tarefa.}}
+
+\intertitulo{Abrir e ensinar são decisões diferentes}
+As diretrizes da Apple para inicialização priorizam o acesso rápido ao conteúdo. A tela de lançamento acompanha essa passagem. Uma explicação que exige leitura merece outro momento.
+
+\intertitulo{Ensine quando a ação faz sentido}
+Na orientação inicial (\textit{onboarding}) da figura~\ref{fig:26-inicio}, o risco concreto é perder a rede. Experimente “Guarde o ingresso para abrir sem internet”. Agora não dispensa a dica e mantém o comando na oficina.
+
+\intertitulo{O que acontece na volta?}
+Reabra a agenda com a cópia já guardada. Ofereça Abrir ingresso. Repetir a apresentação toda vez ensina pouco e atrasa a conferência. Se o arquivo sumiu, volte a oferecer a preparação.
+
+\vfill\nota{\fonteEstudo{https://developer.apple.com/design/human-interface-guidelines/launching}{HIG · Launching}\sepR \fonteEstudo{https://developer.apple.com/design/human-interface-guidelines/onboarding}{HIG · Onboarding}\sepR \relerR{arquivo}{Arquivos}}
+
+\pagViagem{conta}{ACESSO / IDENTIDADE}{Quando pedir uma conta?}
+\abertura{Duas pessoas viajam juntas. Uma quer corrigir a própria nota. A outra precisa alterar o que todos vão levar para a oficina.}
+
+\comparacao{fig:26-conta}
+  {Duas tarefas com públicos diferentes. Descubra quem verá a alteração.}
+  {\variante{\contaR{1}}{A nota é pessoal}{O Dérive mantém o lembrete de água e chapéu neste aparelho. A edição local dispensa uma conta.}}
+  {\variante{\contaR{2}}{A lista é do grupo}{O serviço precisa identificar a pessoa para conferir se o convite permite alterar a lista.}}
+
+\intertitulo{Comece pela necessidade de identificação}
+A Apple orienta a evitar um acesso obrigatório quando a tarefa funciona sem conta. Na figura~\ref{fig:26-conta}, proteger a lista tem uma justificativa concreta. É a permissão do convite que define quem pode escrever.
+
+\intertitulo{Retome a intenção}
+Antes de pedir acesso, diga “Entre para editar a lista da viagem”. Guarde qual lista estava aberta. Depois de identificar a conta, confira o convite e volte à lista, com a edição disponível se autorizada.
+
+\intertitulo{E se a conta for outra?}
+Mostre qual conta está em uso e ofereça trocar ou voltar. Preserve a nota local. Copiá-la automaticamente para o grupo mudaria o público de uma informação que a pessoa escreveu para si.
+
+\vfill\nota{\fonteEstudo{https://developer.apple.com/design/human-interface-guidelines/managing-accounts}{HIG · Managing accounts}\sepR \fonteEstudo{https://developer.apple.com/design/human-interface-guidelines/privacy}{HIG · Privacy}\sepR \relerR{partilha}{Convites}}
+
+\pagViagem{pref}{AJUSTES / ALCANCE}{Só hoje ou sempre?}
+\abertura{Você quer um lembrete antes de sair do hotel hoje. Amanhã, na volta para casa, prefere que o telefone fique em silêncio.}
+
+\comparacao{fig:26-pref}
+  {Leia o título acima de cada chave antes de interpretar sua posição.}
+  {\variante{\prefR{1}}{Escolha deste evento}{O aviso das 13:50 pertence à oficina de hoje. O texto abaixo confirma a duração da escolha.}}
+  {\variante{\prefR{2}}{Padrão para novos eventos}{O padrão está desligado. Desligá-lo deixa intacta a escolha feita antes para a oficina.}}
+
+\intertitulo{Qual objeto muda?}
+Na figura~\ref{fig:26-pref}, as duas chaves podem coexistir nessas posições. Uma guarda a intenção para a oficina. A outra fornece o valor inicial de eventos criados no futuro. Essa regra é uma decisão do Dérive.
+
+\intertitulo{Deixe a decisão perto do efeito}
+A Apple recomenda bons valores iniciais e ajustes fáceis de encontrar. Mantenha o horário na oficina. Nos ajustes gerais, prefira um rótulo explícito como “Lembrar em novos eventos”.
+
+\intertitulo{Experimente a regra inversa}
+Ligue o padrão e crie um passeio. Desligue o aviso só nesse passeio. Um segundo passeio novo começa com a opção ligada. Antes de prometer o alerta, ainda é preciso verificar a autorização do sistema.
+
+\vfill\nota{\fonteEstudo{https://developer.apple.com/design/human-interface-guidelines/settings}{HIG · Settings}\sepR \fonteEstudo{https://developer.apple.com/documentation/swiftui/toggle}{SwiftUI · Toggle}\sepR \relerR{aviso}{Autorização}}
+
+\pagViagem{partilha}{COMPARTILHAMENTO / COLABORAÇÃO}{Quem recebe a mudança?}
+\abertura{O encontro está marcado para as 14:50. Imagine que o grupo resolva antecipá-lo em cinco minutos depois do envio. O que cada amigo vai ler?}
+
+\comparacao{fig:26-partilha}
+  {Mudança hipotética com sincronização concluída. A agenda do exemplo segue às 14:50.}
+  {\variante{\partilhaR{1}}{Enviar uma cópia}{O texto entregue continua com 14:50. Para avisar da mudança, envie uma correção.}}
+  {\variante{\partilhaR{2}}{Convidar para a lista}{Ao reabrir a lista atualizada, quem tem acesso vê 14:45. Só quem pode editar altera o horário.}}
+
+\intertitulo{Escolha o que vai sair do aparelho}
+Para avisar alguém que está a caminho, basta “18 de maio, 14:50 · Fonte, Ala oeste”. Na figura~\ref{fig:26-partilha}, nenhuma das tarefas exige enviar a nota pessoal ou o ingresso K82.
+
+\intertitulo{Combine as responsabilidades}
+As HIG distinguem o envio de conteúdo do trabalho conjunto. Para manter um plano comum, indique participantes e permissões. Sem rede, mostre quando a lista foi atualizada pela última vez.
+
+\intertitulo{Faça a pergunta que muda a escolha}
+O destinatário precisa saber onde encontrar o grupo agora ou acompanhar mudanças? Remover alguém da lista pode encerrar o acesso futuro, mas uma mensagem já entregue continua com o destinatário.
+
+\vfill\nota{\fonteEstudo{https://developer.apple.com/design/human-interface-guidelines/collaboration-and-sharing}{HIG · Colaboração}\sepR \fonteEstudo{https://developer.apple.com/design/human-interface-guidelines/activity-views}{HIG · Activity views}\sepR \fonteEstudo{https://developer.apple.com/design/human-interface-guidelines/privacy}{Privacidade}\sepR \relerR{codigo}{SwiftUI}}
+
+\pagViagem{arquivo}{ARQUIVOS / DISPONIBILIDADE}{Qual arquivo levar?}
+\abertura{Os dois documentos chegaram com cinco minutos de diferença. Um confirma a reserva. O outro precisa abrir na portaria. Como distingui-los?}
+
+\comparacao{fig:26-arquivo}
+  {Mesmo par de documentos. Tente escolher o ingresso sem usar a hora de criação.}
+  {\variante{\arquivoR{1}}{Nomes de origem}{A numeração evita dois nomes idênticos. Para descobrir a função de cada arquivo, é preciso abri-lo.}}
+  {\variante{\arquivoR{2}}{Nomes pela finalidade}{O título separa reserva de ingresso. A linha de apoio ajuda a localizar a cópia disponível.}}
+
+\intertitulo{Nome e localização}
+Na figura~\ref{fig:26-arquivo}, dê aos arquivos nomes como “Oficina 18 de maio — Ingresso.pdf”. Mantenha o código fora do nome. Se houver exportação, deixe a pessoa conferir onde o documento vai ficar.
+
+\intertitulo{O que conta como guardado?}
+Uma prévia em cache pode desaparecer. O Dérive só indica a cópia após gravar e reabrir o arquivo local do evento certo. Se a leitura falhar antes da saída, ofereça obter outra cópia ali mesmo.
+
+\intertitulo{Explique o alcance de remover}
+“Remover deste aparelho” apaga a cópia do Dérive. Uma exportação em Arquivos pode continuar lá e a reserva permanece com o emissor. Em SwiftUI, FileDocument representa um documento para leitura e escrita.
+
+\vfill\nota{\fonteEstudo{https://developer.apple.com/design/human-interface-guidelines/file-management}{HIG · File management}\sepR \fonteEstudo{https://developer.apple.com/documentation/swiftui/filedocument}{SwiftUI · FileDocument}\sepR \relerR{ajuda}{Sem cópia}}
+
+\pagViagem{ajuda}{AJUDA / CONTEXTO}{A fila está andando}
+\abertura{Às 15h, o telefone está sem rede e a cópia não aparece. A equipe tem uma mesa ao lado da porta. O que a pessoa precisa ler primeiro?}
+
+\comparacao{fig:26-ajuda}
+  {Falha local idêntica. Tente chegar à mesa sem consultar a internet.}
+  {\variante{\ajudaR{1}}{Um destino indisponível}{A página da central depende da conexão que acabou de faltar. O texto deixa a causa em aberto.}}
+  {\variante{\ajudaR{2}}{Um caminho possível}{A ajuda já está no aparelho. Ela explica o que faltou e aponta para quem pode consultar a lista.}}
+
+\intertitulo{Comece pelo que se sabe}
+Na figura~\ref{fig:26-ajuda}, o aplicativo verificou o armazenamento local. Afirmar “Reserva cancelada” extrapolaria essa consulta. Use o espaço seguinte para uma ação que se possa realizar ali.
+
+\intertitulo{Escreva a instrução até o fim}
+Experimente “Ao lado da porta da Sala Sol, procure a mesa Oficina de azulejos. Informe o horário à equipe”. Valide o ponto de referência com o local e combine como atualizar a orientação se a mesa mudar.
+
+\intertitulo{Ajuda fácil de reencontrar}
+As HIG orientam a oferecer ajuda no contexto. Na web, o critério 3.2.6 das WCAG 2.2 trata da ordem relativa dos mecanismos de ajuda repetidos entre páginas, salvo mudança iniciada pela pessoa.
+
+\vfill\nota{\fonteEstudo{https://developer.apple.com/design/human-interface-guidelines/offering-help}{HIG · Offering help}\sepR \fonteEstudo{https://developer.apple.com/design/human-interface-guidelines/writing}{HIG · Writing}\sepR \fonteEstudo{https://www.w3.org/WAI/WCAG22/Understanding/consistent-help.html}{WCAG 3.2.6}\sepR \relerR{servico}{Mesa}}
+
+\pagViagem{aviso}{INTERRUPÇÕES / PRIVACIDADE}{Vale interromper?}
+\abertura{O aparelho está sobre a mesa do café. Outra pessoa pode ler a prévia. Que informação é suficiente para lembrar o que fazer antes de sair?}
+
+\comparacao{fig:26-aviso}
+  {Dois textos para a mesma tela bloqueada. Leia cada um como alguém de passagem.}
+  {\variante{\avisoR{1}}{Detalhes expostos}{O aviso revela código, sala e encontro. Esses dados pouco ajudam a preparar o aparelho.}}
+  {\variante{\avisoR{2}}{Ação reconhecível}{A pessoa sabe o que conferir. Ao abrir, encontra a oficina e vê se ainda precisa guardar a cópia.}}
+
+\intertitulo{Peça no momento da escolha}
+Depois de “Lembrar às 13:50”, confira a autorização. Se o sistema ainda não perguntou, explique a finalidade e solicite acesso. Ao dispensar a oferta, siga sem pedir permissão. Ao receber uma recusa, mantenha a ação manual.
+
+\intertitulo{Agendar é uma etapa}
+Com autorização, registre um pedido local identificado pela oficina e pela data. Só mostre “Agendado” quando o registro der certo. Ajustes do sistema podem afetar a apresentação da figura~\ref{fig:26-aviso}.
+
+\intertitulo{Retire o que perdeu a função}
+Se a pessoa desligar o aviso ou já tiver conferido a cópia, remova o pedido pendente pelo identificador. A remoção de um pedido pendente não recolhe um alerta que já apareceu.
+
+\vfill\nota{\fonteEstudo{https://developer.apple.com/design/human-interface-guidelines/notifications}{HIG · Notifications}\sepR \fonteEstudo{https://developer.apple.com/documentation/usernotifications/asking-permission-to-use-notifications}{Permissão}\sepR \fonteEstudo{https://developer.apple.com/documentation/usernotifications/scheduling-a-notification-locally-from-your-app}{Agendamento}\sepR \fonteEstudo{https://developer.apple.com/documentation/usernotifications/unusernotificationcenter/removependingnotificationrequests(withidentifiers:)}{Remoção}}
+
+\pagViagem{emocao}{MOTIVAÇÃO / ÉTICA}{O custo de dizer não}
+\abertura{Imagine que você já tenha o ingresso impresso. O aplicativo oferece um aviso para guardar outra cópia. Como é recusar em cada tela?}
+
+\comparacao{fig:26-emocao}
+  {Compare as consequências anunciadas. A tarefa continua sendo preparar a visita.}
+  {\variante{\emocaoR{1}}{Ameaça de perda}{Recusar o aviso parece apagar uma conquista. A sequência de dias não ajuda a conferir o ingresso.}}
+  {\variante{\emocaoR{2}}{Escolha com horário}{A oferta informa quando vai interromper. A recusa tem um nome simples e deixa a viagem seguir.}}
+
+\intertitulo{Autonomia, competência e vínculo}
+A teoria da autodeterminação propõe três necessidades psicológicas. Aqui, escolha livre favorece autonomia, conseguir abrir a cópia pode apoiar a competência e preparar a visita com amigos pode fortalecer o vínculo.
+
+\intertitulo{O que a tela permite concluir?}
+A figura~\ref{fig:26-emocao} mostra uma pressão explícita. A reação emocional ainda é uma hipótese. Depois da escolha, pergunte “O que você achou que aconteceria se recusasse?” e ouça a resposta sem sugerir medo ou alívio.
+
+\intertitulo{Quando dispensar uma recompensa}
+Uma marca de tarefa concluída ajuda a saber o que falta. Condicionar uma sequência à permissão de avisos desvia o objetivo. Avalie se a pessoa conseguiu se preparar e entendeu como desistir.
+
+\vfill\nota{\fonteEstudo{https://selfdeterminationtheory.org/theory/}{Autodeterminação}\sepR \fonteEstudo{https://selfdeterminationtheory.org/topics/application-basic-psychological-needs/}{Necessidades psicológicas}\sepR \relerR{aviso}{Lembrete}}
+
+\pagViagem{avaliar}{AVALIAÇÃO / OPORTUNIDADE}{A hora de pedir opinião}
+\abertura{Você mostraria uma solicitação de avaliação assim que a pessoa encontra o ingresso? Observe quem mais está esperando a próxima ação.}
+
+\comparacao{fig:26-avaliar}
+  {Dois momentos do mesmo dia. As horas fazem parte do exemplo fictício.}
+  {\variante{\avaliarR{1}}{Há uma fila}{O documento acabou de abrir, mas a equipe ainda precisa vê-lo. A interrupção disputa espaço com ele.}}
+  {\variante{\avaliarR{2}}{Há uma pausa}{A pessoa terminou a atividade e voltou ao hotel. Verifique se já teve experiência suficiente com o app.}}
+
+\intertitulo{Escolha uma pausa de verdade}
+A Apple recomenda pedir uma avaliação após uso significativo, em momento oportuno. A volta da figura~\ref{fig:26-avaliar} é uma possibilidade. Se a pessoa abriu a agenda para localizar o transporte, espere.
+
+\intertitulo{Separe suporte e avaliação pública}
+Deixe a ajuda disponível para todos. Evite perguntar primeiro quem gostou para encaminhar só essas pessoas à loja. Esse filtro distorce o retorno e dificulta que problemas cheguem ao público.
+
+\intertitulo{O sistema pode ficar em silêncio}
+Em StoreKit, RequestReviewAction solicita a avaliação. O sistema decide se apresenta a interface. Mantenha a próxima ação disponível e evite fazer um botão de suporte depender dessa apresentação.
+
+\vfill\nota{\fonteEstudo{https://developer.apple.com/design/human-interface-guidelines/ratings-and-reviews}{HIG · Ratings and reviews}\sepR \fonteEstudo{https://developer.apple.com/documentation/storekit/requestreviewaction}{StoreKit · RequestReviewAction}\sepR \relerR{ajuda}{Suporte}}
+
+\pagViagem{jornada}{UX / MAPA DA JORNADA}{Do hotel até a porta}
+\abertura{Uma viajante quer entrar na oficina sem depender de sinal na rua. Ela prepara o telefone no hotel, confere no caminho e mostra o ingresso ao chegar.}
+
+\jornadaR
+
+\intertitulo{Escolha um ponto de vista}
+Um mapa da jornada (\textit{journey map}) organiza a experiência de alguém em busca de um objetivo. Na figura~\ref{fig:26-jornada}, siga a viajante no tempo. A linha do meio registra perguntas possíveis.
+
+\intertitulo{Leia uma coluna antes de avançar}
+Uma foto de ontem também abriria. Peça à viajante que mostre como sabe que está com o ingresso de hoje. Observe se procura a data ou a sala. Antecipe essa conferência para o hotel, onde ainda é possível obter outra cópia.
+
+\intertitulo{Como transformar hipótese em observação}
+Em um ensaio, anote ação e fala separadamente, com o momento em que ocorreram. Se a pessoa apenas ampliar o documento, registre a ampliação. Pergunte o que buscava antes de concluir que estava insegura.
+
+\vfill\nota{\fonteEstudo{https://www.nngroup.com/articles/journey-mapping-101/}{NN/g · Journey Mapping}\sepR \fonteEstudo{https://www.gov.uk/service-manual/user-research/creating-an-experience-map}{GOV.UK · Experience map}\sepR \relerR{servico}{Bastidores}}
+
+\pagViagem{servico}{UX / DESENHO DE SERVIÇOS}{Por trás da resposta}
+\abertura{Desta vez a viajante apenas consultou a reserva no hotel. O trajeto é o mesmo. A cópia faz falta, e a última coluna passa a depender da equipe.}
+
+\servicoR
+
+\intertitulo{Leia de cima para baixo}
+O mapa de serviço (\textit{service blueprint}) liga a ação da pessoa ao atendimento visível e ao trabalho que o sustenta. Na figura~\ref{fig:26-servico}, a linha tracejada é a linha de visibilidade. A equipe aparece dos dois lados.
+
+\intertitulo{Por que separar as camadas?}
+No trajeto, o aplicativo consegue informar a ausência da cópia consultando o aparelho. Para oferecer uma segunda via, precisaria obter o documento do emissor. O desenho revela o ponto em que a conexão faz falta.
+
+\intertitulo{Combine uma alternativa com a oficina}
+No exemplo, o emissor entrega uma lista à equipe antes da abertura. A mesa pode consultá-la sem internet no telefone da viajante. Combine quem a atualiza e pode vê-la. Cubra a célula inferior direita. Se faltar a lista, quem consulta o emissor e o que a pessoa ouve enquanto espera?
+
+\vfill\nota{\fonteEstudo{https://www.nngroup.com/articles/service-blueprints-definition/}{NN/g · Service Blueprints}\sepR \fonteEstudo{https://www.gov.uk/service-manual/user-research/creating-an-experience-map}{GOV.UK · Mapeamento}\sepR \relerR{jornada}{Jornada}}
+
+\pagViagem{rota}{SERVIÇO / RECUPERAÇÃO}{Quem libera a entrada?}
+\abertura{Uma viajante chega sem a cópia. Ela informa a oficina e o horário. A equipe confere os dados pelo procedimento combinado com o emissor.}
+
+\comparacao{fig:26-rota}
+  {Respostas da equipe na mesa. As faixas de baixo representam o que a viajante ouve.}
+  {\variante{\rotaR{1}}{Conferência concluída}{A equipe encontra o registro, confere os dados necessários e autoriza a entrada.}}
+  {\variante{\rotaR{2}}{Registro ausente da lista}{A equipe pede confirmação ao emissor. A viajante sabe onde aguardar e quem vai responder.}}
+
+\intertitulo{O limite da lista}
+Uma alteração recente pode explicar a ausência na figura~\ref{fig:26-rota}. A equipe precisa de outra verificação. “Aguarde aqui na mesa enquanto consultamos o emissor” mantém a pessoa informada sem prometer uma vaga.
+
+\intertitulo{O que o telefone pode dizer?}
+Sem receber o resultado da equipe, o Dérive continua sabendo apenas que falta a cópia. Em um serviço conectado, identifique a origem da resposta antes de atualizar o estado exibido.
+
+\intertitulo{Como anunciar a mudança?}
+Na web, se um resultado aparecer sem mudança de foco, uma região de estado pode anunciá-lo a tecnologias assistivas. Verifique se a pessoa ouve uma vez quem respondeu e o que fazer, mantendo a leitura em andamento.
+
+\vfill\nota{\fonteEstudo{https://www.w3.org/WAI/WCAG22/Understanding/status-messages.html}{WCAG 4.1.3}\sepR \fonteEstudo{https://developer.apple.com/design/human-interface-guidelines/feedback}{HIG · Feedback}\sepR \relerR{servico}{Mapa de serviço}}
+
+\pagViagem{mov}{MOVIMENTO / CONTINUIDADE}{Da agenda ao ingresso}
+\abertura{O arquivo local já foi lido. A pessoa quer mostrá-lo à equipe. Acompanhe o que surge sobre a agenda e o que precisa continuar legível sem animação.}
+
+\comparacao{fig:26-mov}
+  {Três amostras da apresentação. Os percentuais indicam a passagem visual do tempo.}
+  {\variante{\movR{1}}{Entrada pela base}{No meio do percurso, parte do bilhete ainda está fora do quadro. Ao final aparecem K82 e Sol.}}
+  {\variante{\movR{2}}{Troca direta}{O primeiro quadro após a ação já traz o bilhete inteiro. O último preserva o mesmo conteúdo.}}
+
+\intertitulo{Qual é a função do movimento?}
+A subida da figura~\ref{fig:26-mov} ajuda a ligar o ingresso à oficina que ficou por baixo. O meio do percurso descreve a posição do desenho. Seria um erro usá-lo para indicar metade de um download.
+
+\intertitulo{Teste uma interrupção}
+No laboratório, pare em 50\% e volte ao início. A cópia continua guardada. Na tarefa real, ao fechar o documento, devolva o foco ao comando da oficina que o abriu.
+
+\intertitulo{Retire a trajetória}
+A Apple recomenda preservar a informação ao reduzir movimentos. Na web, respeite a preferência do sistema e ofereça a troca direta. Confira a mesma data, sala e ação de retorno nas duas condições.
+
+\vfill\nota{\fonteEstudo{https://developer.apple.com/design/human-interface-guidelines/motion}{HIG · Motion}\sepR \fonteEstudo{https://www.w3.org/WAI/WCAG22/Understanding/animation-from-interactions.html}{WCAG 2.3.3}\sepR \fonteEstudo{https://www.w3.org/WAI/WCAG22/Understanding/focus-order.html}{WCAG 2.4.3}\sepR \relerR{ensaio}{Prática}}
+
+\pagViagem{rotulo}{UX / TESTE MODERADO}{O que mostrar à equipe?}
+\abertura{Na portaria, com o telefone sem rede e uma cópia pronta, a pessoa distingue a reserva do ingresso? Antes de testar, defina o que contará como acerto.}
+
+\comparacao{fig:26-rotulo}
+  {O primeiro botão muda de nome. Posição, área, conteúdo e destinos permanecem iguais.}
+  {\variante{\rotuloR{1}}{Ver detalhes}{O termo permite imaginar tanto informações gerais quanto o documento para a entrada.}}
+  {\variante{\rotuloR{2}}{Abrir ingresso}{A hipótese é que nomear o documento facilite encontrá-lo já na primeira escolha.}}
+
+\intertitulo{Uma tarefa sem pistas}
+Mostre só uma versão da figura~\ref{fig:26-rotulo} por participante. Alterne a distribuição entre participantes novos. Diga “Você chegou à oficina. Mostre à equipe o que ela precisa ver para conferir sua entrada”.
+
+\intertitulo{Defina o encerramento}
+Registre a primeira ação. A pessoa pode voltar de uma consulta e tentar de novo. Encerre quando mostrar K82, disser que terminou em outra tela ou parar. Marque qualquer orientação do moderador antes de dá-la.
+
+\intertitulo{O que faria você rever o rótulo?}
+Se a pessoa abrir a reserva e encerrar ali, pergunte o que esperava que a equipe visse. Mesmo com mais acertos imediatos, confusões persistentes justificam rever como os dois documentos se distinguem.
+
+\vfill\nota{\fonteEstudo{https://www.gov.uk/service-manual/user-research/using-moderated-usability-testing}{GOV.UK · Teste moderado}\sepR \relerR{dados}{Resultados fictícios}\sepR \relerR{ensaio}{Ensaio}}
+
+\pagViagem{dados}{UX / EXEMPLO RESOLVIDO}{Quem chegou sem ajuda?}
+\abertura{Dados inventados para praticar a contagem. Oito pessoas por versão iniciaram a tarefa. Os dois totais de cada lado incluem apenas conclusões sem ajuda.}
+
+\comparacao{fig:26-dados}
+  {Cada círculo cheio vale uma conclusão. A linha de baixo já inclui a de cima.}
+  {\variante{\dadosR{1}}{Versão A}{Três mostraram K82 de primeira. Duas voltaram e conseguiram sozinhas. Ao todo, cinco de oito.}}
+  {\variante{\dadosR{2}}{Versão B}{Cinco mostraram K82 de primeira. Uma voltou e conseguiu sozinha. Ao todo, seis de oito.}}
+
+\intertitulo{Feche a conta}
+Além das conclusões da figura~\ref{fig:26-dados}, em cada grupo uma pessoa precisou de orientação e outra parou. Em A, mais uma encerrou na reserva. Com ajuda incluída, seis em A e sete em B mostraram K82.
+
+\intertitulo{Qual diferença você mediu?}
+Na primeira escolha, 3/8 e 5/8 dão 37,5\% e 62,5\%. A diferença é de 25 pontos percentuais. Com retornos e sem ajuda, 5/8 e 6/8 dão 62,5\% e 75\%. A diferença cai para 12,5 pontos.
+
+\intertitulo{Onde a medida termina}
+Uma pessoa muda a taxa em 12,5 pontos por grupo. Esses números simulados servem para conferir o método. Para avaliar a entrada efetiva, seria preciso observar a decisão da equipe e investigar os casos que ficaram de fora.
+
+\vfill\nota{\relerR{rotulo}{Protocolo}\sepR \relerR{rota}{Decisão da equipe}\sepR \relerR{ensaio}{Reprodução}}
+
+\pagViagem{tempo}{TEMPO / EXEMPLO RESOLVIDO}{Dez minutos bastam?}
+\abertura{O carro sai às 14h em ponto. Imagine que a pessoa comece assim que vir o aviso das 13:50. Inclua obter, abrir e conferir o ingresso no tempo de preparo.}
+
+\comparacao{fig:26-tempo}
+  {Tempos hipotéticos. A linha de saída marca o fim do acesso à rede do hotel.}
+  {\variante{\tempoR{1}}{Preparo de quatro minutos}{Às 13:54, tudo está conferido. Sobram seis minutos até a saída.}}
+  {\variante{\tempoR{2}}{Preparo de doze minutos}{Seria preciso ficar até as 14:02. Às 14h ainda faltam dois minutos de preparo.}}
+
+\intertitulo{Calcule a folga}
+Subtraia o horário de início do de saída. Dos dez minutos disponíveis na figura~\ref{fig:26-tempo}, desconte o preparo. A folga é de seis minutos em A e de menos dois em B. O valor negativo mede o atraso previsto.
+
+\intertitulo{Resolva de trás para a frente}
+Para doze minutos de preparo, o último início sem atraso seria às 13:48. Oferecer a ação na abertura das 13:40 deixa oito minutos de margem nessa hipótese. A pessoa ainda pode recusar o aviso.
+
+\intertitulo{Desconfie da hora marcada}
+Se a pessoa só perceber o lembrete às 13:57, até a opção de quatro minutos termina tarde. Observe quando ela começou de fato. A margem depende desse instante e da rede disponível durante a preparação.
+
+\vfill\nota{\relerR{inicio}{Primeira tarefa}\sepR \relerR{aviso}{Lembretes}\sepR \relerR{jornada}{Prevenção}}
+
+\pagViagem{codigo}{APLICAÇÃO / SWIFTUI}{O que vai na mensagem?}
+\abertura{Em iOS 16 ou posterior, prepare um texto para outra pessoa. Deixe a inclusão do local a critério de quem envia e confira a prévia antes de escolher um destino.}
+
+\intertitulo{01\quad Monte o texto uma vez}
+Exemplo didático do Dérive com dados fixos. A propriedade calculada alimenta tanto a prévia quanto o item entregue ao sistema. O ingresso e a nota pessoal ficam fora da composição.
+
+\begingroup\ttfamily\tipo{10.5}{13}
+import SwiftUI\\
+struct Encontro: View \{\\
+\hspace*{4mm}@State private var incluirLocal = false\\
+\hspace*{4mm}var mensagem: String \{\\
+\hspace*{8mm}let hora = "18 de maio, 14:50"\\
+\hspace*{8mm}return incluirLocal ? hora + " · Fonte, Ala oeste" : hora\\
+\hspace*{4mm}\}\\
+\hspace*{4mm}var body: some View \{\\
+\hspace*{8mm}Form \{\\
+\hspace*{12mm}Toggle("Incluir local", isOn: \$incluirLocal)\\
+\hspace*{12mm}Text(mensagem)\\
+\hspace*{12mm}ShareLink(item: mensagem) \{\\
+\hspace*{16mm}Label("Compartilhar encontro",\\
+\hspace*{22mm}systemImage: "square.and.arrow.up")\\
+\hspace*{12mm}\}\\
+\hspace*{8mm}\}\\
+\hspace*{4mm}\}\\
+\}
+\par\endgroup
+
+\intertitulo{02\quad Confira os dois estados}
+Apresente \texttt{Encontro()} e abra o compartilhamento. Cancele, ligue a chave e repita. O segundo texto acrescenta “Fonte, Ala oeste”. A chave controla um trecho já conhecido da agenda. O código dispensa consultar a localização do aparelho.
+
+\intertitulo{03\quad Reconheça o limite}
+Abrir a interface do sistema permite escolher uma atividade ou cancelar. O trecho não comprova entrega nem cria uma lista editável. Se o horário mudar, planeje como o grupo vai receber a correção.
+
+\vfill\nota{\fonteEstudo{https://developer.apple.com/documentation/swiftui/sharelink}{SwiftUI · ShareLink}\sepR \fonteEstudo{https://developer.apple.com/documentation/swiftui/toggle}{SwiftUI · Toggle}\sepR \relerR{partilha}{Colaboração}}
+
+\pagViagem{ensaio}{LABORATÓRIO / DÉRIVE}{Duas viagens, uma oficina}
+\abertura{Baixe o HTML do laboratório 26. Abra o arquivo no navegador, mesmo sem internet. As permissões, o relógio e as respostas da equipe são simulados.}
+
+\intertitulo{01\quad Leve a cópia}
+No hotel, peça o lembrete, permita o aviso e guarde o ingresso. O que aconteceu com o pedido das 13:50? Avance para o trajeto e abra a cópia sem rede. Confira dia, sala e código. Na entrada, mostre o ingresso e separe esse instante da decisão da equipe.
+
+\intertitulo{02\quad Chegue sem o arquivo}
+Restaure a viagem. Dispense o lembrete e siga sem guardar. No caminho, tente abrir o documento. Na entrada, procure a mesa. Simule primeiro uma lista sem o registro. Repita com o registro localizado. Quem ainda precisa agir em cada final?
+
+\intertitulo{03\quad Compare os quadros}
+Na demonstração de movimento, pare no meio da subida, volte ao início e repita com movimento reduzido. O que continua legível no quadro final? Experimente também a prévia do encontro com e sem o local. Procure nela algum dado que só a equipe deveria ver.
+
+\intertitulo{04\quad Observe outra pessoa}
+Inicie uma rodada do teste com uma única versão. A cópia já está pronta, independentemente da viagem livre. Leia a tarefa sem indicar o botão. Registre a ajuda antes de orientar. Se a pessoa parar ou terminar em outra tela, inclua o caso no total.
+
+\intertitulo{Sem navegador}
+Faça três fichas para reserva, ingresso e decisão da equipe. Cubra um dos lados da figura~\ref{fig:26-rotulo}. Entregue apenas a ficha que a escolha permite ver. Retire o ingresso e repita usando os bastidores da mesa. Anote quem precisa responder.
+
+\vfill\nota{\fonteEstudo{\urlProjeto/tree/main/laboratorio}{Laboratório 26}\sepR \relerR{servico}{Mesa}\sepR \relerR{mov}{Movimento}\sepR \relerR{rotulo}{Teste}\sepR \relerR{dados}{Contagem}}
+
+\pagViagem{revisao}{REVISÃO / TRANSFERÊNCIA}{E na visita à estufa?}
+\abertura{Amanhã o grupo visita a Estufa de Orquídeas. O bilhete é individual, o ponto de encontro pode mudar e o sinal termina no portão do jardim.}
+
+\intertitulo{01\quad Prepare o grupo}
+Na primeira abertura, o que vale ensinar? Quem precisa de uma conta para editar o encontro? Escreva uma mensagem que possa circular fora do grupo e explique o que acontece com ela se o local mudar. Como reconhecer o arquivo certo no portão?
+\par\nota{\capR{padroes-de-experiencia}{Início}\sepR \relerR{inicio}{Orientação}\sepR \relerR{conta}{Conta}\sepR \relerR{pref}{Ajustes}\sepR \relerR{partilha}{Envio}\sepR \relerR{arquivo}{Arquivos}\sepR \relerR{codigo}{Código}}
+
+\intertitulo{02\quad Decida se vale interromper}
+O grupo sai às 9h. O preparo leva quinze minutos. Um lembrete às 8:50 resolve? Calcule o último início possível. Escreva uma recusa que preserve a visita. Quando seria apropriado pedir uma avaliação? Que pergunta ajudaria a descobrir se a pessoa sentiu pressão?
+\par\nota{\relerR{tempo}{Margem}\sepR \relerR{aviso}{Aviso}\sepR \relerR{emocao}{Motivação}\sepR \relerR{avaliar}{Avaliação}\sepR \relerR{ajuda}{Ajuda}}
+
+\intertitulo{03\quad Desenhe a operação}
+Mapeie a chegada com o bilhete e a tentativa sem ele. Se a estufa só aceita o documento original, que parte da solução da oficina deixa de valer? Combine uma alternativa com a equipe. Teste a busca sem animação e separe o primeiro acerto da recuperação com ajuda.
+\par\nota{\relerR{jornada}{Jornada}\sepR \relerR{servico}{Serviço}\sepR \relerR{rota}{Mesa}\sepR \relerR{mov}{Movimento}\sepR \relerR{rotulo}{Rótulos}\sepR \relerR{dados}{UX}\sepR \relerR{ensaio}{Ensaio}}
+
+\intertitulo{O que dizer quando a rede cai?}
+O aplicativo começou a obter o bilhete e perdeu o sinal antes da conferência. O capítulo 27 trata de estados, feedback e tratamento de erros. Como distinguir uma espera, uma falha e um resultado que ainda precisa ser verificado?
+
+\vfill\nota{\fonteEstudo{\urlProjeto/tree/main/volume-3}{Volume III · Exercícios}\sepR \fonteEstudo{\urlProjeto/tree/main/laboratorio}{Laboratório 26}\sepR \capR{padroes-de-experiencia}{Início do capítulo}}
+
+\voltarAoPlano
+\endgroup

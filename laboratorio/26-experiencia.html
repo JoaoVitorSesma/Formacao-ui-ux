@@ -1,0 +1,448 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Do hotel à oficina · Laboratório 26</title>
+<style>
+* { box-sizing: border-box; min-width: 0 }
+[hidden] { display: none !important }
+:root {
+  color-scheme: light dark;
+  --bg: #edf2fa; --paper: white; --text: #101b31; --soft: #47566d; --blue: #214fca; --on: white;
+  --green: #08645b; --light: #daf5ef; --line: #c3d0e2; --error: #952f22; --rose: #fff0eb;
+  font: 100%/1.5 system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0e1626; --paper: #1a283e; --text: #f7f9ff; --soft: #c6d4e9; --blue: #abcbff;
+    --on: #101b31; --green: #91e2d9; --light: #123e40; --line: #526885;
+    --error: #ffb9ad; --rose: #3d2529;
+  }
+}
+body { margin: 0; background: var(--bg); color: var(--text); overflow-wrap: anywhere; accent-color: var(--blue);
+  font-variant-numeric: tabular-nums }
+main, noscript article { width: min(64rem,94%); margin: auto; padding-block: 4vh }
+h1,h2,h3,p,fieldset,legend,dl,dd,ol,ul { margin: 0; padding: 0; border: 0 }
+h1,h2,h3 { line-height: 1.16; letter-spacing: -.025em; text-wrap: balance }
+h1 { font-size: clamp(1.8rem,4.2vw,2.65rem) }
+h2,legend { font-size: 1.4rem; font-weight: 720 }
+legend { margin-bottom: .8rem }
+ul,ol { padding-inline-start: 1.4rem }
+li+li, dt:not(:first-child) { margin-top: .6rem }
+p, small, dt, footer { color: var(--soft) }
+label, dd, button, summary { font-weight: 650 }
+small, .rotulo { font-size: .875rem }
+.rotulo { color: var(--green); font-weight: 750; letter-spacing: .07em; text-transform: uppercase }
+.pilha, .colunas { display: grid; gap: 1.1rem; align-content: start }
+.colunas { align-items: start }
+.curta { gap: .65rem }
+.linha, .acoes, .opcao { display: flex; gap: .75rem; align-items: center; flex-wrap: wrap }
+.linha { justify-content: space-between }
+.painel { background: var(--paper); border-radius: 1.5rem; padding: clamp(1rem,3vw,2rem) }
+.separar { border-top: 1px solid var(--line); padding-top: 1.1rem }
+button,input { font: inherit; margin: 0; max-width: 100%; color: inherit }
+button {
+  background: var(--paper); border: 1px solid var(--soft); border-radius: .95rem; padding: .65rem .9rem }
+button, input[type=range], summary, .opcao { min-height: 48px }
+input[type=range] { width: 100% }
+input[type=checkbox] { height: 1.25rem; width: 1.25rem; flex: none }
+button,summary,.opcao,input[type=checkbox],input[type=range] { cursor: pointer }
+button { color: var(--blue); border-color: currentColor; font-weight: 650 }
+button.principal { color: var(--on); background: var(--blue); border-color: var(--blue) }
+summary { padding: .7rem 0; color: var(--blue) }
+button:enabled:hover, summary:hover { text-decoration: underline }
+button:enabled:active { color: var(--paper); background: var(--text) }
+button:disabled { color: var(--soft); background: var(--bg); cursor: default; border-style: dashed }
+:focus-visible, [tabindex="-1"]:focus { outline: 3px dashed var(--blue); outline-offset: 4px }
+.aviso { color: var(--green); font-weight: 650 }
+.aviso:empty { display: none }
+#oficina, #cena { background: var(--bg); border-radius: 1.15rem; padding: 1rem }
+#etapa, #nomeTela { scroll-margin-top: 1rem }
+.acoes button { flex: 1 1 9rem }
+.bilhete { color: white; background: #153f75; padding: 1.2rem; border-radius: 1rem; display: grid; gap: .65rem }
+.bilhete b { font-size: 1.45rem }
+.bilhete span { border-top: 1px dashed currentColor; padding-top: .6rem }
+.resultado { color: var(--green); background: var(--light); padding: 1rem; border-radius: 1rem }
+.opcao { flex-wrap: nowrap }
+.opcao input { flex: none; width: 1.25rem; height: 1.25rem }
+#cena { position: relative; text-align: center; height: 11rem; overflow: hidden; font-size: 1.25rem }
+#plano { display: grid; place-items: center; position: absolute; inset: 5% 6%; background: #153f75;
+  color: white; border-radius: .85rem; transform: translateY(110%) }
+#plano span { width: 85%; border-top: 1px dashed currentColor; padding-top: .5rem; font-size: 1rem }
+#cena[data-passo="1"] #plano { transform: translateY(52%) }
+#cena[data-passo="2"] #plano { transform: none }
+#rodada { max-width: 36rem; margin-inline: auto }
+#principal { display: grid; place-items: center }
+#principal::before, #principal span { grid-area: 1 / 1 }
+#principal::before { content: "Abrir ingresso"; visibility: hidden }
+@media (min-width: 48rem) { .colunas { grid-template-columns: 1.15fr 1fr } }
+@media (forced-colors: active) { #plano,.bilhete,.resultado { border: 2px solid CanvasText } }
+</style>
+</head>
+<body>
+<noscript>
+  <article class="painel pilha">
+    <h1>Ensaio em papel</h1>
+    <p>Capítulo 26 · Do hotel à oficina. Use três fichas. A primeira diz “Reserva confirmada”, a segunda “Ingresso K82 · 18 de maio · 15h · Sala Sol” e a última “Decisão da equipe”.</p>
+    <ol>
+      <li>Às 13:40, decida se leva a segunda ficha. Recuse o aviso ou peça um lembrete para 13:50. Se a cópia já estiver conferida, retire o aviso pendente.</li>
+      <li>Às 14:30, sem rede, tente mostrar a segunda ficha. Deslize-a até a metade e depois revele tudo. Com movimento reduzido, mostre a ficha inteira de uma vez.</li>
+      <li>Às 15h, a equipe confere o documento ou procura o registro na lista. Só entregue a terceira ficha após a decisão. Se faltar o registro, aguarde o emissor.</li>
+      <li>Para testar o rótulo, use a figura 26.15 com um lado coberto. Ofereça os três caminhos e anote primeira escolha, retornos, ajuda e desfecho.</li>
+    </ol>
+  </article>
+</noscript>
+<main id="app" hidden>
+<div id="livre" class="pilha">
+  <header class="pilha curta">
+    <div class="linha"><span class="rotulo">Dérive · Laboratório 26</span><button id="restaurar">Restaurar viagem</button></div>
+    <h1>Do hotel à oficina</h1>
+    <p>Chegue à Sala Sol com o que a equipe precisa conferir. O relógio só anda ao avançar. Dados fictícios, sem rede real, envios ou pedidos de permissão.</p>
+  </header>
+  <div class="colunas">
+    <section class="painel pilha" aria-labelledby="etapa">
+      <h2 id="etapa" tabindex="-1"></h2>
+      <div id="oficina" class="pilha curta">
+        <span class="rotulo">18 de maio · 15h</span>
+        <h3>Oficina de azulejos</h3>
+        <p>Sala Sol · Reserva confirmada</p>
+        <strong id="copia"></strong>
+        <button id="guardar" class="principal">Guardar ingresso</button>
+        <button id="abrir">Abrir ingresso</button>
+        <div id="documento" class="pilha curta" hidden>
+          <div class="bilhete"><b tabindex="-1" id="codigo">Ingresso K82</b><span>18 de maio · 15h · Sala Sol</span></div>
+          <button id="mostrar" class="principal">Mostrar à equipe</button>
+          <button id="fechar">Voltar à oficina</button>
+        </div>
+        <p id="falta" tabindex="-1" hidden>Sem cópia neste aparelho. Procure a mesa da oficina ao lado da porta da Sala Sol e informe o horário à equipe.</p>
+      </div>
+      <div id="lembrete" class="pilha curta">
+        <h3>Antes da saída das 14h</h3>
+        <div id="convite" class="acoes"><button id="pedir">Lembrar às 13:50</button><button id="dispensar">Seguir sem lembrete</button></div>
+        <div id="permissao" hidden class="pilha curta">
+          <strong id="pergunta" tabindex="-1">Simulação do sistema</strong>
+          <p>Permitir o aviso de hoje para conferir a cópia antes de sair?</p>
+          <div class="acoes"><button id="permitir">Permitir</button><button id="negar">Não permitir</button></div>
+        </div>
+        <p id="situacao" role="status"></p>
+        <button id="desligar">Desligar lembrete</button>
+      </div>
+      <div class="pilha curta" id="mesa" hidden>
+        <h3 tabindex="-1" id="atendimento">Mesa da oficina</h3>
+        <button id="procurar">Pedir ajuda na mesa</button>
+        <div id="lista" hidden class="pilha curta">
+          <p id="consulta" tabindex="-1">A equipe consulta a lista do emissor. Simule a resposta.</p>
+          <button id="encontrado">Registro localizado e dados conferidos</button>
+          <button id="ausente">Registro ausente</button>
+        </div>
+        <button id="autorizar">Simular conferência e autorização</button>
+        <strong id="decisao" class="resultado" tabindex="-1"></strong>
+      </div>
+      <button id="avancar" class="principal"></button>
+    </section>
+    <div class="pilha">
+      <aside class="painel pilha" aria-labelledby="bastidores">
+        <h2 id="bastidores">Nos bastidores</h2>
+        <dl><dt>Emissor</dt><dd>Reserva confirmada para a oficina.</dd>
+          <dt>Aplicativo</dt><dd id="armazenamento"></dd>
+          <dt>Equipe da entrada</dt><dd id="equipe"></dd></dl>
+        <p class="separar" id="pista">Compare a viagem com e sem a cópia. O que muda quando o sinal cai?</p>
+      </aside>
+      <section class="painel pilha curta" aria-labelledby="compartilhar">
+        <span class="rotulo">Prévia · Só texto</span>
+        <h2 id="compartilhar">Encontro do grupo</h2>
+        <label class="opcao"><input id="local" type="checkbox">Incluir local</label>
+        <strong class="resultado" id="mensagem" role="status"></strong>
+        <small>O texto é uma cópia. A nota pessoal e o ingresso ficam no aparelho. Nenhuma mensagem será enviada.</small>
+      </section>
+    </div>
+  </div>
+  <details id="movimento" class="painel">
+    <summary>Figura 26.14 · Da agenda ao ingresso</summary>
+    <div class="colunas separar">
+      <div class="pilha">
+        <p>A cópia já foi lida. Os quadros mostram sua apresentação sobre a agenda, independentemente da viagem acima.</p>
+        <div id="cena" aria-hidden="true"><strong>15h</strong><div id="plano"><strong>K82</strong><span>Sala Sol</span></div></div>
+        <strong id="estado" role="status"></strong>
+      </div>
+      <div class="pilha curta">
+        <label for="quadro">Instante do percurso</label>
+        <input id="quadro" type="range" min="0" max="2" step="1" value="0">
+        <div class="acoes"><button id="tocar">Reproduzir</button><button id="inicio">Voltar ao início</button></div>
+        <label class="opcao"><input id="reduzir" type="checkbox">Reduzir movimento</label>
+        <small id="modo"></small>
+      </div>
+    </div>
+  </details>
+  <section class="painel pilha">
+    <h2>Figura 26.15 · Teste do rótulo</h2>
+    <p>Prepare a tela antes de entregá-la a outra pessoa. Use uma versão por participante novo. A cópia já está disponível nesta rodada independente.</p>
+    <fieldset id="escolha">
+      <legend>Primeiro botão</legend>
+      <div class="acoes">
+        <label class="opcao"><input id="a" type="radio" name="versao" checked>A · Ver detalhes</label>
+        <label class="opcao"><input id="b" type="radio" name="versao">B · Abrir ingresso</label>
+      </div>
+    </fieldset>
+    <p>Registre a orientação antes de dar uma pista. Consultar a ajuda do aplicativo por iniciativa própria conta como navegação independente.</p>
+    <button id="iniciar" class="principal">Iniciar teste</button>
+  </section>
+  <footer>Simulação web independente. A viagem e o teste ficam apenas nesta página. Para começar de novo, use Restaurar viagem.</footer>
+</div>
+<section id="rodada" hidden class="painel pilha">
+  <div id="tarefa" class="pilha">
+    <h1 id="enunciado" tabindex="-1">Na entrada da oficina</h1>
+    <p>Você chegou à oficina. Mostre à equipe o que ela precisa ver para conferir sua entrada.</p>
+    <div class="pilha curta" id="opcoes">
+      <h2>Oficina de azulejos</h2>
+      <p>15h · Sala Sol · Sem rede</p>
+      <button id="principal" class="principal"><span id="rotulo"></span></button>
+      <button id="reserva">Consultar reserva</button>
+      <button id="ajuda">Ajuda na entrada</button>
+    </div>
+    <div class="pilha curta" hidden id="outra">
+      <h2 id="nomeTela" tabindex="-1"></h2>
+      <p id="descricao"></p>
+      <button id="voltar">Voltar à oficina</button>
+      <button id="encerrar">Terminei nesta tela</button>
+    </div>
+    <div class="pilha curta separar">
+      <small>Controles de observação</small>
+      <button id="orientar" aria-pressed="false">Registrar orientação</button>
+      <button id="parar">Interromper rodada</button>
+    </div>
+  </div>
+  <div id="fim" hidden class="pilha">
+    <div id="exibido" class="bilhete"><b>Ingresso K82</b><span>18 de maio · 15h · Sala Sol</span></div>
+    <h2 id="desfecho" tabindex="-1"></h2>
+    <dl><dt>Versão</dt><dd id="versao"></dd><dt>Primeira escolha</dt><dd id="primeira"></dd>
+      <dt>Voltas à oficina</dt><dd id="voltas"></dd><dt>Orientação do moderador</dt><dd id="apoio"></dd></dl>
+    <p id="limite">Inclua a rodada no total de participantes. A apresentação do documento termina a tarefa. A equipe ainda precisa decidir a entrada.</p>
+    <button id="retornar">Voltar à viagem</button>
+  </div>
+</section>
+</main>
+<script>
+"use strict";
+const el = id => document.getElementById(id);
+const mostrar = (id, ativo) => { el(id).hidden = !ativo; };
+const texto = (id, valor) => { el(id).textContent = valor; };
+const focar = id => el(id).focus();
+const etapas = ["13:40 · Hotel", "13:50 · Hotel", "14:30 · Trajeto sem rede", "15:00 · Entrada sem rede"];
+const avisos = {
+  oferta: "Opcional, só para esta oficina.",
+  permissao: "Aguardando sua escolha.",
+  dispensado: "Sem lembrete. Nenhuma permissão solicitada.",
+  negado: "Permissão negada. Guarde o ingresso manualmente.",
+  pendente: "Agendado para 13:50.",
+  removido: "Pedido das 13:50 removido antes do horário.",
+  pronto: "Cópia conferida. Nenhum aviso pendente.",
+  enviado: "Prévia simulada · Antes de sair, confira seu ingresso no aparelho.",
+  passou: "Horário do aviso encerrado. Nenhum pedido feito."
+};
+const respostas = {
+  inicio: "Ainda não avaliou a entrada.",
+  apresentado: "K82 apresentado. Falta a conferência da equipe.",
+  consulta: "Consulta à lista em andamento.",
+  espera: "Aguarde aqui na mesa enquanto consultamos o emissor.",
+  autorizada: "Entrada autorizada pela equipe."
+};
+let etapa, copia, aviso, equipe, aberto;
+function atualizar() {
+  const hotel = etapa < 2, entrada = etapa === 3, inicial = equipe === "inicio";
+  const pedido = aviso === "permissao";
+  texto("etapa", etapas[etapa]);
+  texto("copia", copia ? "Cópia conferida neste aparelho" : "Sem cópia no aparelho");
+  mostrar("guardar", hotel && !copia);
+  mostrar("abrir", (copia || !hotel) && !aberto && inicial);
+  mostrar("documento", aberto && copia);
+  mostrar("falta", aberto && !copia);
+  mostrar("mostrar", entrada && inicial);
+  mostrar("fechar", inicial);
+  mostrar("convite", aviso === "oferta");
+  mostrar("permissao", pedido);
+  mostrar("desligar", aviso === "pendente");
+  mostrar("lembrete", hotel);
+  texto("situacao", avisos[aviso]);
+  el("guardar").disabled = pedido;
+  mostrar("mesa", entrada);
+  mostrar("procurar", !copia && inicial);
+  mostrar("lista", equipe === "consulta");
+  mostrar("autorizar", equipe === "apresentado");
+  mostrar("decisao", !inicial && equipe !== "consulta");
+  texto("decisao", respostas[equipe]);
+  mostrar("avancar", !entrada);
+  texto("avancar", ["Avançar para 13:50", "Sair para o trajeto", "Chegar à entrada"][etapa] || "");
+  el("avancar").disabled = pedido;
+  texto("armazenamento", (copia ? "Arquivo local verificado. " : "Só a reserva. ") + avisos[aviso]);
+  texto("equipe", respostas[equipe]);
+  texto("pista", [
+    "A rede do hotel ainda funciona. A cópia é uma decisão separada do aviso.",
+    "O carro sai às 14h. Compare o que acontece se a cópia demorar 4 ou 12 minutos.",
+    "A rede caiu. Tente abrir o documento antes de chegar à portaria.",
+    "A decisão cabe à equipe. O aplicativo sem rede desconhece o resultado da mesa."
+  ][etapa]);
+}
+function escolherAviso(valor) {
+  aviso = valor;
+  atualizar();
+  focar(valor === "permissao" ? "pergunta" : "guardar");
+}
+el("pedir").onclick = () => escolherAviso("permissao");
+el("dispensar").onclick = () => escolherAviso("dispensado");
+el("permitir").onclick = () => escolherAviso("pendente");
+el("negar").onclick = () => escolherAviso("negado");
+el("desligar").onclick = () => escolherAviso("removido");
+el("guardar").onclick = () => {
+  copia = true;
+  if (aviso === "pendente") aviso = "removido";
+  else if (aviso === "oferta") aviso = "pronto";
+  atualizar();
+  focar("abrir");
+};
+el("avancar").onclick = () => {
+  if (aviso === "pendente") aviso = "enviado";
+  if (aviso === "oferta") aviso = "passou";
+  etapa++;
+  aberto = false;
+  atualizar();
+  focar("etapa");
+};
+el("abrir").onclick = () => {
+  aberto = true;
+  atualizar();
+  focar(copia ? "codigo" : "falta");
+};
+el("fechar").onclick = () => { aberto = false; atualizar(); focar("abrir"); };
+function resposta(valor) {
+  equipe = valor;
+  atualizar();
+  focar(valor === "consulta" ? "consulta" : valor === "apresentado" ? "atendimento" : "decisao");
+}
+el("mostrar").onclick = () => resposta("apresentado");
+el("autorizar").onclick = () => resposta("autorizada");
+el("procurar").onclick = () => resposta("consulta");
+el("encontrado").onclick = () => resposta("autorizada");
+el("ausente").onclick = () => resposta("espera");
+el("local").onchange = () => texto("mensagem", "18 de maio, 14:50" + (el("local").checked ? " · Fonte, Ala oeste" : ""));
+
+// A rodada usa sempre o mesmo documento local, sem ler o estado da viagem.
+let primeira, voltas, ajuda, origem;
+el("iniciar").onclick = () => {
+  pausar();
+  primeira = "";
+  voltas = 0;
+  ajuda = false;
+  el("orientar").setAttribute("aria-pressed", "false");
+  texto("orientar", "Registrar orientação");
+  texto("rotulo", el("a").checked ? "Ver detalhes" : "Abrir ingresso");
+  mostrar("livre", false);
+  mostrar("rodada", true);
+  mostrar("tarefa", true);
+  mostrar("opcoes", true);
+  mostrar("outra", false);
+  mostrar("fim", false);
+  focar("enunciado");
+};
+function consultar(id, titulo, detalhe) {
+  origem = id;
+  primeira ||= el(id).textContent;
+  mostrar("opcoes", false);
+  mostrar("outra", true);
+  texto("nomeTela", titulo);
+  texto("descricao", detalhe);
+  focar("nomeTela");
+}
+el("reserva").onclick = () => consultar("reserva", "Reserva confirmada", "Oficina de azulejos · 18 de maio · 15h · Sala Sol");
+el("ajuda").onclick = () => consultar("ajuda", "Ajuda na entrada", "Procure a mesa da oficina ao lado da porta da Sala Sol.");
+el("voltar").onclick = () => {
+  voltas++;
+  mostrar("outra", false);
+  mostrar("opcoes", true);
+  focar(origem);
+};
+el("orientar").onclick = () => {
+  ajuda = true;
+  el("orientar").setAttribute("aria-pressed", "true");
+  texto("orientar", "Orientação registrada");
+};
+function terminar(resultado, exibido = false) {
+  mostrar("tarefa", false);
+  mostrar("fim", true);
+  mostrar("exibido", exibido);
+  texto("desfecho", resultado);
+  texto("versao", el("a").checked ? "A" : "B");
+  texto("primeira", primeira || "Nenhuma");
+  texto("voltas", String(voltas));
+  texto("apoio", ajuda ? "Sim" : "Não");
+  focar("desfecho");
+}
+el("principal").onclick = () => {
+  primeira ||= el("rotulo").textContent;
+  terminar(ajuda ? "Apresentou com orientação" : voltas ? "Apresentou após voltar, sem ajuda" :
+    "Apresentou na primeira escolha, sem ajuda", true);
+};
+el("encerrar").onclick = () => terminar("Terminou em outra tela · " + el("nomeTela").textContent);
+el("parar").onclick = () => terminar("Interrupção");
+el("retornar").onclick = () => { mostrar("rodada", false); mostrar("livre", true); focar("iniciar"); };
+
+const sistema = matchMedia("(prefers-reduced-motion: reduce)");
+const reduzido = () => sistema.matches || el("reduzir").checked;
+let relogio;
+function desenhar(n) {
+  const quadro = reduzido() && n === 1 ? 2 : n;
+  el("cena").dataset.passo = quadro;
+  const nome = ["Agenda das 15h","Ingresso em movimento","K82 · Sala Sol"][quadro];
+  const estado = (50*n) + "% · " + nome;
+  el("estado").textContent = estado;
+  el("quadro").value = n;
+  el("quadro").setAttribute("aria-valuetext",estado);
+}
+function pausar() {
+  clearInterval(relogio);
+  relogio = null;
+  el("tocar").textContent = "Reproduzir";
+}
+function ajustarMovimento() {
+  pausar();
+  el("tocar").disabled = reduzido();
+  el("modo").textContent = reduzido() ? "Movimento reduzido. Use a barra para ir direto da agenda ao ingresso." :
+    "850 ms por quadro para observação. Pause ou percorra os quadros com as setas.";
+  desenhar(+el("quadro").value);
+}
+el("tocar").onclick = () => {
+  if (relogio || reduzido()) return pausar();
+  if (+el("quadro").value === 2) desenhar(0);
+  el("tocar").textContent = "Pausar";
+  relogio = setInterval(() => {
+    desenhar(+el("quadro").value + 1);
+    if (+el("quadro").value === 2) pausar();
+  },850);
+};
+el("quadro").oninput = () => { pausar(); desenhar(+el("quadro").value); };
+el("inicio").onclick = () => { pausar(); desenhar(0); };
+el("movimento").ontoggle = () => { if (!el("movimento").open) pausar(); };
+el("reduzir").onchange = ajustarMovimento;
+sistema.addEventListener("change",ajustarMovimento);
+document.addEventListener("visibilitychange",() => { if (document.hidden) pausar(); });
+
+function restaurar() {
+  etapa = 0;
+  copia = aberto = false;
+  aviso = "oferta";
+  equipe = "inicio";
+  el("a").checked = true;
+  el("local").checked = el("reduzir").checked = false;
+  el("local").onchange();
+  el("movimento").open = false;
+  desenhar(0);
+  ajustarMovimento();
+  atualizar();
+}
+el("restaurar").onclick = () => { restaurar(); focar("etapa"); };
+restaurar();
+mostrar("app", true);
+</script>
+</body>
+</html>

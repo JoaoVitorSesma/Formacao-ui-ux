@@ -396,13 +396,35 @@ A primeira decisão encerra a observação. Quem retoma encontra a cópia em mod
 
 Escreva a nota em duas fichas. Altere apenas a cópia. Coloque sobre ela uma terceira ficha com um dos lados da figura 25.14. Ao cancelar o descarte, retire só a pergunta. Ao descartar, retire também a cópia. Ao salvar a edição, atualize a primeira ficha. Use a ponta de um lápis para marcar o foco em cada etapa.
 
+## 26 · Padrões de experiência
+
+Baixe [26-experiencia.html](26-experiencia.html) e abra o arquivo no navegador. Use as páginas 372 a 391 do [Volume I](../publicacao/Formacao_UI_UX_Volume_I.pdf). O laboratório simula o relógio, o armazenamento, a permissão e a equipe da oficina. Funciona offline e não pede acesso ao sistema nem envia dados.
+
+### Do hotel até a entrada
+
+1. Às 13:40, marque **Incluir local**. Confira exatamente qual trecho mudou na prévia e compare com a [atividade 01](../volume-3/exercicios/cap26-q01.md).
+2. Escolha **Lembrar às 13:50** e permita o aviso. Guarde o ingresso e confira o pedido removido. Avance até o trajeto. Abra a cópia e volte à oficina. O foco deve retornar ao botão de abertura.
+3. Chegue à entrada. Mostre K82 à equipe. Leia a resposta antes de simular a autorização. Quais informações o telefone desconectado pode verificar sozinho?
+4. Use **Restaurar viagem**, dispense o aviso e avance sem guardar. Tente abrir no trajeto. Na entrada, peça ajuda na mesa e escolha **Registro ausente**. Repita com o registro localizado. A [atividade 02](../volume-3/exercicios/cap26-q02.md) acrescenta uma terceira possibilidade.
+5. Restaure a viagem. Compare recusar a permissão, desligar o pedido e deixar o horário chegar sem guardar a cópia. Com a rede disponível até as 14h, quanto tempo resta se você só começar às 13:57? Refaça a conta para o ônibus da [atividade 03](../volume-3/exercicios/cap26-q03.md).
+
+### Movimento e teste de rótulos
+
+Abra a figura 26.14. Percorra 0%, 50% e 100% com as setas. A reprodução reserva 850 ms por quadro para observação. Pause e volte ao início. O movimento reduzido no sistema ou na página desativa a reprodução e mostra o ingresso inteiro já no quadro intermediário. O percentual indica o instante da apresentação visual.
+
+Escolha A ou B e use **Iniciar teste** antes de entregar a tela. Cada rodada começa sem rede, com uma cópia pronta, e mantém a viagem livre intacta. Leia a tarefa, observe a primeira escolha e registre a orientação antes de dar uma pista. A pessoa pode voltar da reserva ou da ajuda, encerrar em outra tela ou interromper. Abrir o ingresso conclui a tarefa de apresentação. Copie o resultado antes de voltar e confira o denominador da [atividade 04](../volume-3/exercicios/cap26-q04.md).
+
+### Ensaio em papel
+
+Use três fichas para representar reserva, ingresso e decisão da equipe. No hotel, retire a segunda ficha se a pessoa sair sem guardar. Na portaria, entregue a terceira somente após a conferência. Para comparar os rótulos, restaure a segunda ficha e mostre apenas um lado da figura 26.15 por participante.
+
 ## Escopo dos laboratórios
 
 O código original segue a licença [MIT](../LICENSES/MIT.txt). Os exemplos funcionam sem servidor. A escolha dos arquivos locais não define a tecnologia do futuro site. Liquid Glass, rolagem e outras experiências serão estudados nos respectivos capítulos.
 
 ### Testes dos laboratórios
 
-A verificação dos pull requests usa Chrome no Ubuntu 24.04 e registra a versão no log. Para reproduzir com Chrome instalado, instale `playwright==1.56.0` em um ambiente Python separado. Na raiz, execute `python3 scripts/testar_cap01.py`, `python3 scripts/testar_cap02.py`, `python3 scripts/testar_cap03.py`, `python3 scripts/testar_cap04.py`, `python3 scripts/testar_cap05.py`, `python3 scripts/testar_cap06.py`, `python3 scripts/testar_cap07.py`, `python3 scripts/testar_cap08.py`, `python3 scripts/testar_cap09.py`, `python3 scripts/testar_cap10.py`, `python3 scripts/testar_cap11.py`, `python3 scripts/testar_cap12.py`, `python3 scripts/testar_cap13.py`, `python3 scripts/testar_cap14.py`, `python3 scripts/testar_cap15.py`, `python3 scripts/testar_cap16.py`, `python3 scripts/testar_cap17.py`, `python3 scripts/testar_cap18.py`, `python3 scripts/testar_cap19.py`, `python3 scripts/testar_cap20.py`, `python3 scripts/testar_cap21.py`, `python3 scripts/testar_cap22.py`, `python3 scripts/testar_cap23.py`, `python3 scripts/testar_cap24.py` e `python3 scripts/testar_cap25.py`.
+A verificação dos pull requests usa Chrome no Ubuntu 24.04 e registra a versão no log. Para reproduzir com Chrome instalado, instale `playwright==1.56.0` em um ambiente Python separado. Na raiz, execute `python3 scripts/testar_cap01.py`, `python3 scripts/testar_cap02.py`, `python3 scripts/testar_cap03.py`, `python3 scripts/testar_cap04.py`, `python3 scripts/testar_cap05.py`, `python3 scripts/testar_cap06.py`, `python3 scripts/testar_cap07.py`, `python3 scripts/testar_cap08.py`, `python3 scripts/testar_cap09.py`, `python3 scripts/testar_cap10.py`, `python3 scripts/testar_cap11.py`, `python3 scripts/testar_cap12.py`, `python3 scripts/testar_cap13.py`, `python3 scripts/testar_cap14.py`, `python3 scripts/testar_cap15.py`, `python3 scripts/testar_cap16.py`, `python3 scripts/testar_cap17.py`, `python3 scripts/testar_cap18.py`, `python3 scripts/testar_cap19.py`, `python3 scripts/testar_cap20.py`, `python3 scripts/testar_cap21.py`, `python3 scripts/testar_cap22.py`, `python3 scripts/testar_cap23.py`, `python3 scripts/testar_cap24.py`, `python3 scripts/testar_cap25.py` e `python3 scripts/testar_cap26.py`.
 
 - [Capítulo 1](../scripts/testar_cap01.py) — gravação, segundo acionamento, retorno ao roteiro, conservação do rascunho, nova tentativa e restauração durante a espera.
 - [Capítulo 2](../scripts/testar_cap02.py) — seleção, foco, marcador, convite, histórico, mapa oculto, retorno à edição e restauração com redução de movimento. Também verifica o estado final após a animação.
@@ -429,5 +451,6 @@ A verificação dos pull requests usa Chrome no Ubuntu 24.04 e registra a versã
 - [Capítulo 23](../scripts/testar_cap23.py) — grupos livres, equivalência das posições nas duas árvores, voltas, ajuda, interrupção, filtros, retorno do foco e movimento da linha de K82.
 - [Capítulo 24](../scripts/testar_cap24.py) — formatos de hora, limite por dia, preservação do rascunho, links do resumo, foco, tentativas, ajuda, interrupção e movimento.
 - [Capítulo 25](../scripts/testar_cap25.py) — alça e controles de altura, soltura e interrupção do gesto, Escape por camada, rascunho, descarte, retomada, ajuda e troca direta.
+- [Capítulo 26](../scripts/testar_cap26.py) — oferta e recusa do aviso, retirada do pedido, viagem com e sem cópia, consulta da equipe, prévia de texto, teste de rótulos e movimento reduzido.
 
-Os testes verificam funcionamento offline, teclado e foco em 1280 px, toque simulado em 320 e 390 px, ampliação de texto em 320 px e alternativa sem JavaScript. Em telas estreitas, os testes iniciam com movimento reduzido. Os capítulos 18 a 25 também verificam o movimento permitido e a opção local para desativá-lo. A simulação não substitui a leitura com VoiceOver nem o uso em telefone físico.
+Os testes verificam funcionamento offline, teclado e foco em 1280 px, toque simulado em 320 e 390 px, ampliação de texto em 320 px e alternativa sem JavaScript. Em telas estreitas, os testes iniciam com movimento reduzido. Os capítulos 18 a 26 também verificam o movimento permitido e a opção local para desativá-lo. A simulação não substitui a leitura com VoiceOver nem o uso em telefone físico.
