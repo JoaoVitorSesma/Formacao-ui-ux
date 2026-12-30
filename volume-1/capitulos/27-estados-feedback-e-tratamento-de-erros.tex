@@ -1,6 +1,411 @@
-% Capítulo 27: Estados, feedback e tratamento de erros
-% Estado: planejado. Consulte planejamento/SUMARIO.md.
-% Produzir a partir do modelo em templates/capitulo.tex.
+% Estado: rascunho. Ingressos, registros e resultados de UX fictícios.
 \chapter{Estados, feedback e tratamento de erros}
 \label{cap:estados-feedback-e-tratamento-de-erros}
-\emph{Capítulo planejado. Conteúdo e referências ainda serão desenvolvidos e validados.}
+\begingroup
+\input{figuras/cap27.tex}
+\newcommand{\pagEstado}[3]{%
+  \clearpage\pdfbookmark[1]{#3}{estado-#1}%
+  \rotulo{#2}\par\vspace{2mm}\tituloPagina{#3}\vspace{3mm}}
+\newcommand{\relerS}[2]{\hyperlink{estado-#1.1}{\textcolor{Azul}{#2}}}
+\newcommand{\capS}[2]{\hyperref[cap:#1]{\textcolor{Azul}{#2}}}
+\newcommand{\sepS}{\quad / \quad}
+\abertura{A barra chegou a 100\%. Você fecha o Dérive, entra no carro e perde o sinal. Que prova gostaria de ter visto antes de deixar o hotel?}
+
+\comparacao{fig:27-origem}
+  {O mesmo ingresso em dois instantes. A barra mede apenas os dados recebidos.}
+  {\variante{\origemS{1}}{Fim da transferência}{O aparelho recebeu os 4 MB previstos. Ainda falta descobrir se o arquivo guardado abre.}}
+  {\variante{\origemS{2}}{Fim da conferência}{O Dérive reabriu a cópia local e reconheceu K82 para a oficina de 18 de maio na Sala Sol.}}
+
+\intertitulo{Qual promessa cabe na tela?}
+Cubra o lado direito da figura~\ref{fig:27-origem}. Dizer “Ingresso pronto” agora pode levar alguém a sair com um arquivo ilegível. “Conferindo a cópia” explica o que ainda está acontecendo.
+
+\intertitulo{Estado e resposta}
+O estado reúne o que o aplicativo sabe em dado instante. O feedback comunica o efeito de uma ação ou de uma mudança. Ao tocar em Guardar, você deve perceber que o pedido começou. A prova de leitura vem depois.
+
+\intertitulo{Onde termina a responsabilidade do aplicativo?}
+Como no capítulo 26, a equipe decide a entrada. Aqui vamos decidir quando o aplicativo pode oferecer Abrir ingresso e como recuperar a tarefa se a conferência for interrompida.
+
+\vfill\nota{\fonteEstudo{https://developer.apple.com/design/human-interface-guidelines/feedback}{HIG · Feedback}\sepS \capS{padroes-de-experiencia}{Capítulo 26}\sepS \relerS{ensaio}{Prática}}
+
+\pagEstado{mapa}{MODELO / TRANSIÇÕES}{O que sabemos agora?}
+\abertura{O sinal caiu. Antes de escrever a mensagem, descubra qual foi o último fato confirmado. Siga uma coluna de cada vez.}
+
+\mapaS
+
+\intertitulo{Leia as setas como condições}
+Uma transição é uma mudança de estado provocada por um evento. Na figura~\ref{fig:27-mapa}, receber todos os dados permite iniciar a conferência. Só a leitura da cópia correta permite anunciar o resultado à esquerda.
+
+\intertitulo{Por que existe um caminho pelo meio?}
+Imagine que o aplicativo fechou enquanto registrava a conclusão. A cópia pode ter sido gravada. Ao reabrir, procure o arquivo no aparelho antes de pedir outro ao emissor. Essa consulta pode funcionar no carro, sem sinal.
+
+\intertitulo{Quando o caminho termina à direita?}
+Uma interrupção aos 2 MB com descarte confirmado do arquivo parcial deixa uma falha conhecida. Se a leitura local também falhar por falta de acesso, a dúvida permanece. Informe a limitação e ofereça ajuda.
+
+\vfill\nota{\fonteEstudo{https://developer.apple.com/design/human-interface-guidelines/feedback}{HIG · Feedback}\sepS \relerS{falha}{Falha}\sepS \relerS{incerto}{Conferência}\sepS \relerS{offline}{Sem rede}}
+
+\pagEstado{vazio}{CONTEÚDO / AUSÊNCIA}{A lista está vazia?}
+\abertura{Em quatro telefones, a lista de ingressos não mostra nenhum item. Um ainda consulta o aparelho, outro falhou ao ler a pasta. Observe os dois restantes.}
+
+\comparacao{fig:27-vazio}
+  {Listas já consultadas. O texto informa o alcance da busca e a ação adequada.}
+  {\variante{\vazioS{1}}{Primeiro uso}{O aparelho ainda não tem ingressos guardados. A agenda é um bom lugar para escolher a primeira visita.}}
+  {\variante{\vazioS{2}}{Filtro ativo}{Há duas cópias disponíveis. A busca por Estufa esconde ambas. Limpar a busca recupera a lista.}}
+
+\intertitulo{Quando o zero é verdadeiro?}
+Na figura~\ref{fig:27-vazio}, a leitura terminou nas duas telas. Em A, o conjunto está vazio. Em B, o resultado do filtro está vazio. Antes de limpar o filtro, preserve a busca para a pessoa conferir o que digitou.
+
+\intertitulo{Evite um vazio passageiro}
+Enquanto a consulta corre, mantenha o título e os comandos úteis. Indique “Procurando ingressos”. Exibir “Nenhum ingresso” por um instante pode levar a pessoa a refazer um download desnecessário.
+
+\intertitulo{E se a leitura falhar?}
+Diga “Não foi possível consultar as cópias” e ofereça tentar a leitura novamente. No SwiftUI, ContentUnavailableView pode reunir uma descrição e uma ação. A aplicação escolhe a causa a representar.
+
+\vfill\nota{\fonteEstudo{https://developer.apple.com/design/human-interface-guidelines/loading}{HIG · Loading}\sepS \fonteEstudo{https://developer.apple.com/documentation/swiftui/contentunavailableview}{SwiftUI · ContentUnavailableView}\sepS \relerS{espera}{Espera}}
+
+\pagEstado{espera}{CARREGAMENTO / INDICADORES}{Uma barra ou uma espera?}
+\abertura{O pedido saiu do aparelho. O emissor ainda não informou o tamanho do documento. Você consegue justificar uma porcentagem?}
+
+\comparacao{fig:27-espera}
+  {O pedido é o mesmo. O que muda é a informação disponível para medir o avanço.}
+  {\variante{\esperaS{1}}{Total desconhecido}{O indicador de atividade acompanha a descrição do pedido. A pessoa sabe qual operação pode cancelar.}}
+  {\variante{\esperaS{2}}{Total conhecido}{O emissor informou 4 MB. Com 2 MB recebidos, a barra representa metade dos dados esperados.}}
+
+\intertitulo{Escolha a unidade antes do desenho}
+As HIG recomendam progresso determinado quando é possível medir o avanço. Na figura~\ref{fig:27-espera}, a unidade é o volume de dados. Inserir um valor só porque dois segundos passaram criaria uma medida sem fundamento.
+
+\intertitulo{Separe o que pode continuar}
+Enquanto o arquivo chega, permita ler a nota e o horário da oficina. Restrinja apenas comandos que dependem do arquivo ou disparariam outra cópia da mesma transferência.
+
+\intertitulo{Cancelar tem um efeito específico}
+Aqui, cancelar encerra o pedido atual e descarta a parte incompleta. O grupo continua com o encontro marcado. Em HTML, dê nome ao elemento progress e omita o atributo value quando o total for desconhecido.
+
+\vfill\nota{\fonteEstudo{https://developer.apple.com/design/human-interface-guidelines/progress-indicators}{HIG · Progress indicators}\sepS \fonteEstudo{https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/progress}{MDN · progress}\sepS \fonteEstudo{https://developer.apple.com/documentation/swiftui/progressview}{SwiftUI · ProgressView}}
+
+\pagEstado{conta}{MEDIÇÃO / EXEMPLO RESOLVIDO}{Quanto ainda falta?}
+\abertura{O emissor prevê 4 MB. Depois de seis segundos, o telefone recebeu 3 MB. Estime o que falta e indique a hipótese usada para calcular o tempo.}
+
+\comparacao{fig:27-conta}
+  {Cada bloco representa 1 MB. A ação Guardar inclui trabalho depois do último bloco.}
+  {\variante{\contaS{1}}{Um bloco restante}{Três blocos preenchidos em quatro correspondem a 75\% da transferência. Falta receber 1 MB.}}
+  {\variante{\contaS{2}}{Quatro blocos recebidos}{Os dados chegaram. A gravação e a leitura do arquivo ainda podem levar tempo ou falhar.}}
+
+\intertitulo{Calcule a fração}
+Divida os dados recebidos pelo total esperado, na mesma unidade. Na figura~\ref{fig:27-conta}, $3/4 = 0{,}75$. Multiplicar por 100 dá 75\%. Se o total for zero ou desconhecido, essa conta não serve para a barra.
+
+\intertitulo{Estime sob uma condição}
+A taxa média observada é $3/6 = 0{,}5$ MB por segundo. Se ela se mantiver, o último megabyte exigirá $1/0{,}5 = 2$ segundos. A transferência terminaria no oitavo segundo. A rede pode mudar.
+
+\intertitulo{Some apenas tempos conhecidos}
+Suponha mais três segundos para gravar e conferir, em sequência. O total passa a onze segundos. Aos seis, ainda faltavam cinco. Por isso, “75\% dos dados” e “faltam dois segundos para sair” dizem coisas diferentes.
+
+\vfill\nota{\fonteEstudo{https://developer.apple.com/design/human-interface-guidelines/progress-indicators}{HIG · Progresso}\sepS \capS{estados-feedback-e-tratamento-de-erros}{Transferência}\sepS \relerS{passe}{Conferência}}
+
+\pagEstado{falha}{RECUPERAÇÃO / INTERRUPÇÃO}{Quando tentar de novo?}
+\abertura{O pedido foi encerrado aos 2 MB. O Dérive descartou o trecho incompleto e confirmou que não há outra cópia. A conexão já voltou.}
+
+\comparacao{fig:27-falha}
+  {Falha conhecida no mesmo ponto. O que a pessoa consegue fazer em seguida?}
+  {\variante{\falhaS{1}}{Só o diagnóstico interno}{O código fictício pode ajudar o suporte. Ao escolher OK, a pessoa ainda precisa descobrir como continuar.}}
+  {\variante{\falhaS{2}}{Uma saída no contexto}{O texto separa o download da reserva e oferece repetir a operação que falhou.}}
+
+\intertitulo{Fale do efeito que importa}
+Na figura~\ref{fig:27-falha}, a reserva continua confirmada pelo emissor. O Dérive pode explicar que falta a cópia e manter dia e sala à vista. Reserve os detalhes técnicos para quem quiser investigar.
+
+\intertitulo{O que será repetido?}
+Tentar de novo inicia uma transferência do zero neste exemplo. Explique isso se houver custo relevante de dados. Durante a nova tentativa, preserve o compromisso e impeça que um segundo toque inicie outro pedido.
+
+\intertitulo{Recuperar sem criar outro problema}
+Obter outra cópia tem consequências diferentes de enviar outra reserva. Se a confirmação de uma compra se perder, consulte o registro da operação antes de oferecer novo envio. O efeito possível determina a próxima ação.
+
+\vfill\nota{\fonteEstudo{https://developer.apple.com/design/human-interface-guidelines/writing}{HIG · Writing}\sepS \fonteEstudo{https://developer.apple.com/design/human-interface-guidelines/feedback}{HIG · Feedback}\sepS \relerS{incerto}{Resultado incerto}}
+
+\pagEstado{incerto}{RECUPERAÇÃO / INCERTEZA}{Vale baixar outra vez?}
+\abertura{Às 13:44, o Dérive é fechado no fim da gravação. Ao voltar, encontra o registro de início e nenhum resultado. O arquivo existe?}
+
+\comparacao{fig:27-incerto}
+  {A mesma dúvida leva a duas ações. Apenas uma delas consulta o que já está no aparelho.}
+  {\variante{\incertoS{1}}{Pedir outra cópia}{Exige rede, pode consumir dados à toa e deixa sem resposta o que aconteceu com a primeira tentativa.}}
+  {\variante{\incertoS{2}}{Conferir primeiro}{A consulta local procura o arquivo da oficina. Se ele abrir e corresponder ao pedido, a tarefa termina ali.}}
+
+\intertitulo{Separe três respostas}
+Na figura~\ref{fig:27-incerto}, a conferência pode encontrar a cópia certa, confirmar que ela falta ou ficar impedida de ler a pasta. Nesse último caso, diga “Ainda não foi possível conferir” e ofereça nova consulta ou ajuda.
+
+\intertitulo{Por que a gravação importa?}
+Uma tarefa de download de URLSession entrega um arquivo temporário. Para conservá-lo, a aplicação precisa colocá-lo em destino durável. Exibir a prévia temporária pode esconder uma falha nessa passagem.
+
+\intertitulo{Proteja uma cópia anterior}
+Uma escrita atômica usa um arquivo auxiliar antes da substituição. Ela ajuda a evitar uma troca parcial. Cabe ao Dérive verificar o conteúdo, manter a versão útil durante a tentativa e reabrir o destino final.
+
+\vfill\nota{\fonteEstudo{https://developer.apple.com/documentation/foundation/urlsessiondownloadtask}{Foundation · Download}\sepS \fonteEstudo{https://developer.apple.com/documentation/foundation/nsdata/writingoptions/atomic}{Escrita atômica}\sepS \relerS{passe}{Arquivo correto}}
+
+\pagEstado{offline}{SEM REDE / CONTINUIDADE}{O que funciona no carro?}
+\abertura{São 14:30. A oficina começa às 15h. O sinal acabou, mas os horários estão no aparelho. Compare o que cada viajante ainda consegue fazer.}
+
+\comparacao{fig:27-offline}
+  {Mesmo trecho sem cobertura. As cópias disponíveis em cada aparelho são diferentes.}
+  {\variante{\offlineS{1}}{Existe uma cópia}{O ingresso foi conferido às 13:45. Abrir continua disponível. A hora identifica a última leitura local.}}
+  {\variante{\offlineS{2}}{A ausência foi confirmada}{A orientação para a mesa acompanha a agenda no aparelho. Pode ser consultada sem abrir um site.}}
+
+\intertitulo{Conectividade e disponibilidade}
+Na figura~\ref{fig:27-offline}, impedir toda ação por falta de sinal também bloquearia o ingresso pronto. Na web, navigator.onLine fornece uma pista imperfeita. O resultado de cada leitura ou pedido é mais informativo.
+
+\intertitulo{E se o sinal voltar?}
+Em URLSession, waitsForConnectivity pode aguardar uma conexão ao iniciar uma tarefa. Uma conexão estabelecida que se rompe exige tratamento da falha. Voltar a ter sinal, sozinho, não confirma conclusão.
+
+\intertitulo{Defina a saída sem internet}
+Para a oficina fictícia, mostre “Procure a mesa ao lado da porta da Sala Sol e informe o horário”. Se houver um arquivo com leitura pendente, ofereça primeiro conferir a cópia. A equipe verifica a entrada.
+
+\vfill\nota{\fonteEstudo{https://developer.mozilla.org/en-US/docs/Web/API/Navigator/onLine}{MDN · onLine}\sepS \fonteEstudo{https://developer.apple.com/documentation/foundation/urlsessionconfiguration/waitsforconnectivity}{Foundation · Conectividade}\sepS \capS{padroes-de-experiencia}{Mesa da oficina}}
+
+\pagEstado{confirma}{DECISÃO / CONSEQUÊNCIA}{Perguntar antes ou depois?}
+\abertura{Você pode corrigir uma nota quantas vezes quiser. Já remover a única cópia no caminho pode deixar o telefone sem ingresso até o sinal voltar.}
+
+\comparacao{fig:27-confirma}
+  {Ações com custos de recuperação diferentes. Observe o verbo e o objeto de cada botão.}
+  {\variante{\confirmaS{1}}{Depois de editar}{Uma escolha comum e reversível permite oferecer Desfazer junto ao resultado da edição.}}
+  {\variante{\confirmaS{2}}{Antes de remover}{A pessoa fica sabendo que perderá o acesso local. Pode manter a cópia e continuar na oficina.}}
+
+\intertitulo{Quando vale interromper?}
+As HIG orientam a evitar alertas em ações rotineiras que a pessoa pode desfazer. No caso B da figura~\ref{fig:27-confirma}, o Dérive já confirmou que essa é a única cópia local e que não há recuperação imediata.
+
+\intertitulo{Nomeie o que será perdido}
+“Tem certeza?” exige lembrar a ação anterior. Prefira “Remover a única cópia?” e explique o efeito sem rede. Remover deste aparelho preserva a reserva com o emissor. Manter cópia fecha a pergunta.
+
+\intertitulo{Verifique a alternativa}
+Se o aplicativo puder recuperar o arquivo de uma lixeira local com segurança, reavalie a interrupção. Teste a restauração sem rede antes de prometer Desfazer. Uma nova transferência dependeria de conexão.
+
+\vfill\nota{\fonteEstudo{https://developer.apple.com/design/human-interface-guidelines/alerts}{HIG · Alerts}\sepS \fonteEstudo{https://developer.apple.com/design/human-interface-guidelines/file-management}{HIG · File management}\sepS \relerS{desfazer}{Histórico}}
+
+\pagEstado{desfazer}{HISTÓRICO / UNDO E REDO}{Para onde volta a nota?}
+\abertura{No encontro das 14:50, a nota era “Levar água e chapéu”. Você encurta para “Levar água”, desfaz e depois decide levar um boné.}
+
+\comparacao{fig:27-desfazer}
+  {Histórico linear do Dérive. A edição nova parte do texto recuperado em A.}
+  {\variante{\desfazerS{1}}{Depois de desfazer}{A nota recupera “e chapéu”. Refazer ainda pode reaplicar a versão curta.}}
+  {\variante{\desfazerS{2}}{Depois de editar de novo}{A nota agora termina em “e boné”. Desfazer recupera o chapéu. A opção de refazer a versão curta sumiu.}}
+
+\intertitulo{Identifique a unidade de mudança}
+No exemplo da figura~\ref{fig:27-desfazer}, salvar uma edição inteira cria um passo. Desfazer (\textit{undo}) restaura o valor anterior. Refazer (\textit{redo}) reaplica o passo desfeito. O histórico pertence à nota.
+
+\intertitulo{Por que Refazer desaparece?}
+Depois de desfazer, havia uma edição à frente. Salvar outro texto cria uma nova sequência. Neste histórico linear, descarte o caminho antigo de refazer. Salvar o mesmo texto deve deixar a sequência intacta.
+
+\intertitulo{Não misture os objetos}
+UndoManager permite agrupar operações reversíveis. No Dérive, o comando descreve o que a pessoa vai recuperar. Desfazer a edição mantém a cópia do ingresso, a reserva e o horário da oficina.
+
+\vfill\nota{\fonteEstudo{https://developer.apple.com/design/human-interface-guidelines/undo-and-redo}{HIG · Undo and redo}\sepS \fonteEstudo{https://developer.apple.com/documentation/foundation/undomanager}{Foundation · UndoManager}\sepS \relerS{ensaio}{Prática}}
+
+\pagEstado{canais}{ACESSIBILIDADE / SINAIS}{O telefone está no bolso}
+\abertura{O aparelho está no silencioso e a pessoa não percebeu a vibração. Ao olhar a tela dois minutos depois, como ela descobre se pode sair?}
+
+\comparacao{fig:27-canais}
+  {Resultado idêntico após a leitura. Compare também os desenhos em tons de cinza.}
+  {\variante{\canaisS{1}}{Um ponto verde}{O ponto pode sugerir conexão, disponibilidade ou seleção. Falta identificar o que acabou de mudar.}}
+  {\variante{\canaisS{2}}{Uma resposta que fica}{O visto acompanha o nome do resultado e o documento. Abrir ingresso permite conferir de novo.}}
+
+\intertitulo{Distribua as funções}
+O texto da figura~\ref{fig:27-canais} identifica a cópia e permanece na tela. A forma ajuda na leitura rápida. Um som breve ou resposta tátil pode chamar a atenção no instante da mudança, se for adequado à situação.
+
+\intertitulo{Escolha o evento com cuidado}
+As HIG recomendam sinais coerentes e respeito ao silêncio. Em SwiftUI, SensoryFeedback permite representar eventos como sucesso. Neste exemplo, reserve esse sinal para a leitura correta e evite repeti-lo a cada abertura.
+
+\intertitulo{Faça o teste de retirada}
+Desative som e vibração, cubra o símbolo e leia o texto sem cor. Ainda é possível saber o que ficou guardado e onde abri-lo? Confira também o nome e o estado que chegam ao leitor de tela.
+
+\vfill\nota{\fonteEstudo{https://developer.apple.com/design/human-interface-guidelines/playing-haptics}{HIG · Tato}\sepS \fonteEstudo{https://developer.apple.com/design/human-interface-guidelines/playing-audio}{Áudio}\sepS \fonteEstudo{https://developer.apple.com/design/human-interface-guidelines/accessibility}{Acessibilidade}\sepS \fonteEstudo{https://developer.apple.com/documentation/swiftui/sensoryfeedback}{SwiftUI}\sepS \fonteEstudo{https://www.w3.org/WAI/WCAG22/Understanding/use-of-color.html}{WCAG 1.4.1}}
+
+\pagEstado{anuncio}{ACESSIBILIDADE / FOCO}{Quem precisa ouvir isso?}
+\abertura{Enquanto o arquivo chega, a pessoa está lendo a nota do encontro com tecnologia assistiva. O que vale anunciar sem interromper a leitura a cada segundo?}
+
+\comparacao{fig:27-anuncio}
+  {O tracejado marca o foco. A lista de avisos representa uma sequência hipotética.}
+  {\variante{\anuncioS{1}}{Cada ponto percentual}{A sequência disputa atenção com a nota. Os valores mudam sem que a próxima ação mude.}}
+  {\variante{\anuncioS{2}}{Uma nova etapa}{A conferência começou. O progresso numérico continua disponível para consulta, sem anúncio a cada ponto.}}
+
+\intertitulo{Atualizar no mesmo lugar}
+Na web, uma região com \texttt{role="status"} já presente pode anunciar a mudança da figura~\ref{fig:27-anuncio} sem receber foco. Mantenha o texto visível. Evite duplicá-lo em várias regiões ativas.
+
+\intertitulo{Quando interromper?}
+Reserve alertas assertivos para informações urgentes. Um alerta anunciado dispensa interação. Uma pergunta que exige escolher entre remover e manter a cópia tem outro comportamento e precisa de foco na decisão.
+
+\intertitulo{Teste a ordem de volta}
+Feche o detalhe do ingresso e procure o botão que o abriu. Se o botão mudou de função, encontre a próxima ação coerente da mesma oficina. Observe se o anúncio permite identificar a visita sem depender da posição.
+
+\vfill\nota{\fonteEstudo{https://www.w3.org/WAI/WCAG22/Understanding/status-messages.html}{WCAG 4.1.3}\sepS \fonteEstudo{https://www.w3.org/WAI/WCAG22/Understanding/focus-order.html}{WCAG 2.4.3}\sepS \fonteEstudo{https://www.w3.org/WAI/WCAG22/Understanding/sensory-characteristics.html}{WCAG 1.3.3}\sepS \fonteEstudo{https://www.w3.org/WAI/ARIA/apg/patterns/alert/}{APG · Alert}}
+
+\pagEstado{mov}{MOVIMENTO / RESULTADO}{O visto chega depois}
+\abertura{No primeiro quadro, a leitura está em andamento. Entre o primeiro e o segundo, o aplicativo confirma o arquivo. Em que instante o texto pode mudar?}
+
+\comparacao{fig:27-mov}
+  {Sequência visual ampliada para estudo. O evento de sucesso ocorre antes do quadro central.}
+  {\variante{\movS{1}}{Traço em movimento}{O texto já informa “Pronta” enquanto a marca termina de aparecer. A pessoa já pode abrir o ingresso.}}
+  {\variante{\movS{2}}{Troca direta}{Após a leitura, texto e símbolo completo aparecem juntos. A ação fica disponível no mesmo instante.}}
+
+\intertitulo{Separe o evento da animação}
+Na figura~\ref{fig:27-mov}, quem libera o documento é a leitura bem-sucedida. Esperar o fim do traço para atualizar o texto ou habilitar Abrir faria o caminho depender do efeito.
+
+\intertitulo{Experimente parar no meio}
+Pause no quadro central. Cubra o símbolo. Nos dois casos, a palavra “Pronta” deve responder à pergunta sobre a cópia. Se a leitura tivesse falhado, nenhum dos dois percursos deveria começar a desenhar o visto.
+
+\intertitulo{Reduza sem perder a orientação}
+Respeite a opção de movimento reduzido do sistema. No laboratório, use também a opção local. Voltar ao primeiro quadro só rebobina a ilustração. A cópia da viagem permanece no estado em que estava.
+
+\vfill\nota{\fonteEstudo{https://developer.apple.com/design/human-interface-guidelines/motion}{HIG · Motion}\sepS \fonteEstudo{https://www.w3.org/WAI/WCAG22/Understanding/animation-from-interactions.html}{WCAG 2.3.3}\sepS \relerS{canais}{Sinais}\sepS \relerS{ensaio}{Prática}}
+
+\pagEstado{atraso}{CONCORRÊNCIA / RESPOSTA TARDIA}{Um erro de qual tentativa?}
+\abertura{O primeiro pedido foi cancelado. O segundo terminou e a cópia já abriu. Só então chega o aviso de falha do primeiro pedido. É preciso baixar de novo?}
+
+\comparacao{fig:27-atraso}
+  {Mesmos três eventos, na mesma ordem. Muda a regra usada para atualizar a tela.}
+  {\variante{\atrasoS{1}}{Último aviso recebido}{O erro antigo substitui o sucesso atual. A pessoa pode perder a confiança em uma cópia que funciona.}}
+  {\variante{\atrasoS{2}}{Tentativa correspondente}{O erro pertence ao pedido cancelado. A tela mantém o resultado da segunda tentativa.}}
+
+\intertitulo{Dê identidade à operação}
+No Dérive, associe cada tentativa ao evento, à versão pedida e a um identificador novo. A figura~\ref{fig:27-atraso} usa 1 e 2 como abreviações. Ao cancelar, encerre a tentativa ativa antes de permitir outra.
+
+\intertitulo{Proteja também o arquivo}
+Confira a identidade antes de substituir a cópia e antes de atualizar a tela. Use um destino temporário por tentativa. Coordene a verificação e a troca para que outro pedido não assuma o lugar entre elas.
+
+\intertitulo{Reproduza fora de ordem}
+Inicie, cancele, repita e confirme a segunda cópia. Entregue depois o erro da primeira. O histórico pode registrar a ocorrência. O ingresso disponível, o foco e a mensagem de sucesso devem permanecer.
+
+\vfill\nota{\fonteEstudo{https://developer.apple.com/documentation/foundation/urlsessiondownloadtask}{Foundation · Download}\sepS \relerS{incerto}{Gravação}\sepS \relerS{ensaio}{Ensaio}}
+
+\pagEstado{rotulo}{UX / TESTE MODERADO}{O que significa continuar?}
+\abertura{O Dérive reabriu sem rede depois de uma interrupção. Há uma cópia correta no aparelho, ainda sem conferência. A pessoa consegue verificar o resultado?}
+
+\comparacao{fig:27-rotulo}
+  {Somente o primeiro rótulo varia. Ambos os botões superiores iniciam a mesma leitura local.}
+  {\variante{\rotuloS{1}}{Continuar}{A palavra indica avanço, mas deixa em aberto se o aplicativo vai retomar o download ou consultar o aparelho.}}
+  {\variante{\rotuloS{2}}{Conferir cópia}{A hipótese é que explicitar o objeto ajude a escolher a consulta local, mesmo sem sinal.}}
+
+\intertitulo{Proponha uma tarefa neutra}
+Mostre só um lado da figura~\ref{fig:27-rotulo} por participante novo. Diga “O sinal caiu no caminho da oficina. Descubra se você já tem no telefone o que vai precisar mostrar na entrada”. Evite indicar o botão ou o código.
+
+\intertitulo{Registre a primeira escolha}
+A leitura local bem-sucedida revela K82 e encerra a rodada. Quem abre a reserva pode voltar ou dizer que terminou ali. Registre uma pista antes de orientar. Se a pessoa parar, mantenha a interrupção no total.
+
+\intertitulo{Procure o engano mais caro}
+Depois de encerrar, pergunte “O que você mostraria na entrada?”. Uma pessoa pode sair da reserva convencida de que tem o ingresso. Registre a resposta separada da tela escolhida, sem deduzir confiança pelo toque.
+
+\vfill\nota{\fonteEstudo{https://www.gov.uk/service-manual/user-research/using-moderated-usability-testing}{GOV.UK · Teste moderado}\sepS \relerS{dados}{Leitura dos dados}\sepS \relerS{ensaio}{Ensaio}}
+
+\pagEstado{dados}{UX / EXEMPLO RESOLVIDO}{Qual dúvida ficou?}
+\abertura{Contagens fictícias de dois grupos independentes de dez pessoas. O círculo cheio marca quem confirmou a cópia de primeira, sem orientação.}
+
+\comparacao{fig:27-dados}
+  {As linhas de baixo contam quem encerrou na reserva. Os círculos vazios incluem outros caminhos.}
+  {\variante{\dadosS{1}}{Versão A}{Quatro conferiram de primeira e outras duas voltaram e conseguiram sozinhas. Duas encerraram na reserva.}}
+  {\variante{\dadosS{2}}{Versão B}{Sete conferiram de primeira. Ninguém precisou voltar para concluir sozinho. Uma pessoa encerrou na reserva.}}
+
+\intertitulo{Recupere os casos que faltam}
+Em cada versão da figura~\ref{fig:27-dados}, uma pessoa concluiu com ajuda e outra interrompeu. Em A, temos $4+2+2+1+1=10$. Em B, $7+0+1+1+1=10$. Cada pessoa ocupa uma única categoria.
+
+\intertitulo{Compare medidas equivalentes}
+O acerto inicial passa de 40\% a 70\%. Com as voltas sem ajuda, as taxas ficam em 60\% e 70\%. A diferença cai de 30 para 10 pontos percentuais. Incluindo ajuda, sete pessoas em A e oito em B chegaram à cópia.
+
+\intertitulo{Teste a interpretação}
+Encerrar na reserva caiu de duas pessoas para uma. É um motivo para ouvir quem escolheu essa tela. As contagens inventadas não demonstram que o rótulo evita enganos nem medem a autorização da equipe.
+
+\vfill\nota{\relerS{rotulo}{Protocolo}\sepS \relerS{ensaio}{Reprodução}\sepS \capS{padroes-de-experiencia}{Entrada}}
+
+\pagEstado{passe}{APLICAÇÃO / LEITURA LOCAL}{O arquivo abre. É o certo?}
+\abertura{Dois ingressos têm o mesmo título e ambos abrem sem rede. Hoje é 18 de maio. Você vai à oficina das 15h na Sala Sol, com a reserva K82.}
+
+\comparacao{fig:27-passe}
+  {Os dois arquivos são legíveis. Compare a identificação antes de aceitar o resultado.}
+  {\variante{\passeS{1}}{Uma cópia de ontem}{K81 pertence a outra visita. Mesmo com a imagem completa, a conferência do pedido de hoje falha.}}
+  {\variante{\passeS{2}}{A visita de hoje}{K82 corresponde ao pedido. A data e a sala ajudam a viajante a reconhecer o documento aberto.}}
+
+\intertitulo{Defina a regra antes de testar}
+Para esta simulação, a cópia deve abrir no destino local e corresponder ao identificador e à data esperados. Aplicar a regra à figura~\ref{fig:27-passe} elimina K81 já na comparação do identificador.
+
+\intertitulo{Preserve o que continua útil}
+Avise “Encontrei o ingresso de 17 de maio. Falta o de hoje”. Evite apagar a visita anterior. Com acesso ao emissor, ofereça obter K82. Sem rede, mantenha as instruções da mesa disponíveis.
+
+\intertitulo{O limite da conferência}
+Uma cópia legível e correspondente demonstra disponibilidade local naquele instante. A reserva pode ter mudado depois. Explique quando houve a última consulta ao emissor e deixe a decisão de entrada com a equipe.
+
+\vfill\nota{\fonteEstudo{https://developer.apple.com/design/human-interface-guidelines/file-management}{HIG · Arquivos}\sepS \relerS{mapa}{Transições}\sepS \relerS{offline}{Sem rede}\sepS \capS{padroes-de-experiencia}{Oficina}}
+
+\pagEstado{codigo}{APLICAÇÃO / SWIFTUI}{Quando mostrar o sucesso?}
+\abertura{Em iOS 17 ou posterior, experimente representar a etapa atual com um único valor. Assim a mesma tela não oferece tentar de novo e abrir ao mesmo tempo.}
+
+\intertitulo{01\quad Descreva o que pode aparecer}
+Neste exemplo do Dérive, use um total positivo e receba de zero até o total informado.
+
+\begingroup\ttfamily\tipo{10.5}{12.3}
+import SwiftUI\\
+enum Etapa \{\\
+\hspace*{4mm}case pedindo, recebendo(Double, Double), conferindo\\
+\hspace*{4mm}case incerta, falhou, pronta\\
+\}\\
+struct Copia: View \{\\
+\hspace*{4mm}let etapa: Etapa\\
+\hspace*{4mm}let conferir, baixar, abrir: () -> Void\\
+\hspace*{4mm}var body: some View \{\\
+\hspace*{8mm}switch etapa \{\\
+\hspace*{8mm}case .pedindo: ProgressView("Pedindo o ingresso")\\
+\hspace*{8mm}case let .recebendo(n, total):\\
+\hspace*{12mm}ProgressView("Recebendo", value: n, total: total)\\
+\hspace*{8mm}case .conferindo: ProgressView("Conferindo a cópia")\\
+\hspace*{8mm}case .incerta: Button("Conferir cópia", action: conferir)\\
+\hspace*{8mm}case .falhou: Button("Tentar de novo", action: baixar)\\
+\hspace*{8mm}case .pronta:\\
+\hspace*{12mm}Text("Cópia verificada")\\
+\hspace*{12mm}Button("Abrir ingresso", action: abrir)\\
+\hspace*{8mm}\}\\
+\hspace*{4mm}\}\\
+\}
+\par\endgroup
+
+\intertitulo{02\quad Force o caso limite}
+Em \texttt{.recebendo(4, 4)}, a barra fica cheia. Passe para \texttt{.conferindo}. Se a operação parar sem resposta, use \texttt{.incerta} para oferecer a leitura local. Só \texttt{.pronta} permite abrir.
+
+\intertitulo{03\quad Conecte a tela ao serviço}
+A tela de origem explica a falha e controla as tentativas. O serviço baixa e verifica o arquivo. A tela acima apresenta o estado que recebeu.
+
+\vfill\nota{\fonteEstudo{https://developer.apple.com/documentation/swiftui/progressview}{SwiftUI · ProgressView}\sepS \relerS{atraso}{Tentativas}\sepS \relerS{passe}{Leitura}}
+
+\pagEstado{ensaio}{LABORATÓRIO / DÉRIVE}{Interrompa a conferência}
+\abertura{Baixe o HTML do laboratório 27 e abra no navegador. O download, a perda de rede e os arquivos são simulados. O exercício funciona em silêncio e sem vibração.}
+
+\intertitulo{01\quad Interrompa antes dos 4 MB}
+Escolha Guardar ingresso. Receba dois blocos de 1 MB e interrompa o download. O que aconteceu com a reserva? Tente novamente, receba os quatro blocos e pare antes da leitura. Já existe um botão para abrir K82?
+
+\intertitulo{02\quad Interrompa depois dos 4 MB}
+Interrompa a conferência. Sem rede, use Conferir cópia com o arquivo de hoje. Repita com o de ontem e sem arquivo. Compare a orientação para a portaria. Simule também a pasta inacessível. O que ainda falta saber para oferecer outro download?
+
+\intertitulo{03\quad Mude a ordem dos eventos}
+Restaure o ensaio. Inicie e cancele uma tentativa. Conclua a próxima e entregue o erro antigo. Confira a mensagem da oficina. Na nota do encontro, encurte o texto, desfaça, refaça e desfaça novamente. Salve uma nova edição. O que ainda é possível refazer?
+
+\intertitulo{04\quad Compare movimento e rótulo}
+Na sequência do visto, pause no meio e repita com movimento reduzido. Em Iniciar teste, entregue apenas uma versão a cada pessoa. A rodada começa com o arquivo certo no aparelho. Registre qualquer pista antes de orientar e copie o desfecho antes de voltar.
+
+\intertitulo{Sem navegador}
+Use quatro quadrados de papel e uma ficha de ingresso virada para baixo. Retire um quadrado para simular a falha. Com os quatro presentes, mantenha a ficha coberta até a conferência. Teste com K81 e K82. Mostre só um lado da figura~\ref{fig:27-rotulo} por vez.
+
+\vfill\nota{\fonteEstudo{\urlProjeto/tree/main/laboratorio}{Laboratório 27}\sepS \relerS{mapa}{Mapa}\sepS \relerS{mov}{Visto}\sepS \relerS{rotulo}{Teste}\sepS \relerS{dados}{Contagem}}
+
+\pagEstado{revisao}{REVISÃO / TRANSFERÊNCIA}{E se for um mapa do parque?}
+\abertura{O grupo quer consultar uma trilha sem sinal. O mapa de ontem continua no aparelho. A versão de hoje inclui uma mudança no caminho até a estufa.}
+
+\intertitulo{01\quad Nomeie as etapas}
+O arquivo tem 12 MB e você recebeu 9 MB em seis segundos. Que fração chegou? Que hipótese permite estimar o tempo restante? E se o servidor não informar o total? Escreva uma mensagem para o caso em que a lista de mapas não pôde ser consultada.
+\par\nota{\capS{estados-feedback-e-tratamento-de-erros}{Início}\sepS \relerS{mapa}{Rotas}\sepS \relerS{vazio}{Lista}\sepS \relerS{espera}{Espera}\sepS \relerS{conta}{Cálculo}\sepS \relerS{codigo}{Código}}
+
+\intertitulo{02\quad Proteja a consulta anterior}
+Um erro antigo chega depois de uma nova tentativa. Como determinar a qual mapa pertence? A versão de hoje abre, mas mostra outra trilha. O que preservar e como identificar a data da versão disponível? Quando oferecer nova tentativa e quando pedir confirmação para remover?
+\par\nota{\relerS{falha}{Falha}\sepS \relerS{incerto}{Incerteza}\sepS \relerS{offline}{Sem rede}\sepS \relerS{atraso}{Atraso}\sepS \relerS{passe}{Leitura}\sepS \relerS{confirma}{Decisão}}
+
+\intertitulo{03\quad Repita sem efeitos}
+A pessoa edita o nome de uma trilha enquanto espera. Descreva a ação de desfazer, o destino do foco e a mensagem ao terminar. Como indicar a versão sem depender de cor, som, vibração ou animação? Que evidência permite contar a tarefa como concluída?
+\par\nota{\relerS{desfazer}{Nota}\sepS \relerS{canais}{Sinais}\sepS \relerS{anuncio}{Foco}\sepS \relerS{mov}{Visto}\sepS \relerS{rotulo}{Rótulos}\sepS \relerS{dados}{UX}\sepS \relerS{ensaio}{Prática}}
+
+\intertitulo{Do resultado ao gesto}
+O capítulo 28 abre o módulo de movimento e comportamento dinâmico. Vamos abrir e recolher um detalhe por gesto e por botão. Se o dedo voltar antes da soltura, em que ponto a interface deve cancelar a ação?
+
+\vfill\nota{\fonteEstudo{\urlProjeto/tree/main/volume-3}{Volume III · Exercícios}\sepS \fonteEstudo{\urlProjeto/tree/main/laboratorio}{Laboratório 27}\sepS \capS{estados-feedback-e-tratamento-de-erros}{Início do capítulo}}
+
+\voltarAoPlano
+\endgroup
