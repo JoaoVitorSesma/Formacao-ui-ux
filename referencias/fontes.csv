@@ -555,3 +555,30 @@ capitulo,titulo,url,data_consulta,versao,status,observacoes
 26,Understanding SC 2.3.3 Animation from Interactions,https://www.w3.org/WAI/WCAG22/Understanding/animation-from-interactions.html,2026-12-29,W3C · WCAG 2.2,verificado,Permitir reduzir animações não essenciais
 26,Understanding SC 2.4.3 Focus Order,https://www.w3.org/WAI/WCAG22/Understanding/focus-order.html,2026-12-29,W3C · WCAG 2.2,verificado,Preservar a sequência ao retornar do ingresso
 26,Understanding SC 3.2.6 Consistent Help,https://www.w3.org/WAI/WCAG22/Understanding/consistent-help.html,2026-12-29,W3C · WCAG 2.2,verificado,Ordem relativa da ajuda repetida em páginas web
+27,Feedback,https://developer.apple.com/design/human-interface-guidelines/feedback,2026-12-29,Apple HIG,verificado,Vincular a resposta à ação e distinguir a etapa concluída
+27,Loading,https://developer.apple.com/design/human-interface-guidelines/loading,2026-12-29,Apple HIG,verificado,Dar acesso ao conteúdo disponível durante a espera
+27,Progress indicators,https://developer.apple.com/design/human-interface-guidelines/progress-indicators,2026-12-29,Apple HIG,verificado,Distinguir mensuração conhecida de duração indeterminada
+27,Alerts,https://developer.apple.com/design/human-interface-guidelines/alerts,2026-12-29,Apple HIG,verificado,Reservar alertas para decisões de consequência relevante
+27,Undo and redo,https://developer.apple.com/design/human-interface-guidelines/undo-and-redo,2026-12-29,Apple HIG,verificado,Nomear o efeito da reversão e permitir refazer
+27,Playing haptics,https://developer.apple.com/design/human-interface-guidelines/playing-haptics,2026-12-29,Apple HIG,verificado,Associar sinais táteis breves a eventos significativos
+27,Playing audio,https://developer.apple.com/design/human-interface-guidelines/playing-audio,2026-12-29,Apple HIG,verificado,Respeitar o silêncio e evitar depender de um som de interface
+27,Accessibility,https://developer.apple.com/design/human-interface-guidelines/accessibility,2026-12-29,Apple HIG,verificado,Usar mais de uma pista para comunicar o resultado
+27,Motion,https://developer.apple.com/design/human-interface-guidelines/motion,2026-12-29,Apple HIG,verificado,Reduzir efeitos sem perder informação
+27,Writing,https://developer.apple.com/design/human-interface-guidelines/writing,2026-12-29,Apple HIG,verificado,Explicar o que aconteceu e orientar o próximo passo
+27,File management,https://developer.apple.com/design/human-interface-guidelines/file-management,2026-12-29,Apple HIG,verificado,Indicar o documento e o efeito de remover uma cópia
+27,ProgressView,https://developer.apple.com/documentation/swiftui/progressview,2026-12-29,Apple SwiftUI · iOS 14 ou posterior,verificado,Representar quantidade conhecida ou espera sem total
+27,ContentUnavailableView,https://developer.apple.com/documentation/swiftui/contentunavailableview,2026-12-29,Apple SwiftUI · iOS 17 ou posterior,verificado,Explicar por que o conteúdo esperado está indisponível
+27,SensoryFeedback,https://developer.apple.com/documentation/swiftui/sensoryfeedback,2026-12-29,Apple SwiftUI · iOS 17 ou posterior,verificado,Resposta sensorial associada a um resultado no SwiftUI
+27,UndoManager,https://developer.apple.com/documentation/foundation/undomanager,2026-12-29,Apple Foundation,verificado,Histórico de ações para desfazer e refazer
+27,URLSessionDownloadTask,https://developer.apple.com/documentation/foundation/urlsessiondownloadtask,2026-12-29,Apple Foundation,verificado,Separar o arquivo temporário do documento guardado
+27,waitsForConnectivity,https://developer.apple.com/documentation/foundation/urlsessionconfiguration/waitsforconnectivity,2026-12-29,Apple Foundation,verificado,Distinguir espera por conexão inicial de interrupção durante a transferência
+27,atomic,https://developer.apple.com/documentation/foundation/nsdata/writingoptions/atomic,2026-12-29,Apple Foundation,verificado,Gravação em arquivo auxiliar antes da substituição
+27,Understanding SC 4.1.3 Status Messages,https://www.w3.org/WAI/WCAG22/Understanding/status-messages.html,2026-12-29,W3C · WCAG 2.2,verificado,Anunciar um resultado sem mover o foco
+27,Understanding SC 1.4.1 Use of Color,https://www.w3.org/WAI/WCAG22/Understanding/use-of-color.html,2026-12-29,W3C · WCAG 2.2,verificado,Distinguir estados por texto e forma além da cor
+27,Understanding SC 2.3.3 Animation from Interactions,https://www.w3.org/WAI/WCAG22/Understanding/animation-from-interactions.html,2026-12-29,W3C · WCAG 2.2,verificado,Oferecer apresentação sem animação de interação
+27,Understanding SC 2.4.3 Focus Order,https://www.w3.org/WAI/WCAG22/Understanding/focus-order.html,2026-12-29,W3C · WCAG 2.2,verificado,Manter ordem de navegação e retorno à origem
+27,Understanding SC 1.3.3 Sensory Characteristics,https://www.w3.org/WAI/WCAG22/Understanding/sensory-characteristics.html,2026-12-29,W3C · WCAG 2.2,verificado,Identificar ações sem depender só de uma pista sensorial
+27,Alert Pattern,https://www.w3.org/WAI/ARIA/apg/patterns/alert/,2026-12-29,W3C · ARIA APG,verificado,Distinguir um alerta anunciado de uma decisão modal
+27,Using moderated usability testing,https://www.gov.uk/service-manual/user-research/using-moderated-usability-testing,2026-12-29,GOV.UK · Service Manual,verificado,Manter instruções neutras e observar os caminhos da recuperação
+27,The progress indicator element,https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/progress,2026-12-29,MDN Web Docs,verificado,Nome acessível e valor ausente na espera indeterminada
+27,Navigator: onLine property,https://developer.mozilla.org/en-US/docs/Web/API/Navigator/onLine,2026-12-29,MDN Web Docs,verificado,Evitar usar o sinal de conectividade como prova de acesso ao serviço

@@ -373,3 +373,15 @@ Consulta em 29 de dezembro de 2026. As [fontes](../referencias/fontes.csv) disti
 | Escolher incentivos | Center for Self-Determination Theory · teoria e necessidades psicológicas básicas | Comparar uma conquista ligada à tarefa com pressão para ativar avisos. |
 | Desenhar o serviço | Nielsen Norman Group · Journey Mapping 101 e Service Blueprints. GOV.UK · Creating an experience map | Acompanhar a viagem no tempo e relacionar cada contato com a operação de bastidores. |
 | Verificar a retomada | HIG · Motion. WCAG · 2.3.3, 2.4.3, 3.2.6 e 4.1.3. GOV.UK · teste moderado | Comparar um rótulo, separar apresentação de autorização e distinguir primeira escolha, recuperação e ajuda. |
+
+## Capítulo 27 · Estados, feedback e tratamento de erros
+
+Consulta em 29 de dezembro de 2026. As [fontes](../referencias/fontes.csv) distinguem orientações da Apple, APIs, técnicas web e método de pesquisa. Os tamanhos, horários, estados do Dérive e contagens são exemplos didáticos fictícios.
+
+| Decisão | Referências | Como verificar |
+|---|---|---|
+| Representar a espera | HIG · Loading e Progress indicators. SwiftUI · ContentUnavailableView e ProgressView. MDN · progress | Comparar consulta em andamento, lista vazia, filtro sem resultados e erro. Calcular a fração recebida quando o total é conhecido. |
+| Confirmar uma cópia | HIG · Feedback e File management. Foundation · URLSessionDownloadTask, waitsForConnectivity e atomic. MDN · Navigator.onLine | Separar transferência, gravação e leitura. Testar falta da rede, resposta tardia e verificação local depois de uma interrupção. |
+| Escolher como voltar | HIG · Alerts, Undo and redo e Writing. Foundation · UndoManager | Decidir entre tentar de novo, conferir, cancelar e desfazer uma mudança local. Testar a perda do caminho de refazer após nova edição. |
+| Comunicar o resultado | HIG · Accessibility, Playing audio, Playing haptics e Motion. SwiftUI · SensoryFeedback. WCAG · 1.3.3, 1.4.1, 2.3.3, 2.4.3 e 4.1.3. APG · Alert Pattern | Tirar som, vibração, cor e trajetória. Observar o que continua identificável pelo texto e o que tem de ser anunciado sem desviar o foco. |
+| Medir a recuperação | GOV.UK · teste moderado | Variar só o rótulo. Separar conferência inicial, retomada, orientação e encerramento sem prova de leitura. |
