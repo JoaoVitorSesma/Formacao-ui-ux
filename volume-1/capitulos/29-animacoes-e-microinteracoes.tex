@@ -1,6 +1,413 @@
-% Capítulo 29: Animações e microinterações
-% Estado: planejado. Consulte planejamento/SUMARIO.md.
-% Produzir a partir do modelo em templates/capitulo.tex.
+% Estado: rascunho. Oficina e resultados de UX fictícios.
 \chapter{Animações e microinterações}
 \label{cap:animacoes-e-microinteracoes}
-\emph{Capítulo planejado. Conteúdo e referências ainda serão desenvolvidos e validados.}
+\begingroup
+\input{figuras/cap29.tex}
+\newcommand{\pagMov}[3]{%
+  \clearpage\pdfbookmark[1]{#3}{animacao-#1}%
+  \rotulo{#2}\par\vspace{2mm}\tituloPagina{#3}\vspace{3mm}}
+\newcommand{\relerU}[2]{\hyperlink{animacao-#1.1}{\textcolor{Azul}{#2}}}
+\newcommand{\capU}[2]{\hyperref[cap:#1]{\textcolor{Azul}{#2}}}
+\newcommand{\sepU}{\quad / \quad}
+\abertura{Você acabou de mostrar o ingresso da oficina. Ao fechar a ficha, precisa descobrir a próxima visita. Em que ponto do roteiro espera voltar?}
+
+\comparacao{fig:29-origem}
+  {Da linha das 15h ao ingresso K82. Cubra a metade esquerda antes de responder.}
+  {\variante{\origemU{1}}{Origem no roteiro}{A oficina está entre Museu e Jardim em 18 de maio. Há uma referência acima e outra abaixo.}}
+  {\variante{\origemU{2}}{Destino da consulta}{O código ganha espaço. O horário e a sala continuam no título. O dia ainda pode ser conferido.}}
+
+\intertitulo{O que deve sobreviver à troca?}
+Na figura~\ref{fig:29-origem}, encontre uma frase que apareça nas duas telas. “15h · Sala Sol” permite reconhecer a sessão. Na volta, o lugar que ela ocupava ajuda a localizar o Jardim das 17h.
+
+\intertitulo{Um elemento compartilhado}
+Uma linha da lista e o cabeçalho do detalhe podem representar a mesma visita. Se um se transforma no outro, a pessoa pode seguir essa relação com os olhos. A data e o identificador da visita sustentam o vínculo.
+
+\intertitulo{O desafio deste capítulo}
+No capítulo 28, a soltura decidia se o detalhe abriria. Agora compare três maneiras de mostrar a mudança. Observe em qual instante você identifica a oficina e quando consegue ler o código sem persegui-lo pela tela.
+
+\vfill\nota{\fonteEstudo{https://developer.apple.com/design/human-interface-guidelines/motion}{HIG · Movimento}\sepU \capU{gestos-e-metodos-de-interacao}{Capítulo 28}\sepU \relerU{tempo}{Cinco quadros}\sepU \relerU{pratica}{Prática}}
+
+\pagMov{intencao}{PROPÓSITO / ORIENTAÇÃO}{O que o movimento explica?}
+\abertura{Uma animação impecável termina em uma ficha chamada Ingresso. Você olha para o relógio e esquece de qual visita veio. O que vale corrigir primeiro?}
+
+\comparacao{fig:29-intencao}
+  {Dois destinos em repouso. Leia cada ficha como se tivesse perdido a abertura.}
+  {\variante{\intencaoU{1}}{Poucas pistas}{O aviso informa que existe uma cópia. Para confirmar a sessão, é preciso voltar à agenda.}}
+  {\variante{\intencaoU{2}}{Referência persistente}{Horário e sala identificam a oficina. O nome do botão também informa para onde ele leva.}}
+
+\intertitulo{Comece pelo último quadro}
+A figura~\ref{fig:29-intencao} propõe uma revisão com a tela parada. Localize a sessão, o código e o caminho de volta. Corrija primeiro o que ficou ambíguo. Depois mantenha esses dados iguais ao comparar as transições.
+
+\intertitulo{Dê uma tarefa à animação}
+A transição liga duas apresentações da visita. Uma microinteração resolve uma ação pequena, como confirmar uma troca de ordem. Pergunte o que cada movimento permite perceber e qual informação permanece depois.
+
+\intertitulo{Considere a frequência de uso}
+Quem confere três ingressos seguidos sente cada espera. Experimente primeiro o comportamento oferecido pelo sistema. Se personalizar a transição, tente interrompê-la e repetir a tarefa com os efeitos desligados.
+
+\vfill\nota{\fonteEstudo{https://developer.apple.com/design/human-interface-guidelines/motion}{HIG · Movimento}\sepU \fonteEstudo{https://developer.apple.com/design/human-interface-guidelines/feedback}{Feedback}\sepU \relerU{micro}{Microinteração}}
+
+\pagMov{corte}{TRANSIÇÃO / CORTE}{E se a troca for imediata?}
+\abertura{Abra o mesmo ingresso de duas maneiras. No primeiro ensaio, troque as telas de uma vez. No segundo, acompanhe o cartão enquanto ele cresce.}
+
+\comparacao{fig:29-corte}
+  {O instante zero antecede a ação. Nas miniaturas, 15h e K82 resumem a ficha.}
+  {\variante{\corteU{1}}{Corte}{O primeiro quadro após o comando já apresenta o destino. No instante intermediário, K82 está visível.}}
+  {\variante{\corteU{2}}{Expansão}{A oficina ainda ocupa parte da agenda. O cartão cobre as linhas vizinhas à medida que cresce.}}
+
+\intertitulo{Use uma janela de observação comum}
+A figura~\ref{fig:29-corte} registra o antes, o meio e o fim do mesmo intervalo de observação. No corte, a troca já aconteceu quando o cronômetro chega à metade. A pessoa não precisa esperar o restante do intervalo.
+
+\intertitulo{O custo de cada escolha}
+A troca direta favorece a consulta imediata do código. Na expansão, o leitor pode observar de qual linha veio o detalhe. Se o título mudar junto com a escala, pode ficar difícil acompanhar qualquer um dos dois.
+
+\intertitulo{Como decidir entre elas}
+Peça a alguém que procure K82 e depois escolha a visita seguinte. Observe separadamente a leitura do código e a retomada. Uma transição pode facilitar a segunda parte e, ainda assim, atrasar a primeira.
+
+\vfill\nota{\fonteEstudo{https://developer.apple.com/design/human-interface-guidelines/motion}{HIG · Movimento}\sepU \relerU{reduzir}{Troca direta}\sepU \relerU{ensaio}{Teste}}
+
+\pagMov{zoom}{TRANSIÇÃO / ESCALA}{Ampliar ou mudar a forma?}
+\abertura{No meio da abertura, os dois painéis têm a mesma altura. Compare a largura de cada um. Qual deles ainda se parece com a linha do roteiro?}
+
+\comparacao{fig:29-zoom}
+  {Dois modelos didáticos. A posição central da oficina permanece fixa.}
+  {\variante{\zoomU{1}}{Zoom uniforme}{Depois da escolha, o detalhe cresce com a proporção final. Ele começa estreito sobre a linha.}}
+  {\variante{\zoomU{2}}{Transformação de forma}{O cartão já ocupa quase toda a largura. Suas bordas se afastam principalmente na vertical.}}
+
+\intertitulo{Calcule a diferença}
+Na figura~\ref{fig:29-zoom}, o detalhe final mede 192 por 280 unidades. Com escala de 60\%, a largura é $192\times0{,}6=115{,}2$ e a altura é $280\times0{,}6=168$. O outro painel chega a 186 por 168.
+
+\intertitulo{Onde começa o zoom?}
+No laboratório, o painel de destino parte de 20\% do tamanho final e cresce a partir do centro da linha. A troca inicial de contorno fica perceptível em câmera lenta. Compare o efeito com a expansão contínua.
+
+\intertitulo{O que a Apple oferece}
+No iOS 18, a transição de zoom do SwiftUI associa uma vista de origem ao destino. O exemplo acima isola a escala para facilitar a leitura. A curva e o recorte do sistema podem ser diferentes.
+
+\vfill\nota{\fonteEstudo{https://developer.apple.com/videos/play/wwdc2024/10145/}{WWDC24 · Zoom}\sepU \fonteEstudo{https://developer.apple.com/documentation/swiftui/view/matchedtransitionsource(id:in:)}{Origem}\sepU \fonteEstudo{https://developer.apple.com/documentation/swiftui/navigationtransition/zoom(sourceid:in:)}{Destino}\sepU \relerU{codigo}{Código}}
+
+\pagMov{forma}{TRANSIÇÃO / MORPHING}{O contorno pode mudar}
+\abertura{A linha das 15h é larga e baixa. A ficha é alta. Como ligar essas duas formas sem alongar as letras da palavra Sol?}
+
+\comparacao{fig:29-forma}
+  {Esquema do contorno e do título. As medidas se referem à ilustração do laboratório.}
+  {\variante{\formaU{1}}{No roteiro}{A linha ocupa 180 por 56 unidades. Seus cantos e a faixa de texto cabem na altura inicial.}}
+  {\variante{\formaU{2}}{A meio caminho}{O contorno chega a 186 por 168. O título conserva as proporções. Há espaço para a data.}}
+
+\intertitulo{Escolha o que se transforma}
+Na figura~\ref{fig:29-forma}, siga o limite verde. A mudança contínua do contorno é um exemplo de morphing. Ajuste a largura, a altura e os cantos da superfície. Posicione o texto de novo a cada etapa para preservar o desenho das letras.
+
+\intertitulo{Identidade e aparência}
+No SwiftUI, \texttt{matchedGeometryEffect} relaciona geometrias por identificador e espaço de nomes. A equipe ainda precisa decidir qual conteúdo continua visível, o que entra e qual texto ficará disponível à leitura assistiva.
+
+\intertitulo{Quando entra o Liquid Glass?}
+Em controles com Liquid Glass no iOS 26, um \texttt{GlassEffectContainer} pode coordenar formas com identidades próprias. O ingresso é conteúdo. A ilustração usa uma superfície opaca para que se possa estudar o contorno.
+
+\vfill\nota{\fonteEstudo{https://developer.apple.com/documentation/swiftui/view/matchedgeometryeffect(id:in:properties:anchor:issource:)}{SwiftUI · Geometria}\sepU \fonteEstudo{https://developer.apple.com/documentation/SwiftUI/Applying-Liquid-Glass-to-custom-views}{Liquid Glass}\sepU \fonteEstudo{https://developer.apple.com/documentation/swiftui/glasseffectcontainer}{Contêiner}\sepU \relerU{planos}{Planos}}
+
+\pagMov{tempo}{COREOGRAFIA / TEMPO}{Cinco quadros da abertura}
+\abertura{Divida uma abertura de 480 milissegundos em quatro intervalos iguais. O que muda de um quadro para o outro? Acompanhe a borda superior do cartão.}
+
+\comparacao{fig:29-tempo}
+  {O quadro central se repete para ligar as duas metades. Há cinco instantes distintos.}
+  {\variante{\tempoU{1}}{0, 120 e 240 ms}{A borda começa na posição 116, sobe até 98,5 e chega a 60. As visitas vizinhas perdem espaço.}}
+  {\variante{\tempoU{2}}{240, 360 e 480 ms}{A borda passa de 60 para 21,5 e termina em 4. O código de leitura aparece no destino.}}
+
+\intertitulo{Escolha uma referência fixa}
+Na figura~\ref{fig:29-tempo}, cada miniatura usa uma moldura de 200 por 288 unidades. A altura é medida desde o topo, crescendo para baixo. Entre 116 e 4, a borda sobe 112 unidades. O centro permanece na altura 144.
+
+\intertitulo{O que entra em cada etapa?}
+Na expansão, mantenha o horário visível. Quando houver espaço para a data, coloque-a abaixo do título. Espere o cartão se estabilizar para mostrar K82. Leia o resultado sem precisar acompanhar algarismos em movimento.
+
+\intertitulo{Por que cinco instantes?}
+São amostras para comparação. O navegador desenha outros quadros entre elas. Os 480 ms foram escolhidos para o ensaio do Dérive. No laboratório, use a reprodução lenta para encontrar um salto que passou despercebido.
+
+\vfill\nota{\fonteEstudo{https://developer.apple.com/videos/play/wwdc2023/10156/}{WWDC23 · Animação}\sepU \fonteEstudo{https://developer.mozilla.org/en-US/docs/Web/API/Window/requestAnimationFrame}{MDN · Quadros}\sepU \relerU{posicao}{Distância}\sepU \relerU{pratica}{Ensaio}}
+
+\pagMov{posicao}{COREOGRAFIA / POSIÇÃO}{Um quarto do tempo}
+\abertura{Aos 120 ms, a borda já subiu 28 unidades? Compare os pontos marcados sobre a mesma escala antes de responder.}
+
+\comparacao{fig:29-posicao}
+  {No eixo horizontal, tempo decorrido. No vertical, distância já percorrida para cima.}
+  {\variante{\posicaoU{1}}{Velocidade constante}{Quatro intervalos de 120 ms. Cada um contribui com 28 das 112 unidades do percurso.}}
+  {\variante{\posicaoU{2}}{Partida e chegada suaves}{As parcelas são 17,5, depois 38,5, mais 38,5 e por fim 17,5. A soma continua sendo 112.}}
+
+\intertitulo{Uma conta para conferir o desenho}
+Na figura~\ref{fig:29-posicao}, divida o tempo decorrido pela duração. Aos 120 ms, $t=120/480=0{,}25$. Na reta, $112t=28$. Na curva do estudo do ingresso, use $p=t^2(3-2t)$ entre zero e um.
+
+\intertitulo{Refaça a primeira amostra}
+Com $t=0{,}25$, o valor de $p$ é $0{,}0625\times2{,}5=0{,}15625$. A borda sobe $112\times0{,}15625=17{,}5$ unidades. Sua coordenada passa de 116 a 98,5. A distância equivale a cerca de 16\% do total.
+
+\intertitulo{Tente distinguir as curvas}
+Aos 240 ms, as duas chegam à metade. Uma única captura nesse instante esconderia a diferença. Aos 360 ms, compare 84 unidades na reta com 94,5 na curva. No capítulo 30 vamos investigar a variação da velocidade.
+
+\vfill\nota{\fonteEstudo{https://developer.mozilla.org/en-US/docs/Web/API/Window/requestAnimationFrame}{MDN · Tempo}\sepU \relerU{tempo}{Quadros}\sepU \relerU{pratica}{Reprodução}}
+
+\pagMov{atencao}{PERCEPÇÃO / ATENÇÃO}{Dois movimentos competem}
+\abertura{Ao abrir a oficina, o horário do Museu recebe uma atualização. Se o aviso pular três vezes, qual mudança seus olhos vão acompanhar?}
+
+\comparacao{fig:29-atencao}
+  {O contorno tracejado indica a expansão. As setas superiores indicam o segundo movimento.}
+  {\variante{\atencaoU{1}}{Duas mudanças em destaque}{O cartão cresce e o horário anterior chama a atenção. A pessoa pode voltar a olhar para cima.}}
+  {\variante{\atencaoU{2}}{Uma referência de cada vez}{O horário fica disponível em repouso. A oficina conduz o olhar até o ingresso.}}
+
+\intertitulo{Escolha a prioridade}
+Na figura~\ref{fig:29-atencao}, o Museu já foi visitado. A atualização pode ficar registrada na linha para consulta posterior. Se a alteração fosse o cancelamento da própria oficina, seria preciso rever a prioridade.
+
+\intertitulo{Isole o efeito que quer avaliar}
+Os desenhos também diferem na ênfase visual. Para testar só o movimento, conserve o texto, o fundo e a posição de repouso. No laboratório, alterne apenas a opção de mover o Museu e repita a abertura.
+
+\intertitulo{Observe a tarefa}
+Pause ao primeiro quarto. Pergunte qual visita está abrindo e registre se a pessoa precisou reler o horário. Uma resposta errada merece investigação. Sozinha, ela não revela para onde a pessoa olhou.
+
+\vfill\nota{\fonteEstudo{https://developer.apple.com/design/human-interface-guidelines/motion}{HIG · Movimento}\sepU \fonteEstudo{https://developer.apple.com/design/human-interface-guidelines/tab-bars}{Barras de abas}\sepU \relerU{ensaio}{Protocolo}}
+
+\pagMov{planos}{PERCEPÇÃO / PROFUNDIDADE}{Separe as camadas}
+\abertura{No meio da transição, a agenda ainda existe atrás do ingresso? Faça um teste com três folhas de papel e uma janela recortada.}
+
+\comparacao{fig:29-planos}
+  {À direita, as partes foram afastadas para estudo. A faixa azul representa o recorte.}
+  {\variante{\planosU{1}}{Vista composta}{A agenda continua atrás do cartão. O título se move com a superfície que contém a informação.}}
+  {\variante{\planosU{2}}{Vista separada}{Retire o cartão. A janela limita a parte visível. A última folha guarda as posições da agenda.}}
+
+\intertitulo{Monte de trás para a frente}
+Na figura~\ref{fig:29-planos}, comece pela agenda. Ponha a folha vazada sobre ela. Deslize o título por trás da janela e amplie a abertura. O recorte impede que a data apareça fora do cartão enquanto falta espaço.
+
+\intertitulo{Conserve uma referência externa}
+Fixe as abas do aplicativo enquanto o conteúdo muda dentro da seção. Se a própria barra se deslocar com o cartão, ficará mais difícil distinguir uma consulta dentro do roteiro de uma troca de seção.
+
+\intertitulo{O que o desenho não resolve?}
+Duas camadas visíveis podem deixar dois conjuntos de controles ativos. Em um detalhe modal na web, impeça a interação com o fundo, dê nome à janela e devolva o foco ao sair. Teste a sequência com Tab.
+
+\vfill\nota{\fonteEstudo{https://developer.apple.com/design/human-interface-guidelines/tab-bars}{HIG · Abas}\sepU \fonteEstudo{https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/}{APG · Diálogo}\sepU \relerU{volta}{Foco}}
+
+\pagMov{gesto}{CONTINUIDADE / GESTO}{Do dedo à animação}
+\abertura{Retome a alça da sala. Você solta aos 72 px de um percurso de 120 px. Em qual posição deve começar o primeiro quadro após a soltura?}
+
+\comparacao{fig:29-gesto}
+  {A marca cheia é a posição de soltura. As setas mostram o percurso que ainda será exibido.}
+  {\variante{\gestoU{1}}{Recomeço}{A alça volta 72 px e refaz todo o trajeto. O salto sugere que o primeiro movimento foi rejeitado.}}
+  {\variante{\gestoU{2}}{Continuação}{Faltam 48 px até o destino. A animação parte do ponto que o dedo acabou de deixar.}}
+
+\intertitulo{Escolha quem conduz}
+Antes da soltura, a posição acompanha o deslocamento do dedo. Depois da confirmação, o tempo passa a conduzir os quadros. Na figura~\ref{fig:29-gesto}, a emenda deve preservar a posição atual.
+
+\intertitulo{Uma porcentagem pode enganar}
+A alça avançou $72/120=60\%$ da distância. Isso não informa quanto tempo a pessoa gastou. Também não autoriza iniciar a curva anterior em 60\% do tempo. Ali a curva já estaria em 64,8\% do caminho.
+
+\intertitulo{O que ainda pode causar um tranco?}
+Mesmo sem salto de posição, a velocidade pode mudar de repente. Filme uma soltura rápida e outra lenta no mesmo ponto. Marque as duas últimas posições do dedo e as duas primeiras da animação para comparar.
+
+\vfill\nota{\fonteEstudo{https://developer.apple.com/design/human-interface-guidelines/gestures}{HIG · Gestos}\sepU \fonteEstudo{https://developer.apple.com/videos/play/wwdc2023/10156/}{WWDC23 · Valores}\sepU \capU{gestos-e-metodos-de-interacao}{Capítulo 28}\sepU \relerU{posicao}{Curva}}
+
+\pagMov{volta}{NAVEGAÇÃO / RETOMADA}{Voltar para a mesma visita}
+\abertura{O ingresso fecha. A agenda está visualmente igual à anterior. Agora pressione Tab. Qual visita você alcança?}
+
+\comparacao{fig:29-volta}
+  {O tracejado marca o foco depois de fechar o detalhe. A ordem das visitas é a mesma.}
+  {\variante{\voltaU{1}}{Foco no começo}{O navegador volta ao Museu. Para chegar ao Jardim, é preciso passar de novo pela oficina.}}
+  {\variante{\voltaU{2}}{Foco na sessão}{O foco volta à oficina. Com Tab, a pessoa chega ao Jardim, a próxima visita do dia.}}
+
+\intertitulo{O endereço de volta}
+Na figura~\ref{fig:29-volta}, guarde o dia, o identificador da visita e a posição de rolagem. Um índice como “segunda linha” pode apontar para outra visita se o grupo inserir um almoço enquanto você consulta o ingresso.
+
+\intertitulo{Interrompa a abertura}
+Pause aos 120 ms e comande a volta. A figura precisa começar a encolher de onde parou. A agenda deve reaparecer na mesma sessão. Teste também uma ida completa com o efeito desligado.
+
+\intertitulo{E se a visita tiver sumido?}
+Se a oficina saiu do roteiro, escolha uma referência disponível, como o título de 18 de maio. Explique a mudança e permita localizar o próximo horário. Evite colocar o foco em um botão removido ou em outra data.
+
+\vfill\nota{\fonteEstudo{https://www.w3.org/WAI/WCAG22/Understanding/focus-order.html}{WCAG 2.4.3}\sepU \fonteEstudo{https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/}{APG · Retorno}\sepU \fonteEstudo{https://developer.apple.com/videos/play/wwdc2024/10145/}{WWDC24 · Origem}}
+
+\pagMov{micro}{MICROINTERAÇÃO / RESPOSTA}{Um toque, uma troca}
+\abertura{Você aciona Subir ingresso. O botão responde ao dedo e os dois primeiros atalhos trocam de lugar. Quando é possível afirmar que deu certo?}
+
+\comparacao{fig:29-micro}
+  {O horário da oficina não mudou. A única alteração foi na ordem de consulta.}
+  {\variante{\microU{1}}{Pedido}{O segundo item oferece a ação que o levará ao topo. O toque inicia a tentativa.}}
+  {\variante{\microU{2}}{Resultado}{Ingresso está na primeira posição. Mapa vem em seguida. A Lista continua no fim.}}
+
+\intertitulo{Descreva a regra}
+Na figura~\ref{fig:29-micro}, o gatilho é acionar o comando. A regra permite subir quando existe um vizinho acima. A resposta mostra a nova ordem. Ao atingir o topo, ofereça uma forma de restaurar a ordem anterior.
+
+\intertitulo{Separe pressionar de conseguir}
+O realce ao pressionar indica que o botão recebeu o toque. Só confirme a troca depois que a lista mudar. Se a ordem estiver bloqueada, mantenha os itens onde estavam e explique por que não foi possível mover.
+
+\intertitulo{Conte a mesma história por teclado}
+Mantenha o foco no controle utilizado, atualize seu nome para a ação disponível e anuncie “Ingresso, posição 1 de 3”. Quem chega depois do efeito ainda pode ler a lista e verificar o resultado.
+
+\vfill\nota{\fonteEstudo{https://developer.apple.com/design/human-interface-guidelines/feedback}{HIG · Feedback}\sepU \fonteEstudo{https://www.w3.org/WAI/WCAG22/Understanding/status-messages.html}{WCAG 4.1.3}\sepU \relerU{simbolo}{Símbolo}\sepU \relerU{tato}{Tato}}
+
+\pagMov{simbolo}{MICROINTERAÇÃO / SÍMBOLO}{O que a seta confirmou?}
+\abertura{A seta subiu três vezes. O ingresso subiu três posições? Observe a lista depois do efeito e procure uma resposta que permaneça na tela.}
+
+\comparacao{fig:29-simbolo}
+  {Os desenhos são esquemas originais. O primeiro representa três instantes de uma seta.}
+  {\variante{\simboloU{1}}{Repetição}{Um gesto visual associado ao comando se repete. A última posição do ingresso continua incerta.}}
+  {\variante{\simboloU{2}}{Resultado legível}{O visto acompanha o texto sobre a posição do atalho. A própria ordem permite conferir a troca.}}
+
+\intertitulo{Ação e resultado}
+A seta da figura~\ref{fig:29-simbolo} indica uma direção. O visto indica conclusão. Sem as palavras ao lado, porém, ele poderia sugerir que o ingresso foi verificado na portaria. Diga o que realmente mudou.
+
+\intertitulo{Escolha o tipo de efeito}
+No SwiftUI, um efeito discreto como Bounce pode responder a uma mudança de valor. Replace permite animar a passagem entre dois símbolos. Reserve a repetição para um estado que ainda precisa de atenção.
+
+\intertitulo{Faça o teste do último quadro}
+Desative o efeito, silencie o aparelho e olhe de novo para os atalhos. Se a mensagem e a ordem bastam para identificar o resultado, o efeito pode ser breve. Evite repetir a confirmação ao redesenhar a tela.
+
+\vfill\nota{\fonteEstudo{https://developer.apple.com/design/human-interface-guidelines/sf-symbols}{HIG · SF Symbols}\sepU \fonteEstudo{https://developer.apple.com/videos/play/wwdc2023/10258/}{WWDC23 · Efeitos}\sepU \relerU{micro}{Troca}}
+
+\pagMov{tato}{MICROINTERAÇÃO / TATO}{Em que instante vibrar?}
+\abertura{O ingresso pode subir ou encontrar uma lista bloqueada. Se a pessoa reconhecer um sinal de sucesso só pelo tato, quando deve recebê-lo?}
+
+\comparacao{fig:29-tato}
+  {O pico representa o instante de um sinal de sucesso. A altura não mede intensidade.}
+  {\variante{\tatoU{1}}{No contato}{O sinal chega antes da decisão. Mesmo uma tentativa recusada pareceria bem-sucedida.}}
+  {\variante{\tatoU{2}}{Na mudança}{O sinal coincide com a troca confirmada. Se o ingresso permanecer no lugar, não há sucesso a sinalizar.}}
+
+\intertitulo{Escolha o evento}
+Na figura~\ref{fig:29-tato}, os dois sinais têm a mesma função pretendida. Se o objetivo fosse reconhecer um contato, a avaliação mudaria. Dê a cada sinal um significado consistente e evite vibrar a cada quadro.
+
+\intertitulo{Associe a resposta ao estado}
+Em sistemas compatíveis, o modificador \texttt{sensoryFeedback} do SwiftUI reage à mudança de um valor. Vincule a confirmação a uma troca concluída. Verifique se restaurar a ordem não dispara a mesma mensagem de subida.
+
+\intertitulo{Retire o canal tátil}
+Alguns dispositivos e ajustes deixam o sinal indisponível. O laboratório usa texto e ordem visual. Em aparelho físico, compare a troca aceita e a recusada com a resposta tátil ligada e desligada.
+
+\vfill\nota{\fonteEstudo{https://developer.apple.com/design/human-interface-guidelines/playing-haptics}{HIG · Resposta tátil}\sepU \fonteEstudo{https://developer.apple.com/documentation/swiftui/view/sensoryfeedback(_:trigger:)}{SwiftUI · sensoryFeedback}\sepU \relerU{micro}{Estado}}
+
+\pagMov{reduzir}{ACESSIBILIDADE / ALTERNATIVA}{Sem ampliar a tela}
+\abertura{Imagine que aproximar um cartão até ele ocupar a tela cause desconforto. Como preservar o vínculo entre a oficina e o ingresso sem atravessar esse espaço?}
+
+\comparacao{fig:29-reduzir}
+  {A mesma tarefa antes e depois de ativar a redução de movimento no laboratório.}
+  {\variante{\reduzirU{1}}{Com percurso}{O título acompanha a mudança de forma. A ficha do ingresso se estabiliza ao final.}}
+  {\variante{\reduzirU{2}}{Troca direta}{A data, o título e a ação de retorno ligam as duas telas. A pessoa pode consultar o código imediatamente.}}
+
+\intertitulo{Respeite a preferência}
+No SwiftUI, consulte \texttt{accessibilityReduceMotion}. Na web, use \texttt{prefers-reduced-motion}. A troca direta da figura~\ref{fig:29-reduzir} é uma escolha do Dérive. Mantenha uma opção local para reduzir o movimento.
+
+\intertitulo{Mude o ajuste no meio}
+Durante a ida, ative a redução. Mostre o destino solicitado. Durante a volta, entregue o roteiro. Cancele os quadros pendentes. Ao desativar a redução, espere uma nova ação antes de reproduzir movimento.
+
+\intertitulo{O que precisa continuar funcionando?}
+Teste a leitura do ingresso, a volta e a troca de ordem com texto grande e sem efeitos. Na web, o critério 2.3.3 da WCAG, nível AAA, trata da desativação de animações não essenciais acionadas pela interação.
+
+\vfill\nota{\fonteEstudo{https://developer.apple.com/design/human-interface-guidelines/accessibility}{HIG}\sepU \fonteEstudo{https://developer.apple.com/help/app-store-connect/manage-app-accessibility/reduced-motion-evaluation-criteria}{Apple · Teste}\sepU \fonteEstudo{https://developer.apple.com/documentation/swiftui/environmentvalues/accessibilityreducemotion}{SwiftUI}\sepU \fonteEstudo{https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@media/prefers-reduced-motion}{MDN}\sepU \fonteEstudo{https://www.w3.org/WAI/WCAG22/Understanding/animation-from-interactions.html}{WCAG 2.3.3}}
+
+\pagMov{ensaio}{PESQUISA / RETOMADA}{Qual é a próxima visita?}
+\abertura{“Você acabou de mostrar o ingresso. Volte ao roteiro e escolha a visita que vem logo depois da oficina.” Não mencione Jardim nem a posição da linha.}
+
+\comparacao{fig:29-ensaio}
+  {As duas versões começam no ingresso K82 e devolvem o foco à oficina das 15h.}
+  {\variante{\ensaioU{1}}{A · Corte}{Ao voltar, a agenda aparece inteira. Título, dia e ordem estão disponíveis de imediato.}}
+  {\variante{\ensaioU{2}}{B · Mudança de forma}{O ingresso encolhe até reencontrar a linha das 15h. Ao terminar, a agenda é a mesma.}}
+
+\intertitulo{Mude uma coisa por vez}
+Na figura~\ref{fig:29-ensaio}, compare os dois percursos completos. O efeito B também leva tempo. Se surgir diferença, não atribua tudo à forma. Para isolar a trajetória, compare depois duas transições de igual duração.
+
+\intertitulo{Conduza a sessão}
+Distribua uma versão por pessoa. Mantenha o dispositivo, o ponto inicial e o roteiro. Preserve a preferência por menos movimento e registre a versão realmente vista. Anote a primeira escolha antes de orientar.
+
+\intertitulo{Defina o desfecho}
+Escolher Jardim logo de início conta como acerto direto. Tentar outra visita e depois acertar sem pista conta como recuperação. Registre ajuda antes de orientar. Se a pessoa desistir, mantenha a tentativa na contagem.
+
+\vfill\nota{\fonteEstudo{https://www.gov.uk/service-manual/user-research/using-moderated-usability-testing}{GOV.UK · Teste moderado}\sepU \relerU{dados}{Resultados}\sepU \relerU{pratica}{Laboratório}}
+
+\pagMov{dados}{PESQUISA / INTERPRETAÇÃO}{Dois acertos a mais}
+\abertura{Em dois grupos fictícios de 12 pessoas, o Jardim foi escolhido de primeira sete vezes no corte e nove na transformação. O que mudou ao final?}
+
+\comparacao{fig:29-dados}
+  {Cada círculo cheio representa uma escolha correta de primeira, sem pista.}
+  {\variante{\dadosU{1}}{A · Corte}{Sete acertos de primeira e três recuperações independentes. Uma pessoa precisou de ajuda e outra parou.}}
+  {\variante{\dadosU{2}}{B · Mudança de forma}{Nove acertos de primeira e uma recuperação independente. Uma pessoa precisou de ajuda e outra parou.}}
+
+\intertitulo{Faça duas contas}
+Na figura~\ref{fig:29-dados}, a primeira escolha correta passa de $7/12$ para $9/12$. A diferença é $2/12$, cerca de 16,7 pontos percentuais. Somando quem se corrigiu sem ajuda, os dois grupos chegam a $10/12$.
+
+\intertitulo{O que o total esconderia?}
+Incluindo a orientação, cada grupo chega a 11 acertos. Se registrássemos apenas o fim, não veríamos que o corte teve duas escolhas iniciais erradas a mais. Observe em que linha essas pessoas tocaram e o que esperavam ver.
+
+\intertitulo{O que faria você rever B?}
+Se a transição atrapalhar a leitura, obrigar a esperar ou causar desconforto, teste a troca direta com uma referência de retorno mais clara. Estes dados servem para praticar a análise. Ainda falta observar pessoas reais.
+
+\vfill\nota{\relerU{ensaio}{Protocolo}\sepU \relerU{volta}{Retorno}\sepU \relerU{reduzir}{Alternativa}\sepU \relerU{pratica}{Reproduzir}}
+
+\pagMov{codigo}{APLICAÇÃO / SWIFTUI}{Ligue a origem ao destino}
+\abertura{No iOS 18 ou posterior, experimente o zoom de navegação com uma única oficina. Qual valor identifica a visita nas duas telas?}
+
+\intertitulo{01\quad Identifique a origem}
+\begingroup\ttfamily\tipo{10.5}{12}
+import SwiftUI\\
+struct Roteiro: View \{\\
+\hspace*{3.28mm}@Namespace private var grupo\\
+\hspace*{3.28mm}@Environment(\textbackslash{}.accessibilityReduceMotion) private var reduzir\\
+\hspace*{3.28mm}private let visita = "oficina-sol-18"\\
+\hspace*{3.28mm}private let titulo = "15h · Sala Sol"\\
+\hspace*{3.28mm}var body: some View \{\\
+\hspace*{6.56mm}NavigationStack \{\\
+\hspace*{9.84mm}NavigationLink \{\\
+\hspace*{13.12mm}let ficha = Text("Ingresso K82").navigationTitle(titulo)\\
+\hspace*{13.12mm}if reduzir \{\\
+\hspace*{16.4mm}ficha\\
+\hspace*{13.12mm}\} else \{\\
+\hspace*{16.4mm}ficha.navigationTransition(\\
+\hspace*{19.68mm}.zoom(sourceID: visita, in: grupo))\\
+\hspace*{13.12mm}\}\\
+\hspace*{9.84mm}\} label: \{\\
+\hspace*{13.12mm}Text(titulo).matchedTransitionSource(id: visita, in: grupo)\\
+\hspace*{9.84mm}\}\\
+\hspace*{9.84mm}.navigationTitle("18 de maio")\\
+\hspace*{6.56mm}\}\\
+\hspace*{3.28mm}\}\\
+\}
+\par\endgroup
+
+\intertitulo{02\quad Teste a volta}
+O par visita e grupo liga as telas. Use uma chave estável por sessão. Com redução de movimento, o sistema escolhe a transição.
+
+\intertitulo{03\quad Separe os efeitos}
+Teste a volta com e sem zoom. Para reordenar atalhos, limite \texttt{withAnimation} à troca.
+
+\vfill\nota{\fonteEstudo{https://developer.apple.com/videos/play/wwdc2024/10145/}{WWDC24}\sepU \fonteEstudo{https://developer.apple.com/documentation/swiftui/view/matchedtransitionsource(id:in:)}{Origem}\sepU \fonteEstudo{https://developer.apple.com/documentation/swiftui/navigationtransition/zoom(sourceid:in:)}{Zoom}\sepU \fonteEstudo{https://developer.apple.com/documentation/swiftui/environmentvalues/accessibilityreducemotion}{Preferência}\sepU \fonteEstudo{https://developer.apple.com/documentation/swiftui/withanimation(_:_:)}{withAnimation}}
+
+\pagMov{pratica}{LABORATÓRIO / DÉRIVE}{Pare antes de ver o código}
+\abertura{Baixe o laboratório 29 e abra o HTML sem rede. Use Restaurar para voltar ao roteiro de 18 de maio. Comece pela opção Forma.}
+
+\intertitulo{01\quad Encontre os cinco instantes}
+Use a barra para passar por 0, 25, 50, 75 e 100\% da abertura. Anote a posição da borda e confira a figura~\ref{fig:29-tempo}. Compare Zoom e Forma no meio do caminho. Em qual deles a largura inicial está mais próxima da linha do roteiro?
+
+\intertitulo{02\quad Retire a distração}
+Ative Mover Museu, abra em câmera lenta e pause no primeiro quarto. Repita sem mover a outra visita. Na metade, peça a volta. Observe a posição do cartão no primeiro quadro de retorno. Ative a redução de movimento durante outra abertura.
+
+\intertitulo{03\quad Confira o resultado}
+Retire a cópia local e abra novamente. Sem K82, ainda é possível reconhecer a oficina e voltar ao roteiro? Em Atalhos, bloqueie a troca, tente subir o ingresso e leia a mensagem. Desbloqueie e repita sem efeitos.
+
+\intertitulo{04\quad Registre a primeira escolha}
+Use Iniciar teste. Entregue o aparelho com o ingresso aberto. Registre a primeira visita escolhida depois de voltar. Compare a versão pedida com a exibida. Copie o resultado antes de encerrar e use outra pessoa para a próxima versão.
+
+\intertitulo{Sem navegador}
+Recorte cinco cartões. Use 1 mm por 4 unidades. Marque a borda a 29 mm, 24,6 mm, 15 mm, 5,4 mm e 1 mm do topo, com arredondamento. Percorra a pilha nos dois sentidos. Depois mostre só o primeiro e o último cartão.
+
+\vfill\nota{\fonteEstudo{\urlProjeto/tree/main/laboratorio}{Laboratório 29}\sepU \relerU{tempo}{Quadros}\sepU \relerU{micro}{Troca}\sepU \relerU{ensaio}{Teste}\sepU \relerU{dados}{Resultados}}
+
+\pagMov{revisao}{REVISÃO / TRANSFERÊNCIA}{De uma foto ao álbum}
+\abertura{A oficina terminou. Há seis fotos de azulejos parecidos. A pessoa abre a terceira, marca a foto como favorita e volta para escolher a próxima.}
+
+\intertitulo{01\quad Escolha o que acompanhar}
+Que pista, além da cor, identifica a foto? Desenhe a origem e o destino. Compare um corte, a ampliação da imagem e uma mudança no contorno da moldura. Marque cinco instantes. Se o título e a foto mudarem ao mesmo tempo, o que pode ficar parado?
+\par\nota{\capU{animacoes-e-microinteracoes}{Início}\sepU \relerU{intencao}{Objetivo}\sepU \relerU{corte}{Corte}\sepU \relerU{zoom}{Zoom}\sepU \relerU{forma}{Forma}\sepU \relerU{tempo}{Quadros}\sepU \relerU{atencao}{Foco}}
+
+\intertitulo{02\quad Planeje a interrupção}
+A pessoa começa a voltar, mas solta o dedo no meio. De qual posição a foto deve partir? Como garantir que o título fique legível? Se a foto favorita mudar de lugar na grade, como localizar a origem e devolver o foco?
+\par\nota{\relerU{posicao}{Posição}\sepU \relerU{planos}{Planos}\sepU \relerU{gesto}{Gesto}\sepU \relerU{volta}{Retorno}\sepU \relerU{codigo}{SwiftUI}}
+
+\intertitulo{03\quad Teste sem movimento}
+A marca de favorita foi salva ou o botão apenas recebeu o toque? Escolha uma resposta que funcione com o aparelho silencioso. Peça que a pessoa encontre a foto seguinte. Separe primeira escolha, correção sem ajuda, pista e interrupção.
+\par\nota{\relerU{micro}{Ação}\sepU \relerU{simbolo}{Símbolo}\sepU \relerU{tato}{Tato}\sepU \relerU{reduzir}{Redução}\sepU \relerU{ensaio}{Teste}\sepU \relerU{dados}{UX}\sepU \relerU{pratica}{Prática}}
+
+\intertitulo{Do desenho à velocidade}
+Duas animações podem durar 480 ms e passar pelo mesmo ponto na metade do tempo. No capítulo 30, vamos comparar as velocidades, estudar curvas de Bézier e investigar como uma mola responde à velocidade que o dedo deixa ao soltar.
+
+\vfill\nota{\fonteEstudo{\urlProjeto/tree/main/volume-3}{Volume III · Exercícios}\sepU \fonteEstudo{\urlProjeto/tree/main/laboratorio}{Laboratório 29}\sepU \capU{animacoes-e-microinteracoes}{Início do capítulo}}
+
+\voltarAoPlano
+\endgroup
