@@ -582,3 +582,37 @@ capitulo,titulo,url,data_consulta,versao,status,observacoes
 27,Using moderated usability testing,https://www.gov.uk/service-manual/user-research/using-moderated-usability-testing,2026-12-29,GOV.UK · Service Manual,verificado,Manter instruções neutras e observar os caminhos da recuperação
 27,The progress indicator element,https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/progress,2026-12-29,MDN Web Docs,verificado,Nome acessível e valor ausente na espera indeterminada
 27,Navigator: onLine property,https://developer.mozilla.org/en-US/docs/Web/API/Navigator/onLine,2026-12-29,MDN Web Docs,verificado,Evitar usar o sinal de conectividade como prova de acesso ao serviço
+28,Gestures,https://developer.apple.com/design/human-interface-guidelines/gestures,2026-12-29,Apple HIG,verificado,"Distinguir toque, deslize e arraste e oferecer atalhos opcionais"
+28,Buttons,https://developer.apple.com/design/human-interface-guidelines/buttons,2026-12-29,Apple HIG,verificado,Dar um nome claro ao comando de revelar a sala
+28,Feedback,https://developer.apple.com/design/human-interface-guidelines/feedback,2026-12-29,Apple HIG,verificado,Distinguir prévia de resultado confirmado
+28,Drag and drop,https://developer.apple.com/design/human-interface-guidelines/drag-and-drop,2026-12-29,Apple HIG,verificado,"Explicar origem, destino e efeitos de mover ou copiar"
+28,Pointing devices,https://developer.apple.com/design/human-interface-guidelines/pointing-devices,2026-12-29,Apple HIG,verificado,Indicar o alvo do ponteiro sem depender da passagem do cursor
+28,Keyboards,https://developer.apple.com/design/human-interface-guidelines/keyboards,2026-12-29,Apple HIG,verificado,Permitir acesso aos comandos pela navegação com teclado
+28,Focus and selection,https://developer.apple.com/design/human-interface-guidelines/focus-and-selection,2026-12-29,Apple HIG,verificado,"Distinguir foco, seleção e ativação"
+28,Apple Pencil and Scribble,https://developer.apple.com/design/human-interface-guidelines/apple-pencil-and-scribble,2026-12-29,Apple HIG · iPadOS,verificado,Respeitar preferências e oferecer alternativas ao apertar ou tocar a caneta
+28,"Usar o Controle por Voz no iPhone, iPad ou iPod touch",https://support.apple.com/pt-br/111778,2026-12-29,Suporte Apple · iOS e iPadOS,verificado,Consultar os nomes disponíveis para um comando de voz
+28,Learn basic gestures and controls on Apple Vision Pro,https://support.apple.com/pt-br/guide/apple-vision-pro/tan1e2a29e00/visionos,2026-12-29,Guia Apple Vision Pro · visionOS,verificado,Apontar com o olhar e selecionar com indicador e polegar
+28,Digital Crown,https://developer.apple.com/design/human-interface-guidelines/digital-crown,2026-12-29,Apple HIG · watchOS,verificado,Usar a rotação para percorrer conteúdo no relógio
+28,Action button,https://developer.apple.com/design/human-interface-guidelines/action-button,2026-12-29,Apple HIG · iPhone e Apple Watch,verificado,Respeitar a escolha de um atalho pela pessoa em aparelho compatível
+28,Motion,https://developer.apple.com/design/human-interface-guidelines/motion,2026-12-29,Apple HIG,verificado,Preservar a mudança de estado ao reduzir movimento
+28,Accessibility,https://developer.apple.com/design/human-interface-guidelines/accessibility,2026-12-29,Apple HIG,verificado,Repetir uma tarefa por métodos de entrada diferentes
+28,DragGesture,https://developer.apple.com/documentation/swiftui/draggesture,2026-12-29,Apple SwiftUI,verificado,Reconhecer o arraste e usar o valor na conclusão
+28,translation,https://developer.apple.com/documentation/swiftui/draggesture/value/translation,2026-12-29,Apple SwiftUI,verificado,Calcular o deslocamento desde o início do gesto
+28,GestureState,https://developer.apple.com/documentation/swiftui/gesturestate,2026-12-29,Apple SwiftUI,verificado,Repor o estado transitório após o gesto
+28,DisclosureGroup,https://developer.apple.com/documentation/swiftui/disclosuregroup,2026-12-29,Apple SwiftUI,verificado,Agrupar controle e conteúdo que pode ser expandido
+28,draggable(_:),https://developer.apple.com/documentation/swiftui/view/draggable(_:),2026-12-29,Apple SwiftUI,verificado,Representar um item transferível no SwiftUI
+28,Understanding SC 2.5.2 Pointer Cancellation,https://www.w3.org/WAI/WCAG22/Understanding/pointer-cancellation.html,2026-12-29,W3C · WCAG 2.2,verificado,Evitar ativação irreversível ao pressionar
+28,Understanding SC 2.5.7 Dragging Movements,https://www.w3.org/WAI/WCAG22/Understanding/dragging-movements.html,2026-12-29,W3C · WCAG 2.2,verificado,Fornecer alternativa com ponteiro único sem arraste
+28,Understanding SC 2.5.3 Label in Name,https://www.w3.org/WAI/WCAG22/Understanding/label-in-name.html,2026-12-29,W3C · WCAG 2.2,verificado,Incluir o texto visível no nome acessível
+28,Understanding SC 2.4.3 Focus Order,https://www.w3.org/WAI/WCAG22/Understanding/focus-order.html,2026-12-29,W3C · WCAG 2.2,verificado,Conferir a ordem de foco ao expandir e recolher o detalhe
+28,Understanding SC 2.1.1 Keyboard,https://www.w3.org/WAI/WCAG22/Understanding/keyboard.html,2026-12-29,W3C · WCAG 2.2,verificado,Verificar operação por teclado
+28,Understanding SC 2.3.3 Animation from Interactions,https://www.w3.org/WAI/WCAG22/Understanding/animation-from-interactions.html,2026-12-29,W3C · WCAG 2.2,verificado,Permitir desligar deslocamentos visuais não essenciais
+28,Understanding SC 2.5.1 Pointer Gestures,https://www.w3.org/WAI/WCAG22/Understanding/pointer-gestures.html,2026-12-29,W3C · WCAG 2.2,verificado,Distinguir trajetória exigida de simples deslocamento
+28,Disclosure (Show/Hide) Pattern,https://www.w3.org/WAI/ARIA/apg/patterns/disclosure/,2026-12-29,W3C · ARIA APG,verificado,Expor o estado expandido e ativar com Enter ou Espaço
+28,Element: setPointerCapture() method,https://developer.mozilla.org/en-US/docs/Web/API/Element/setPointerCapture,2026-12-29,MDN Web Docs,verificado,Receber eventos de um ponteiro fora da área inicial
+28,Element: pointercancel event,https://developer.mozilla.org/en-US/docs/Web/API/Element/pointercancel_event,2026-12-29,MDN Web Docs,verificado,Descartar uma prévia interrompida pelo navegador
+28,touch-action,https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/touch-action,2026-12-29,MDN Web Docs,verificado,Restringir a captura do gesto à área que precisa dela
+28,Using moderated usability testing,https://www.gov.uk/service-manual/user-research/using-moderated-usability-testing,2026-12-29,GOV.UK · Service Manual,verificado,Planejar uma tarefa neutra e registrar caminhos e orientação
+28,Eyes,https://developer.apple.com/design/human-interface-guidelines/eyes,2026-12-29,Apple HIG · visionOS,verificado,Manter alvos separados e evitar confundir atenção com intenção
+28,VoiceOver,https://developer.apple.com/design/human-interface-guidelines/voiceover,2026-12-29,Apple HIG,verificado,Descrever o controle e seu estado para leitura assistida
+28,Voice Control evaluation criteria,https://developer.apple.com/help/app-store-connect/manage-app-accessibility/voice-control-evaluation-criteria,2026-12-29,Apple · App Store Connect,verificado,Conferir o acesso aos fluxos por comandos de voz

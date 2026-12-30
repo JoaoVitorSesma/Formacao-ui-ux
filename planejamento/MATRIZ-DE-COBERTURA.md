@@ -385,3 +385,16 @@ Consulta em 29 de dezembro de 2026. As [fontes](../referencias/fontes.csv) disti
 | Escolher como voltar | HIG · Alerts, Undo and redo e Writing. Foundation · UndoManager | Decidir entre tentar de novo, conferir, cancelar e desfazer uma mudança local. Testar a perda do caminho de refazer após nova edição. |
 | Comunicar o resultado | HIG · Accessibility, Playing audio, Playing haptics e Motion. SwiftUI · SensoryFeedback. WCAG · 1.3.3, 1.4.1, 2.3.3, 2.4.3 e 4.1.3. APG · Alert Pattern | Tirar som, vibração, cor e trajetória. Observar o que continua identificável pelo texto e o que tem de ser anunciado sem desviar o foco. |
 | Medir a recuperação | GOV.UK · teste moderado | Variar só o rótulo. Separar conferência inicial, retomada, orientação e encerramento sem prova de leitura. |
+
+## Capítulo 28 · Gestos e métodos de interação
+
+Consulta em 29 de dezembro de 2026. As [fontes](../referencias/fontes.csv) distinguem recomendações da Apple, APIs, acessibilidade web e método de UX. O percurso de 120 px CSS, o limiar de 60 px CSS, os atalhos e os resultados são escolhas didáticas do Dérive.
+
+| Decisão | Referências | Como verificar |
+|---|---|---|
+| Tornar o gesto opcional | HIG · Gestures, Buttons, Feedback e Accessibility. WCAG · 2.5.1, 2.5.2 e 2.5.7 | Revelar e recolher a sala por botão, cruzar o limiar e recuar antes de soltar. |
+| Separar prévia e confirmação | HIG · Motion. SwiftUI · DragGesture, translation, GestureState e DisclosureGroup. MDN · setPointerCapture, pointercancel e touch-action. WCAG · 2.3.3 | Comparar soltura, cancelamento e movimento reduzido. Preservar a rolagem fora da alça. |
+| Mover um item | HIG · Drag and drop. SwiftUI · draggable | Distinguir área de destino e item de origem. Mudar a ordem dos atalhos com e sem arraste. |
+| Preservar o acesso | HIG · Pointing devices, Keyboards, Focus and selection e VoiceOver. WCAG · 2.1.1, 2.4.3 e 2.5.3. APG · Disclosure | Testar sem passagem do cursor, acompanhar o foco e comparar texto visível, nome e estado. |
+| Adaptar a entrada | HIG · Apple Pencil and Scribble, Eyes, Digital Crown e Action button. Suporte Apple · Controle por Voz e Apple Vision Pro. App Store Connect · Voice Control | Separar apontar e ativar. Identificar o que depende do modelo, dos ajustes e de uma prova em aparelho. |
+| Observar a escolha | GOV.UK · teste moderado | Variar só o rótulo do botão. Separar a primeira ação, o uso da alça, a recuperação independente e a orientação. |
