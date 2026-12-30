@@ -398,3 +398,16 @@ Consulta em 29 de dezembro de 2026. As [fontes](../referencias/fontes.csv) disti
 | Preservar o acesso | HIG · Pointing devices, Keyboards, Focus and selection e VoiceOver. WCAG · 2.1.1, 2.4.3 e 2.5.3. APG · Disclosure | Testar sem passagem do cursor, acompanhar o foco e comparar texto visível, nome e estado. |
 | Adaptar a entrada | HIG · Apple Pencil and Scribble, Eyes, Digital Crown e Action button. Suporte Apple · Controle por Voz e Apple Vision Pro. App Store Connect · Voice Control | Separar apontar e ativar. Identificar o que depende do modelo, dos ajustes e de uma prova em aparelho. |
 | Observar a escolha | GOV.UK · teste moderado | Variar só o rótulo do botão. Separar a primeira ação, o uso da alça, a recuperação independente e a orientação. |
+
+## Capítulo 29 · Animações e microinterações
+
+Consulta em 30 de dezembro de 2026. As [fontes do capítulo](../referencias/fontes.csv) orientam a comparação do ingresso das 15h. O percurso de 112 unidades e a curva cúbica retomam o [estudo do ingresso](../laboratorio/estudo-movimento.html). Medidas, tempos e resultados de UX são exemplos didáticos.
+
+| Decisão | Referências | Como verificar |
+|---|---|---|
+| Preservar o lugar da sessão | HIG · Motion e Tab bars. WWDC24 · Enhance your UI animations and transitions. SwiftUI · matchedTransitionSource e zoom | Manter o horário da oficina legível entre o roteiro e o detalhe. Voltar à mesma visita, data e posição. |
+| Comparar contornos | SwiftUI · matchedGeometryEffect, Applying Liquid Glass to custom views e GlassEffectContainer | Isolar corte, zoom e transformação de forma. Conferir os cinco instantes e distinguir uma ilustração de um efeito nativo. |
+| Explicar o ritmo | WWDC23 · Explore SwiftUI animation. MDN · requestAnimationFrame. SwiftUI · withAnimation | Comparar tempo decorrido e distância percorrida. Voltar a partir de uma posição parcial. |
+| Confirmar uma ação | HIG · Gestures, Feedback, SF Symbols e Playing haptics. WWDC23 · Animate symbols in your app. SwiftUI · sensoryFeedback | Retirar uma animação concorrente. Conferir símbolo, estado persistente e alternativa sem resposta tátil. |
+| Manter a tarefa acessível | HIG · Accessibility. Apple · Reduced Motion. SwiftUI · accessibilityReduceMotion. MDN · prefers-reduced-motion. WCAG 2.2 · 2.3.3, 2.4.3 e 4.1.3. APG · Dialog | Reduzir o movimento no meio da transição, confirmar o foco e testar o ingresso indisponível. |
+| Medir a retomada | GOV.UK · teste moderado | Separar a primeira escolha da recuperação, ajuda e interrupção. Registrar qual sessão foi reconhecida. |

@@ -616,3 +616,29 @@ capitulo,titulo,url,data_consulta,versao,status,observacoes
 28,Eyes,https://developer.apple.com/design/human-interface-guidelines/eyes,2026-12-29,Apple HIG · visionOS,verificado,Manter alvos separados e evitar confundir atenção com intenção
 28,VoiceOver,https://developer.apple.com/design/human-interface-guidelines/voiceover,2026-12-29,Apple HIG,verificado,Descrever o controle e seu estado para leitura assistida
 28,Voice Control evaluation criteria,https://developer.apple.com/help/app-store-connect/manage-app-accessibility/voice-control-evaluation-criteria,2026-12-29,Apple · App Store Connect,verificado,Conferir o acesso aos fluxos por comandos de voz
+29,Motion,https://developer.apple.com/design/human-interface-guidelines/motion,2026-12-30,Apple · Human Interface Guidelines,verificado,Usar movimento para orientar e evitar distrações
+29,Tab bars,https://developer.apple.com/design/human-interface-guidelines/tab-bars,2026-12-30,Apple · Human Interface Guidelines,verificado,Manter a navegação principal estável durante uma consulta
+29,Feedback,https://developer.apple.com/design/human-interface-guidelines/feedback,2026-12-30,Apple · Human Interface Guidelines,verificado,Sinal imediato e resultado da ação
+29,Gestures,https://developer.apple.com/design/human-interface-guidelines/gestures,2026-12-30,Apple · Human Interface Guidelines,verificado,Acompanhamento do dedo e alternativa por botão
+29,Playing haptics,https://developer.apple.com/design/human-interface-guidelines/playing-haptics,2026-12-30,Apple · Human Interface Guidelines,verificado,Relacionar a resposta tátil com o evento e manter pistas visuais
+29,SF Symbols,https://developer.apple.com/design/human-interface-guidelines/sf-symbols,2026-12-30,Apple · Human Interface Guidelines,verificado,Usar símbolos que comuniquem o estado da ação
+29,Accessibility,https://developer.apple.com/design/human-interface-guidelines/accessibility,2026-12-30,Apple · Human Interface Guidelines,verificado,Testar a tarefa com movimento reduzido
+29,Enhance your UI animations and transitions,https://developer.apple.com/videos/play/wwdc2024/10145/,2026-12-30,Apple · WWDC24,verificado,Transição de zoom em navegação e identidade da origem
+29,Animate symbols in your app,https://developer.apple.com/videos/play/wwdc2023/10258/,2026-12-30,Apple · WWDC23,verificado,Efeitos discretos e troca de símbolo
+29,Applying Liquid Glass to custom views,https://developer.apple.com/documentation/SwiftUI/Applying-Liquid-Glass-to-custom-views,2026-12-30,Apple · SwiftUI · iOS 26,verificado,Coordenar formas com identidade dentro de um GlassEffectContainer
+29,Explore SwiftUI animation,https://developer.apple.com/videos/play/wwdc2023/10156/,2026-12-30,Apple · WWDC23,verificado,Separar valor de destino e apresentação intermediária
+29,Reduced Motion evaluation criteria,https://developer.apple.com/help/app-store-connect/manage-app-accessibility/reduced-motion-evaluation-criteria,2026-12-30,Apple · App Store Connect,verificado,Conferir o percurso principal com Reduzir Movimento
+29,matchedGeometryEffect(id:in:properties:anchor:isSource:),https://developer.apple.com/documentation/swiftui/view/matchedgeometryeffect(id:in:properties:anchor:issource:),2026-12-30,Apple · SwiftUI,verificado,Vincular geometria por identificador e espaço de nomes
+29,matchedTransitionSource(id:in:),https://developer.apple.com/documentation/swiftui/view/matchedtransitionsource(id:in:),2026-12-30,Apple · SwiftUI · iOS 18,verificado,Identificar a origem da transição de navegação
+29,zoom(sourceID:in:),https://developer.apple.com/documentation/swiftui/navigationtransition/zoom(sourceid:in:),2026-12-30,Apple · SwiftUI · iOS 18,verificado,Relacionar o destino à origem do zoom
+29,accessibilityReduceMotion,https://developer.apple.com/documentation/swiftui/environmentvalues/accessibilityreducemotion,2026-12-30,Apple · SwiftUI,verificado,Consultar a preferência para reduzir o movimento
+29,sensoryFeedback(_:trigger:),https://developer.apple.com/documentation/swiftui/view/sensoryfeedback(_:trigger:),2026-12-30,Apple · SwiftUI · iOS 17,verificado,Acionar um sinal associado a uma mudança de valor
+29,withAnimation(_:_:),https://developer.apple.com/documentation/swiftui/withanimation(_:_:),2026-12-30,Apple · SwiftUI,verificado,Animar uma mudança de estado local
+29,Understanding SC 2.3.3 Animation from Interactions,https://www.w3.org/WAI/WCAG22/Understanding/animation-from-interactions.html,2026-12-30,W3C · WCAG 2.2 · AAA,verificado,Oferecer alternativa à animação não essencial disparada pela interação
+29,Understanding SC 2.4.3 Focus Order,https://www.w3.org/WAI/WCAG22/Understanding/focus-order.html,2026-12-30,W3C · WCAG 2.2 · A,verificado,Manter uma sequência lógica de navegação
+29,Understanding SC 4.1.3 Status Messages,https://www.w3.org/WAI/WCAG22/Understanding/status-messages.html,2026-12-30,W3C · WCAG 2.2 · AA,verificado,Anunciar mudanças sem deslocar o foco
+29,prefers-reduced-motion,https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@media/prefers-reduced-motion,2026-12-30,MDN · CSS,verificado,Consultar a preferência do sistema no navegador
+29,Window: requestAnimationFrame() method,https://developer.mozilla.org/en-US/docs/Web/API/Window/requestAnimationFrame,2026-12-30,MDN · Web APIs,verificado,Calcular o andamento pelo tempo informado no quadro
+29,Dialog (Modal) Pattern,https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/,2026-12-30,W3C · ARIA APG,verificado,Entrada de foco e retorno ao controle de origem
+29,Using moderated usability testing,https://www.gov.uk/service-manual/user-research/using-moderated-usability-testing,2026-12-30,GOV.UK · Service Manual,verificado,Observar uma tarefa sem sugerir o caminho
+29,GlassEffectContainer,https://developer.apple.com/documentation/swiftui/glasseffectcontainer,2026-12-30,Apple · SwiftUI · iOS 26,verificado,Distinguir a transição de controles do material de fundo do ingresso
