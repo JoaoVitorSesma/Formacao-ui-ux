@@ -1,0 +1,219 @@
+% Figuras originais do Dérive. Comprimentos do desenho em mm.
+\definecolor{MarW}{HTML}{075C53}
+\definecolor{GeloW}{HTML}{CCF0E9}
+\definecolor{RioW}{HTML}{153F75}
+\definecolor{ArgilaW}{HTML}{962E20}
+\tikzset{baseW/.style={x=1mm,y=1mm,inner sep=0pt,outer sep=0pt,line cap=round,
+  line join=round,text=Tinta,font=\tipo{10}{12}},negritoW/.style={font=\bfseries\tipo{11}{13}},
+  bordaW/.style={rounded corners=1.8mm},setaW/.style={->,thick,RioW}}
+\newcommand{\quadroW}[3]{%
+ \begin{tikzpicture}[baseW]
+  \fill[Nevoa,rounded corners=3mm] (0,0) rectangle (79,53);
+  \node[anchor=west,negritoW] at (5,46) {#1};
+  \node[anchor=east] at (74,46) {#2};
+  #3
+ \end{tikzpicture}}
+\newcommand{\linhaW}[3]{%
+  \fill[white,bordaW] (4,#1-5) rectangle (75,#1+5);
+  \node[anchor=west] at (7,#1) {#2};
+  \node[anchor=east,negritoW] at (72,#1) {#3};}
+\newcommand{\ativoW}[2]{%
+  \fill[MarW,bordaW] (4,#1-5) rectangle (75,#1+5);
+  \node[negritoW,text=white] at (39.5,#1) {#2};}
+\newcommand{\marcarW}[1]{%
+  \draw[RioW,dashed,thick,bordaW] (2.7,#1-6.3) rectangle (76.3,#1+6.3);}
+\newcommand{\centroW}[2]{\node at (39.5,#1) {#2};}
+\newcommand{\roteiroW}[1]{\quadroW{18 de maio}{\ifnum#1=1 Roteiro\else Ingresso\fi}{%
+  \ifnum#1=1
+    \linhaW{35}{13h · Oficina de azulejos}{Lua}
+    \ativoW{22}{15h · Oficina de azulejos}
+    \linhaW{9}{17h · Jardim}{Leste}
+  \else
+    \fill[MarW,bordaW] (4,16) rectangle (75,40);
+    \node[text=white,negritoW] at (39.5,34) {15h · Sala Sol};
+    \node[text=white,font=\bfseries\tipo{17}{19}] at (39.5,23) {K82};
+    \linhaW{9}{Voltar ao roteiro}{15h}
+  \fi}}
+\newcommand{\estadosW}[1]{\quadroW{Consulta}{\ifnum#1=1 Ida\else Mudança de ideia\fi}{%
+  \foreach \y in {35,8}{\fill[white,bordaW] (15,\y-4.5) rectangle (64,\y+4.5);}
+  \centroW{35}{\ifnum#1=1 Lista\else Ficha\fi}
+  \centroW{8}{\ifnum#1=1 Ficha\else Abrindo\fi}
+  \fill[MarW,bordaW] (15,17) rectangle (64,26);
+  \node[text=white,negritoW] at (39.5,21.5) {\ifnum#1=1 Abrindo\else Voltando\fi};
+  \draw[setaW] (21,30.5)--(21,26.5);\draw[setaW] (21,17)--(21,13);
+  \node[anchor=west] at (25,28.4) {\ifnum#1=1 Abrir\else Voltar\fi};
+  \node[anchor=west] at (25,14.8) {\ifnum#1=1 Fim válido\else Reabrir\fi};}}
+\newcommand{\tabelaW}[1]{\quadroW{Evento}{Novo estado}{%
+  \ifnum#1=1
+    \linhaW{35}{Abrir de novo}{Abrindo}
+    \linhaW{22}{Voltar}{Voltando}
+    \linhaW{9}{Fim válido}{Ficha}
+  \else
+    \linhaW{35}{Voltar de novo}{Voltando}
+    \linhaW{22}{Reabrir}{Abrindo}
+    \linhaW{9}{Fim válido}{Lista}
+  \fi}}
+\newcommand{\identidadeW}[1]{\quadroW{Roteiro atualizado}{\ifnum#1=1 Posição\else Sessão\fi}{%
+  \linhaW{35}{1\quad 13h · Oficina}{L14}
+  \linhaW{22}{2\quad 14h · Mostra}{M05}
+  \linhaW{9}{3\quad 15h · Oficina}{K82}
+  \ifnum#1=1\marcarW{22}\else\marcarW{9}\fi}}
+\newcommand{\atrasoW}[1]{\quadroW{Reabrir}{Ordem 3}{%
+  \draw[thick,RioW] (9,31)--(70,31);
+  \foreach \x/\i/\e in {12/1/Abrir,39/2/Voltar,66/3/Reabrir}{
+    \fill[MarW] (\x,31) circle (4);
+    \node[text=white,negritoW] at (\x,31) {\i};
+    \node at (\x,22) {\e};}
+  \ifnum#1=1
+    \draw[ArgilaW,dashed,->,thick] (39,35).. controls (39,42) and (72,42)..(72,32);
+    \linhaW{9}{Fim de 2}{Ignorar}
+  \else\ativoW{9}{Fim de 3 · Ficha}\fi}}
+\newcommand{\expandirW}[1]{\quadroW{Sala Sol}{Oficina das 15h}{%
+  \fill[white,bordaW] (4,4) rectangle (75,40);
+  \draw[RioW,dashed,bordaW,thick] (7,28) rectangle (72,38);
+  \node[anchor=west,negritoW] at (10,33) {Como chegar};
+  \ifnum#1=1
+    \draw[RioW,very thick] (64,35)--(66,33)--(64,31);
+    \centroW{17}{Voltar ao roteiro}
+  \else
+    \draw[RioW,very thick] (64,34)--(66,32)--(68,34);
+    \centroW{22}{Pátio central · porta azul}
+    \centroW{10}{Voltar ao roteiro}
+  \fi}}
+\newcommand{\barraW}[1]{\quadroW{18 de maio}{Deslocamento}{%
+  \fill[white,bordaW] (4,4) rectangle (75,40);
+  \ifnum#1=1
+    \fill[GeloW,bordaW] (4,21) rectangle (75,40);
+    \node[negritoW] at (39.5,34) {Roteiro do dia};
+    \centroW{26}{Oficinas e visitas}
+    \centroW{12}{Origem em 0 px}
+  \else
+    \fill[GeloW,bordaW] (4,29) rectangle (75,40);
+    \node[negritoW] at (39.5,34.5) {Roteiro};
+    \centroW{21}{A partir de 96 px}
+    \centroW{11}{Expande em 48 px ou menos}
+  \fi}}
+\newcommand{\ancoraW}[1]{\quadroW{Oficina das 15h}{\ifnum#1=1 Antes\else Depois do ajuste\fi}{%
+  \fill[white,bordaW] (4,4) rectangle (75,40);
+  \draw[RioW,thick] (6,37)--(73,37);
+  \draw[<->,MarW,thick] (12,36.5)--(12,22.5);
+  \node[anchor=west] at (16,29.5) {80 px abaixo do topo};
+  \fill[MarW,bordaW] (6,8) rectangle (73,22);
+  \node[text=white,negritoW] at (39.5,15) {\ifnum#1=1 $420-340=80$\else $484-404=80$\fi};}}
+\newcommand{\focoW}[1]{\quadroW{Teclado}{\ifnum#1=1 Ficha\else Roteiro\fi}{%
+  \ifnum#1=1
+    \ativoW{35}{Sala Sol · K82}
+    \linhaW{22}{Como chegar}{Abrir}
+    \linhaW{9}{Voltar ao roteiro}{Esc}
+    \marcarW{9}
+  \else
+    \linhaW{35}{13h · Oficina}{L14}
+    \ativoW{22}{15h · Oficina · K82}\marcarW{22}
+    \linhaW{9}{17h · Jardim}{Tab}
+  \fi}}
+% Mola crítica. Um ponto por 10 ms. Marcas em 200 e 300 ms.
+\newcommand{\fecharW}{\draw[MarW,line width=1.2pt] plot coordinates {(12.00,11.000)(12.75,11.131)(13.50,11.491)(14.25,12.034)(15.00,12.723)
+(15.75,13.526)(16.50,14.413)(17.25,15.363)(18.00,16.354)(18.75,17.370)
+(19.50,18.399)(20.25,19.427)(21.00,20.446)(21.75,21.449)(22.50,22.429)
+(23.25,23.381)(24.00,24.302)(24.75,25.189)(25.50,26.041)(26.25,26.855)
+(27.00,27.632)(27.75,28.240)(28.50,28.581)(29.25,28.702)(30.00,28.640)
+(30.75,28.430)(31.50,28.100)(32.25,27.675)(33.00,27.176)(33.75,26.621)
+(34.50,26.025)(35.25,25.401)(36.00,24.760)(36.75,24.110)(37.50,23.460)
+(38.25,22.814)(39.00,22.179)(39.75,21.557)(40.50,20.953)(41.25,20.368)
+(42.00,19.804)(42.75,19.263)(43.50,18.745)(44.25,18.250)(45.00,17.780)
+(45.75,17.334)(46.50,16.911)(47.25,16.511)(48.00,16.134)(48.75,15.778)
+(49.50,15.444)(50.25,15.130)(51.00,14.836)(51.75,14.560)(52.50,14.302)
+(53.25,14.061)(54.00,13.836)(54.75,13.626)(55.50,13.430)(56.25,13.248)
+(57.00,13.078)(57.75,12.921)(58.50,12.774)(59.25,12.638)(60.00,12.512)
+(60.75,12.395)(61.50,12.287)(62.25,12.186)(63.00,12.093)(63.75,12.007)
+(64.50,11.928)(65.25,11.854)(66.00,11.786)(66.75,11.724)(67.50,11.666)
+(68.25,11.612)(69.00,11.563)(69.75,11.517)(70.50,11.475)(71.25,11.437)
+(72.00,11.401)};}
+\newcommand{\reabrirW}{\draw[MarW,line width=1.2pt] plot coordinates {(12.00,11.000)(12.75,11.131)(13.50,11.491)(14.25,12.034)(15.00,12.723)
+(15.75,13.526)(16.50,14.413)(17.25,15.363)(18.00,16.354)(18.75,17.370)
+(19.50,18.399)(20.25,19.427)(21.00,20.446)(21.75,21.449)(22.50,22.429)
+(23.25,23.381)(24.00,24.302)(24.75,25.189)(25.50,26.041)(26.25,26.855)
+(27.00,27.632)(27.75,28.240)(28.50,28.581)(29.25,28.702)(30.00,28.640)
+(30.75,28.430)(31.50,28.100)(32.25,27.675)(33.00,27.176)(33.75,26.621)
+(34.50,26.025)(35.25,25.532)(36.00,25.251)(36.75,25.145)(37.50,25.183)
+(38.25,25.340)(39.00,25.592)(39.75,25.920)(40.50,26.307)(41.25,26.738)
+(42.00,27.203)(42.75,27.690)(43.50,28.191)(44.25,28.699)(45.00,29.209)
+(45.75,29.714)(46.50,30.213)(47.25,30.700)(48.00,31.174)(48.75,31.633)
+(49.50,32.076)(50.25,32.501)(51.00,32.908)(51.75,33.296)(52.50,33.666)
+(53.25,34.017)(54.00,34.349)(54.75,34.663)(55.50,34.960)(56.25,35.239)
+(57.00,35.502)(57.75,35.749)(58.50,35.981)(59.25,36.198)(60.00,36.400)
+(60.75,36.590)(61.50,36.767)(62.25,36.933)(63.00,37.087)(63.75,37.230)
+(64.50,37.364)(65.25,37.488)(66.00,37.603)(66.75,37.710)(67.50,37.809)
+(68.25,37.901)(69.00,37.987)(69.75,38.066)(70.50,38.139)(71.25,38.207)
+(72.00,38.269)};}
+\newcommand{\curvaW}[1]{\quadroW{Abertura}{Tempo (ms)}{%
+  \fill[white] (12,11) rectangle (72,39);
+  \draw[RioW] (12,39)--(12,11)--(72,11);
+  \node at (7,39) {1};\node at (7,11) {0};
+  \foreach \x/\n in {12/0,27/200,42/400,57/600,72/800}{\node at (\x,5) {\n};}
+  \draw[RioW,dashed] (27,11)--(27,39);
+  \ifnum#1=1\fecharW\else
+    \draw[RioW,dashed] (34.5,11)--(34.5,39);
+    \reabrirW\fill[ArgilaW] (34.5,26.025) circle (1.15);
+  \fi
+  \fill[ArgilaW] (27,27.632) circle (1.15);}}
+\newcommand{\voltaW}[1]{\quadroW{Reabrir}{300 ms}{%
+  \linhaW{35}{Abertura}{53,66\%}
+  \linhaW{22}{Velocidade}{\ifnum#1=1 0 por s\else $-2{,}19$ por s\fi}
+  \ifnum#1=1\linhaW{9}{Aos 332 ms}{55,58\%}
+  \else\ativoW{9}{Aos 332 ms · 50,51\%}\fi}}
+\newcommand{\camadasW}[1]{\quadroW{Mesmo quadro}{200 ms}{%
+  \foreach \y/\t in {34/Ficha,21/Seta}{
+    \node[anchor=west] at (5,\y) {\t};
+    \fill[white,bordaW] (22,\y-4) rectangle (74,\y+4);}
+  \fill[MarW,bordaW] (22,30) rectangle (52.89,38);
+  \ifnum#1=1\fill[ArgilaW,bordaW] (22,17) rectangle (74,25);
+    \centroW{8}{A seta já terminou}
+  \else\fill[MarW,bordaW] (22,17) rectangle (52.89,25);
+    \centroW{8}{Ambas em 59,4\%}\fi}}
+\newcommand{\mudancaW}[1]{\quadroW{18 de maio}{\ifnum#1=1 Inserção\else Remoção\fi}{%
+  \ifnum#1=1
+    \linhaW{35}{14h · Mostra}{Nova}
+    \ativoW{22}{15h · Oficina · K82}\marcarW{22}
+    \linhaW{9}{17h · Jardim}{Leste}
+  \else
+    \linhaW{35}{Roteiro atualizado}{18/05}\marcarW{35}
+    \centroW{22}{A oficina das 15h saiu da lista.}
+    \linhaW{9}{17h · Jardim}{Leste}
+  \fi}}
+\newcommand{\pausaW}[1]{\quadroW{Consulta}{\ifnum#1=1 Antes da pausa\else Na retomada\fi}{%
+  \linhaW{35}{Sessão}{15h · K82}
+  \linhaW{22}{Como chegar}{Expandido}
+  \ifnum#1=1\linhaW{9}{Abrindo}{59,4\%}
+  \else\ativoW{9}{Ficha · Sala Sol}\fi}}
+\newcommand{\reduzirW}[1]{\quadroW{Abrir a ficha}{\ifnum#1=1 Com movimento\else Troca direta\fi}{%
+  \foreach \x in {14,39.5,65}{
+    \fill[white,bordaW] (\x-10,13) rectangle (\x+10,39);}
+  \foreach \x in {14,39.5,65}{
+    \ifdim\x pt=14pt
+      \fill[MarW,bordaW] (\x-9,23) rectangle (\x+9,29);
+    \else
+      \ifdim\x pt=39.5pt
+        \ifnum#1=1\fill[MarW,bordaW] (\x-9,18) rectangle (\x+9,34);
+        \else\fill[MarW,bordaW] (\x-9,14) rectangle (\x+9,38);\fi
+      \else\fill[MarW,bordaW] (\x-9,14) rectangle (\x+9,38);\fi
+    \fi
+    \node[text=white,negritoW] at (\x,26) {15h};}
+  \node at (14,6) {Antes};\node at (39.5,6) {200 ms};\node at (65,6) {Fim};}}
+\newcommand{\testeW}[1]{\quadroW{Roteiro}{\ifnum#1=1 Alinhar ao topo\else Conservar a margem\fi}{%
+  \ifnum#1=1
+    \ativoW{35}{15h · Oficina}\marcarW{35}
+    \linhaW{22}{17h · Jardim}{Leste}
+    \linhaW{9}{18h · Café}{Centro}
+  \else
+    \linhaW{35}{13h · Oficina}{Lua}
+    \ativoW{22}{15h · Oficina}\marcarW{22}
+    \linhaW{9}{17h · Jardim}{Leste}
+  \fi}}
+\newcommand{\gruposW}[1]{\quadroW{\ifnum#1=1 Topo\else Margem\fi}{12 pessoas}{%
+  \foreach \i in {1,...,12}{
+   \ifnum\i<\ifnum#1=1 8\else 10\fi\relax
+     \fill[MarW] ({4+5.46*\i},34) circle (1.9);
+   \else \draw[RioW,thick] ({4+5.46*\i},34) circle (1.9);\fi}
+  \centroW{23}{\ifnum#1=1 Sete\else Nove\fi\ acertos diretos}
+  \linhaW{10}{Correções sem pista}{\ifnum#1=1 3\else 2\fi}}}
