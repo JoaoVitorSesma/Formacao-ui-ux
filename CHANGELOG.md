@@ -1,6 +1,13 @@
 # Histórico de alterações
 
-## Em preparação · Capítulo 26 · Padrões de experiência
+## Em preparação · Capítulo 27 · Estados, feedback e tratamento de erros
+
+- O [Volume I](publicacao/Formacao_UI_UX_Volume_I.pdf) chega a 411 páginas. O capítulo 27 ocupa as páginas 392 a 411, encerra o módulo 5 e mantém a paginação dos capítulos anteriores.
+- Dezessete figuras distinguem espera, lista vazia, falha, resultado incerto e cópia verificada. Os exemplos incluem cálculo de progresso, recuperação sem rede, resposta tardia, sinais acessíveis e apresentação de estados em SwiftUI.
+- O [laboratório 27](laboratorio/27-estados.html) permite interromper o download ou a conferência, simular uma pasta inacessível, desfazer uma nota e comparar o visto com movimento reduzido. O ensaio independente compara Continuar e Conferir cópia.
+- O [Volume III](volume-3/) chega a 108 atividades com gabaritos. As novas propostas abrangem listas sem itens, tempo de transferência, histórico de tentativas e interpretação de resultados de UX.
+
+## Capítulo 26 · Padrões de experiência · Integrado em 29 de dezembro de 2026
 
 - O [Volume I](publicacao/Formacao_UI_UX_Volume_I.pdf) chega a 391 páginas. O capítulo 26 ocupa as páginas 372 a 391 e mantém a paginação dos capítulos anteriores.
 - Dezessete figuras acompanham a preparação no hotel e a entrada na oficina. O mapa da jornada mostra o que a viajante faz e percebe. O mapa de serviço identifica o trabalho do aplicativo, do emissor e da equipe. Um trecho de SwiftUI usa a mesma mensagem na prévia e no compartilhamento.

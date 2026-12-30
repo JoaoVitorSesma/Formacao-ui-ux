@@ -418,13 +418,35 @@ Escolha A ou B e use **Iniciar teste** antes de entregar a tela. Cada rodada com
 
 Use três fichas para representar reserva, ingresso e decisão da equipe. No hotel, retire a segunda ficha se a pessoa sair sem guardar. Na portaria, entregue a terceira somente após a conferência. Para comparar os rótulos, restaure a segunda ficha e mostre apenas um lado da figura 26.15 por participante.
 
+## 27 · Estados, feedback e tratamento de erros
+
+Baixe [27-estados.html](27-estados.html) e abra o arquivo no navegador. Acompanhe as páginas 392 a 411 do [Volume I](../publicacao/Formacao_UI_UX_Volume_I.pdf). O laboratório simula o recebimento de quatro blocos de 1 MB. Tudo acontece na página, sem downloads reais, gravação de notas no disco, som ou vibração. **Restaurar ensaio** reinicia a oficina, a nota e a demonstração de movimento.
+
+### Qual foi a última etapa confirmada?
+
+1. Escolha **Guardar ingresso**. O total ainda é desconhecido. Compare essa espera com os estados da [atividade 01](../volume-3/exercicios/cap27-q01.md). Receba dois blocos e interrompa o download. A parte incompleta foi descartada. A reserva permanece confirmada.
+2. Tente novamente e receba quatro blocos. Compare a barra cheia com a disponibilidade do botão de abertura. Calcule o tempo restante no exemplo da [atividade 02](../volume-3/exercicios/cap27-q02.md).
+3. Interrompa a conferência. O ensaio agora está sem rede. Em **Simular leitura local**, escolha a pasta inacessível e use **Conferir cópia**. Repita a leitura com K82 de hoje. Abra o documento e volte à oficina. Tente remover e depois escolha manter a cópia.
+4. Repita a interrupção após os quatro blocos com K81 de ontem ou nenhum arquivo. Confira as instruções da mesa. Simule a volta da rede. O que ainda falta para chegar a uma cópia verificada?
+5. Restaure o ensaio. Cancele o pedido 1 depois de dois blocos. Conclua o pedido 2 e use **Entregar erro antigo**. Confira qual pedido continua disponível e o registro da tentativa cancelada. Edite a nota e explore o histórico da [atividade 03](../volume-3/exercicios/cap27-q03.md). Salve ou descarte o rascunho antes de percorrer as edições salvas.
+
+### Sinais e teste de rótulos
+
+Na figura 27.13, use as setas para comparar antes, meio e fim. O resultado chega antes do quadro central. Pause ou volte ao início. A reprodução usa 850 ms por quadro para observação. Com movimento reduzido no sistema ou na página, a reprodução automática fica indisponível e o visto aparece inteiro assim que a leitura termina.
+
+Na figura 27.15, selecione uma versão e use **Iniciar teste** antes de passar a tela a outra pessoa. A rodada sempre tem uma cópia correta pendente de conferência, independentemente da oficina acima. Anote a primeira ação, os retornos e o encerramento. Registre qualquer orientação antes de dar a pista. Copie o resultado antes de voltar. As contagens da [atividade 04](../volume-3/exercicios/cap27-q04.md) são diferentes das contagens da página 407.
+
+### Ensaio em papel
+
+Reúna quatro quadrados, cada um representando 1 MB. Ao completar a transferência, mantenha a ficha do ingresso coberta até o fim da leitura. Compare K81 de ontem com K82 de hoje. Repita sem ficha e depois com a ficha fechada em um envelope que não pode ser aberto. Que mensagem cabe em cada caso?
+
 ## Escopo dos laboratórios
 
 O código original segue a licença [MIT](../LICENSES/MIT.txt). Os exemplos funcionam sem servidor. A escolha dos arquivos locais não define a tecnologia do futuro site. Liquid Glass, rolagem e outras experiências serão estudados nos respectivos capítulos.
 
 ### Testes dos laboratórios
 
-A verificação dos pull requests usa Chrome no Ubuntu 24.04 e registra a versão no log. Para reproduzir com Chrome instalado, instale `playwright==1.56.0` em um ambiente Python separado. Na raiz, execute `python3 scripts/testar_cap01.py`, `python3 scripts/testar_cap02.py`, `python3 scripts/testar_cap03.py`, `python3 scripts/testar_cap04.py`, `python3 scripts/testar_cap05.py`, `python3 scripts/testar_cap06.py`, `python3 scripts/testar_cap07.py`, `python3 scripts/testar_cap08.py`, `python3 scripts/testar_cap09.py`, `python3 scripts/testar_cap10.py`, `python3 scripts/testar_cap11.py`, `python3 scripts/testar_cap12.py`, `python3 scripts/testar_cap13.py`, `python3 scripts/testar_cap14.py`, `python3 scripts/testar_cap15.py`, `python3 scripts/testar_cap16.py`, `python3 scripts/testar_cap17.py`, `python3 scripts/testar_cap18.py`, `python3 scripts/testar_cap19.py`, `python3 scripts/testar_cap20.py`, `python3 scripts/testar_cap21.py`, `python3 scripts/testar_cap22.py`, `python3 scripts/testar_cap23.py`, `python3 scripts/testar_cap24.py`, `python3 scripts/testar_cap25.py` e `python3 scripts/testar_cap26.py`.
+A verificação dos pull requests usa Chrome no Ubuntu 24.04 e registra a versão no log. Para reproduzir com Chrome instalado, instale `playwright==1.56.0` em um ambiente Python separado. Na raiz, execute `python3 scripts/testar_cap01.py`, `python3 scripts/testar_cap02.py`, `python3 scripts/testar_cap03.py`, `python3 scripts/testar_cap04.py`, `python3 scripts/testar_cap05.py`, `python3 scripts/testar_cap06.py`, `python3 scripts/testar_cap07.py`, `python3 scripts/testar_cap08.py`, `python3 scripts/testar_cap09.py`, `python3 scripts/testar_cap10.py`, `python3 scripts/testar_cap11.py`, `python3 scripts/testar_cap12.py`, `python3 scripts/testar_cap13.py`, `python3 scripts/testar_cap14.py`, `python3 scripts/testar_cap15.py`, `python3 scripts/testar_cap16.py`, `python3 scripts/testar_cap17.py`, `python3 scripts/testar_cap18.py`, `python3 scripts/testar_cap19.py`, `python3 scripts/testar_cap20.py`, `python3 scripts/testar_cap21.py`, `python3 scripts/testar_cap22.py`, `python3 scripts/testar_cap23.py`, `python3 scripts/testar_cap24.py`, `python3 scripts/testar_cap25.py`, `python3 scripts/testar_cap26.py` e `python3 scripts/testar_cap27.py`.
 
 - [Capítulo 1](../scripts/testar_cap01.py) — gravação, segundo acionamento, retorno ao roteiro, conservação do rascunho, nova tentativa e restauração durante a espera.
 - [Capítulo 2](../scripts/testar_cap02.py) — seleção, foco, marcador, convite, histórico, mapa oculto, retorno à edição e restauração com redução de movimento. Também verifica o estado final após a animação.
@@ -452,5 +474,6 @@ A verificação dos pull requests usa Chrome no Ubuntu 24.04 e registra a versã
 - [Capítulo 24](../scripts/testar_cap24.py) — formatos de hora, limite por dia, preservação do rascunho, links do resumo, foco, tentativas, ajuda, interrupção e movimento.
 - [Capítulo 25](../scripts/testar_cap25.py) — alça e controles de altura, soltura e interrupção do gesto, Escape por camada, rascunho, descarte, retomada, ajuda e troca direta.
 - [Capítulo 26](../scripts/testar_cap26.py) — oferta e recusa do aviso, retirada do pedido, viagem com e sem cópia, consulta da equipe, prévia de texto, teste de rótulos e movimento reduzido.
+- [Capítulo 27](../scripts/testar_cap27.py) — barra cheia, verificação local, pasta inacessível, tentativa cancelada, erro tardio, desfazer e refazer, rótulos e movimento reduzido.
 
-Os testes verificam funcionamento offline, teclado e foco em 1280 px, toque simulado em 320 e 390 px, ampliação de texto em 320 px e alternativa sem JavaScript. Em telas estreitas, os testes iniciam com movimento reduzido. Os capítulos 18 a 26 também verificam o movimento permitido e a opção local para desativá-lo. A simulação não substitui a leitura com VoiceOver nem o uso em telefone físico.
+Os testes verificam funcionamento offline, teclado e foco em 1280 px, toque simulado em 320 e 390 px, ampliação de texto em 320 px e alternativa sem JavaScript. Em telas estreitas, os testes iniciam com movimento reduzido. Os capítulos 18 a 27 também verificam o movimento permitido e a opção local para desativá-lo. A simulação não substitui a leitura com VoiceOver nem o uso em telefone físico.

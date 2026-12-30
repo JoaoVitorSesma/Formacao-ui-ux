@@ -237,3 +237,12 @@ Experimente os valores da segunda questão no [laboratório](../laboratorio/). P
 | [02 · A mesa sem a lista](exercicios/cap26-q02.md) | Relacionar o que a pessoa vê a quem pode resolver a falta do ingresso. | [Gabarito 02](gabaritos/cap26-q02.md) |
 | [03 · O aviso chegou a tempo?](exercicios/cap26-q03.md) | Calcular a margem e decidir quando retirar um aviso. | [Gabarito 03](gabaritos/cap26-q03.md) |
 | [04 · O que conta como acerto?](exercicios/cap26-q04.md) | Distinguir primeira escolha, recuperação independente e ajuda. | [Gabarito 04](gabaritos/cap26-q04.md) |
+
+## Capítulo 27 · Estados, feedback e tratamento de erros
+
+| Atividade | O que você vai praticar | Depois de resolver |
+|---|---|---|
+| [01 · Quatro listas sem itens](exercicios/cap27-q01.md) | Escrever o estado, a evidência e a próxima ação sem inventar uma causa. | [Gabarito 01](gabaritos/cap27-q01.md) |
+| [02 · A barra de 12 MB](exercicios/cap27-q02.md) | Calcular progresso, estimar o tempo e reconhecer o limite da medição. | [Gabarito 02](gabaritos/cap27-q02.md) |
+| [03 · O erro que chegou atrasado](exercicios/cap27-q03.md) | Preservar uma cópia confirmada e distinguir cancelamento de desfazer. | [Gabarito 03](gabaritos/cap27-q03.md) |
+| [04 · Uma saída convincente demais](exercicios/cap27-q04.md) | Medir recuperação e identificar quem encerrou na reserva sem verificar a cópia. | [Gabarito 04](gabaritos/cap27-q04.md) |
