@@ -273,3 +273,12 @@ Experimente os valores da segunda questão no [laboratório](../laboratorio/). P
 | [02 · O relógio da miniatura](exercicios/cap30-q02.md) | Recuperar o tempo a partir dos controles de uma curva de Bézier. | [Gabarito 02](gabaritos/cap30-q02.md) |
 | [03 · A gaveta do mapa](exercicios/cap30-q03.md) | Calcular uma soltura e interromper a mola sem saltar para o destino. | [Gabarito 03](gabaritos/cap30-q03.md) |
 | [04 · Acertou ou tentou de novo?](exercicios/cap30-q04.md) | Separar a identificação da sala de uma tentativa de repetir o comando. | [Gabarito 04](gabaritos/cap30-q04.md) |
+
+## Capítulo 31 · Design de comportamentos dinâmicos
+
+| Atividade | O que você vai praticar | Depois de resolver |
+|---|---|---|
+| [01 · Dois lugares na fila](exercicios/cap31-q01.md) | Distinguir a identidade de uma entrada da ordem dos pedidos. | [Gabarito 01](gabaritos/cap31-q01.md) |
+| [02 · A parada do bonde](exercicios/cap31-q02.md) | Compensar uma inserção e reconhecer o limite físico da lista. | [Gabarito 02](gabaritos/cap31-q02.md) |
+| [03 · A legenda da foto](exercicios/cap31-q03.md) | Calcular a resposta da mola a uma troca de destino aos 100 ms. | [Gabarito 03](gabaritos/cap31-q03.md) |
+| [04 · A primeira escolha ficou registrada?](exercicios/cap31-q04.md) | Classificar correções, pistas e desistências em um teste de retorno. | [Gabarito 04](gabaritos/cap31-q04.md) |
