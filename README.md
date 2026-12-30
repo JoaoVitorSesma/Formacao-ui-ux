@@ -6,7 +6,7 @@
 
 <a href="publicacao/Formacao_UI_UX_Volume_I.pdf"><img src="volume-1/editorial/do-esboco-ao-icone.png" width="300" alt="Abrir o Volume I em PDF — Do esboço ao ícone"></a>
 
-**Novidade no Volume I · Design de comportamentos dinâmicos, páginas 472 a 491.** Você pediu para voltar e mudou de ideia. A ficha da oficina ainda está fechando. [Reabra a ficha e mude a ordem das visitas](laboratorio/31-comportamento.html). A edição de 491 páginas reúne os capítulos 1 a 31.
+**Novidade no Volume I · UX Writing e comunicação, páginas 492 a 511.** Duas pessoas estão sem sinal na porta da oficina. Só uma tem o ingresso salvo. [Compare as mensagens e teste o que cada pessoa entende](laboratorio/32-escrita.html). A edição de 511 páginas reúne os capítulos 1 a 32.
 
 | Capítulo | Páginas | O que você vai praticar |
 |---|---|---|
@@ -41,8 +41,9 @@
 | 29 · Animações e microinterações | 432 a 451 | Seguir a oficina em cinco quadros, interromper a abertura do ingresso e reencontrar a visita seguinte. |
 | 30 · Física e matemática do Motion Design | 452 a 471 | Ler posição e velocidade, traçar uma curva de Bézier e inverter o movimento da alça depois de soltar. |
 | 31 · Design de comportamentos dinâmicos | 472 a 491 | Interromper a volta, reorganizar o roteiro e recuperar a sessão, a margem e o foco. |
+| 32 · UX Writing e comunicação | 492 a 511 | Escrever avisos para quem está sem conexão ou sem cópia e testar se a pessoa sabe como abrir o ingresso. |
 
-[Experimentar os 31 laboratórios](laboratorio/) · [Resolver as 124 atividades](volume-3/)
+[Experimentar os 32 laboratórios](laboratorio/) · [Resolver as 128 atividades](volume-3/)
 
 Formação independente em UI/UX, em português, com as *Human Interface Guidelines* da Apple como referência principal. O projeto acompanha a criação do **Dérive**, um aplicativo de viagens, para estudar como decisões de interface afetam tarefas como editar um evento, consultar um roteiro ou navegar por um mapa.
 

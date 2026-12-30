@@ -1,5 +1,12 @@
 # Histórico de alterações
 
+## Em preparação · Capítulo 32 · UX Writing e comunicação
+
+- O [Volume I](publicacao/Formacao_UI_UX_Volume_I.pdf) chega a 511 páginas. O capítulo 32 abre o módulo 7 nas páginas 492 a 511.
+- Dezessete figuras comparam termos, títulos, comandos, mensagens de incerteza e escolhas de localização. O trecho em SwiftUI inclui contexto para a tradução do botão.
+- O [laboratório 32](laboratorio/32-escrita.html) cruza seis situações de rede e cópia, compara os textos em três idiomas e registra o que a pessoa entendeu antes de liberar os comandos.
+- O [Volume III](volume-3/) chega a 128 atividades com gabaritos. Os quatro exercícios novos tratam de uma agenda compartilhada, um passe no trem, um portão e um teste de compreensão.
+
 ## Em preparação · Capítulo 31 · Design de comportamentos dinâmicos
 
 - O capítulo 31 fecha o módulo 6 nas páginas 472 a 491 do [Volume I](publicacao/Formacao_UI_UX_Volume_I.pdf). Os capítulos anteriores conservam a paginação.
