@@ -264,3 +264,12 @@ Experimente os valores da segunda questão no [laboratório](../laboratorio/). P
 | [02 · Duas visitas às 15h](exercicios/cap29-q02.md) | Escolher um elemento compartilhado e preservar a referência quando a lista muda. | [Gabarito 02](gabaritos/cap29-q02.md) |
 | [03 · O visto apareceu cedo](exercicios/cap29-q03.md) | Distinguir o toque de uma mudança confirmada e testar a resposta sem efeitos. | [Gabarito 03](gabaritos/cap29-q03.md) |
 | [04 · A volta parece melhor?](exercicios/cap29-q04.md) | Calcular primeira escolha, recuperação e conclusão sem perder as interrupções. | [Gabarito 04](gabaritos/cap29-q04.md) |
+
+## Capítulo 30 · Física e matemática do Motion Design
+
+| Atividade | O que você vai praticar | Depois de resolver |
+|---|---|---|
+| [01 · O letreiro da estação](exercicios/cap30-q01.md) | Comparar a mesma posição com duas velocidades e redimensionar a duração. | [Gabarito 01](gabaritos/cap30-q01.md) |
+| [02 · O relógio da miniatura](exercicios/cap30-q02.md) | Recuperar o tempo a partir dos controles de uma curva de Bézier. | [Gabarito 02](gabaritos/cap30-q02.md) |
+| [03 · A gaveta do mapa](exercicios/cap30-q03.md) | Calcular uma soltura e interromper a mola sem saltar para o destino. | [Gabarito 03](gabaritos/cap30-q03.md) |
+| [04 · Acertou ou tentou de novo?](exercicios/cap30-q04.md) | Separar a identificação da sala de uma tentativa de repetir o comando. | [Gabarito 04](gabaritos/cap30-q04.md) |
