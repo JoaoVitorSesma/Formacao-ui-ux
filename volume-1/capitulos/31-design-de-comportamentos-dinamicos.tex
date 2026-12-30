@@ -1,6 +1,406 @@
-% Capítulo 31: Design de comportamentos dinâmicos
-% Estado: planejado. Consulte planejamento/SUMARIO.md.
-% Produzir a partir do modelo em templates/capitulo.tex.
+% Estado: rascunho. Dados fictícios da oficina.
 \chapter{Design de comportamentos dinâmicos}
 \label{cap:design-de-comportamentos-dinamicos}
-\emph{Capítulo planejado. Conteúdo e referências ainda serão desenvolvidos e validados.}
+\begingroup
+\input{figuras/cap31.tex}
+\newcommand{\pagDin}[3]{%
+  \clearpage\pdfbookmark[1]{#3}{dinamico-#1}%
+  \rotulo{#2}\par\vspace{2mm}\tituloPagina{#3}\vspace{3mm}}
+\newcommand{\relerW}[2]{\hyperlink{dinamico-#1.1}{\textcolor{Azul}{#2}}}
+\newcommand{\sepW}{\quad / \quad}
+\abertura{Você abre a oficina das 15h, pede para voltar e muda de ideia. A ficha ainda está fechando. Onde você espera encontrar o ingresso?}
+
+\comparacao{fig:31-roteiro}
+  {A mesma consulta vista no roteiro de 18 de maio e na ficha do Dérive.}
+  {\variante{\roteiroW{1}}{Duas oficinas}{Às 13h, a oficina acontece na sala Lua. Às 15h, a mesma atividade ocupa a sala Sol.}}
+  {\variante{\roteiroW{2}}{Um ingresso}{Confira a sala e o código K82. Ao voltar, escolha a visita que vem logo depois da oficina das 15h.}}
+
+\intertitulo{Guarde uma pista}
+Cubra a hora na figura~\ref{fig:31-roteiro}. Se você só lembrasse do nome da atividade, conseguiria voltar à linha certa?
+
+\intertitulo{Separe duas perguntas}
+Qual sessão está aberta? Quanto da abertura já vimos? Você pode saber que a pessoa quer a sala Sol mesmo com a ficha a meio caminho.
+
+\intertitulo{Experimente de novo}
+Interrompa a volta e abra Como chegar. Agora deixe a volta terminar. Confira se a próxima tecla Tab leva ao Jardim das 17h. Os dados deste roteiro são fictícios.
+
+\vfill\nota{\hyperref[cap:fisica-e-matematica-do-motion-design]{\textcolor{Azul}{Capítulo 30}}\sepW \fonteEstudo{https://developer.apple.com/design/human-interface-guidelines/motion}{HIG · Movimento}\sepW \relerW{pratica}{Prática}}
+
+\pagDin{estados}{LÓGICA / ESTADOS}{Ainda dá para voltar?}
+\abertura{A sala já pode ser lida enquanto a ficha cresce. Se a pessoa terminou a consulta, por que esperar para aceitar Voltar?}
+
+\comparacao{fig:31-estados}
+  {Cada seta liga o estado atual ao estado que resulta do evento indicado.}
+  {\variante{\estadosW{1}}{Abertura completa}{Abrir inicia a transição. Quando termina a abertura em curso, a ficha fica em repouso.}}
+  {\variante{\estadosW{2}}{Volta interrompida}{Reabrir troca o destino enquanto a ficha ainda está voltando. A lista não chega a assumir o foco.}}
+
+\intertitulo{Descreva a situação}
+Uma máquina de estados especifica como o sistema reage a cada evento em cada situação. Na figura~\ref{fig:31-estados}, Lista e Ficha são situações de repouso. Abrindo e Voltando admitem uma mudança de destino.
+
+\intertitulo{Faça uma previsão}
+Parta da Lista. Peça Abrir e logo depois Voltar. Qual é o segundo estado transitório? Se você respondeu Voltando, já encontrou um caminho que não passa por Ficha.
+
+\intertitulo{Escolha o que guardar}
+Guarde uma fase por vez. A partir dela, derive o comando disponível e o destino. Dois indicadores independentes, como abrindo e fechando, permitiriam marcar as duas direções ao mesmo tempo.
+
+\vfill\nota{\fonteEstudo{https://www.w3.org/TR/scxml/}{W3C · Estados}\sepW \fonteEstudo{https://developer.apple.com/documentation/swiftui/managing-user-interface-state}{SwiftUI · Estado}\sepW \relerW{tabela}{Tabela}}
+
+\pagDin{tabela}{LÓGICA / EVENTOS}{Dois toques seguidos}
+\abertura{Você recebe dois pedidos de volta quase juntos. O segundo deve acelerar a ficha, reiniciar o movimento ou deixar a viagem seguir?}
+
+\comparacao{fig:31-tabela}
+  {Leia cada coluna a partir de um estado diferente. Só vale o fim da transição atual.}
+  {\variante{\tabelaW{1}}{Se está Abrindo}{Repetir Abrir mantém a trajetória. Voltar troca o destino. O fim da abertura estabiliza a ficha.}}
+  {\variante{\tabelaW{2}}{Se está Voltando}{Repetir Voltar mantém a trajetória. Reabrir inverte o destino. O fim da volta entrega a lista.}}
+
+\intertitulo{Complete a tabela}
+Em Lista, aceite Abrir para uma sessão existente e guarde a origem. Em Ficha, aceite Voltar. Nos dois casos, ignore um aviso de fim se já estiver em repouso. Percorra a figura~\ref{fig:31-tabela} com esses dois pontos de partida.
+
+\intertitulo{Observe o que se repete}
+Um pedido duplicado para a mesma sessão mantém inclusive o tempo já decorrido. Se a borda desacelera toda vez que o dedo toca, procure um relógio que volta a zero antes de conferir a fase.
+
+\intertitulo{Defina o alcance}
+Nesta consulta só existe uma ficha por vez. Tocar em outra visita exige concluir a volta. Um leitor que permite passar de uma ficha à seguinte precisaria de um evento próprio para a troca.
+
+\vfill\nota{\relerW{estados}{Estados}\sepW \relerW{atraso}{Ordem}\sepW \relerW{pratica}{Prática}}
+
+\pagDin{identidade}{DADOS / IDENTIDADE}{A segunda oficina}
+\abertura{Na lista de atividades da tarde, a oficina das 15h ocupa a segunda linha. Enquanto você lê a ficha, alguém inclui uma mostra às 14h.}
+
+\comparacao{fig:31-identidade}
+  {O contorno indica o destino da volta depois da inclusão da mostra.}
+  {\variante{\identidadeW{1}}{Guardar a posição}{A segunda linha agora aponta para a mostra. Ela tem outro horário e outro ingresso, M05.}}
+  {\variante{\identidadeW{2}}{Guardar a sessão}{A sessão das 15h passou à terceira linha. A sala Sol e o ingresso K82 ainda pertencem a ela.}}
+
+\intertitulo{Decida o que identifica}
+Na figura~\ref{fig:31-identidade}, o ingresso ajuda a conferir o resultado. No modelo do Dérive, a sessão tem um identificador estável, S15. Mesmo se o ingresso for reemitido ou a hora mudar, essa chave acompanha a sessão.
+
+\intertitulo{Tente uma chave ruim}
+Use apenas o título. As duas oficinas de azulejos coincidem. Use apenas o horário. Uma visita simultânea em outra sala voltaria a criar a dúvida. A chave precisa ser única no conjunto que será consultado.
+
+\intertitulo{Leve a chave até a tela}
+No SwiftUI, forneça a mesma identidade nas atualizações da coleção. Se criar outro identificador a cada desenho, a linha pode perder o estado local. Na volta, busque a chave na coleção atual.
+
+\vfill\nota{\fonteEstudo{https://developer.apple.com/videos/play/wwdc2021/10022/}{WWDC21}\sepW \fonteEstudo{https://developer.apple.com/documentation/swiftui/managing-user-interface-state}{SwiftUI · Estado}\sepW \relerW{mudanca}{Mudança}}
+
+\pagDin{atraso}{LÓGICA / CONCLUSÃO}{Um aviso atrasado}
+\abertura{A ficha está abrindo pela segunda vez. Chega a notícia de que a volta terminou. Como saber a qual pedido o aviso pertence?}
+
+\comparacao{fig:31-atraso}
+  {O número acompanha cada mudança de destino, da solicitação à conclusão.}
+  {\variante{\atrasoW{1}}{Chegou o fim de 2}{A volta tinha a ordem 2. Agora vale a 3. Descarte o aviso antes de mudar a tela ou mover o foco.}}
+  {\variante{\atrasoW{2}}{Chegou o fim de 3}{A ordem ainda vale e a fase é Abrindo. Só então a ficha passa ao repouso.}}
+
+\intertitulo{Numere as transições}
+Guarde um contador. Quando muda o destino, avance uma unidade e entregue uma cópia desse número à animação. Na figura~\ref{fig:31-atraso}, Reabrir recebe 3 mesmo que a sessão ainda seja S15.
+
+\intertitulo{Confira duas condições}
+Ao receber o fim, compare o número guardado com o atual e a fase esperada com a real. A fase sozinha aceitaria um fim tardio da abertura 1. O número sozinho aceitaria duas vezes o fim de 3.
+
+\intertitulo{Conte as consultas}
+Nesta atividade, conte uma consulta na saída da Lista. Uma volta cancelada continua na mesma consulta. Faça a sequência da figura e depois volte até a lista. Só a próxima abertura elevará o total a dois.
+
+\vfill\nota{\fonteEstudo{https://developer.apple.com/documentation/swiftui/withanimation(_:completioncriteria:_:completion:)}{Conclusão}\sepW \relerW{tabela}{Tabela}\sepW \relerW{pratica}{Prática}}
+
+\pagDin{expandir}{REATIVIDADE / CONTEÚDO}{Como chegar}
+\abertura{Você já sabe a sala. Agora quer localizar a entrada sem perder o ingresso de vista. O que precisa mudar ao abrir a orientação?}
+
+\comparacao{fig:31-expandir}
+  {O contorno marca o botão que conserva o foco durante a expansão.}
+  {\variante{\expandirW{1}}{Recolhido}{O título e o código continuam visíveis. Como chegar oferece o detalhe a quem precisa dele.}}
+  {\variante{\expandirW{2}}{Expandido}{O texto entra logo após o botão. Voltar ao roteiro desce, preservando a ordem de leitura.}}
+
+\intertitulo{Uma decisão, três efeitos}
+Guarde se a orientação está aberta. Derive desse valor a visibilidade do texto, a direção da seta e o estado anunciado pelo botão. A figura~\ref{fig:31-expandir} mostra o resultado da mesma decisão nos três lugares.
+
+\intertitulo{Construa para o teclado}
+Na web, use um botão nativo com \texttt{aria-expanded} e associe o painel por \texttt{aria-controls}. Teste Enter e Espaço. Ao recolher, confira se nenhum comando do painel ficou no caminho da tecla Tab.
+
+\intertitulo{Defina quando esquecer}
+Abra a orientação, peça Voltar e logo Reabrir. No Dérive, a orientação continua aberta. Ao concluir a volta, encerre a consulta. Abra a outra oficina e verifique se o caminho começa recolhido.
+
+\vfill\nota{\fonteEstudo{https://www.w3.org/WAI/ARIA/apg/patterns/disclosure/}{APG · Expansão}\sepW \fonteEstudo{https://developer.apple.com/documentation/swiftui/managing-user-interface-state}{SwiftUI · Estado}\sepW \relerW{foco}{Teclado}}
+
+\pagDin{barra}{ROLAGEM / ADAPTAÇÃO}{Uma barra que oscila}
+\abertura{A barra encolhe para dar espaço ao roteiro. Seu dedo para perto da fronteira, mas o título continua alternando de tamanho. O que medir?}
+
+\comparacao{fig:31-barra}
+  {O exemplo mede a rolagem a partir do começo do conteúdo, em pixels CSS.}
+  {\variante{\barraW{1}}{No começo}{A data e o contexto da lista aparecem juntos. Ao descer pelo roteiro, a barra encolhe ao atingir 96 px.}}
+  {\variante{\barraW{2}}{Mais adiante}{A barra compacta preserva a data. Na subida, só retoma a forma ampla em 48 px ou menos.}}
+
+\intertitulo{Percorra as duas direções}
+Na figura~\ref{fig:31-barra}, simule 0, 70, 97, 94, 70 e 46 px. Na primeira passagem por 70, a barra está ampla. Na segunda, está compacta. Essa dependência do estado anterior se chama histerese.
+
+\intertitulo{Elimine a realimentação}
+Se reduzir o título desloca a origem da própria medida, a mudança pode provocar outra leitura do limite. No laboratório, a barra fica fora da região que rola. A lista conserva sua altura.
+
+\intertitulo{Calibre no conteúdo}
+Os dois limites são escolhas do exemplo. Aumente a letra e teste uma data longa. O que a pessoa ainda precisa ler para distinguir dois dias? Compare a resposta no começo, no meio e no fim da lista.
+
+\vfill\nota{\fonteEstudo{https://developer.apple.com/design/human-interface-guidelines/scroll-views}{HIG · Rolagem}\sepW \fonteEstudo{https://developer.apple.com/design/human-interface-guidelines/toolbars}{HIG · Barras}\sepW \fonteEstudo{https://developer.apple.com/documentation/swiftui/view/onscrollgeometrychange(for:of:action:)}{Geometria}\sepW \relerW{codigo}{SwiftUI}}
+
+\pagDin{ancora}{ROLAGEM / RETOMADA}{A linha no mesmo lugar}
+\abertura{A linha da oficina estava 80 px abaixo do topo visível. A nova visita acrescenta 64 px antes dela. Quanto o roteiro precisa rolar?}
+
+\comparacao{fig:31-ancora}
+  {A seta mede a margem da linha dentro da região de leitura.}
+  {\variante{\ancoraW{1}}{Antes da mostra}{A linha começa em 420 px no conteúdo. A lista já rolou 340 px. Restam 80 px até a linha.}}
+  {\variante{\ancoraW{2}}{Depois da mostra}{A linha passa a 484 px. Com a rolagem em 404 px, a margem continua em 80 px.}}
+
+\intertitulo{Meça no mesmo referencial}
+Na figura~\ref{fig:31-ancora}, tome como origem a borda interna superior da janela da lista. Na web, subtraia essa coordenada da coordenada superior da linha. Meça as duas depois que o conteúdo ocupar seu espaço.
+
+\intertitulo{Corrija só o que falta}
+Se o navegador já compensou 40 dos 64 px, você mede 104 px. Some apenas $104-80=24$ à rolagem. Somar os 64 de novo deixaria a linha a 40 px do topo. Se já estiver a 80, não mova nada.
+
+\intertitulo{Respeite os extremos}
+Se a lista encurtou, a margem desejada pode exigir rolar além do fim. Use a posição possível mais próxima e confira se a linha ficou visível. Se a pessoa já retomou a rolagem, respeite o novo gesto.
+
+\vfill\nota{\fonteEstudo{https://developer.mozilla.org/en-US/docs/Web/API/Element/getBoundingClientRect}{Coordenadas}\sepW \fonteEstudo{https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Scroll_anchoring/Overview}{Ancoragem}\sepW \fonteEstudo{https://developer.apple.com/documentation/swiftui/view/scrollposition(id:anchor:)}{Posição}\sepW \relerW{mudanca}{Mudança}}
+
+\pagDin{foco}{ACESSO / TECLADO}{Para onde vai Tab?}
+\abertura{A oficina voltou à altura certa, mas a tecla Tab salta para o começo da página. Qual parte da retomada ficou faltando?}
+
+\comparacao{fig:31-foco}
+  {O contorno marca o foco. O destino seguinte depende da ordem dos comandos.}
+  {\variante{\focoW{1}}{Dentro da ficha}{Voltar ao roteiro está no foco. Esc também pede a volta quando você está na ficha.}}
+  {\variante{\focoW{2}}{De volta à lista}{O botão das 15h recebe o foco. Um Tab leva ao Jardim das 17h. Shift e Tab voltam à linha anterior.}}
+
+\intertitulo{Separe as verificações}
+Primeiro identifique a sessão. Depois confira a margem. Por fim, solte o mouse e siga com o teclado. Na figura~\ref{fig:31-foco}, reconhecer o ingresso visualmente não garante que a próxima tecla vá para a visita correta.
+
+\intertitulo{Evite uma segunda rolagem}
+Na web, depois de posicionar a linha visível, use \texttt{focus(\{preventScroll: true\})} no botão. Confira se a página externa também deixa o botão à vista. Uma barra fixa pode cobrir o contorno.
+
+\intertitulo{Ouça o resultado}
+Acompanhe a mesma tarefa com VoiceOver. Qual sessão é anunciada? O próximo gesto chega à visita seguinte? O foco do teclado e o de uma tecnologia assistiva pedem verificações separadas.
+
+\vfill\nota{\fonteEstudo{https://www.w3.org/WAI/WCAG22/Understanding/focus-order.html}{WCAG · 2.4.3}\sepW \fonteEstudo{https://www.w3.org/WAI/WCAG22/Understanding/focus-not-obscured-minimum.html}{WCAG · 2.4.11}\sepW \fonteEstudo{https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement/focus}{MDN · Foco}\sepW \fonteEstudo{https://developer.apple.com/documentation/swiftui/accessibilityfocusstate}{Foco assistivo}}
+
+\pagDin{curva}{MOVIMENTO / MOLA}{A ficha ainda sobe}
+\abertura{Aos 200 ms, você pede Voltar. A ficha continua abrindo por um instante. Esse avanço significa que o app ignorou o toque?}
+
+\comparacao{fig:31-curva}
+  {A altura indica a fração aberta. Os pontos marcam mudanças de destino.}
+  {\variante{\curvaW{1}}{Uma mudança}{Aos 200 ms, o alvo passa de 1 a 0. A abertura chega a cerca de 63,2\% antes de diminuir.}}
+  {\variante{\curvaW{2}}{Duas mudanças}{Aos 300 ms, Reabrir devolve o alvo a 1. A ficha ainda fecha um pouco antes de voltar a crescer.}}
+
+\intertitulo{Reconstrua um trecho}
+Retome a mola crítica da página 463. Para destino $D$, posição inicial $x_0$ e velocidade $v_0$, use $z=x_0-D$ e $B=v_0+10z$. Conte $t$ em segundos desde a última mudança de destino.
+
+\intertitulo{Calcule duas grandezas}
+A posição é $x=D+(z+Bt)e^{-10t}$. A velocidade é $v=(v_0-10Bt)e^{-10t}$. Saia de $x_0=v_0=0$ com $D=1$. Em $0{,}2$ s, a posição vale $0{,}594$ e a velocidade ainda é positiva, cerca de $2{,}71$ por segundo.
+
+\intertitulo{Mude o alvo}
+No primeiro ponto da figura~\ref{fig:31-curva}, leve os dois valores ao novo trecho e use $D=0$. Resolva $v=0$. A inversão ocorre cerca de 31 ms depois do toque. O comando já alterou a aceleração.
+
+\vfill\nota{\hyperref[cap:fisica-e-matematica-do-motion-design]{\textcolor{Azul}{Capítulo 30}}\sepW \fonteEstudo{https://developer.apple.com/videos/play/wwdc2023/10158/}{WWDC23}\sepW \fonteEstudo{https://developer.apple.com/documentation/swiftui/animation/spring(duration:bounce:blendduration:)}{Molas}\sepW \relerW{volta}{Volta}}
+
+\pagDin{volta}{MOVIMENTO / REVERSÃO}{Reabrir aos 300 ms}
+\abertura{Pare no segundo ponto da curva. Reiniciar a ficha no mesmo lugar basta para que a nova abertura pareça uma continuação?}
+
+\comparacao{fig:31-volta}
+  {Os dois caminhos começam em 53,66\% e têm o mesmo alvo. Compare 32 ms depois.}
+  {\variante{\voltaW{1}}{Zerar a velocidade}{A ficha começa a crescer de imediato. Perdeu de uma vez a velocidade que tinha na descida.}}
+  {\variante{\voltaW{2}}{Conservar a velocidade}{A velocidade inicial ainda aponta para baixo. A abertura cai a 50,51\% antes de voltar a crescer.}}
+
+\intertitulo{Acerte os relógios}
+Do pedido de volta até Reabrir se passaram 100 ms. Use $t=0{,}1$ no trecho de volta. Você obtém $x\approx0{,}53661$ e $v\approx-2{,}185$ por segundo. Para a nova abertura, reinicie apenas o tempo.
+
+\intertitulo{Refaça a comparação}
+Na figura~\ref{fig:31-volta}, substitua $D$ por 1 e $t$ por $0{,}032$. Com $v_0=0$, o resultado é cerca de $0{,}5558$. Com a velocidade herdada, dá $0{,}5051$. Arredonde só no final.
+
+\intertitulo{Escolha pela tarefa}
+No SwiftUI, molas sucessivas sobre a mesma propriedade podem preservar a velocidade. A curva desta página é um modelo didático. Se o código do ingresso precisa ser lido já, mantenha o texto em repouso.
+
+\vfill\nota{\relerW{curva}{Curva}\sepW \fonteEstudo{https://developer.apple.com/documentation/swiftui/animation/spring(duration:bounce:blendduration:)}{Molas}\sepW \fonteEstudo{https://developer.apple.com/videos/play/wwdc2023/10158/}{WWDC23}\sepW \relerW{pratica}{Prática}}
+
+\pagDin{camadas}{MOVIMENTO / SINCRONIA}{Duas pistas, um instante}
+\abertura{A seta já aponta para o fim da abertura. A ficha ainda está no meio. As duas pistas deveriam dizer a mesma coisa?}
+
+\comparacao{fig:31-camadas}
+  {Cada faixa mostra quanto avançou um elemento que acompanha a abertura.}
+  {\variante{\camadasW{1}}{Relógios separados}{A seta percorreu o arco inteiro. Se ela indica progresso, parece que a ficha ficou para trás.}}
+  {\variante{\camadasW{2}}{Uma amostra}{A seta percorreu 59,4\% do arco. A ficha percorreu a mesma fração do caminho.}}
+
+\intertitulo{Dê uma função à seta}
+Na figura~\ref{fig:31-camadas}, a seta acompanha o percurso. Para um arco de 90 graus, use $90x$. Aos 200 ms, ela virou cerca de 53,5 graus. Já a seta de Como chegar indica uma decisão binária e pode mudar de uma vez.
+
+\intertitulo{Compartilhe o instante}
+Na web, leia o tempo do quadro uma vez. Calcule a posição da mola e use o resultado na altura e no ângulo. Faça uma pausa entre quadros. Se o progresso depender de quantos quadros chegaram, os tempos vão divergir.
+
+\intertitulo{Separe leitura de desenho}
+Mostre a sala e o botão assim que a pessoa abre a ficha. Uma faixa decorativa pode continuar se movendo. Mantenha essa faixa fora da leitura assistiva para que cada novo quadro não interrompa o nome da sala.
+
+\vfill\nota{\fonteEstudo{https://developer.mozilla.org/en-US/docs/Web/API/Window/requestAnimationFrame}{Quadros}\sepW \fonteEstudo{https://developer.apple.com/design/human-interface-guidelines/motion}{HIG · Movimento}\sepW \relerW{expandir}{Expansão}}
+
+\pagDin{mudanca}{RETOMADA / EXCEÇÕES}{A oficina saiu da lista}
+\abertura{Ao concluir a volta, você descobre que a programação mudou. Qual informação é segura o bastante para devolver o foco?}
+
+\comparacao{fig:31-mudanca}
+  {O contorno indica onde começar a ler depois de cada atualização do roteiro.}
+  {\variante{\mudancaW{1}}{A chave existe}{A mostra entrou antes da oficina. Localize S15 na lista atual, recupere a margem e foque a linha.}}
+  {\variante{\mudancaW{2}}{A chave sumiu}{A oficina das 15h saiu da lista. Dê foco ao título da atualização e explique qual sessão saiu.}}
+
+\intertitulo{Evite uma troca silenciosa}
+Na figura~\ref{fig:31-mudanca}, a visita das 17h continua disponível. Se receber o foco sem explicação, pode parecer que era a reserva consultada. Deixe a pessoa escolher a próxima linha depois de entender o que mudou.
+
+\intertitulo{Diga o que sabe}
+O roteiro pode ter mudado por causa de um filtro. A ausência de uma linha não prova o cancelamento de um ingresso. Compare “A oficina das 15h saiu da lista” com “Seu ingresso foi cancelado”. Qual frase os dados sustentam?
+
+\intertitulo{Prepare outra leitura}
+No HTML, um título com \texttt{tabindex="-1"} pode receber foco pelo código sem entrar na sequência habitual de Tab. Confira o texto anunciado e a próxima opção. Evite anunciar a mesma mudança duas vezes.
+
+\vfill\nota{\relerW{identidade}{Sessão}\sepW \fonteEstudo{https://www.w3.org/WAI/WCAG22/Understanding/focus-order.html}{WCAG · 2.4.3}\sepW \relerW{foco}{Teclado}}
+
+\pagDin{pausa}{RETOMADA / CENA}{De volta ao aplicativo}
+\abertura{Uma ligação interrompe a consulta. Quando você volta, quer ler o caminho até a sala. É preciso assistir ao restante da abertura?}
+
+\comparacao{fig:31-pausa}
+  {O destino da transição e o estado da orientação permitem reconstruir a consulta.}
+  {\variante{\pausaW{1}}{Ao sair}{A ficha estava em 59,4\%. A pessoa já tinha expandido a orientação da sala Sol.}}
+  {\variante{\pausaW{2}}{Ao voltar}{A ficha está aberta, o ingresso é K82 e o caminho para a porta azul continua disponível.}}
+
+\intertitulo{Defina o que sobrevive}
+No exemplo da figura~\ref{fig:31-pausa}, guarde sessão, destino, origem e escolha de expansão. Ao retomar a cena, confira os dados e apresente o destino diretamente. Descarte o relógio e os avisos da animação interrompida.
+
+\intertitulo{Experimente a outra direção}
+Faça a pausa durante Voltando. Desta vez o destino é o roteiro. Se S15 ainda existir, restaure a linha. Se tiver saído, explique a atualização. Restaurar sempre a ficha desfaria o último pedido da pessoa.
+
+\intertitulo{Diferencie dois testes}
+A simulação conserva os dados em memória. Para estudar o encerramento do processo, salve o mínimo necessário por cena e teste uma nova inicialização. Dados desatualizados podem exigir uma nova consulta ao roteiro.
+
+\vfill\nota{\fonteEstudo{https://developer.apple.com/documentation/swiftui/scenephase}{Cena}\sepW \fonteEstudo{https://developer.apple.com/documentation/swiftui/managing-user-interface-state}{SwiftUI · Estado}\sepW \relerW{mudanca}{Mudança}}
+
+\pagDin{reduzir}{ACESSO / PREFERÊNCIAS}{Sem percorrer o caminho}
+\abertura{A pessoa ativa a redução de movimento depois de tocar em Voltar. O que ainda precisa acontecer para que ela possa continuar a visita?}
+
+\comparacao{fig:31-reduzir}
+  {Compare a disponibilidade da sessão antes, aos 200 ms e depois da abertura.}
+  {\variante{\reduzirW{1}}{Com movimento}{A forma cresce enquanto o título das 15h permanece legível. A volta já pode ser solicitada.}}
+  {\variante{\reduzirW{2}}{Troca direta}{O destino aparece assim que o comando é aceito. A hora e a sala ajudam a reconhecer a sessão.}}
+
+\intertitulo{Conclua o pedido atual}
+A figura~\ref{fig:31-reduzir} mostra a abertura. Para a volta, faça o caminho lógico inverso. Interrompa a animação, invalide o aviso pendente e entregue o roteiro com a posição e o foco resolvidos, uma única vez.
+
+\intertitulo{Acompanhe a preferência}
+Consulte a redução de movimento do ambiente no SwiftUI. Na web, observe também as mudanças da consulta \texttt{prefers-reduced-motion}. Ao desligar a redução, aplique a nova escolha aos próximos pedidos.
+
+\intertitulo{Confirme sem pistas móveis}
+O critério 2.3.3 da WCAG 2.2, nível AAA, trata de desativar movimento disparado por interação, salvo o essencial. Neste exercício, peça a alguém que identifique a sala e a próxima visita com a troca direta.
+
+\vfill\nota{\fonteEstudo{https://developer.apple.com/documentation/swiftui/environmentvalues/accessibilityreducemotion}{Preferência}\sepW \fonteEstudo{https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@media/prefers-reduced-motion}{MDN · Redução}\sepW \fonteEstudo{https://www.w3.org/WAI/WCAG22/Understanding/animation-from-interactions.html}{WCAG · 2.3.3}}
+
+\pagDin{teste}{PESQUISA / RETOMADA}{Qual é a próxima visita?}
+\abertura{Você quer saber se manter a vizinhança da oficina ajuda na volta. Que detalhe precisa ser igual para que o foco não dê a resposta?}
+
+\comparacao{fig:31-teste}
+  {A oficina das 15h recebe o foco nas duas versões. Muda a margem de retorno.}
+  {\variante{\testeW{1}}{Versão A}{Alinhe a oficina ao topo da lista. A área disponível abaixo dela aumenta.}}
+  {\variante{\testeW{2}}{Versão B}{Recupere a margem anterior. Parte do contexto acima da oficina ainda pode ser vista.}}
+
+\intertitulo{Prepare o encontro}
+Use uma versão por participante. Distribua as versões por sorteio. Mantenha iguais as visitas, o tamanho da janela, o método de entrada e o movimento. Confira que o Jardim cabe nas duas condições da figura~\ref{fig:31-teste}.
+
+\intertitulo{Dê a mesma tarefa}
+Parta da ficha. Diga “Confira a sala da oficina das 15h. Depois volte ao roteiro e escolha a primeira visita após essa oficina”. Evite citar o Jardim ou indicar a tecla seguinte. Anote a sala mencionada separadamente.
+
+\intertitulo{Registre o percurso}
+Guarde a primeira escolha mesmo se houver correção. Registre qualquer pista antes de oferecê-la. Se a pessoa parar, encerre a tentativa. Depois pergunte o que ela procurou ao voltar. Evite explicar a diferença entre as versões antes da escolha.
+
+\vfill\nota{\fonteEstudo{https://www.gov.uk/service-manual/user-research/using-moderated-usability-testing}{Teste moderado}\sepW \relerW{ancora}{Margem}\sepW \relerW{grupos}{Dados}}
+
+\pagDin{grupos}{PESQUISA / RESULTADOS}{Acertou de primeira?}
+\abertura{Alguém escolheu a oficina de novo, percebeu o engano e seguiu sozinho para o Jardim. Em qual coluna você contaria essa pessoa?}
+
+\comparacao{fig:31-grupos}
+  {Cada círculo representa uma pessoa fictícia. O preenchimento indica acerto direto.}
+  {\variante{\gruposW{1}}{Topo}{Sete acertaram de primeira. Três se corrigiram sozinhos, uma pessoa precisou de ajuda e uma parou.}}
+  {\variante{\gruposW{2}}{Margem}{Nove acertaram de primeira. Duas se corrigiram sozinhas e uma precisou de ajuda. Ninguém parou.}}
+
+\intertitulo{Mantenha os denominadores}
+Na figura~\ref{fig:31-grupos}, o acerto direto passa de $7/12$ para $9/12$. A diferença é de duas pessoas em doze, cerca de 16,7 pontos percentuais. Quem parou também entrou no total de tentativas.
+
+\intertitulo{Mude a pergunta}
+Quantas pessoas chegaram ao Jardim sem pista? Some as correções independentes. Agora são dez e onze, uma diferença de uma pessoa. Se a pista veio antes da escolha correta, classifique o sucesso como assistido.
+
+\intertitulo{Planeje a repetição}
+Esses números simulam uma leitura de resultados. Pergunte a quem repetiu a oficina qual linha esperava encontrar. Em outra rodada, aumente a letra e confira se o Jardim sai da área visível em alguma versão.
+
+\vfill\nota{\relerW{teste}{Teste}\sepW \fonteEstudo{https://www.gov.uk/service-manual/user-research/using-moderated-usability-testing}{Teste moderado}\sepW \relerW{pratica}{Prática}}
+
+\pagDin{codigo}{SWIFTUI / APLICAÇÃO}{Dois limites na prática}
+\abertura{Como resumir a rolagem em três informações úteis para a barra do roteiro?}
+
+\intertitulo{01\quad Observe a lista certa}
+Em uma tela para iOS 18 ou posterior, declare \texttt{@State private var compacta = false}. No corpo da tela, exiba a barra acima da lista. O trecho abaixo pressupõe visitas identificáveis, cada uma com título.
+
+{\small
+\begin{verbatim}
+ScrollView {
+    LazyVStack {
+        ForEach(visitas) { Text($0.titulo) }
+    }
+}
+.onScrollGeometryChange(for: Int.self) { g in
+    let y = g.contentOffset.y + g.contentInsets.top
+    return y >= 96 ? 1 : (y <= 48 ? -1 : 0)
+} action: { _, faixa in
+    if faixa != 0 { compacta = faixa > 0 }
+}
+\end{verbatim}
+}
+
+\intertitulo{02\quad Leia a faixa}
+O exemplo soma o recuo superior ao deslocamento. Verifique a origem em repouso. Aqui os valores são pontos da interface nativa. Ao sair de 100 e chegar a 70, a ação recebe zero e mantém a barra compacta. Em 48, expande. Calibre as medidas no aparelho.
+
+\intertitulo{03\quad Reconstrua a volta}
+Aplique \texttt{scrollTargetLayout()} à pilha. Na lista, use \texttt{scrollPosition(id:anchor:)}. Guarde a seleção à parte. Alinhar ao topo localiza a sessão, mas pode perder a margem.
+
+\intertitulo{04\quad Teste os dois focos}
+Combine \texttt{FocusState} para entrada e \texttt{AccessibilityFocusState} para foco assistivo. Aguarde a linha existir. Teste com teclado e depois com VoiceOver.
+
+\vfill\nota{\fonteEstudo{https://developer.apple.com/documentation/swiftui/view/onscrollgeometrychange(for:of:action:)}{Geometria}\sepW \fonteEstudo{https://developer.apple.com/documentation/swiftui/view/scrollposition(id:anchor:)}{Posição}\sepW \fonteEstudo{https://developer.apple.com/documentation/swiftui/focusstate}{Foco}\sepW \fonteEstudo{https://developer.apple.com/documentation/swiftui/accessibilityfocusstate}{Foco assistivo}\sepW \relerW{barra}{Barra}}
+
+\pagDin{pratica}{LABORATÓRIO / DÉRIVE}{Interrompa a volta}
+\abertura{Baixe o laboratório 31 e abra o HTML sem rede. Comece em Restaurar. Acompanhe a fase, a ordem e o total de consultas.}
+
+\intertitulo{01\quad Mude de ideia}
+Com movimento permitido, marque Passo a passo. Abra a oficina das 15h. Avance 200 ms, abra Como chegar e peça Voltar. Avance 100 ms. Peça Reabrir e avance 32 ms. Confira os 50,51\% de abertura. Envie o fim anterior. A ficha ainda está abrindo? Quantas consultas você iniciou?
+
+\intertitulo{02\quad Mude a lista}
+Inclua a mostra das 14h. Desmarque Passo a passo, deixe a ficha abrir e volte. Confira a hora, a margem e o destino do próximo Tab. Repita, agora removendo a oficina das 15h durante a consulta. Leia a mensagem antes de avançar.
+
+\intertitulo{03\quad Interrompa o relógio}
+Restaure. Abra a oficina por etapas e expanda a orientação. Simule uma pausa do app e confira a retomada. Peça Voltar e ative Reduzir movimento. Se o sistema já pede redução, faça as trocas diretas e examine os instantes nas páginas 481 e 482.
+
+\intertitulo{04\quad Compare as versões}
+Inicie A ou B no teste. Leia a tarefa da página 487. Registre a ajuda antes de dar uma pista. Copie o resultado antes de preparar outra tentativa. Os dados ficam na página enquanto o teste está aberto.
+
+\intertitulo{Sem navegador}
+Em uma folha, escreva as quatro fases. Use um clipe para indicar a fase atual. Em três papéis, anote Abrir, Voltar e Reabrir com seus números de ordem. Execute os pedidos em sequência. Entregue os avisos de fim na ordem 2, 1 e 3. Qual deles pode mover o clipe?
+
+\vfill\nota{\fonteEstudo{\urlProjeto/tree/main/laboratorio}{Laboratório 31}\sepW \relerW{atraso}{Ordem}\sepW \relerW{volta}{Volta}\sepW \relerW{teste}{Tarefa}\sepW \relerW{grupos}{Dados}}
+
+\pagDin{revisao}{REVISÃO / TRANSFERÊNCIA}{Uma faixa na fila}
+\abertura{No trem, você abre a letra de uma música. A mesma faixa aparece duas vezes na fila. Alguém acrescenta uma canção antes dela. Como voltar à ocorrência certa sem interromper o áudio?}
+
+\intertitulo{01\quad Identifique o que mudou}
+Dê uma chave a cada entrada da fila. Que erro surgiria se usasse o nome da faixa ou o identificador da gravação? Abra a letra, feche e reabra sem concluir a volta. Quais avisos de fim podem alterar a tela? Quantas vezes o áudio deve recomeçar?
+\par\nota{\hyperref[cap:design-de-comportamentos-dinamicos]{\textcolor{Azul}{Início}}\sepW \relerW{estados}{Estados}\sepW \relerW{tabela}{Tabela}\sepW \relerW{identidade}{Sessão}\sepW \relerW{atraso}{Ordem}\sepW \relerW{expandir}{Expansão}}
+
+\intertitulo{02\quad Reconstrua a linha}
+Marque a altura da faixa na janela antes da abertura. Inclua uma música no começo da fila. O que acontece se o sistema já ajustou a rolagem? Indique onde fica o foco se a faixa sumir. Desenhe dois elementos que deveriam compartilhar o mesmo instante.
+\par\nota{\relerW{barra}{Barra}\sepW \relerW{ancora}{Margem}\sepW \relerW{foco}{Foco}\sepW \relerW{curva}{Curva}\sepW \relerW{volta}{Volta}\sepW \relerW{camadas}{Pistas}\sepW \relerW{mudanca}{Mudança}}
+
+\intertitulo{03\quad Prepare a escuta}
+Repita a tarefa depois de uma ligação e com movimento reduzido. Como saber se a pessoa encontrou a próxima faixa sem ajuda? Decida o que registrar se ela tocar na primeira ocorrência, perceber o engano e corrigir a própria escolha.
+\par\nota{\relerW{pausa}{Pausa}\sepW \relerW{reduzir}{Redução}\sepW \relerW{teste}{Teste}\sepW \relerW{grupos}{Dados}\sepW \relerW{codigo}{SwiftUI}\sepW \relerW{pratica}{Prática}}
+
+\intertitulo{Que verbo usar?}
+Compare “Remover da fila” e “Apagar música”. Qual ação você esperaria poder desfazer? O capítulo 32 abre o módulo 7 com UX Writing e a escolha das palavras que orientam uma decisão.
+
+\vfill\nota{\fonteEstudo{\urlProjeto/tree/main/volume-3}{Volume III · Exercícios}\sepW \fonteEstudo{\urlProjeto/tree/main/laboratorio}{Laboratório 31}\sepW \hyperref[cap:design-de-comportamentos-dinamicos]{\textcolor{Azul}{Início do capítulo}}}
+\voltarAoPlano
+\endgroup
