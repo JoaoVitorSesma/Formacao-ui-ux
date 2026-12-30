@@ -1,5 +1,12 @@
 # Histórico de alterações
 
+## Em preparação · Capítulo 31 · Design de comportamentos dinâmicos
+
+- O capítulo 31 fecha o módulo 6 nas páginas 472 a 491 do [Volume I](publicacao/Formacao_UI_UX_Volume_I.pdf). Os capítulos anteriores conservam a paginação.
+- Dezessete figuras acompanham a sessão das 15h desde a abertura até a volta ao roteiro. O exemplo em SwiftUI mostra quando compactar e expandir a barra do roteiro.
+- O [laboratório 31](laboratorio/31-comportamento.html) permite inverter o movimento, entregar um aviso antigo e mudar o roteiro. O teste compara duas margens de leitura com o foco na mesma visita.
+- O [Volume III](volume-3/) reúne 124 atividades com gabaritos. Os quatro novos exercícios tratam de uma fila de reprodução, uma parada de bonde, uma legenda em movimento e um teste de retomada.
+
 ## Em preparação · Capítulo 30 · Física e matemática do Motion Design
 
 - O [Volume I](publicacao/Formacao_UI_UX_Volume_I.pdf) chega a 471 páginas. O capítulo 30 ocupa as páginas 452 a 471 e mantém a paginação dos capítulos anteriores.

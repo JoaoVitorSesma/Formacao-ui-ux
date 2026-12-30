@@ -6,7 +6,7 @@
 
 <a href="publicacao/Formacao_UI_UX_Volume_I.pdf"><img src="volume-1/editorial/do-esboco-ao-icone.png" width="300" alt="Abrir o Volume I em PDF — Do esboço ao ícone"></a>
 
-**Novidade no Volume I · Física e matemática do Motion Design, páginas 452 a 471.** Dois cartões estão no mesmo ponto aos 240 ms. Qual deles se move mais rápido? [Compare as curvas e inverta a mola durante a abertura](laboratorio/30-fisica.html). A edição de 471 páginas reúne os capítulos 1 a 30.
+**Novidade no Volume I · Design de comportamentos dinâmicos, páginas 472 a 491.** Você pediu para voltar e mudou de ideia. A ficha da oficina ainda está fechando. [Reabra a ficha e mude a ordem das visitas](laboratorio/31-comportamento.html). A edição de 491 páginas reúne os capítulos 1 a 31.
 
 | Capítulo | Páginas | O que você vai praticar |
 |---|---|---|
@@ -40,8 +40,9 @@
 | 28 · Gestos e métodos de interação | 412 a 431 | Abrir a sala da oficina por gesto ou botão, recuar antes de soltar e mudar a ordem dos atalhos. |
 | 29 · Animações e microinterações | 432 a 451 | Seguir a oficina em cinco quadros, interromper a abertura do ingresso e reencontrar a visita seguinte. |
 | 30 · Física e matemática do Motion Design | 452 a 471 | Ler posição e velocidade, traçar uma curva de Bézier e inverter o movimento da alça depois de soltar. |
+| 31 · Design de comportamentos dinâmicos | 472 a 491 | Interromper a volta, reorganizar o roteiro e recuperar a sessão, a margem e o foco. |
 
-[Experimentar os 30 laboratórios](laboratorio/) · [Resolver as 120 atividades](volume-3/)
+[Experimentar os 31 laboratórios](laboratorio/) · [Resolver as 124 atividades](volume-3/)
 
 Formação independente em UI/UX, em português, com as *Human Interface Guidelines* da Apple como referência principal. O projeto acompanha a criação do **Dérive**, um aplicativo de viagens, para estudar como decisões de interface afetam tarefas como editar um evento, consultar um roteiro ou navegar por um mapa.
 
