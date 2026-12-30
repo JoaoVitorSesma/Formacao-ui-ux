@@ -6,7 +6,7 @@
 
 <a href="publicacao/Formacao_UI_UX_Volume_I.pdf"><img src="volume-1/editorial/do-esboco-ao-icone.png" width="300" alt="Abrir o Volume I em PDF — Do esboço ao ícone"></a>
 
-**Novidade no Volume I · Padrões de experiência, páginas 372 a 391.** Você sai do hotel com a reserva confirmada. O sinal cai no caminho. O ingresso vai abrir na portaria? [Faça a viagem com e sem a cópia no aparelho](laboratorio/26-experiencia.html). A edição de 391 páginas reúne os capítulos 1 a 26.
+**Novidade no Volume I · Estados, feedback e tratamento de erros, páginas 392 a 411.** A barra chegou a 100%. Já é seguro sair do hotel sem internet? [Interrompa a conferência e tente abrir o ingresso sem rede](laboratorio/27-estados.html). A edição de 411 páginas reúne os capítulos 1 a 27 e encerra o módulo 5.
 
 | Capítulo | Páginas | O que você vai praticar |
 |---|---|---|
@@ -36,8 +36,9 @@
 | 24 · Formulários e entrada de dados | 336 a 353 | Corrigir o horário de um encontro, preservar o rascunho e verificar se o resultado atende ao pedido. |
 | 25 · Apresentação de interfaces | 354 a 371 | Escolher entre folha e tela cheia, interromper o arrasto e voltar à nota ou à agenda sem perder o contexto. |
 | 26 · Padrões de experiência | 372 a 391 | Preparar o ingresso antes de perder a rede, mapear a ajuda na portaria e decidir quando dispensar um lembrete. |
+| 27 · Estados, feedback e tratamento de erros | 392 a 411 | Distinguir uma falha de uma conferência pendente, recuperar o ingresso sem rede e desfazer uma edição. |
 
-[Experimentar os 26 laboratórios](laboratorio/) · [Resolver as 104 atividades](volume-3/)
+[Experimentar os 27 laboratórios](laboratorio/) · [Resolver as 108 atividades](volume-3/)
 
 Formação independente em UI/UX, em português, com as *Human Interface Guidelines* da Apple como referência principal. O projeto acompanha a criação do **Dérive**, um aplicativo de viagens, para estudar como decisões de interface afetam tarefas como editar um evento, consultar um roteiro ou navegar por um mapa.
 
