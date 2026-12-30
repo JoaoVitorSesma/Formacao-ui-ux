@@ -1,0 +1,238 @@
+% Diagramas originais do Dérive. Coordenadas em milímetros de impressão.
+\definecolor{NoiteT}{HTML}{153F75}
+\definecolor{VerdeT}{HTML}{075C53}
+\definecolor{GeloT}{HTML}{CCF0E9}
+\definecolor{RioT}{HTML}{C9E1FE}
+\definecolor{AlertaT}{HTML}{932E22}
+\definecolor{ClaroT}{HTML}{FFE2D9}
+\tikzset{planoT/.style={x=1mm,y=1mm,inner sep=0pt,line cap=round,line join=round,
+  text=Tinta,font=\tipo{11}{13}},forteT/.style={font=\bfseries\tipo{11.5}{13}},
+  miniT/.style={font=\tipo{10}{12}},cantoT/.style={rounded corners=2mm}}
+\newcommand{\quadroT}[1]{%
+ \begin{tikzpicture}[planoT]
+  \fill[Nevoa,rounded corners=3mm] (0,0) rectangle (79,53);
+  #1
+ \end{tikzpicture}}
+\newcommand{\boxT}[3]{\fill[#3,cantoT] (4,#1) rectangle (75,#2);}
+\newcommand{\esqT}[3]{\node[anchor=west] at (#1,#2) {#3};}
+\newcommand{\dirT}[2]{\node[anchor=east,miniT] at (71,#1) {#2};}
+\newcommand{\forteT}[3]{\node[anchor=west,forteT] at (#1,#2) {#3};}
+\newcommand{\meioT}[2]{\node[miniT] at (39.5,#1) {#2};}
+\newcommand{\acaoT}[3]{%
+  \boxT{#1-5}{#1+5}{#2}
+  \node[text=white,forteT] at (39.5,#1) {#3};}
+\newcommand{\fichaT}[3]{%
+  \boxT{#1-8}{#1+8}{white}
+  \forteT{8}{#1+3}{#2}\esqT{8}{#1-3}{#3}}
+\newcommand{\cabT}{\forteT{5}{46}{Oficina de azulejos}\dirT{46}{15h}}
+\newcommand{\tracoT}[4]{\draw[NoiteT,thick,->] (#1,#2)--(#3,#4);}
+\newcommand{\anelT}[4]{\draw[NoiteT,thick,dashed,cantoT] (#1,#2) rectangle (#3,#4);}
+\newcommand{\pontoT}[2]{\fill[NoiteT] (#1,#2) circle (2.5);\fill[white] (#1,#2) circle (1);}
+\newcommand{\origemT}[1]{\quadroT{%
+  \cabT
+  \ifnum#1=1
+    \fichaT{30}{Ingresso K82}{18 de maio · Cópia verificada}
+    \acaoT{14}{NoiteT}{Mostrar sala}
+    \draw[NoiteT,line width=2pt] (32,5)--(47,5);
+  \else
+    \acaoT{33}{NoiteT}{Recolher sala}
+    \boxT{6}{25}{GeloT}\forteT{8}{19}{Sala Sol}\esqT{8}{12}{Mesa ao lado da porta}
+    \draw[NoiteT,line width=2pt] (32,3)--(47,3);
+  \fi}}
+\newcommand{\familiaT}[1]{\quadroT{%
+  \forteT{5}{46}{Agenda}\dirT{46}{18 de maio}
+  \ifnum#1=1
+    \boxT{20}{38}{white}
+    \forteT{8}{29}{Mostrar sala}
+    \pontoT{66}{29}
+    \tracoT{39}{18}{39}{12}
+    \meioT{6}{Sala Sol · 15h}
+  \else
+    \boxT{20}{38}{white}
+    \forteT{8}{29}{Oficina}\pontoT{66}{29}
+    \tracoT{62}{29}{30}{29}
+    \boxT{4}{16}{GeloT}\meioT{10}{Ações · Adicionar aos atalhos}
+  \fi}}
+\newcommand{\areaT}[1]{\quadroT{%
+  \forteT{5}{46}{18 de maio}
+  \boxT{27}{40}{white}\esqT{7}{33.5}{14:50 · Fonte}
+  \boxT{11}{25}{white}\esqT{7}{18}{15:00 · Oficina}
+  \draw[NoiteT,line width=2pt] (30,7)--(48,7);
+  \ifnum#1=1
+    \anelT{4}{4}{75}{41}\pontoT{64}{34}\tracoT{64}{30}{64}{15}
+  \else
+    \anelT{20}{2}{58}{11}\pontoT{64}{34}\tracoT{64}{30}{64}{15}
+  \fi}}
+\newcommand{\reguaT}[2]{%
+  \draw[NoiteT,thick] (9,38)--(9,8);
+  \foreach \y/\n in {38/0,23/60,8/120}{
+    \draw[NoiteT,thick] (7,\y)--(11,\y);
+    \node[miniT,anchor=west] at (13,\y) {\n};}
+  \draw[dashed,Secundaria] (23,23)--(74,23);
+  \draw[NoiteT,line width=1.5pt,->] (29,38)--(29,38-#1/4);
+  \pontoT{29}{38}
+  \fill[NoiteT] (29,38-#1/4) circle (1.4);
+  \forteT{37}{33}{#1 px}
+  \esqT{37}{13}{#2}}
+\newcommand{\limiarT}[1]{\quadroT{%
+  \forteT{5}{46}{Soltura para baixo}
+  \ifnum#1=1\reguaT{59}{Recolhido}\else\reguaT{60}{Aberto}\fi}}
+\newcommand{\recuoT}[1]{\quadroT{%
+  \forteT{5}{46}{Movimento do dedo}
+  \node[miniT,anchor=west] at (5,35) {0};
+  \node[miniT,anchor=west] at (5,21.5) {60};
+  \draw[dashed,Secundaria] (12,21.5)--(74,21.5);
+  \draw[NoiteT,very thick] (16,35)--(39,14.3);
+  \pontoT{16}{35}\pontoT{39}{14.3}
+  \node[miniT] at (39,8) {92};
+  \ifnum#1=1
+    \draw[NoiteT,very thick] (39,14.3)--(65,26.9);
+    \pontoT{65}{26.9}\node[miniT] at (65,33) {36};
+    \node[miniT] at (65,5) {Volta};
+  \else
+    \draw[NoiteT,very thick] (39,14.3)--(65,20.6);
+    \pontoT{65}{20.6}\node[miniT] at (65,27) {64};
+    \node[miniT] at (65,5) {Abre};
+  \fi}}
+\newcommand{\cancelarT}[1]{\quadroT{%
+  \forteT{5}{46}{Prévia em 80 px}
+  \boxT{28}{39}{white}\meioT{33.5}{O detalhe começou recolhido}
+  \tracoT{39.5}{27}{39.5}{21}
+  \ifnum#1=1
+    \boxT{4}{20}{GeloT}\forteT{8}{15}{Soltura recebida}\esqT{8}{9}{Mostrar Sala Sol}
+  \else
+    \boxT{4}{20}{ClaroT}\forteT{8}{15}{Gesto cancelado}\esqT{8}{9}{Manter recolhido}
+  \fi}}
+\newcommand{\instanteT}[3]{%
+  \fill[white,cantoT] (#1,10) rectangle (#1+21,40);
+  \node[miniT] at (#1+10.5,35.5) {K82};
+  \ifnum#2>0
+    \fill[RioT,cantoT] (#1+1,31-#2) rectangle (#1+20,31);
+  \fi
+  \ifnum#2=17 \node[miniT] at (#1+10.5,22) {Sol};\fi
+  \draw[NoiteT,line width=1.6pt] (#1+5,29-#2)--(#1+16,29-#2);
+  \node[miniT] at (#1+10.5,5) {#3};}
+\newcommand{\movT}[1]{\quadroT{%
+  \forteT{5}{46}{\ifnum#1=1 Acompanhar a alça\else Trocar ao soltar\fi}
+  \instanteT{4}{0}{Início}
+  \ifnum#1=1 \instanteT{29}{10}{72 px}\else\instanteT{29}{0}{72 px}\fi
+  \instanteT{54}{17}{Soltou}}}
+\newcommand{\linhaT}[3]{\boxT{#1-5}{#1+5}{#2}\esqT{8}{#1}{#3}}
+\newcommand{\ordemT}[1]{\quadroT{%
+  \forteT{5}{46}{Atalhos}
+  \ifnum#1=1
+    \linhaT{33}{white}{Mapa}\linhaT{21}{RioT}{Ingresso}
+    \pontoT{62}{21}\tracoT{62}{25}{62}{39}
+    \draw[NoiteT,thick] (5,40)--(74,40);
+  \else
+    \linhaT{33}{GeloT}{Ingresso}\linhaT{21}{white}{Mapa}
+    \dirT{33}{1 de 3}
+  \fi
+  \linhaT{9}{white}{Lista}}}
+\newcommand{\cursorT}[2]{%
+  \begin{scope}[shift={(#1,#2)}]
+    \filldraw[fill=NoiteT,draw=white,thick] (0,0)--(1,-10)--(3.5,-7.5)--(5.5,-11)--(8,-9.5)--(6,-6)--(10,-6)--cycle;
+  \end{scope}}
+\newcommand{\mouseT}[1]{\quadroT{%
+  \cabT
+  \fichaT{29}{Ingresso K82}{Cópia verificada}
+  \ifnum#1=1
+    \cursorT{60}{32}
+    \meioT{10}{Ação só ao passar o cursor}
+  \else
+    \acaoT{11}{NoiteT}{Mostrar sala}\cursorT{60}{15}
+  \fi}}
+\newcommand{\teclaT}[1]{\quadroT{%
+  \forteT{5}{46}{Ordem de foco}
+  \ifnum#1=1
+    \linhaT{33}{white}{1 · Mostrar sala}
+    \linhaT{9}{white}{2 · Ver agenda}
+    \tracoT{39}{27}{39}{15}
+  \else
+    \linhaT{33}{white}{1 · Recolher sala}
+    \linhaT{21}{GeloT}{2 · Ver orientação}
+    \linhaT{9}{white}{3 · Ver agenda}
+  \fi
+  \anelT{3}{27}{76}{39}}}
+\newcommand{\lapisT}[1]{\quadroT{%
+  \forteT{5}{46}{Mapa da oficina}
+  \boxT{5}{39}{white}
+  \draw[Secundaria,thick] (10,10)--(10,34)--(64,34)--(64,10)--(45,10) (10,10)--(32,10);
+  \node[miniT] at (26,25) {Sala Sol};
+  \ifnum#1=1
+    \draw[VerdeT,very thick] (36,9) .. controls (34,14) and (30,18) .. (42,17) .. controls (49,17) and (48,8) .. (38,9);
+  \else
+    \fill[GeloT,cantoT] (13,13) rectangle (48,20);
+    \node[miniT] at (30,16.5) {Marcar porta};
+  \fi
+  \filldraw[draw=NoiteT,fill=RioT] (44,18)--(47,25)--(58,36)--(62,32)--(51,21)--cycle;
+  \draw[NoiteT] (47,25)--(51,21);}}
+\newcommand{\vozT}[1]{\quadroT{%
+  \forteT{5}{46}{Nome do botão}
+  \acaoT{32}{NoiteT}{Mostrar sala}
+  \tracoT{39}{26}{39}{20}
+  \boxT{4}{19}{white}\meioT{14}{Nome acessível}
+  \meioT{8}{\ifnum#1=1 Expandir detalhes\else Mostrar sala da oficina\fi}}}
+\newcommand{\espacoT}[1]{\quadroT{%
+  \forteT{5}{46}{\ifnum#1=1 Apontar\else Ativar\fi}
+  \boxT{24}{39}{white}
+  \ifnum#1=1
+    \anelT{6}{26}{73}{37}
+    \meioT{31.5}{Mostrar sala}
+    \draw[NoiteT,thick] (39.5,21) circle (1.6);
+    \meioT{10}{Alvo em destaque}
+  \else
+    \meioT{31.5}{Recolher sala}
+    \boxT{6}{21}{GeloT}\forteT{9}{13.5}{Sala Sol}
+    \dirT{13.5}{15h}
+  \fi}}
+\newcommand{\fisicoT}[1]{\quadroT{%
+  \ifnum#1=1
+    \forteT{5}{46}{Apple Watch}
+    \fill[NoiteT,cantoT] (20,11) rectangle (54,40);
+    \fill[NoiteT,cantoT] (55,23) rectangle (59,32);
+    \draw[->,thick,VerdeT] (62,35) .. controls (68,34) and (68,22) .. (62,21);
+    \node[miniT,text=white] at (37,32) {14:50};
+    \node[miniT,text=white] at (37,25) {15:00};
+    \node[miniT,text=white] at (37,18) {16:30};
+    \meioT{5}{Percorrer a agenda}
+  \else
+    \forteT{5}{46}{iPhone compatível}
+    \fill[NoiteT,cantoT] (21,11) rectangle (57,40);
+    \fill[VerdeT,cantoT] (17,28) rectangle (20,36);
+    \tracoT{8}{32}{16}{32}
+    \node[miniT,text=white] at (39,29) {Abrir};
+    \node[miniT,text=white] at (39,22) {a agenda};
+    \meioT{5}{Atalho escolhido pela pessoa}
+  \fi}}
+\newcommand{\rotuloT}[1]{\quadroT{%
+  \cabT
+  \meioT{36}{18 de maio · K82}
+  \acaoT{26}{NoiteT}{\ifnum#1=1 Detalhes\else Mostrar sala\fi}
+  \draw[NoiteT,line width=2pt] (32,15)--(47,15);
+  \meioT{6}{Ver agenda}}}
+\newcommand{\dadosT}[1]{\quadroT{%
+  \forteT{5}{46}{\ifnum#1=1 Detalhes\else Mostrar sala\fi}\dirT{46}{12 pessoas}
+  \foreach \i in {1,...,12}{
+    \ifnum\i>\ifnum#1=1 6\else 9\fi\relax
+      \draw[Secundaria] (5.6*\i+3,34) circle (2);
+    \else
+      \fill[VerdeT] (5.6*\i+3,34) circle (2);
+    \fi}
+  \meioT{25}{\ifnum#1=1 6\else 9\fi\ abriram pelo botão de primeira}
+  \boxT{5}{19}{white}
+  \meioT{12}{\ifnum#1=1 3 abriram\else 1 abriu\fi\ pela alça de primeira}}}
+\newcommand{\voltaT}[1]{\quadroT{%
+  \forteT{5}{46}{O detalhe começa aberto}
+  \draw[NoiteT,thick] (10,12)--(10,38);
+  \node[miniT,anchor=west] at (13,12) {340};
+  \node[miniT,anchor=west] at (13,27) {280};
+  \draw[Secundaria,dashed] (22,27)--(73,27);
+  \pontoT{31}{12}
+  \ifnum#1=1
+    \tracoT{31}{16}{31}{26.5}
+    \forteT{38}{35}{Solta em 282}\esqT{38}{15}{Fica aberto}
+  \else
+    \tracoT{31}{16}{31}{28}
+    \forteT{38}{35}{Solta em 276}\esqT{38}{15}{Recolhe}
+  \fi}}
