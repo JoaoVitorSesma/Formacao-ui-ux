@@ -1,10 +1,10 @@
 # Estado da formação
 
-O [PR #32](https://github.com/JoaoVitorSesma/Formacao-ui-ux/pull/32) integrou o capítulo 27 sobre estados, feedback e tratamento de erros. A [publicação automática](https://github.com/JoaoVitorSesma/Formacao-ui-ux/actions/runs/52645004231) gerou o Volume I com 411 páginas. O capítulo **28 · Gestos e métodos de interação** abre o módulo 6 com duas tarefas da oficina de azulejos. Como descobrir a sala e como levar o ingresso ao topo dos atalhos?
+O [PR #32](https://github.com/JoaoVitorSesma/Formacao-ui-ux/pull/32) integrou o capítulo 27 sobre estados, feedback e tratamento de erros. A [publicação automática](https://github.com/JoaoVitorSesma/Formacao-ui-ux/actions/runs/52645004231) gerou o Volume I com 411 páginas. A [proposta #33](https://github.com/JoaoVitorSesma/Formacao-ui-ux/pull/33) abre o módulo 6. No capítulo **28 · Gestos e métodos de interação**, o leitor descobre a sala da oficina por gesto ou botão. No **29 · Animações e microinterações**, acompanha o ingresso até a ficha e testa se consegue retomar o roteiro.
 
 ## Para estudar
 
-[Abra o Volume I](../publicacao/Formacao_UI_UX_Volume_I.pdf). As páginas 2 a 4 apresentam o plano dos 60 capítulos. A edição de 431 páginas inclui os capítulos 1 a 28.
+[Abra o Volume I](../publicacao/Formacao_UI_UX_Volume_I.pdf). As páginas 2 a 4 apresentam o plano dos 60 capítulos. A edição de 451 páginas inclui os capítulos 1 a 29.
 
 | Capítulo | Páginas | Prática |
 |---|---|---|
@@ -36,14 +36,15 @@ O [PR #32](https://github.com/JoaoVitorSesma/Formacao-ui-ux/pull/32) integrou o 
 | 26 · Padrões de experiência | 372 a 391 | Preparar o ingresso antes de perder a rede, mapear a ajuda na portaria e decidir quando dispensar um lembrete. |
 | 27 · Estados, feedback e tratamento de erros | 392 a 411 | Distinguir uma falha de uma conferência pendente, recuperar o ingresso sem rede e desfazer uma edição. |
 | 28 · Gestos e métodos de interação | 412 a 431 | Abrir a sala da oficina por gesto ou botão, recuar antes de soltar e mudar a ordem dos atalhos. |
+| 29 · Animações e microinterações | 432 a 451 | Seguir a oficina em cinco quadros, interromper a abertura do ingresso e reencontrar a visita seguinte. |
 
 A [Etapa I do Dérive](../volume-4/01-diagnostico.md) reúne o diagnóstico da oficina e uma ficha para aplicar em outro fluxo. Cada capítulo disponível tem quatro [atividades com gabaritos separados](../volume-3/) e uma [demonstração offline](../laboratorio/). Consulte [como atualizar a cópia local](../volume-1/README.md) após a publicação.
 
 ## Para revisar
 
-Confira o [roteiro de revisão](../templates/REVISAO.md), a [matriz de fontes](MATRIZ-DE-COBERTURA.md) e o [estado por capítulo](capitulos.csv). O registro editorial mantém 28 textos em revisão e 32 planejados. A aprovação cabe ao mantenedor.
+Confira o [roteiro de revisão](../templates/REVISAO.md), a [matriz de fontes](MATRIZ-DE-COBERTURA.md) e o [estado por capítulo](capitulos.csv). O registro editorial mantém 29 textos em revisão e 31 planejados. A aprovação cabe ao mantenedor.
 
-O [laboratório 28](../laboratorio/28-gestos.html) compara botão, alça e teclado. O leitor pode recuar antes da soltura, interromper o gesto, reordenar os atalhos e reproduzir a abertura com movimento reduzido. A oficina e os dados de UX são fictícios. Faltam conferir o trecho de SwiftUI no Xcode, testar os dispositivos e acessórios físicos com as tecnologias assistivas, observar participantes e fazer a prova impressa em A4. As pendências anteriores permanecem registradas nos respectivos PRs.
+O [laboratório 28](../laboratorio/28-gestos.html) compara botão, alça e teclado. O [laboratório 29](../laboratorio/29-movimento.html) permite pausar e inverter a abertura do ingresso, retirar a cópia local e comparar a volta ao roteiro com e sem movimento. A oficina e os dados de UX são fictícios. Faltam conferir os exemplos de SwiftUI no Xcode, testar o retorno tátil, os acessórios e as tecnologias assistivas em dispositivos físicos, observar participantes e fazer a prova impressa em A4. As pendências anteriores permanecem registradas nos respectivos PRs.
 
 ### Revisão curricular · UI, UX e movimento
 
@@ -51,10 +52,12 @@ A [auditoria](AUDITORIA-CURRICULAR.md) identifica as lacunas e propõe quatro of
 
 Nas páginas 415 a 417, confronte 59 e 60 px, um recuo e um cancelamento. Na página 418, compare os quadros com e sem movimento. Confira o foco na página 421. Apresente apenas uma das versões da página 426 por participante. A [atividade 04](../volume-3/exercicios/cap28-q04.md) separa abrir a ficha de responder corretamente em que sala acontece a oficina.
 
+Nas páginas 437 e 438, compare a fração de tempo com o deslocamento da borda. Ao voltar à lista, verifique o foco na oficina. No ensaio das páginas 447 e 448, conte o primeiro acerto e a recuperação sem pistas. A [atividade 04 do capítulo 29](../volume-3/exercicios/cap29-q04.md) traz outros dois grupos para investigar se a conclusão sem ajuda melhorou.
+
 ### Marco de Fundamentos
 
 A [edição integrada após o PR #17](https://github.com/JoaoVitorSesma/Formacao-ui-ux/blob/b96ab47e03b416a2d728035aece08b388a699ed1/publicacao/Formacao_UI_UX_Volume_I.pdf) reúne os capítulos 1 a 12 e o piloto do 14. O conteúdo previsto para [v0.4.0](FLUXO-GIT.md) está na base e a publicação passou nas verificações automáticas. Os doze capítulos de Fundamentos continuam marcados como **em revisão**. Antes de lançar a versão, registrar o resultado da revisão editorial e confirmar com o mantenedor a edição a distribuir.
 
 ## Próxima etapa
 
-Depois do merge, conferir a publicação de 431 páginas, o laboratório 28 e os links das [112 atividades](../volume-3/) na base integrada. No [capítulo 29 · Animações e microinterações](SUMARIO.md), acompanhar o ingresso da lista ao detalhe em cinco quadros. Comparar corte, ampliação e transformação de forma, identificar o elemento compartilhado e preservar a orientação com movimento reduzido.
+Depois do merge, conferir a publicação de 451 páginas, os laboratórios 28 e 29 e os links das [116 atividades](../volume-3/) na base integrada. No [capítulo 30 · Física e matemática do Motion Design](SUMARIO.md), comparar as velocidades de duas aberturas de mesma duração. Traçar curvas de Bézier e investigar como uma mola responde à posição e à velocidade no instante em que o dedo solta o cartão.

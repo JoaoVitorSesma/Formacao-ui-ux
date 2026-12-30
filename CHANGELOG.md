@@ -1,5 +1,12 @@
 # Histórico de alterações
 
+## Em preparação · Capítulo 29 · Animações e microinterações
+
+- O [Volume I](publicacao/Formacao_UI_UX_Volume_I.pdf) chega a 451 páginas. O capítulo 29 ocupa as páginas 432 a 451 e mantém a paginação dos capítulos anteriores.
+- Dezessete figuras acompanham a abertura do ingresso e a volta ao roteiro. O texto compara corte, zoom e mudança de forma, examina a resposta visual e tátil ao reordenar atalhos e apresenta um exemplo de navegação em SwiftUI.
+- O [laboratório 29](laboratorio/29-movimento.html) permite medir cinco instantes, inverter a abertura, reduzir o movimento e distinguir a primeira escolha da recuperação sem pistas ao voltar à agenda.
+- O [Volume III](volume-3/) reúne 116 atividades com gabaritos. As quatro novas propostas trabalham a trajetória de uma fotografia, a identificação de visitas parecidas, uma confirmação antecipada e a interpretação de um teste fictício.
+
 ## Em preparação · Capítulo 28 · Gestos e métodos de interação
 
 - O [Volume I](publicacao/Formacao_UI_UX_Volume_I.pdf) chega a 431 páginas. O capítulo 28 abre o módulo 6 nas páginas 412 a 431 e mantém a paginação dos capítulos anteriores.
