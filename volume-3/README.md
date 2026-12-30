@@ -282,3 +282,12 @@ Experimente os valores da segunda questão no [laboratório](../laboratorio/). P
 | [02 · A parada do bonde](exercicios/cap31-q02.md) | Compensar uma inserção e reconhecer o limite físico da lista. | [Gabarito 02](gabaritos/cap31-q02.md) |
 | [03 · A legenda da foto](exercicios/cap31-q03.md) | Calcular a resposta da mola a uma troca de destino aos 100 ms. | [Gabarito 03](gabaritos/cap31-q03.md) |
 | [04 · A primeira escolha ficou registrada?](exercicios/cap31-q04.md) | Classificar correções, pistas e desistências em um teste de retorno. | [Gabarito 04](gabaritos/cap31-q04.md) |
+
+## Capítulo 32 · UX Writing e comunicação
+
+| Atividade | O que você vai praticar | Depois de resolver |
+|---|---|---|
+| [01 · Remover o quê?](exercicios/cap32-q01.md) | Nomear a ação pelo efeito e corrigir uma promessa indevida. | [Gabarito 01](gabaritos/cap32-q01.md) |
+| [02 · O documento no trem](exercicios/cap32-q02.md) | Distinguir uma falta confirmada de uma consulta interrompida. | [Gabarito 02](gabaritos/cap32-q02.md) |
+| [03 · O portão e o fuso](exercicios/cap32-q03.md) | Adaptar data, quantidade e direção sem alterar o identificador. | [Gabarito 03](gabaritos/cap32-q03.md) |
+| [04 · A pessoa explicou e conseguiu?](exercicios/cap32-q04.md) | Cruzar duas respostas orais e avaliar a execução separadamente. | [Gabarito 04](gabaritos/cap32-q04.md) |
