@@ -685,3 +685,25 @@ capitulo,titulo,url,data_consulta,versao,status,observacoes
 31,Using moderated usability testing,https://www.gov.uk/service-manual/user-research/using-moderated-usability-testing,2026-12-30,GOV.UK · Service Manual,verificado,Tarefa sem orientar a primeira escolha
 31,Overview of scroll anchoring,https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Scroll_anchoring/Overview,2026-12-30,MDN · CSS,verificado,Ajustes de rolagem do navegador ao mudar o conteúdo
 31,Element: getBoundingClientRect() method,https://developer.mozilla.org/en-US/docs/Web/API/Element/getBoundingClientRect,2026-12-30,MDN · Web APIs,verificado,Medir a posição de uma linha em relação à janela de leitura
+32,Writing,https://developer.apple.com/design/human-interface-guidelines/writing,2026-12-30,Apple HIG · multiplataforma,verificado,Voz e tom em cada contexto e linguagem orientada à ação
+32,Right to left,https://developer.apple.com/design/human-interface-guidelines/right-to-left,2026-12-30,Apple HIG · multiplataforma,verificado,Navegação espelhada e elementos visuais que mantêm a orientação
+32,Alerts,https://developer.apple.com/design/human-interface-guidelines/alerts,2026-12-30,Apple HIG · multiplataforma,verificado,Ações comuns reversíveis e decisões de alto impacto
+32,Buttons,https://developer.apple.com/design/human-interface-guidelines/buttons,2026-12-30,Apple HIG · multiplataforma,verificado,Rótulos que antecipam o efeito do botão
+32,Feedback,https://developer.apple.com/design/human-interface-guidelines/feedback,2026-12-30,Apple HIG · multiplataforma,verificado,Retorno adequado à importância do resultado
+32,Writing for interfaces,https://developer.apple.com/videos/play/wwdc2022/10037/,2026-12-30,Apple · WWDC22 · 10037,verificado,Objetivo da tela e escolha das palavras em contexto
+32,Add personality to your app through UX writing,https://developer.apple.com/videos/play/wwdc2024/10140/,2026-12-30,Apple · WWDC24 · 10140,verificado,Voz do produto e tom adequado à situação
+32,Localizing and varying text with a string catalog,https://developer.apple.com/documentation/xcode/localizing-and-varying-text-with-a-string-catalog,2026-12-30,Apple · Xcode,verificado,Extração de frases com contexto e variações de plural
+32,Testing localizations when running your app,https://developer.apple.com/documentation/xcode/testing-localizations-when-running-your-app,2026-12-30,Apple · Xcode,verificado,Idioma e região do aplicativo no esquema de execução
+32,Text,https://developer.apple.com/documentation/swiftui/text,2026-12-30,Apple · SwiftUI,verificado,Inicializadores de Text e comentário para tradução
+32,LocalizedStringKey,https://developer.apple.com/documentation/swiftui/localizedstringkey,2026-12-30,Apple · SwiftUI,verificado,Diferença entre literal localizável e variável String
+32,Date.FormatStyle,https://developer.apple.com/documentation/foundation/date/formatstyle,2026-12-30,Apple · Foundation,verificado,Apresentação de data e hora segundo a localidade
+32,Understanding SC 3.2.4 · Consistent Identification,https://www.w3.org/WAI/WCAG22/Understanding/consistent-identification.html,2026-12-30,W3C · WCAG 2.2 · AA,verificado,Identificação consistente da mesma função em páginas de um conjunto
+32,Understanding SC 2.5.3 · Label in Name,https://www.w3.org/WAI/WCAG22/Understanding/label-in-name.html,2026-12-30,W3C · WCAG 2.2 · A,verificado,Rótulo visível no nome acessível
+32,Understanding SC 3.3.3 · Error Suggestion,https://www.w3.org/WAI/WCAG22/Understanding/error-suggestion.html,2026-12-30,W3C · WCAG 2.2 · AA,verificado,Sugestão conhecida para erro de entrada detectado e exceções
+32,Understanding SC 4.1.3 · Status Messages,https://www.w3.org/WAI/WCAG22/Understanding/status-messages.html,2026-12-30,W3C · WCAG 2.2 · AA,verificado,Identificação de mensagens de estado sem transferir foco
+32,Structural markup and right-to-left text in HTML,https://www.w3.org/International/questions/qa-html-dir,2026-12-30,W3C · Internationalization,verificado,O atributo dir e o sentido do bloco
+32,Inline markup and bidirectional text in HTML,https://www.w3.org/International/articles/inline-bidi-markup/,2026-12-30,W3C · Internationalization,verificado,Isolamento de sequências em outro sentido com bdi e dir
+32,Intl.DateTimeFormat,https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl/DateTimeFormat,2026-12-30,MDN · JavaScript,verificado,Idioma e fuso explícito ao formatar o instante da oficina
+32,Intl.PluralRules,https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl/PluralRules,2026-12-30,MDN · JavaScript,verificado,Categorias de plural por localidade
+32,Using moderated usability testing,https://www.gov.uk/service-manual/user-research/using-moderated-usability-testing,2026-12-30,GOV.UK · Service Manual,verificado,Tarefa plausível e instruções neutras para pensar em voz alta
+32,Error message,https://design-system.service.gov.uk/components/error-message/,2026-12-30,GOV.UK · Design System,verificado,Explicar a correção junto à entrada preservada

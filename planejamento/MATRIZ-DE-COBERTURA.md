@@ -435,3 +435,16 @@ Consulta em 30 de dezembro de 2026. As [fontes registradas](../referencias/fonte
 | Recuperar o ponto de leitura | SwiftUI · scrollPosition, FocusState e AccessibilityFocusState. MDN · getBoundingClientRect, scroll anchoring e focus. WCAG 2.2 · 2.4.3 e 2.4.11 | Inserir uma visita antes da seleção. Confirmar a margem da linha, o foco e a alternativa se a sessão sumir. |
 | Mudar o alvo no meio | HIG · Motion. WWDC23 · Animate with springs. SwiftUI · spring e withAnimation. MDN · requestAnimationFrame | Ler posição e velocidade antes e depois das duas mudanças. Separar conclusão visual de decisão da pessoa. |
 | Concluir sem movimento | SwiftUI · accessibilityReduceMotion. MDN · prefers-reduced-motion. WCAG 2.2 · 2.3.3. GOV.UK · teste moderado | Trocar a preferência durante uma transição. Comparar o alinhamento da sessão e a primeira visita escolhida na volta. |
+
+## Capítulo 32 · UX Writing e comunicação
+
+Consulta em 30 de dezembro de 2026. As [fontes](../referencias/fontes.csv) orientam a escrita e a localização. Os nomes, os estados da oficina e os resultados do teste são exemplos didáticos do Dérive.
+
+| Decisão | Referências | Como verificar |
+|---|---|---|
+| Nomear ações do roteiro e do ingresso | HIG · Writing, Buttons e Alerts. WWDC22 · Writing for interfaces. WCAG 2.2 · 3.2.4 | Antecipar o que será removido e verificar o que continua disponível. |
+| Explicar o resultado sem prometer o que falta conferir | HIG · Feedback. WWDC24 · Add personality to your app through UX writing. WCAG 2.2 · 4.1.3 | Variar rede e cópia separadamente. Pedir que a pessoa explique qual documento pode mostrar. |
+| Corrigir uma entrada e nomear o comando | GOV.UK · Error message. WCAG 2.2 · 3.3.3 e 2.5.3 | Preservar o código digitado e comparar rótulo visível e nome acessível. |
+| Traduzir uma frase e formatar o evento | Xcode · String Catalog e testes de localização. SwiftUI · Text e LocalizedStringKey. Foundation · Date.FormatStyle. MDN · Intl.DateTimeFormat e Intl.PluralRules | Variar a quantidade, o espaço e a região. Manter o instante e o fuso do evento. |
+| Mudar a direção da leitura | HIG · Right to left. W3C Internationalization · estrutura e trechos bidirecionais | Conferir a seta e a ordem do identificador K82 em contexto da direita para a esquerda. |
+| Medir compreensão | GOV.UK · Using moderated usability testing | Variar apenas o título do aviso e distinguir a previsão oral da primeira ação e da recuperação. |
