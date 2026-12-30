@@ -1,0 +1,496 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>De volta à oficina · Laboratório 31</title>
+<style>
+* { box-sizing: border-box; min-width: 0 }
+[hidden] { display: none !important }
+:root {
+  color-scheme: light dark;
+  --bg: #edf2fa; --paper: white; --text: #101b31; --soft: #47566d; --blue: #214fca; --on: white;
+  --green: #08645b; --light: #daf5ef; --line: #c3d0e2; --error: #952f22; --rose: #fff0eb;
+  font: 100%/1.5 system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0e1626; --paper: #1a283e; --text: #f7f9ff; --soft: #c6d4e9; --blue: #abcbff;
+    --on: #101b31; --green: #91e2d9; --light: #123e40; --line: #526885;
+    --error: #ffb9ad; --rose: #3d2529;
+  }
+}
+body { margin: 0; background: var(--bg); color: var(--text); overflow-wrap: anywhere; accent-color: var(--blue);
+  font-variant-numeric: tabular-nums }
+main, noscript article { width: min(64rem,94%); margin: auto; padding-block: 4vh }
+h1,h2,h3,p,fieldset,legend,dl,dd,ol,ul { margin: 0; padding: 0; border: 0 }
+h1,h2,h3 { line-height: 1.16; letter-spacing: -.025em; text-wrap: balance }
+h1 { font-size: clamp(1.8rem,4.2vw,2.65rem) }
+h2,legend { font-size: 1.4rem; font-weight: 720 }
+legend { margin-bottom: .8rem }
+ul,ol { padding-inline-start: 1.4rem }
+li+li, dt:not(:first-child) { margin-top: .6rem }
+p, small, dt, footer { color: var(--soft) }
+label, dd, button, summary { font-weight: 650 }
+small, .rotulo { font-size: .875rem }
+.rotulo { color: var(--green); font-weight: 750; letter-spacing: .07em; text-transform: uppercase }
+.pilha, .colunas { display: grid; gap: 1.1rem; align-content: start }
+.colunas { align-items: start }
+.curta { gap: .65rem }
+.linha, .acoes, .opcao { display: flex; gap: .75rem; align-items: center; flex-wrap: wrap }
+.linha { justify-content: space-between }
+.painel { background: var(--paper); border-radius: 1.5rem; padding: clamp(1rem,3vw,2rem) }
+.separar { border-top: 1px solid var(--line); padding-top: 1.1rem }
+button,input { font: inherit; margin: 0; max-width: 100%; color: inherit }
+button {
+  background: var(--paper); border: 1px solid var(--soft); border-radius: .95rem; padding: .65rem .9rem }
+button, input[type=range], summary, .opcao { min-height: 48px }
+input[type=range] { width: 100% }
+input[type=checkbox] { height: 1.25rem; width: 1.25rem; flex: none }
+button,summary,.opcao,input[type=checkbox],input[type=range] { cursor: pointer }
+button { touch-action: manipulation; color: var(--blue); border-color: currentColor; font-weight: 650 }
+button.principal { color: var(--on); background: var(--blue); border-color: var(--blue) }
+summary { padding: .7rem 0; color: var(--blue) }
+button:enabled:hover, summary:hover { text-decoration: underline }
+button:enabled:active { color: var(--paper); background: var(--text) }
+button:disabled { color: var(--soft); background: var(--bg); cursor: default; border-style: dashed }
+:focus-visible, [tabindex="-1"]:focus { outline: 3px dashed var(--blue); outline-offset: 4px }
+.aviso { color: var(--green); font-weight: 650 }
+.aviso:empty { display: none }
+main { max-width: 60rem }
+.painel { border: 1px solid var(--line) }
+.acoes button { flex: 1 1 9rem }
+button[aria-pressed=true] { color:var(--on); background:var(--blue); border-color:var(--blue) }
+.opcao { padding-block:.45rem }
+#cabecalho { color: var(--green); background: var(--light); padding: .85rem; border-radius: 1rem }
+#cabecalho.compacto { padding-block: .4rem }
+#lista { height: 18rem; overflow: auto; overscroll-behavior: contain; padding: 0 .55rem;
+  border-block: 1px solid var(--line); scrollbar-gutter: stable }
+.visita { display: grid; width: 100%; text-align: left; margin-block: 8px; padding: .55rem .8rem }
+.visita:focus { outline-offset: -3px; background: var(--light); color: var(--green); outline: 3px dashed currentColor; }
+.visita small { color: inherit; font-weight: 450 }
+#ficha { background: var(--light); padding: 1rem; border-radius: 1rem }
+#ficha h3 { color: var(--green); font-size: 1.55rem }
+#ficha p { color: var(--text) }
+#expansao::after { content: " ＋" }
+#expansao[aria-expanded=true]::after { content: " −" }
+#trilho { background: var(--bg); height: 2rem; border-radius: 1rem; position: relative }
+#faixa { background: var(--green); border-radius: inherit; height: 100%; transform-origin: left }
+#seta { position:absolute; right: .65rem; top: .3rem; width: 1.4rem; line-height: 1.4rem;
+  text-align: center; border-radius: 50%; color: var(--green); background: var(--paper) }
+dl { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,7rem),1fr)); gap: .75rem }
+dt:not(:first-child) { margin: 0 }
+dd { font-size: 1.18rem }
+#eventos { font-size: .92rem; color: var(--soft) }
+#opcoes button { flex: 1 1 6rem }
+#teste { border-top: .3rem solid var(--green) }
+@media (min-width: 49rem) { .colunas { grid-template-columns: 1.1fr 1fr } }
+@media (forced-colors: active) {
+  .painel, #ficha, #trilho { outline: 1px solid CanvasText }
+  #faixa { background: Highlight; forced-color-adjust: none }
+  .visita:focus { outline-color: Highlight }
+}
+</style>
+</head>
+<body>
+<noscript><article class="painel pilha">
+  <h1>Ensaio em papel</h1>
+  <p>Escreva Lista, Abrindo, Ficha e Voltando em uma folha. Use um clipe para marcar Lista.
+  Numere os pedidos Abrir, Voltar e Reabrir. Siga as setas da página 473. Chegam os fins de 2, 1 e 3. Só o último leva à Ficha.</p>
+  <p>Em cartões, escreva 13h · Lua, 15h · Sol e 17h · Jardim. Marque a altura da sessão das 15h.
+  Insira a Mostra das 14h. Agora devolva o cartão Sol à altura marcada e aponte a próxima visita.</p>
+</article></noscript>
+<main class="pilha" id="app" hidden>
+  <header class="pilha curta">
+    <div class="rotulo">Dérive · Laboratório 31</div>
+    <h1>De volta à oficina</h1>
+    <p id="guia">Abra a oficina das 15h. Peça para voltar e reabra antes de terminar.
+    Para controlar o relógio, marque Passo a passo antes de abrir.</p>
+  </header>
+  <div class="colunas" id="colunas">
+    <section class="painel pilha" aria-labelledby="data">
+      <div class="linha"><h2 id="data">18 de maio</h2><small>Roteiro fictício</small></div>
+      <div class="pilha curta" id="roteiro">
+        <div id="cabecalho">
+          <strong id="barra">Roteiro do dia</strong>
+          <p id="sub">Oficinas e visitas</p>
+        </div>
+        <h3 tabindex="-1" id="aviso" hidden>Roteiro atualizado. A oficina das 15h saiu da lista.</h3>
+        <div id="lista" role="region" aria-label="Visitas de 18 de maio" tabindex="0"></div>
+        <p id="medida"></p>
+      </div>
+      <div class="pilha" id="ficha" hidden>
+        <h3 tabindex="-1" id="nome"></h3>
+        <p id="sala"></p>
+        <button id="expansao" aria-controls="caminho" aria-expanded="false">Como chegar</button>
+        <p id="caminho" hidden></p>
+        <button class="principal" id="voltar">Voltar ao roteiro</button>
+        <small>Esc também pede a volta.</small>
+      </div>
+      <div class="pilha curta separar" id="leitura">
+        <div class="linha"><strong id="fase">Lista</strong><span id="tempo"></span></div>
+        <div id="trilho" aria-hidden="true"><div id="faixa"></div><b id="seta">→</b></div>
+        <dl>
+          <div><dt>Abertura</dt><dd id="abertura"></dd></div>
+          <div><dt>Velocidade</dt><dd id="velocidade"></dd></div>
+          <div><dt>Ordem</dt><dd id="ordem"></dd></div>
+          <div><dt>Consultas</dt><dd id="total"></dd></div>
+        </dl>
+        <p id="origem"></p>
+        <h3>Últimos eventos</h3>
+        <ul id="eventos"></ul>
+      </div>
+    </section>
+    <section class="painel pilha" id="controles" aria-labelledby="relogio">
+      <div class="linha"><h2 id="relogio">Relógio</h2><button id="restaurar">Restaurar</button></div>
+      <div class="pilha curta">
+        <label class="opcao"><input type="checkbox" id="passo">Passo a passo</label>
+        <div class="acoes" id="opcoes">
+          <button data-ms="200">+200 ms</button><button data-ms="100">+100 ms</button><button data-ms="32">+32 ms</button>
+        </div>
+        <button id="fim">Enviar fim anterior</button>
+        <label class="opcao"><input type="checkbox" id="reduzir">Reduzir movimento</label>
+        <p id="preferencia"></p>
+        <button id="pausa">Simular pausa e retomada do app</button>
+      </div>
+      <div class="pilha curta separar">
+        <h3>Enquanto você lê a ficha</h3>
+        <button id="inserir">Incluir mostra das 14h</button>
+        <button id="remover">Remover oficina das 15h</button>
+        <p>Volte à lista para conferir a posição e o foco. Restaurar recupera todas as visitas.</p>
+      </div>
+      <details class="separar">
+        <summary>Como ler o movimento</summary>
+        <p>A faixa vai de 0 a 100%. A seta gira até 90° com a mesma fração. A velocidade mede quantas aberturas por segundo a ficha percorreria nesse ritmo. O relógio soma os trechos de movimento da consulta. Cada trecho termina em 1,2 s se não houver outro pedido.</p>
+        <p>Abra por etapas. Aos 200 ms peça Voltar. Após mais 100 ms, reabra. Avance 32 ms. Confira 50,51% e envie o fim da volta anterior. Consulte as páginas 481 e 482.</p>
+      </details>
+    </section>
+  </div>
+  <section class="painel pilha" id="teste">
+    <h2>Teste de retomada</h2>
+    <div class="pilha curta" id="preparo">
+      <p>Use uma versão por pessoa. Leia a tarefa da página 487 e anote a resposta sobre a sala.
+      A alinha a oficina ao topo e B recupera a margem. As duas usam troca direta.
+      Começar outra tentativa apaga o resultado anterior.</p>
+      <div class="acoes"><button id="a">Iniciar A</button><button id="b">Iniciar B</button></div>
+    </div>
+    <div class="pilha curta" id="rodada" hidden>
+      <p id="tentativa" role="status"></p>
+      <div class="acoes"><button id="ajuda">Registrar ajuda</button><button id="parar">Interromper</button></div>
+    </div>
+    <div class="pilha curta" id="balanco" hidden>
+      <h3 tabindex="-1" id="resultado"></h3>
+      <p id="detalhes"></p>
+      <button id="sair">Preparar outra tentativa</button>
+    </div>
+  </section>
+  <p role="status" class="aviso" id="status"></p>
+  <footer>Formação em UI/UX · Volume I · pp. 472–491 · Simulação local, sem envio de dados.</footer>
+</main>
+<script>
+"use strict";
+const el = id => document.getElementById(id);
+const sistema = matchMedia("(prefers-reduced-motion: reduce)");
+const dados = [
+  ["M10","10h","Museu","Galeria Norte","P12","Entrada pela praça"],
+  ["P11","11h","Praça","Coreto","D21","Em frente ao museu"],
+  ["S13","13h","Oficina de azulejos","Sala Lua","L14","Pátio central · porta verde"],
+  ["M14","14h","Mostra","Galeria Sul","M05","Corredor dos arcos"],
+  ["S15","15h","Oficina de azulejos","Sala Sol","K82","Pátio central · porta azul"],
+  ["J17","17h","Jardim","Leste","J07","Ao lado do lago"],
+  ["C18","18h","Café","Centro","C09","Rua do mercado"],
+  ["F19","19h","Fotografia","Estúdio","F19","Primeiro andar"],
+  ["P20","20h","Passeio","Praça","T11","Em frente ao coreto"],
+  ["T21","21h","Teatro","Palco","B07","Acesso pela praça"]
+];
+const lista = el("lista");
+const linha = chave => el("linha-" + chave);
+const etapas = [...document.querySelectorAll("[data-ms]")];
+let fase, ordem, consultas, origem, mostra, removida, anterior, curva, quadro, ensaio;
+let x, v, tempo, compacta;
+const idioma = (n, casas=2) => n.toFixed(casas).replace(".", ",");
+const emCurso = () => fase === "Abrindo" || fase === "Voltando";
+const direto = () => sistema.matches || el("reduzir").checked || !!ensaio;
+const porEtapa = () => el("passo").checked;
+const margem = botao => botao.getBoundingClientRect().top - lista.getBoundingClientRect().top - lista.clientTop;
+
+function contar(texto) {
+  const registro = document.createElement("li");
+  registro.textContent = texto;
+  el("eventos").prepend(registro);
+  if (el("eventos").children.length > 5) el("eventos").lastChild.remove();
+  el("status").textContent = ensaio ? "" : texto;
+}
+
+function desenhar() {
+  el("fase").textContent = fase;
+  el("ordem").textContent = ordem;
+  el("total").textContent = consultas;
+  el("tempo").textContent = Math.round(tempo) + " ms";
+  el("abertura").textContent = idioma(x * 100) + "%";
+  el("velocidade").textContent = idioma(v, 3) + " / s";
+  el("faixa").style.transform = "scaleX(" + x + ")";
+  el("seta").style.transform = "rotate(" + (90 * x) + "deg)";
+}
+
+function atualizar() {
+  desenhar();
+  el("voltar").textContent = fase === "Voltando" ? "Reabrir" : "Voltar ao roteiro";
+  el("passo").disabled = direto();
+  el("preferencia").textContent = sistema.matches ? "O sistema pediu redução. A troca é direta." :
+    direto() ? "Troca direta, sem animação." : "A barra da lista compacta em 96 px e expande em 48 px.";
+  for (const b of etapas) b.disabled = direto() || !porEtapa() || !emCurso();
+  el("inserir").disabled = mostra || fase === "Lista";
+  el("remover").disabled = removida || origem?.chave !== "S15" || fase === "Lista";
+  el("fim").disabled = !anterior;
+  el("pausa").disabled = fase === "Lista";
+}
+
+function medir() {
+  if (el("roteiro").hidden) return;
+  const y = lista.scrollTop;
+  if (y >= 96) compacta = true;
+  if (y <= 48) compacta = false;
+  el("cabecalho").classList.toggle("compacto", compacta);
+  el("barra").textContent = compacta ? "Roteiro" : "Roteiro do dia";
+  el("sub").hidden = compacta;
+  el("medida").textContent = Math.round(y) + " px de rolagem · Barra " + (compacta ? "compacta" : "ampla");
+}
+
+function preencher() {
+  lista.replaceChildren();
+  for (const visita of dados) {
+    const [chave, hora, titulo, sala, codigo] = visita;
+    if ((chave === "M14" && !mostra) || (chave === "S15" && removida)) continue;
+    const item = document.createElement("button");
+    item.className = "visita";
+    item.id = "linha-" + chave;
+    item.textContent = hora + " · " + titulo;
+    const detalhe = document.createElement("small");
+    detalhe.textContent = sala + " · " + codigo;
+    item.append(detalhe);
+    item.onclick = () => ensaio ? escolher(visita) : abrir(visita);
+    lista.append(item);
+  }
+}
+
+function posicionar(item, distancia) {
+  lista.scrollTop += margem(item) - distancia;
+  medir();
+}
+
+function focar(item) {
+  item.focus({preventScroll: true});
+  const r = item.getBoundingClientRect();
+  if (r.top < 0 || r.bottom > innerHeight) window.scrollBy(0, r.top - 16);
+}
+
+function expandir(aberto) {
+  el("expansao").setAttribute("aria-expanded", String(aberto));
+  el("caminho").hidden = !aberto;
+}
+
+function abrir([chave, hora, titulo, sala, codigo, caminho]) {
+  if (fase !== "Lista") return;
+  const botao = linha(chave);
+  if (!botao) return;
+  origem = {chave, margem: margem(botao)};
+  el("origem").textContent = chave + " · Margem inicial de " + Math.round(origem.margem) + " px";
+  consultas++;
+  tempo = 0;
+  el("roteiro").hidden = true;
+  el("ficha").hidden = false;
+  el("nome").textContent = hora + " · " + titulo;
+  el("sala").textContent = sala + " · Ingresso " + codigo;
+  el("caminho").textContent = caminho;
+  expandir(false);
+  pedir(1);
+  focar(el("nome"));
+}
+
+function voltar() {
+  el("ficha").hidden = true;
+  el("roteiro").hidden = false;
+  preencher();
+  const item = linha(origem.chave);
+  el("aviso").hidden = !!item;
+  if (item) {
+    const alvo = ensaio?.versao === "A" ? 0 : origem.margem;
+    const altura = item.getBoundingClientRect().height;
+    posicionar(item, Math.max(0, Math.min(alvo, lista.clientHeight - altura)));
+    const final = Math.round(margem(item));
+    el("origem").textContent += " · Na volta, " + final + " px";
+    if (ensaio) ensaio.margem = final;
+    focar(item);
+  } else {
+    lista.scrollTop = 0;
+    medir();
+    el("origem").textContent = "S15 ausente · Foco na atualização";
+    focar(el("aviso"));
+  }
+  expandir(false);
+}
+
+function concluir(aviso) {
+  if (!aviso || aviso.numero !== ordem || aviso.fase !== fase || !emCurso()) {
+    if (aviso) contar("Fim de " + aviso.numero + " ignorado. Continua em " + fase + ".");
+    return;
+  }
+  cancelAnimationFrame(quadro);
+  x = curva.alvo;
+  v = 0;
+  fase = x ? "Ficha" : "Lista";
+  contar("Fim de " + ordem + " · " + fase);
+  atualizar();
+  if (!x) voltar();
+}
+
+// Mola crítica. O tempo local recomeça a cada troca de destino.
+function avancar(ms) {
+  if (!emCurso()) return;
+  // A aproximação termina em 1,2 s por trecho nesta simulação.
+  const delta = Math.min(ms, 1200 - curva.ms);
+  curva.ms += delta;
+  tempo += delta;
+  const {alvo, z, b, inicial} = curva;
+  const t = curva.ms / 1000;
+  const fator = Math.exp(-10 * t);
+  x = alvo + (z + b*t) * fator;
+  v = (inicial - 10*b*t) * fator;
+  if (curva.ms >= 1200) concluir(curva);
+  else desenhar();
+}
+
+function reproduzir() {
+  cancelAnimationFrame(quadro);
+  if (!emCurso()) return;
+  if (direto()) return concluir(curva);
+  if (porEtapa()) return;
+  let ultimo = performance.now();
+  const trecho = curva;
+  function animar(agora) {
+    if (!emCurso() || curva !== trecho) return;
+    avancar(Math.max(0, agora - ultimo));
+    ultimo = Math.max(agora, ultimo);
+    if (emCurso()) quadro = requestAnimationFrame(animar);
+  }
+  quadro = requestAnimationFrame(animar);
+}
+
+function pedir(alvo) {
+  if (alvo && fase !== "Lista" && fase !== "Voltando") return;
+  if (!alvo && fase !== "Ficha" && fase !== "Abrindo") return;
+  if (curva) anterior = {numero: ordem, fase: curva.fase};
+  fase = alvo ? "Abrindo" : "Voltando";
+  const z = x - alvo;
+  curva = {numero: ++ordem, fase, alvo, inicial: v, z, b: v + 10*z, ms: 0};
+  contar("Ordem " + ordem + " · " + fase);
+  atualizar();
+  reproduzir();
+}
+
+function restaurar(versao = "") {
+  cancelAnimationFrame(quadro);
+  el("colunas").hidden = false;
+  ensaio = versao ? {versao, escolhas: [], ajuda: false, encerrado: false} : null;
+  anterior = curva = origem = null;
+  fase = "Lista";
+  ordem = consultas = tempo = v = x = 0;
+  mostra = removida = compacta = false;
+  el("app").hidden = false;
+  for (const id of ["guia","controles","preparo","leitura","medida"]) el(id).hidden = !!ensaio;
+  el("colunas").classList.toggle("colunas", !ensaio);
+  el("rodada").hidden = !ensaio;
+  el("balanco").hidden = el("aviso").hidden = el("ficha").hidden = true;
+  el("ajuda").disabled = el("passo").checked = el("reduzir").checked = false;
+  el("roteiro").hidden = false;
+  el("eventos").replaceChildren();
+  el("origem").textContent = "Escolha uma visita para medir a margem.";
+  el("tentativa").textContent = "Registre uma pista antes de orientar.";
+  expandir(false);
+  preencher();
+  posicionar(linha("S15"), 80);
+  atualizar();
+  if (ensaio) abrir(dados.find(visita => visita[0] === "S15"));
+  else contar("Roteiro inicial · 18 de maio");
+}
+
+function escolher([chave, hora, titulo]) {
+  if (ensaio.encerrado) return;
+  ensaio.escolhas.push(hora + " · " + titulo);
+  if (chave === "J17") {
+    terminar(ensaio.ajuda ? "Acertou com ajuda" :
+      ensaio.escolhas.length === 1 ? "Acertou de primeira" : "Corrigiu sem ajuda");
+  } else {
+    el("tentativa").textContent = "Escolha " + ensaio.escolhas.length + " registrada. Continue ou interrompa.";
+  }
+}
+
+function terminar(desfecho) {
+  ensaio.encerrado = true;
+  el("rodada").hidden = el("colunas").hidden = true;
+  el("balanco").hidden = false;
+  el("resultado").textContent = "Versão " + ensaio.versao + " · " + desfecho;
+  el("detalhes").textContent = "Primeira escolha — " + (ensaio.escolhas[0] || "nenhuma") +
+    ". Tentativas — " + ensaio.escolhas.length + ". Ajuda — " +
+    (ensaio.ajuda ? "após " + ensaio.antes + " escolha(s)" : "nenhuma") +
+    ". Margem na volta — " + (ensaio.margem === undefined ? "sem retorno" : ensaio.margem + " px") + ".";
+  focar(el("resultado"));
+}
+
+lista.addEventListener("scroll", medir);
+el("expansao").onclick = () => expandir(el("caminho").hidden);
+el("voltar").onclick = () => pedir(fase === "Voltando" ? 1 : 0);
+el("ficha").onkeydown = evento => {
+  if (evento.key === "Escape") {
+    evento.preventDefault();
+    pedir(0);
+  }
+};
+el("inserir").onclick = () => {
+  mostra = true;
+  contar("Mostra incluída às 14h. Confira a margem na volta.");
+  atualizar();
+  focar(el("voltar"));
+};
+el("remover").onclick = () => {
+  removida = true;
+  contar("A oficina das 15h saiu da lista. Confira o foco na volta.");
+  atualizar();
+  focar(el("voltar"));
+};
+el("fim").onclick = () => concluir(anterior);
+el("pausa").onclick = () => {
+  contar("Retomada do app · " + origem.chave);
+  if (emCurso()) concluir(curva);
+  if (fase === "Ficha") focar(el("nome"));
+};
+for (const b of etapas) b.onclick = () => avancar(Number(b.dataset.ms));
+function preferencia() {
+  atualizar();
+  reproduzir();
+}
+el("passo").onchange = el("reduzir").onchange = preferencia;
+sistema.addEventListener("change", preferencia);
+el("restaurar").onclick = () => {
+  restaurar();
+  focar(el("passo").disabled ? lista : el("passo"));
+};
+el("a").onclick = () => restaurar("A");
+el("b").onclick = () => restaurar("B");
+el("ajuda").onclick = () => {
+  ensaio.ajuda = true;
+  ensaio.antes = ensaio.escolhas.length;
+  el("tentativa").textContent = "Ajuda registrada.";
+  el("ajuda").disabled = true;
+  focar(el("parar"));
+};
+el("parar").onclick = () => terminar("Interrompeu");
+el("sair").onclick = () => {
+  restaurar();
+  focar(el("a"));
+};
+restaurar();
+</script>
+</body>
+</html>
