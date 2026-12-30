@@ -1,6 +1,412 @@
-% Capítulo 28: Gestos e métodos de interação
-% Estado: planejado. Consulte planejamento/SUMARIO.md.
-% Produzir a partir do modelo em templates/capitulo.tex.
+% Estado: rascunho. Oficina, movimentos e resultados de UX fictícios.
 \chapter{Gestos e métodos de interação}
 \label{cap:gestos-e-metodos-de-interacao}
-\emph{Capítulo planejado. Conteúdo e referências ainda serão desenvolvidos e validados.}
+\begingroup
+\input{figuras/cap28.tex}
+\newcommand{\pagGesto}[3]{%
+  \clearpage\pdfbookmark[1]{#3}{gesto-#1}%
+  \rotulo{#2}\par\vspace{2mm}\tituloPagina{#3}\vspace{3mm}}
+\newcommand{\relerT}[2]{\hyperlink{gesto-#1.1}{\textcolor{Azul}{#2}}}
+\newcommand{\capT}[2]{\hyperref[cap:#1]{\textcolor{Azul}{#2}}}
+\newcommand{\sepT}{\quad / \quad}
+\abertura{Faltam três minutos para a oficina de azulejos. Você tem o ingresso no celular e uma caixa na outra mão. Como descobrir a sala?}
+
+\comparacao{fig:28-origem}
+  {O ingresso K82 antes e depois de revelar o local de encontro.}
+  {\variante{\origemT{1}}{Antes de abrir}{A cópia está verificada. O botão indica qual informação vai aparecer. A linha azul é uma alça.}}
+  {\variante{\origemT{2}}{Depois de abrir}{O nome da sala e uma referência para achar a mesa ficam à vista. O mesmo botão recolhe o detalhe.}}
+
+\intertitulo{Que tarefa começa aqui?}
+No capítulo 27, a pergunta era se o ingresso abriria sem rede. Agora você já vê a reserva das 15h de 18 de maio. A figura~\ref{fig:28-origem} acompanha a consulta do local. A entrada continua a cargo da equipe.
+
+\intertitulo{Dois caminhos para a mesma resposta}
+Toque em Mostrar sala ou puxe a alça para baixo e solte. Se alguém souber usar apenas o botão, ainda conseguirá encontrar a Sala Sol e ler “Mesa ao lado da porta”.
+
+\intertitulo{O que torna o gesto útil?}
+Quem já conhece a alça pode dosar o movimento e recuar. Quem chega pela primeira vez precisa reconhecer a ação antes de experimentá-la. Cubra a alça. Ainda dá para descobrir por onde começar?
+
+\vfill\nota{\fonteEstudo{https://developer.apple.com/design/human-interface-guidelines/gestures}{HIG · Gestos}\sepT \fonteEstudo{https://developer.apple.com/design/human-interface-guidelines/buttons}{Botões}\sepT \capT{estados-feedback-e-tratamento-de-erros}{Capítulo 27}\sepT \relerT{ensaio}{Laboratório}}
+
+\pagGesto{familia}{ENTRADA / INTENÇÃO}{O que o dedo controla?}
+\abertura{Você encosta na linha da oficina. A interface precisa distinguir uma escolha, um atalho lateral e a tentativa de ler o próximo horário.}
+
+\comparacao{fig:28-familia}
+  {A mesma oficina oferece uma consulta e um atalho para ações da linha.}
+  {\variante{\familiaT{1}}{Toque}{O dedo escolhe um alvo. Ao concluir o toque em Mostrar sala, a pessoa vê o local.}}
+  {\variante{\familiaT{2}}{Deslize}{Uma passagem para a esquerda revela ações. Adicionar aos atalhos ainda exige uma escolha.}}
+
+\intertitulo{Um evento ou uma sequência}
+Na figura~\ref{fig:28-familia}, importa reconhecer o toque ou a direção do deslize. No arraste da alça, interessa também a posição em cada instante. O detalhe acompanha o dedo até que a pessoa solte ou cancele.
+
+\intertitulo{Escolha uma convenção conhecida}
+Antes de atribuir um gesto à linha, veja como a lista da plataforma já responde. Preserve a rolagem e os gestos de borda do sistema. Ofereça as mesmas ações em um menu visível, com nomes claros.
+
+\intertitulo{Por que separar os casos?}
+Na web, um gesto que exige certo trajeto e uma ação com vários pontos de contato pedem uma via com um único ponteiro sem esse trajeto, salvo quando o gesto for essencial. O arraste tem um critério próprio.
+
+\vfill\nota{\fonteEstudo{https://developer.apple.com/design/human-interface-guidelines/gestures}{HIG · Gestos}\sepT \fonteEstudo{https://www.w3.org/WAI/WCAG22/Understanding/pointer-gestures.html}{WCAG 2.5.1}\sepT \relerT{area}{Arraste}\sepT \relerT{ordem}{Soltar}}
+
+\pagGesto{area}{ENTRADA / SUPERFÍCIE}{Onde começa o arraste?}
+\abertura{A fonte fica antes da oficina na agenda. Para consultar o restante da tarde, você põe o dedo entre os horários e rola a página.}
+
+\comparacao{fig:28-area}
+  {O contorno indica a área que reserva o movimento vertical para o detalhe.}
+  {\variante{\areaT{1}}{Agenda inteira}{Um dedo entre dois horários já pode puxar o detalhe. A lista parece presa.}}
+  {\variante{\areaT{2}}{Faixa da alça}{O traço é fino. A faixa que aceita o dedo é maior. O resto da lista fica livre para rolar.}}
+
+\intertitulo{Compare os pontos de partida}
+Na figura~\ref{fig:28-area}, comece sobre o horário das 14:50 e arraste para baixo. Repita a partir da alça com a sala recolhida. No segundo desenho, o primeiro gesto rola a agenda e o segundo puxa o detalhe.
+
+\intertitulo{Delimite a área antes do contato}
+Na página do laboratório, a propriedade CSS \texttt{touch-action: none} restringe os gestos do navegador na alça. Aplicá-la à página inteira prejudicaria rolagem e ampliação. Teste também as bordas da faixa.
+
+\intertitulo{Uma alternativa para o dedo}
+Na web, a WCAG 2.5.7 pede uma via com um ponteiro sem arrastar, com exceções para arraste essencial ou determinado pelo agente de usuário sem alteração do autor. Oferecer só uma tecla deixaria alguém de fora.
+
+\vfill\nota{\fonteEstudo{https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/touch-action}{MDN · touch-action}\sepT \fonteEstudo{https://www.w3.org/WAI/WCAG22/Understanding/dragging-movements.html}{WCAG 2.5.7}\sepT \relerT{tecla}{Teclado}}
+
+\pagGesto{limiar}{DECISÃO / DISTÂNCIA}{Um pixel muda o resultado}
+\abertura{O detalhe começa recolhido. Você puxa a alça para baixo, para no meio e solta. Qual é a menor distância que abre a sala neste exemplo?}
+
+\comparacao{fig:28-limiar}
+  {Duas solturas medidas a partir do primeiro contato. Valores em pixels CSS.}
+  {\variante{\limiarT{1}}{Um pouco antes}{A alça percorre 59 dos 120 px da escala. Ao soltar, o detalhe continua recolhido.}}
+  {\variante{\limiarT{2}}{Na metade}{O deslocamento chega a 60 px. A regra inclui a igualdade. A sala abre quando o dedo sai.}}
+
+\intertitulo{Escolha o sentido}
+Na figura~\ref{fig:28-limiar}, a coordenada vertical cresce para baixo. Se o toque começa em 210 e termina em 270, a diferença é $270-210=60$. Mover o dedo para o lado sem mudar a altura produz zero.
+
+\intertitulo{Transforme a medida em prévia}
+Divida o deslocamento por 120 e limite o resultado entre zero e um. Com 30 px, a prévia percorre um quarto da faixa. Com 150 px, para no fim. A sala permanece recolhida até a soltura.
+
+\intertitulo{De onde vieram esses números?}
+Escolhemos metade de um curso de 120 px para facilitar a conta no Dérive. A Apple não prescreve esse limiar. Aqui a velocidade não entra na decisão. Em um produto, observe alcance, esforço e erros.
+
+\vfill\nota{\fonteEstudo{https://developer.apple.com/documentation/swiftui/draggesture/value/translation}{SwiftUI · Deslocamento}\sepT \fonteEstudo{https://developer.apple.com/design/human-interface-guidelines/feedback}{HIG · Feedback}\sepT \relerT{recuo}{Recuo}}
+
+\pagGesto{recuo}{DECISÃO / REVERSÃO}{A pessoa mudou de ideia}
+\abertura{Você puxa a alça até 92 px e percebe que queria ver outro horário. Quanto precisa voltar para manter o detalhe recolhido?}
+
+\comparacao{fig:28-recuo}
+  {Leia da esquerda para a direita. O eixo vertical mede deslocamento para baixo.}
+  {\variante{\recuoT{1}}{Volta de 56 px}{A última posição fica a 36 px da origem. A prévia retorna ao início quando o dedo sai.}}
+  {\variante{\recuoT{2}}{Volta de 28 px}{A última posição fica a 64 px. Mesmo voltando um pouco, a pessoa ainda abre o detalhe.}}
+
+\intertitulo{Evite guardar só o máximo}
+Se o primeiro cruzamento de 60 px abrisse o detalhe de imediato, as duas pessoas da figura~\ref{fig:28-recuo} teriam o mesmo resultado. A que voltou a 36 px teria de encontrar o botão para desfazer a ação.
+
+\intertitulo{Calcule o ponto de retorno}
+A partir de 92, voltar 32 leva a 60. Soltar ali ainda abre. Para manter fechado é preciso recuar mais de 32 px. Com posições inteiras, um retorno de 33 leva a 59 e basta.
+
+\intertitulo{Descreva o que vai acontecer}
+Ao atingir 60 px, mostre “Solte para abrir”. Ao voltar abaixo, troque para “Solte para manter recolhido”. A pessoa consegue prever a consequência sem precisar conhecer a conta.
+
+\vfill\nota{\fonteEstudo{https://developer.apple.com/documentation/swiftui/draggesture}{SwiftUI · DragGesture}\sepT \relerT{limiar}{Limiar}\sepT \relerT{cancelar}{Cancelamento}}
+
+\pagGesto{cancelar}{DECISÃO / INTERRUPÇÃO}{O dedo saiu ou o gesto parou?}
+\abertura{A prévia chegou a 80 px. Uma notificação tira o foco da janela. Seria correto abrir a sala como se a pessoa tivesse soltado a alça?}
+
+\comparacao{fig:28-cancelar}
+  {A posição final só decide o resultado quando há uma soltura válida.}
+  {\variante{\cancelarT{1}}{Soltura na interação}{O mesmo ponteiro conclui o arraste. Os 80 px superam o limiar de abertura.}}
+  {\variante{\cancelarT{2}}{Interrupção}{O sistema cancela a sequência. A prévia some e o detalhe mantém o estado de origem.}}
+
+\intertitulo{Separe intenção de confirmação}
+Na figura~\ref{fig:28-cancelar}, encostar inicia uma tentativa. A pessoa ainda pode recuar ou usar Escape. Soltar confirma a decisão. Depois de abrir, o botão permite reverter. É uma aplicação do princípio de cancelamento.
+
+\intertitulo{Acompanhe um ponteiro por vez}
+Na web, guarde o identificador do contato e use \texttt{setPointerCapture} na alça. Assim o movimento pode sair da faixa. Ignore outros contatos e confira a posição no próprio evento de soltura.
+
+\intertitulo{Descarte a tentativa em aberto}
+Restaure a prévia se ocorrer \texttt{pointercancel}, se a captura terminar antes da soltura ou se a janela perder o foco. Encerre o registro antes de liberar a captura para evitar uma segunda decisão.
+
+\vfill\nota{\fonteEstudo{https://developer.mozilla.org/en-US/docs/Web/API/Element/setPointerCapture}{MDN · Captura}\sepT \fonteEstudo{https://developer.mozilla.org/en-US/docs/Web/API/Element/pointercancel_event}{Cancelamento}\sepT \fonteEstudo{https://www.w3.org/WAI/WCAG22/Understanding/pointer-cancellation.html}{WCAG 2.5.2}\sepT \relerT{volta}{Inversão}}
+
+\pagGesto{mov}{MOVIMENTO / CONTINUIDADE}{Quando o dedo solta}
+\abertura{Pare a ação no instante anterior à soltura. O que já mudou na tela? O que ainda depende de a pessoa terminar o gesto?}
+
+\comparacao{fig:28-mov}
+  {Mesmo gesto em três quadros. A soltura ocorre a 72 px da origem.}
+  {\variante{\movT{1}}{Prévia contínua}{O preenchimento acompanha o dedo. Aos 72 px ele cobre 60\% do percurso. O nome aparece no fim.}}
+  {\variante{\movT{2}}{Movimento reduzido}{A posição visual fica estável durante o arraste. O texto antecipa a decisão e a sala surge ao soltar.}}
+
+\intertitulo{Antes de soltar}
+Na figura~\ref{fig:28-mov}, o quadro central representa uma hipótese. Na versão contínua, o dedo controla a distância. Se o dedo parar, a prévia também para. Uma animação independente deixaria o controle parecer solto.
+
+\intertitulo{Depois de soltar}
+Uma transição pode completar os 48 px restantes a partir do ponto atual. Reiniciar do zero cria um salto. No laboratório, a sequência em passos permite examinar a troca sem simular a física da alça.
+
+\intertitulo{Preserve a informação}
+Com movimento reduzido, mantenha o aviso de soltura, a mudança do botão e o nome da sala. Na web, a WCAG 2.3.3, nível AAA, trata da possibilidade de desativar animações não essenciais disparadas pela interação.
+
+\vfill\nota{\fonteEstudo{https://developer.apple.com/design/human-interface-guidelines/motion}{HIG · Motion}\sepT \fonteEstudo{https://www.w3.org/WAI/WCAG22/Understanding/animation-from-interactions.html}{WCAG 2.3.3}\sepT \relerT{ensaio}{Quadros}}
+
+\pagGesto{ordem}{TRANSFERÊNCIA / DESTINO}{Leve o ingresso ao topo}
+\abertura{Na fila, você consulta o ingresso várias vezes. Quer colocá-lo antes do mapa na lista de atalhos, sem alterar a hora da oficina.}
+
+\comparacao{fig:28-ordem}
+  {O traço acima de Mapa marca o destino. À direita, a ordem após a mudança.}
+  {\variante{\ordemT{1}}{Durante o arraste}{O atalho Ingresso parte da segunda posição. A linha mostra onde o item entraria.}}
+  {\variante{\ordemT{2}}{Depois de soltar}{Ingresso passa a ser o primeiro. O mapa e a lista continuam na mesma ordem relativa.}}
+
+\intertitulo{O que está sendo movido?}
+Na figura~\ref{fig:28-ordem}, o arraste transporta um atalho até um destino. O painel anterior usava uma distância. Aqui, soltar 80 px acima pode falhar se o ponteiro ficar fora do alvo de inserção.
+
+\intertitulo{Combine origem e destino}
+Um destino de atalhos aceita um atalho compatível. Mostre onde ele cabe e retire a indicação ao sair. Mover retira a ocorrência antiga. Copiar preservaria o original. Neste caso, duplicar o ingresso confundiria a lista.
+
+\intertitulo{Repita com um toque}
+Subir ingresso realiza a mesma troca, anuncia a nova posição e preserva o horário das 15h. No laboratório há só um destino válido. Uma lista geral também precisaria permitir descer e informar os limites.
+
+\vfill\nota{\fonteEstudo{https://developer.apple.com/design/human-interface-guidelines/drag-and-drop}{HIG · Drag and drop}\sepT \fonteEstudo{https://developer.apple.com/documentation/swiftui/view/draggable(_:)}{SwiftUI · draggable}\sepT \fonteEstudo{https://www.w3.org/WAI/WCAG22/Understanding/dragging-movements.html}{WCAG 2.5.7}}
+
+\pagGesto{mouse}{PONTEIRO / DESCOBERTA}{Antes do clique}
+\abertura{Um passageiro usa o trackpad do iPad. Outro toca na mesma tela com a mão. O que o segundo consegue descobrir antes de agir?}
+
+\comparacao{fig:28-mouse}
+  {O cursor reforça uma ação que também precisa ser encontrada pelo toque.}
+  {\variante{\mouseT{1}}{Depende da passagem}{A ação só se revela ao passar o cursor em uma área da ficha. Quem toca precisa adivinhar o alvo.}}
+  {\variante{\mouseT{2}}{Controle persistente}{Mostrar sala fica disponível em repouso. Ao passar sobre ele, o cursor reforça o alvo.}}
+
+\intertitulo{Teste sem mover o mouse}
+Na figura~\ref{fig:28-mouse}, esconda o cursor e procure uma pista de que há uma sala. No primeiro caso, até um usuário de mouse precisa explorar a ficha inteira. No segundo, o nome do botão já orienta a escolha.
+
+\intertitulo{Diferencie apontar e ativar}
+Passar o ponteiro pode realçar o botão. O clique abre o detalhe. Se o realce abrisse a sala, atravessar a ficha a caminho de Ver agenda mudaria a tela sem que a pessoa tivesse escolhido isso.
+
+\intertitulo{Uma ação secundária é um atalho}
+No computador, um clique secundário pode oferecer ações sobre o ingresso. Mantenha uma via visível para a mesma tarefa. Confira que o efeito de passagem termina ao sair e que o foco continua perceptível.
+
+\vfill\nota{\fonteEstudo{https://developer.apple.com/design/human-interface-guidelines/pointing-devices}{HIG · Ponteiros}\sepT \fonteEstudo{https://developer.apple.com/design/human-interface-guidelines/accessibility}{Acessibilidade}\sepT \relerT{tecla}{Foco}}
+
+\pagGesto{tecla}{TECLADO / FOCO}{Para onde vai o próximo Tab?}
+\abertura{Guarde o mouse. Você chega a Mostrar sala pelo teclado e pressiona Espaço. Antes de tocar em Tab, tente prever onde o foco está.}
+
+\comparacao{fig:28-tecla}
+  {A seta mostra a ordem de navegação. O contorno tracejado indica o foco atual.}
+  {\variante{\teclaT{1}}{Sala recolhida}{O controle interno sai da sequência. Tab leva de Mostrar sala a Ver agenda.}}
+  {\variante{\teclaT{2}}{Sala aberta}{O foco continua no botão. O próximo Tab alcança Ver orientação e depois Ver agenda.}}
+
+\intertitulo{Foco e estado}
+O foco indica quem receberá a próxima tecla. A expansão informa se o detalhe está aberto. Na figura~\ref{fig:28-tecla}, o foco pode ficar no mesmo lugar enquanto mudam o nome do botão e a disponibilidade da orientação.
+
+\intertitulo{Use o comportamento do botão}
+Na web, use um botão nativo para ativar por Enter ou Espaço. Atualize \texttt{aria-expanded} conforme o estado e aponte \texttt{aria-controls} para o detalhe. O conteúdo recolhido fica oculto também na ordem de foco.
+
+\intertitulo{Antes de esconder um controle}
+Abra a sala, avance até Ver orientação e pressione Escape. No Dérive, o foco volta ao botão que recolhe a sala. Se a ação interna desaparecesse com o foco, como a pessoa saberia de onde retomar?
+
+\vfill\nota{\fonteEstudo{https://developer.apple.com/design/human-interface-guidelines/keyboards}{HIG · Teclado}\sepT \fonteEstudo{https://developer.apple.com/design/human-interface-guidelines/focus-and-selection}{Foco}\sepT \fonteEstudo{https://www.w3.org/WAI/ARIA/apg/patterns/disclosure/}{APG}\sepT \fonteEstudo{https://www.w3.org/WAI/WCAG22/Understanding/focus-order.html}{2.4.3}\sepT \fonteEstudo{https://www.w3.org/WAI/WCAG22/Understanding/keyboard.html}{2.1.1}}
+
+\pagGesto{lapis}{CANETA / PRECISÃO}{Marque a porta no mapa}
+\abertura{Uma colega vai chegar depois. Você quer indicar no mapa a entrada da Sala Sol. Quando vale a pena usar a ponta do Apple Pencil?}
+
+\comparacao{fig:28-lapis}
+  {Dois momentos de uma anotação. A lacuna na parede representa a porta.}
+  {\variante{\lapisT{1}}{Traço livre}{A ponta acompanha o contorno desenhado pela pessoa. A forma do traço faz parte do recado.}}
+  {\variante{\lapisT{2}}{Ferramenta pronta}{Marcar porta permite colocar um símbolo com um toque. A ação também está disponível na tela.}}
+
+\intertitulo{Pergunte o que deve ser preservado}
+Na figura~\ref{fig:28-lapis}, o desenho livre pode mostrar por onde contornar a mesa. Se basta localizar a porta, escolher o símbolo e tocar no mapa reduz o esforço. Ofereça desfazer para corrigir a marca.
+
+\intertitulo{Aproveite o acessório disponível}
+Em equipamento compatível, o aperto do Apple Pencil Pro pode chamar a paleta perto da ponta suspensa. Respeite a configuração da pessoa. Evite ligar um aperto acidental à exclusão da anotação.
+
+\intertitulo{Texto, desenho e seleção}
+Para escrever “porta lateral”, ofereça um campo de texto que aceite Escrever à Mão (Scribble) quando disponível. Deixe explícito se tocar no mapa posiciona uma marca, desenha ou seleciona um objeto.
+
+\vfill\nota{\fonteEstudo{https://developer.apple.com/design/human-interface-guidelines/apple-pencil-and-scribble}{HIG · Apple Pencil e Scribble}\sepT \relerT{familia}{Trajeto}\sepT \relerT{voz}{Voz}}
+
+\pagGesto{voz}{ACESSIBILIDADE / NOME}{Diga o que está escrito}
+\abertura{A pessoa vê Mostrar sala e tenta acionar o botão pelo Controle por Voz. Qual nome ela precisaria adivinhar na versão da esquerda?}
+
+\comparacao{fig:28-voz}
+  {O rótulo impresso no botão e o nome disponibilizado à tecnologia assistiva.}
+  {\variante{\vozT{1}}{Palavras diferentes}{Expandir detalhes descreve o efeito, mas quem vê Mostrar sala não tem como prever esse nome.}}
+  {\variante{\vozT{2}}{Nome que inclui o rótulo}{Mostrar sala da oficina começa pelo que está na tela. O complemento distingue a oficina de outra visita.}}
+
+\intertitulo{Comece pelo texto visível}
+Na figura~\ref{fig:28-voz}, tente usar as palavras do botão. Na web, o nome acessível deve conter o texto visível do controle. Se só há uma oficina, use o próprio rótulo. Ao abrir, atualize o nome para incluir Recolher sala.
+
+\intertitulo{Teste um comando de voz}
+Com Controle por Voz configurado no idioma do teste, peça para mostrar nomes. Confira o nome do botão e tente acioná-lo pela fala. Repita com a sala aberta. Registre se foi preciso recorrer à numeração.
+
+\intertitulo{Faça outra passagem com VoiceOver}
+Navegue até o botão com o leitor de tela. Confira nome, função e estado de expansão. Ative, encontre Sala Sol e volte. O sucesso do comando de voz sozinho não demonstra que a sequência de leitura faz sentido.
+
+\vfill\nota{\fonteEstudo{https://support.apple.com/pt-br/111778}{Controle por Voz}\sepT \fonteEstudo{https://developer.apple.com/help/app-store-connect/manage-app-accessibility/voice-control-evaluation-criteria}{Avaliação}\sepT \fonteEstudo{https://developer.apple.com/design/human-interface-guidelines/voiceover}{VoiceOver}\sepT \fonteEstudo{https://www.w3.org/WAI/WCAG22/Understanding/label-in-name.html}{WCAG 2.5.3}}
+
+\pagGesto{espaco}{ESPAÇO / INTENÇÃO}{Olhar é escolher?}
+\abertura{Imagine o ingresso em uma janela no Apple Vision Pro. Ao ler o horário, você olha de passagem para Mostrar sala. A ficha deve abrir?}
+
+\comparacao{fig:28-espaco}
+  {Interação indireta. O destaque do alvo antecede o gesto de confirmação.}
+  {\variante{\espacoT{1}}{Apontar}{A pessoa olha para o botão. O sistema pode realçar o alvo enquanto a ficha continua recolhida.}}
+  {\variante{\espacoT{2}}{Ativar}{O toque entre polegar e indicador ativa o botão em foco. A sala aparece na mesma ficha.}}
+
+\intertitulo{Faça a leitura caber antes do gesto}
+Na figura~\ref{fig:28-espaco}, a pessoa pode olhar para outro lugar sem desfazer nada. Se bastasse olhar para abrir, ler os controles em sequência poderia mudar a posição das palavras durante a leitura.
+
+\intertitulo{Dê espaço à escolha}
+Afaste Mostrar sala de Ver agenda e deixe uma margem em torno de cada alvo. Use controles do sistema para receber a interação. Avalie o destaque no tamanho e na distância em que a janela será usada.
+
+\intertitulo{Compare com a entrada direta}
+Quando a janela está ao alcance, a pessoa também pode tocar diretamente no controle. Nos dois percursos, peça que encontre a sala e depois a recolha. Observe ativações vizinhas e tentativas repetidas.
+
+\vfill\nota{\fonteEstudo{https://developer.apple.com/design/human-interface-guidelines/eyes}{HIG · Olhos}\sepT \fonteEstudo{https://support.apple.com/pt-br/guide/apple-vision-pro/tan1e2a29e00/visionos}{Gestos no Apple Vision Pro}\sepT \relerT{mouse}{Ponteiro}}
+
+\pagGesto{fisico}{DISPOSITIVO / CONTEXTO}{Qual controle está à mão?}
+\abertura{Na estação, o relógio já mostra o roteiro. Mais tarde, com o telefone no bolso, você quer chegar depressa à mesma agenda.}
+
+\comparacao{fig:28-fisico}
+  {Em uma tela, a pessoa percorre horários. Na outra, chama a agenda.}
+  {\variante{\fisicoT{1}}{Digital Crown}{No relógio, girar a coroa percorre a lista. Passar pelas 15h deixa a oficina à vista.}}
+  {\variante{\fisicoT{2}}{Botão de Ação}{No iPhone compatível, a pessoa configurou um atalho para abrir a agenda do Dérive.}}
+
+\intertitulo{Não confunda navegar com confirmar}
+Na figura~\ref{fig:28-fisico}, a coroa pode levar a oficina ao centro da tela. O usuário ainda precisa escolher a visita para abrir o ingresso. Preserve a rolagem por toque e a direção esperada da lista.
+
+\intertitulo{O atalho pertence à pessoa}
+O Dérive pode oferecer uma ação para abrir a agenda. Cabe à pessoa atribuí-la ao Botão de Ação, se desejar. Se ela já usa o botão para a câmera, a consulta continua disponível no aplicativo.
+
+\intertitulo{Teste a ausência do recurso}
+Repita a tarefa com o botão atribuído a outra função e depois em um telefone sem esse botão. Compare onde a pessoa começa, o que precisa tocar e se chega à mesma data. Anote os modelos e ajustes usados.
+
+\vfill\nota{\fonteEstudo{https://developer.apple.com/design/human-interface-guidelines/digital-crown}{HIG · Digital Crown}\sepT \fonteEstudo{https://developer.apple.com/design/human-interface-guidelines/action-button}{Botão de Ação}\sepT \capT{gestos-e-metodos-de-interacao}{Consulta}}
+
+\pagGesto{rotulo}{PESQUISA / PRIMEIRA AÇÃO}{Que nome convida ao toque?}
+\abertura{“Você chegou para a oficina de azulejos. Em que sala ela acontece?” Leia só essa frase. Aguarde a primeira ação antes de dar qualquer pista.}
+
+\comparacao{fig:28-rotulo}
+  {Duas versões da mesma ficha. Entregue uma única versão a cada participante.}
+  {\variante{\rotuloT{1}}{A · Detalhes}{O botão nomeia um conjunto de informações. A alça e Ver agenda também estão disponíveis.}}
+  {\variante{\rotuloT{2}}{B · Mostrar sala}{O botão antecipa a informação procurada. Área, contraste, posição e conteúdo permanecem iguais.}}
+
+\intertitulo{Isole a pergunta}
+Queremos saber se o nome muda a primeira escolha. Distribua as versões por sorteio em grupos distintos, com a mesma tarefa, dispositivo e ponto de partida. Ver a figura~\ref{fig:28-rotulo} antes do teste ensinaria a resposta.
+
+\intertitulo{Registre o percurso}
+Conte qual ação abriu a sala de primeira. Ir à agenda ou soltar abaixo do limiar e depois acertar sem ajuda conta como recuperação. Registre uma pista antes de falar. Se a pessoa parar, anote a interrupção.
+
+\intertitulo{Ouça a resposta}
+O laboratório registra a abertura. Peça que a pessoa diga o nome da sala e anote à parte o que ouviu. Alguém pode chegar à tela certa e responder “Mesa ao lado da porta”. Qual parte do texto ela interpretou como local?
+
+\vfill\nota{\fonteEstudo{https://www.gov.uk/service-manual/user-research/using-moderated-usability-testing}{GOV.UK · Teste moderado}\sepT \relerT{dados}{Resultados}\sepT \relerT{ensaio}{Prática}}
+
+\pagGesto{dados}{PESQUISA / LEITURA}{Três acertos a mais?}
+\abertura{Cada grupo tem 12 pessoas fictícias. Antes de interpretar a diferença, escolha o que deseja contar. Acionar o botão e localizar a sala são a mesma coisa?}
+
+\comparacao{fig:28-dados}
+  {Cada círculo cheio indica abertura pelo botão como primeira ação sem ajuda.}
+  {\variante{\dadosT{1}}{A · Detalhes}{Seis usaram o botão de primeira. Outras três abriram de primeira pela alça.}}
+  {\variante{\dadosT{2}}{B · Mostrar sala}{Nove usaram o botão de primeira. Outra pessoa abriu de primeira pela alça.}}
+
+\intertitulo{Troque a pergunta, preserve o denominador}
+Pelo botão, a figura~\ref{fig:28-dados} passa de 6/12 para 9/12, de 50\% a 75\%. São 25 pontos percentuais. Aceitando também a alça, a abertura de primeira vai de 9/12 a 10/12. A diferença cai para cerca de 8,3 pontos.
+
+\intertitulo{Reconstrua os dois grupos}
+Em cada versão, uma pessoa se recuperou sozinha e outra interrompeu a tarefa. Em A, mais uma abriu com ajuda. Em B, ninguém precisou de ajuda para abrir. Sem pistas foram 10/12 e 11/12. Com ajuda incluída, 11/12 em ambas.
+
+\intertitulo{O que falta saber?}
+Os dados simulados permitem praticar a classificação. Para avaliar compreensão, falta a resposta oral. Num teste real, investigue também por que alguém tocou em Ver agenda e o que esperava encontrar ali.
+
+\vfill\nota{\relerT{rotulo}{Protocolo}\sepT \relerT{familia}{Gestos}\sepT \relerT{ensaio}{Reproduzir}}
+
+\pagGesto{volta}{APLICAÇÃO / SENTIDO}{Agora recolha a sala}
+\abertura{O detalhe está aberto. O contato começa na altura 340. Você move o dedo para cima e solta em 282. Será que a regra de abertura ainda serve?}
+
+\comparacao{fig:28-volta}
+  {Agora o eixo mostra posições na tela. A linha de decisão fica 60 px acima do início.}
+  {\variante{\voltaT{1}}{Soltura em 282}{Faltaram 2 px. A pessoa subiu 58 e o detalhe segue aberto.}}
+  {\variante{\voltaT{2}}{Soltura em 276}{O dedo subiu 64 px. A sala é recolhida. O botão volta a oferecer Mostrar sala.}}
+
+\intertitulo{Inverta o sentido da medida}
+Na figura~\ref{fig:28-volta}, calcule início menos fim. À esquerda, $340-282=58$. À direita, $340-276=64$. Na linha tracejada, $340-280=60$. Soltar exatamente ali já recolhe a sala.
+
+\intertitulo{Tente quebrar a regra}
+Com a sala aberta, desça até 410. Usar só a distância absoluta produziria 70 e recolheria o detalhe no sentido errado. A conta orientada produz $340-410=-70$. O detalhe continua aberto.
+
+\intertitulo{Teste o limite e a interrupção}
+Suba até 276 e cancele em vez de soltar. O deslocamento seria suficiente para recolher, mas faltou a confirmação. Faça a mesma consulta por botão. Verifique se o nome e o foco correspondem ao resultado.
+
+\vfill\nota{\relerT{limiar}{Abertura}\sepT \relerT{recuo}{Recuo}\sepT \relerT{cancelar}{Interrupção}\sepT \relerT{codigo}{SwiftUI}}
+
+\pagGesto{codigo}{APLICAÇÃO / SWIFTUI}{Dois caminhos, um estado}
+\abertura{Experimente esta ficha em SwiftUI no iOS 17 ou posterior. Expanda pelo controle nativo e recolha pela faixa da alça. Depois inverta a ordem.}
+
+\intertitulo{01\quad Compartilhe a decisão}
+A alça e o controle de expansão consultam o mesmo valor.
+
+\begingroup\ttfamily\tipo{10.5}{12.3}
+import SwiftUI\\
+struct Oficina: View \{\\
+\hspace*{4mm}@State private var aberta = false\\
+\hspace*{4mm}var body: some View \{\\
+\hspace*{8mm}VStack \{\\
+\hspace*{12mm}DisclosureGroup("Sala da oficina", isExpanded: \$aberta) \{\\
+\hspace*{16mm}Text("Sala Sol")\\
+\hspace*{12mm}\}\\
+\hspace*{12mm}Capsule()\\
+\hspace*{16mm}.frame(width: 60, height: 5)\\
+\hspace*{16mm}.frame(maxWidth: .infinity, minHeight: 52)\\
+\hspace*{16mm}.contentShape(Rectangle())\\
+\hspace*{16mm}.gesture(DragGesture().onEnded \{ v in\\
+\hspace*{20mm}let d = v.translation.height\\
+\hspace*{20mm}let avanco = aberta ? -d : d\\
+\hspace*{20mm}if avanco >= 60 \{ aberta.toggle() \}\\
+\hspace*{16mm}\})\\
+\hspace*{8mm}\}\\
+\hspace*{4mm}\}\\
+\}
+\par\endgroup
+
+\intertitulo{02\quad Leia o sinal}
+Com a sala aberta, subir 64 pontos dá $d=-64$. Inverter o sinal produz 64 e permite recolher. O exemplo usa pontos. A régua da web usa pixels CSS.
+
+\intertitulo{03\quad Onde entra a prévia?}
+Para seguir o dedo, use \texttt{.updating} e guarde a prévia em \texttt{@GestureState}. Ela volta ao valor inicial ao terminar ou cancelar o gesto. Teste a alça numa lista com rolagem.
+
+\vfill\nota{\fonteEstudo{https://developer.apple.com/documentation/swiftui/disclosuregroup}{DisclosureGroup}\sepT \fonteEstudo{https://developer.apple.com/documentation/swiftui/draggesture}{DragGesture}\sepT \fonteEstudo{https://developer.apple.com/documentation/swiftui/draggesture/value/translation}{translation}\sepT \fonteEstudo{https://developer.apple.com/documentation/swiftui/gesturestate}{GestureState}}
+
+\pagGesto{ensaio}{LABORATÓRIO / DÉRIVE}{Solte, recue e interrompa}
+\abertura{Abra o arquivo HTML do laboratório 28 no navegador. A simulação funciona sem rede. Use Restaurar entre tentativas para voltar ao ingresso recolhido.}
+
+\intertitulo{01\quad Compare duas solturas}
+Comece na alça. Desça até 92 px, recue até a leitura marcar 36 e solte. Repita soltando em 64. Com a sala aberta, inverta o movimento. Se for difícil parar num valor exato, use a régua da figura~\ref{fig:28-limiar} para conferir o limite no papel.
+
+\intertitulo{02\quad Mude de entrada}
+Pressione Escape durante um arraste. Use Tab para chegar ao botão e Espaço para abrir. Avance até Ver orientação e volte com Escape. Confira o foco. Em Atalhos, solte Ingresso sobre o destino acima de Mapa. Restaure e use Subir ingresso.
+
+\intertitulo{03\quad Pare no meio}
+Na sequência de quadros, pause em 72 px. A sala já apareceu? Repita com movimento reduzido e compare a mensagem e a posição da alça. Teste uma vez sem olhar para o preenchimento. Que texto antecipa o resultado?
+
+\intertitulo{04\quad Observe uma tentativa}
+Em Iniciar teste, selecione uma versão antes de entregar a tela. Anote a resposta oral separadamente. Registre ajuda antes de dar uma pista. Copie o resultado da tentativa antes de encerrar o teste. Use outra pessoa para a segunda versão.
+
+\intertitulo{Sem navegador}
+Desenhe uma faixa de 12 cm. Use um clipe como alça e cada centímetro para representar 10 px. Cubra o nome da sala com papel até a soltura. Um colega pode dizer “cancelar”. Para ensaiar o botão, basta apontar para o rótulo.
+
+\vfill\nota{\fonteEstudo{\urlProjeto/tree/main/laboratorio}{Laboratório 28}\sepT \relerT{recuo}{Recuo}\sepT \relerT{mov}{Quadros}\sepT \relerT{rotulo}{Ensaio}\sepT \relerT{dados}{Contagem}}
+
+\pagGesto{revisao}{REVISÃO / TRANSFERÊNCIA}{Como abrir a legenda?}
+\abertura{Na visita à estufa, o mapa ocupa a tela inteira. Uma legenda recolhida explica as cores das trilhas. A pessoa precisa consultar a legenda e voltar ao mesmo trecho do caminho.}
+
+\intertitulo{01\quad Desenhe a fronteira}
+Arrastar o mapa muda a região visível. Arrastar a alça revela a legenda. Onde começa cada ação? Se o painel subir de baixo para cima, que sinal indica abertura? Simule uma subida de 85 px seguida de um recuo de 30. Compare soltar com cancelar.
+\par\nota{\capT{gestos-e-metodos-de-interacao}{Início}\sepT \relerT{familia}{Tipos}\sepT \relerT{area}{Área}\sepT \relerT{limiar}{Limiar}\sepT \relerT{recuo}{Recuo}\sepT \relerT{cancelar}{Cancelar}\sepT \relerT{volta}{Sentido}}
+
+\intertitulo{02\quad Dê outro caminho}
+Nomeie um botão para abrir a legenda. Quais teclas o ativam? Onde fica o foco quando a legenda fecha? Descreva como consultar uma trilha pela voz e como marcar sua entrada com a caneta. O que deve continuar possível sem o acessório?
+\par\nota{\relerT{mouse}{Cursor}\sepT \relerT{tecla}{Tab}\sepT \relerT{lapis}{Caneta}\sepT \relerT{voz}{Voz}\sepT \relerT{espaco}{Olhar}\sepT \relerT{fisico}{Dispositivo}}
+
+\intertitulo{03\quad Confira o que a pessoa entendeu}
+Proponha um jeito de pôr a trilha favorita no topo sem arrastar. Compare dois rótulos para consultar a legenda. Como distinguir quem abriu de primeira de quem conseguiu explicar a linha pontilhada? Repita com movimento reduzido.
+\par\nota{\relerT{ordem}{Ordem}\sepT \relerT{mov}{Quadros}\sepT \relerT{rotulo}{Rótulo}\sepT \relerT{dados}{Contagem}\sepT \relerT{codigo}{Código}\sepT \relerT{ensaio}{Prática}}
+
+\intertitulo{O que acontece entre dois estados?}
+No capítulo 29, vamos acompanhar o ingresso da lista até o detalhe em cinco quadros. Ao comparar um corte, uma ampliação e uma transformação de forma, observe qual elemento ajuda a reconhecer a mesma reserva durante a transição.
+
+\vfill\nota{\fonteEstudo{\urlProjeto/tree/main/volume-3}{Volume III · Exercícios}\sepT \fonteEstudo{\urlProjeto/tree/main/laboratorio}{Laboratório 28}\sepT \capT{gestos-e-metodos-de-interacao}{Início do capítulo}}
+
+\voltarAoPlano
+\endgroup
