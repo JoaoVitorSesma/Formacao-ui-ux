@@ -255,3 +255,12 @@ Experimente os valores da segunda questão no [laboratório](../laboratorio/). P
 | [02 · Um ingresso, três posições](exercicios/cap28-q02.md) | Desenhar a troca de ordem com destino explícito e alternativa por toque. | [Gabarito 02](gabaritos/cap28-q02.md) |
 | [03 · Um botão que se pode dizer](exercicios/cap28-q03.md) | Revisar nome acessível, ordem de foco e acesso sem acessórios. | [Gabarito 03](gabaritos/cap28-q03.md) |
 | [04 · Abriu e entendeu?](exercicios/cap28-q04.md) | Distinguir a primeira ação, a recuperação e a resposta oral correta. | [Gabarito 04](gabaritos/cap28-q04.md) |
+
+## Capítulo 29 · Animações e microinterações
+
+| Atividade | O que você vai praticar | Depois de resolver |
+|---|---|---|
+| [01 · A borda da fotografia](exercicios/cap29-q01.md) | Reconstruir cinco quadros distinguindo a posição da borda do tempo decorrido. | [Gabarito 01](gabaritos/cap29-q01.md) |
+| [02 · Duas visitas às 15h](exercicios/cap29-q02.md) | Escolher um elemento compartilhado e preservar a referência quando a lista muda. | [Gabarito 02](gabaritos/cap29-q02.md) |
+| [03 · O visto apareceu cedo](exercicios/cap29-q03.md) | Distinguir o toque de uma mudança confirmada e testar a resposta sem efeitos. | [Gabarito 03](gabaritos/cap29-q03.md) |
+| [04 · A volta parece melhor?](exercicios/cap29-q04.md) | Calcular primeira escolha, recuperação e conclusão sem perder as interrupções. | [Gabarito 04](gabaritos/cap29-q04.md) |
