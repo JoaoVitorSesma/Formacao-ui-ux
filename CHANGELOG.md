@@ -1,5 +1,12 @@
 # Histórico de alterações
 
+## Em preparação · Capítulo 30 · Física e matemática do Motion Design
+
+- O [Volume I](publicacao/Formacao_UI_UX_Volume_I.pdf) chega a 471 páginas. O capítulo 30 ocupa as páginas 452 a 471 e mantém a paginação dos capítulos anteriores.
+- Dezessete figuras explicam a relação entre posição, velocidade e aceleração, a parametrização de Bézier, a transferência do gesto para a mola e o pedido de volta em movimento. O exemplo em SwiftUI consulta posição e velocidade em quatro instantes.
+- O [laboratório 30](laboratorio/30-fisica.html) sincroniza dois gráficos com o ingresso e a alça. Permite variar a duração, o ritmo, a velocidade inicial e o amortecimento, testar uma inversão e consultar a sala com movimento reduzido.
+- O [Volume III](volume-3/) reúne 120 atividades com gabaritos. Os novos exercícios tratam de um letreiro, uma miniatura, uma gaveta de mapa e uma pesquisa fictícia sobre repetição do gesto.
+
 ## Em preparação · Capítulo 29 · Animações e microinterações
 
 - O [Volume I](publicacao/Formacao_UI_UX_Volume_I.pdf) chega a 451 páginas. O capítulo 29 ocupa as páginas 432 a 451 e mantém a paginação dos capítulos anteriores.
