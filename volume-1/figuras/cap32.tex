@@ -1,0 +1,210 @@
+% Desenhos originais da oficina. Dimensões em milímetros, textos fictícios.
+\definecolor{AzulejoX}{HTML}{154A86}
+\definecolor{ClaroX}{HTML}{D9EAFE}
+\definecolor{CoralX}{HTML}{933B1C}
+\definecolor{VerdeX}{HTML}{075C53}
+\tikzset{baseX/.style={x=1mm,y=1mm,inner sep=0pt,outer sep=0pt,text=Tinta,
+  line cap=round,line join=round,font=\tipo{10}{12}},forteX/.style={font=\bfseries\tipo{11}{13}},
+  cantoX/.style={rounded corners=2mm}}
+\newcommand{\telaX}[3]{%
+ \begin{tikzpicture}[baseX]
+  \fill[Nevoa,rounded corners=3mm] (0,0) rectangle (79,53);
+  \node[anchor=west,forteX] at (5,46) {#1};
+  \node[anchor=east] at (74,46) {#2};
+  #3
+ \end{tikzpicture}}
+\newcommand{\botaoX}[2]{%
+ \fill[AzulejoX,rounded corners=4mm] (5,#1-5) rectangle (74,#1+5);
+ \node[text=white,forteX] at (39.5,#1) {#2};}
+\newcommand{\linhaX}[3]{%
+ \fill[white,cantoX] (5,#1-5) rectangle (74,#1+5);
+ \node[anchor=west] at (8,#1) {#2};
+ \node[anchor=east,forteX] at (71,#1) {#3};}
+\newcommand{\avisoX}[3]{%
+ \fill[white,cantoX] (5,18) rectangle (74,40);
+ \node[anchor=west,forteX] at (8,33) {#1};
+ \node[anchor=west] at (8,24) {#2};
+ \botaoX{10}{#3}}
+\newcommand{\centroX}[2]{\node at (39.5,#1) {#2};}
+\newcommand{\oficinaX}[1]{\telaX{Oficina · 15h}{Sem conexão}{%
+  \ifnum#1=1
+    \avisoX{Ingresso neste aparelho}{A cópia abre sem internet.}{Abrir ingresso}
+  \else
+    \avisoX{Sem cópia neste aparelho}{Conecte-se para baixar o ingresso.}{Ver opções}
+  \fi}}
+\newcommand{\objetoX}[1]{\telaX{Oficina · 15h}{Efeito da ação}{%
+  \ifnum#1=1
+    \botaoX{35}{Remover do roteiro}
+    \linhaX{21}{Visita na lista}{Sai}
+    \linhaX{9}{Cópia de K82}{Fica}
+  \else
+    \botaoX{35}{Apagar cópia}
+    \linhaX{21}{Visita na lista}{Fica}
+    \linhaX{9}{Cópia de K82}{Sai}
+  \fi}}
+\newcommand{\nomesX}[1]{\telaX{Uma visita}{Três telas}{%
+  \ifnum#1=1
+    \linhaX{35}{Roteiro}{Ingresso}
+    \linhaX{22}{Oficina}{Voucher}
+    \linhaX{9}{Busca}{Passe}
+  \else
+    \linhaX{35}{Roteiro}{Ingresso}
+    \linhaX{22}{Oficina}{Ingresso}
+    \linhaX{9}{Busca}{Ingresso}
+  \fi}}
+\newcommand{\tituloX}[1]{\telaX{Ingressos}{18 de maio}{%
+  \ifnum#1=1
+    \fill[white,cantoX] (5,18) rectangle (74,40);
+    \node[anchor=west,forteX] at (8,33) {Detalhes};
+    \node[anchor=west] at (8,24) {Sala Sol · K82};
+    \botaoX{10}{Abrir ingresso}
+  \else
+    \fill[white,cantoX] (5,18) rectangle (74,40);
+    \node[anchor=west,forteX] at (8,33) {Oficina de azulejos · 15h};
+    \node[anchor=west] at (8,24) {Sala Sol · K82};
+    \botaoX{10}{Abrir ingresso}
+  \fi}}
+\newcommand{\acaoX}[1]{\telaX{Oficina · 15h}{Com conexão}{%
+  \ifnum#1=1
+    \avisoX{Sem cópia neste aparelho}{Guarde o ingresso para usar sem rede.}{Continuar}
+  \else
+    \avisoX{Sem cópia neste aparelho}{Guarde o ingresso para usar sem rede.}{Baixar ingresso}
+  \fi}}
+\newcommand{\duvidaX}[1]{\telaX{Meus ingressos}{15h · K82}{%
+  \ifnum#1=1
+    \avisoX{Sem cópia neste aparelho}{A leitura da cópia foi interrompida.}{Conferir de novo}
+  \else
+    \avisoX{Não foi possível conferir}{A leitura da cópia foi interrompida.}{Conferir de novo}
+  \fi}}
+\newcommand{\desfazerX}[1]{\telaX{18 de maio}{Roteiro}{%
+  \ifnum#1=1
+    \avisoX{Remover a oficina?}{O ingresso fica neste aparelho.}{Remover do roteiro}
+  \else
+    \linhaX{35}{13h}{Oficina · Lua}
+    \linhaX{22}{17h}{Jardim}
+    \fill[ClaroX,cantoX] (5,4) rectangle (74,14);
+    \node[anchor=west] at (8,9) {Oficina das 15h removida};
+    \node[anchor=east,text=AzulejoX,forteX] at (71,9) {Desfazer};
+  \fi}}
+\newcommand{\tomX}[1]{\telaX{Oficina · 15h}{Na entrada}{%
+  \ifnum#1=1
+    \avisoX{Ops! Você esqueceu?}{Conecte-se para baixar o ingresso.}{Ver opções}
+  \else
+    \avisoX{Sem cópia neste aparelho}{Conecte-se para baixar o ingresso.}{Ver opções}
+  \fi}}
+\newcommand{\campoX}[1]{\telaX{Buscar ingresso}{Código}{%
+  \ifnum#1=1
+    \fill[white,cantoX] (5,28) rectangle (74,40);
+    \draw[CoralX,thick,cantoX] (5,28) rectangle (74,40);
+    \node[anchor=west,forteX] at (9,34) {K8};
+    \node[anchor=west,text=CoralX] at (6,21) {Código inválido};
+    \botaoX{10}{Buscar ingresso}
+  \else
+    \fill[white,cantoX] (5,28) rectangle (74,40);
+    \draw[CoralX,thick,cantoX] (5,28) rectangle (74,40);
+    \node[anchor=west,forteX] at (9,34) {K8};
+    \node[anchor=west,text=CoralX] at (6,21) {Use uma letra e dois números.};
+    \botaoX{10}{Buscar ingresso}
+  \fi}}
+\newcommand{\vozX}[1]{\telaX{Oficina · 15h}{Nome acessível}{%
+  \ifnum#1=1
+    \botaoX{34}{Abrir ingresso}
+    \draw[->,AzulejoX,thick] (39.5,27) -- (39.5,21);
+    \fill[white,cantoX] (5,4) rectangle (74,19);
+    \node[forteX] at (39.5,11.5) {Visualizar documento};
+  \else
+    \botaoX{34}{Abrir ingresso}
+    \draw[->,AzulejoX,thick] (39.5,27) -- (39.5,21);
+    \fill[white,cantoX] (5,4) rectangle (74,19);
+    \node[forteX] at (39.5,11.5) {Abrir ingresso das 15h};
+  \fi}}
+\newcommand{\dataX}[1]{\telaX{Outra oficina}{São Paulo}{%
+  \ifnum#1=1
+    \linhaX{35}{Dia}{05/06/2027}
+    \linhaX{22}{Hora}{15:00}
+    \centroX{9}{Qual é o mês?}
+  \else
+    \linhaX{35}{pt-BR}{5 de jun. de 2027}
+    \linhaX{22}{en-US}{Jun 5, 2027}
+    \centroX{9}{15h em São Paulo}
+  \fi}}
+\newcommand{\quantidadeX}[1]{\telaX{Neste aparelho}{Cópias}{%
+  \ifnum#1=1
+    \linhaX{35}{0}{0 cópia(s)}
+    \linhaX{22}{1}{1 cópia(s)}
+    \linhaX{9}{2}{2 cópia(s)}
+  \else
+    \linhaX{35}{0}{Nenhuma cópia}
+    \linhaX{22}{1}{1 cópia}
+    \linhaX{9}{2}{2 cópias}
+  \fi}}
+\newcommand{\espacoX}[1]{\telaX{Remoção}{Texto ampliado}{%
+  \ifnum#1=1
+    \centroX{35}{Oficina de azulejos · 15h}
+    \fill[AzulejoX,cantoX] (11,10) rectangle (68,23);
+    \node[align=center,font=\bfseries\tipo{16}{17},text=white] at (39.5,16.5) {Remover do ro\ldots};
+  \else
+    \centroX{35}{Oficina de azulejos · 15h}
+    \fill[AzulejoX,cantoX] (11,5) rectangle (68,28);
+    \node[align=center,font=\bfseries\tipo{16}{17},text=white] at (39.5,16.5) {Remover do\\roteiro};
+  \fi}}
+\newcommand{\direcaoX}[1]{\telaX{Navegação}{\ifnum#1=1 LTR\else RTL\fi}{%
+  \ifnum#1=1
+    \fill[white,cantoX] (5,5) rectangle (74,40);
+    \draw[AzulejoX,line width=1pt] (15,35) -- (11,31) -- (15,27);
+    \fill[ClaroX,rounded corners=.9mm] (20,29) rectangle (54,33);
+    \draw[AzulejoX,dashed,cantoX] (24,9) rectangle (55,23);
+    \node[forteX] at (39.5,16) {K82};
+  \else
+    \fill[white,cantoX] (5,5) rectangle (74,40);
+    \draw[AzulejoX,line width=1pt] (64,35) -- (68,31) -- (64,27);
+    \fill[ClaroX,rounded corners=.9mm] (25,29) rectangle (59,33);
+    \draw[AzulejoX,dashed,cantoX] (24,9) rectangle (55,23);
+    \node[forteX] at (39.5,16) {K82};
+  \fi}}
+\newcommand{\matrizX}[1]{\telaX{Cópia local}{\ifnum#1=1 Sem conexão\else Com conexão\fi}{%
+  \ifnum#1=1
+    \linhaX{35}{Legível}{Abrir ingresso}
+    \linhaX{22}{Ausente}{Ver opções}
+    \linhaX{9}{Incerta}{Conferir de novo}
+  \else
+    \linhaX{35}{Legível}{Abrir ingresso}
+    \linhaX{22}{Ausente}{Baixar ingresso}
+    \linhaX{9}{Incerta}{Conferir de novo}
+  \fi}}
+\newcommand{\ensaioX}[1]{\telaX{Oficina · 15h}{18 de maio}{%
+  \ifnum#1=1
+    \avisoX{Sem conexão}{Conecte-se para baixar o ingresso.}{Ver opções}
+  \else
+    \avisoX{Sem cópia neste aparelho}{Conecte-se para baixar o ingresso.}{Ver opções}
+  \fi}}
+\newcommand{\dadosX}[1]{\telaX{\ifnum#1=1 Título A\else Título B\fi}{12 pessoas}{%
+  \ifnum#1=1
+    \node[anchor=west] at (5,36) {Cópia};
+    \node at (46,36) {Próxima ação};
+    \node at (33,28) {Acertou};
+    \node at (60,28) {Errou};
+    \node[anchor=west] at (5,19) {Acertou};
+    \node[anchor=west] at (5,8) {Errou};
+    \fill[VerdeX,cantoX] (21,14.5) rectangle (45,23.5);
+    \node[forteX,text=white] at (33,19) {5};
+    \node[forteX] at (60,19) {3};
+    \node[forteX] at (33,8) {2};
+    \node[forteX] at (60,8) {2};
+    \draw[AzulejoX] (5,24.5) -- (74,24.5);
+    \draw[AzulejoX] (20,4) -- (20,30);
+  \else
+    \node[anchor=west] at (5,36) {Cópia};
+    \node at (46,36) {Próxima ação};
+    \node at (33,28) {Acertou};
+    \node at (60,28) {Errou};
+    \node[anchor=west] at (5,19) {Acertou};
+    \node[anchor=west] at (5,8) {Errou};
+    \fill[VerdeX,cantoX] (21,14.5) rectangle (45,23.5);
+    \node[forteX,text=white] at (33,19) {8};
+    \node[forteX] at (60,19) {2};
+    \node[forteX] at (33,8) {1};
+    \node[forteX] at (60,8) {1};
+    \draw[AzulejoX] (5,24.5) -- (74,24.5);
+    \draw[AzulejoX] (20,4) -- (20,30);
+  \fi}}
