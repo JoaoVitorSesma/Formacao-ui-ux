@@ -1,0 +1,210 @@
+% Desenhos originais do Dérive. Coordenadas gráficas em milímetros.
+\definecolor{MarV}{HTML}{075C53}
+\definecolor{LagoV}{HTML}{CCF0E9}
+\definecolor{NoiteV}{HTML}{153F75}
+\definecolor{AlertaV}{HTML}{97351C}
+\tikzset{baseV/.style={x=1mm,y=1mm,inner sep=0pt,line cap=round,line join=round,
+  text=Tinta,font=\tipo{10}{12}},forteV/.style={font=\bfseries\tipo{11}{13}},
+  curvaV/.style={MarV,line width=1.15pt},guiaV/.style={NoiteV,densely dashed}}
+\newcommand{\painelV}[3]{%
+ \begin{tikzpicture}[baseV]
+  \fill[Nevoa,rounded corners=3mm] (0,0) rectangle (79,53);
+  \node[anchor=west,forteV] at (5,46) {#1};
+  \node[anchor=east] at (74,46) {#2};
+  #3
+ \end{tikzpicture}}
+\newcommand{\linhaV}[3]{%
+  \fill[white,rounded corners=2mm] (4,#1-5) rectangle (75,#1+5);
+  \node[anchor=west] at (8,#1) {#2};
+  \node[anchor=east,forteV] at (71,#1) {#3};}
+\newcommand{\chaveV}[2]{%
+  \fill[MarV,rounded corners=2mm] (4,#1-5) rectangle (75,#1+5);
+  \node[forteV,text=white] at (39.5,#1) {#2};}
+% Eixos de 56 por 28 mm. Marcas horizontais no início, meio e fim.
+\newcommand{\eixosV}[5]{%
+  \fill[white] (15,11) rectangle (71,39);
+  \draw[Linha] (15,25)--(71,25) (43,11)--(43,39);
+  \draw[NoiteV] (15,39)--(15,11)--(71,11);
+  \node[anchor=east] at (13,39) {#1};
+  \node[anchor=east] at (13,11) {#2};
+  \node at (15,5) {#3}; \node at (43,5) {#4}; \node at (71,5) {#5};}
+\newcommand{\pontoV}[2]{\fill[AlertaV] (#1,#2) circle (1.15);}
+\newcommand{\suaveV}{\draw[curvaV] (15,11) .. controls (33.667,11) and (52.333,39) .. (71,39);}
+\newcommand{\partidaV}[1]{\painelV{15h · Sala Sol}{240 ms}{%
+  \fill[white,rounded corners=2mm] (5,5) rectangle (74,40);
+  \draw[guiaV] (7,27)--(72,27);
+  \fill[MarV,rounded corners=2mm] (9,7) rectangle (46,27);
+  \node[text=white,forteV] at (27.5,20) {Oficina};
+  \node[text=white] at (27.5,13) {18 de maio};
+  \draw[NoiteV,very thick,->] (27.5,27)--(27.5,{27+4+4*#1});
+  \node at (60,33) {borda 60};
+  \node[forteV] at (60,20) {\ifnum#1=1 233,3\else 350\fi};
+  \node at (60,13) {u/s};}}
+\newcommand{\reguaV}[1]{\painelV{Borda superior}{\ifnum#1=1 0 ms\else 120 ms\fi}{%
+  \draw[NoiteV,->] (17,39)--(17,5);
+  \foreach \y/\v in {39/0,10/116}{\draw[NoiteV] (16,\y)--(19,\y);
+    \node[anchor=east] at (14,\y) {\v};}
+  \draw[guiaV] (19,10)--(74,10);
+  \pgfmathsetmacro{\alturaV}{10+4.375*(#1-1)}
+  \fill[MarV,rounded corners=1mm] (24,5) rectangle (72,\alturaV);
+  \node[forteV] at (48,32) {15h · Sala Sol};
+  \node at (48,23) {\ifnum#1=1 Início em 116\else Agora em 98,5\fi};
+  \ifnum#1=2\draw[NoiteV,->] (21,10)--(21,14.375);\fi}}
+\newcommand{\subidaV}[1]{\painelV{Subida (u)}{Tempo (ms)}{%
+  \eixosV{112}{0}{0}{240}{480}
+  \ifnum#1=1
+    \draw[curvaV] (15,11)--(71,39);
+    \foreach \x/\y in {29/18,57/32}{\pontoV{\x}{\y}}
+  \else
+    \suaveV\pontoV{29}{15.375}\pontoV{57}{34.625}
+  \fi
+  \pontoV{43}{25}}}
+\newcommand{\taxaV}[1]{\painelV{Subida (u)}{\ifnum#1=1 Intervalo\else Instante\fi}{%
+  \eixosV{112}{0}{0}{240 ms}{480}
+  \ifnum#1=1
+    \draw[guiaV] (29,15.375)--(57,15.375)--(57,34.625)--cycle;
+    \suaveV\pontoV{29}{15.375}\pontoV{57}{34.625}
+  \else
+    \draw[guiaV] (25,11.5)--(61,38.5);
+    \suaveV\pontoV{43}{25}
+  \fi}}
+\newcommand{\derivadaV}[1]{%
+ \ifnum#1=1\painelV{Velocidade (u/s)}{Tempo (ms)}{%
+  \eixosV{350}{0}{0}{240}{480}
+  \draw[curvaV] (15,11).. controls (33.667,48.333) and (52.333,48.333)..(71,11);
+  \pontoV{43}{39}}
+ \else\painelV{Aceleração (u/s$^2$)}{Tempo (ms)}{%
+  \eixosV{2917}{\mbox{\small $-2917$}}{0}{240}{480}
+  \node[anchor=east] at (13,25) {0};
+  \draw[curvaV] (15,39)--(71,11);\pontoV{43}{25}}\fi}
+\newcommand{\duracaoV}[1]{\painelV{Velocidade (u/s)}{Tempo (ms)}{%
+  \eixosV{350}{0}{0}{480}{960}
+  \ifnum#1=1
+    \draw[curvaV] (15,11).. controls (24.333,48.333) and (33.667,48.333)..(43,11)--(71,11);
+    \pontoV{29}{39}
+  \else
+    \draw[curvaV] (15,11).. controls (33.667,29.667) and (52.333,29.667)..(71,11);
+    \pontoV{43}{25}
+  \fi}}
+\newcommand{\ritmoV}[1]{\painelV{Subida (u)}{Tempo (ms)}{%
+  \eixosV{112}{0}{0}{240}{480}
+  \ifnum#1=1
+    \draw[curvaV] (15,11).. controls (33.667,11) and (52.333,20.333)..(71,39);
+    \pontoV{43}{18}
+  \else
+    \draw[curvaV] (15,11).. controls (33.667,29.667) and (52.333,39)..(71,39);
+    \pontoV{43}{32}
+  \fi}}
+\newcommand{\bezierV}[1]{\painelV{Progresso}{Fração de tempo}{%
+  \eixosV{1}{0}{0}{0,5}{1}
+  \ifnum#1=1
+    \draw[guiaV] (15,11)--(33.667,11)--(52.333,39)--(71,39);
+    \suaveV\pontoV{43}{25}
+    \foreach \x/\y in {33.667/11,52.333/39}{\draw[NoiteV,thick,fill=white] (\x,\y) circle (1);}
+  \else
+    \draw[guiaV] (15,11)--(43,11)--(61.667,39)--(71,39);
+    \draw[curvaV] (15,11)..controls (43,11) and (61.667,39)..(71,39);
+    \draw[guiaV] (50,11)--(50,25);\pontoV{50}{25}
+    \foreach \x/\y in {43/11,61.667/39}{\draw[NoiteV,thick,fill=white] (\x,\y) circle (1);}
+  \fi}}
+\newcommand{\amostraV}[1]{\painelV{Subida (u)}{\ifnum#1=1 30 Hz\else 60 Hz\fi}{%
+  \eixosV{112}{0}{0}{200 ms}{400}
+  \suaveV
+  \foreach \i in {0,...,24}{%
+    \ifodd\i\ifnum#1=2\fill[NoiteV] ({15+56*\i/24},{11+28*(\i/24)^2*(3-2*\i/24)}) circle (.75);\fi
+    \else\fill[NoiteV] ({15+56*\i/24},{11+28*(\i/24)^2*(3-2*\i/24)}) circle (.75);\fi}
+  \pontoV{43}{25}}}
+\newcommand{\solturaV}[1]{\painelV{Alça}{\ifnum#1=1 Antes de soltar\else Ao soltar\fi}{%
+  \draw[NoiteV,thick] (9,23)--(69,23);
+  \foreach \x/\v in {9/0,39/60,69/120}{\draw[NoiteV] (\x,21)--(\x,25);
+    \node at (\x,14) {\v};}
+  \ifnum#1=1
+    \pontoV{39}{23}\node[forteV] at (39,33) {60 u};
+    \node at (39,6) {Faltam 50 ms};
+  \else
+    \pontoV{45}{23}\node[forteV] at (45,33) {72 u};
+    \draw[MarV,very thick,->] (46,23)--(58,23);
+    \node at (39,6) {Sentido de abertura};
+  \fi}}
+\newcommand{\forcaV}[1]{\painelV{Alça em 72 u}{\ifnum#1=1 Mola\else Amortecedor\fi}{%
+  \fill[white,rounded corners=2mm] (6,14) rectangle (73,39);
+  \fill[MarV,rounded corners=1mm] (34,19) rectangle (44,34);
+  \node[text=white,forteV] at (39,26.5) {$m$};
+  \ifnum#1=1
+    \draw[NoiteV,very thick,->] (45,26.5)--(69,26.5);
+    \node at (39.5,7) {Puxa para o destino};
+  \else
+    \draw[AlertaV,very thick,->] (33,26.5)--(21,26.5);
+    \node at (39.5,7) {Freia a abertura};
+  \fi}}
+% v inicial 0 u/s, c = 20. Amostras da solução analítica a cada 20 ms.
+\newcommand{\trajZeroV}{\draw[curvaV] plot coordinates {
+(15.0,11.000)(16.4,11.393)(17.8,12.379)(19.2,13.731)(20.6,15.283)
+(22.0,16.919)(23.4,18.557)(24.8,20.143)(26.2,21.642)(27.6,23.032)
+(29.0,24.305)(30.4,25.458)(31.8,26.491)(33.2,27.411)(34.6,28.224)
+(36.0,28.939)(37.4,29.565)(38.8,30.111)(40.2,30.585)(41.6,30.995)
+(43.0,31.349)(44.4,31.653)(45.8,31.915)(47.2,32.139)(48.6,32.331)
+(50.0,32.494)(51.4,32.634)(52.8,32.753)(54.2,32.853)(55.6,32.939)
+(57.0,33.011)(58.4,33.073)(59.8,33.125)(61.2,33.168)(62.6,33.205)
+(64.0,33.237)(65.4,33.263)(66.8,33.285)(68.2,33.304)(69.6,33.319)
+(71,33.332)};}
+% v inicial 240 u/s, c = 20. Amostras da solução analítica a cada 20 ms.
+\newcommand{\trajGestoV}{\draw[curvaV] plot coordinates {
+(15.0,11.000)(16.4,13.226)(17.8,15.382)(19.2,17.419)(20.6,19.309)
+(22.0,21.039)(23.4,22.605)(24.8,24.010)(26.2,25.260)(27.6,26.365)
+(29.0,27.337)(30.4,28.188)(31.8,28.929)(33.2,29.573)(34.6,30.131)
+(36.0,30.612)(37.4,31.026)(38.8,31.382)(40.2,31.686)(41.6,31.947)
+(43.0,32.169)(44.4,32.359)(45.8,32.520)(47.2,32.657)(48.6,32.773)
+(50.0,32.872)(51.4,32.955)(52.8,33.026)(54.2,33.085)(55.6,33.136)
+(57.0,33.178)(58.4,33.214)(59.8,33.244)(61.2,33.269)(62.6,33.290)
+(64.0,33.308)(65.4,33.323)(66.8,33.336)(68.2,33.346)(69.6,33.355)
+(71,33.362)};}
+% v inicial 240 u/s, c = 10. Amostras da solução analítica a cada 20 ms.
+\newcommand{\trajLeveV}{\draw[curvaV] plot coordinates {
+(15.0,11.000)(16.4,13.435)(17.8,16.150)(19.2,18.996)(20.6,21.847)
+(22.0,24.598)(23.4,27.169)(24.8,29.499)(26.2,31.547)(27.6,33.291)
+(29.0,34.723)(30.4,35.848)(31.8,36.680)(33.2,37.243)(34.6,37.565)
+(36.0,37.678)(37.4,37.616)(38.8,37.413)(40.2,37.102)(41.6,36.713)
+(43.0,36.275)(44.4,35.813)(45.8,35.347)(47.2,34.895)(48.6,34.472)
+(50.0,34.086)(51.4,33.745)(52.8,33.454)(54.2,33.213)(55.6,33.023)
+(57.0,32.881)(58.4,32.784)(59.8,32.726)(61.2,32.703)(62.6,32.710)
+(64.0,32.740)(65.4,32.789)(66.8,32.851)(68.2,32.921)(69.6,32.996)
+(71,33.072)};}
+% v inicial 240 u/s, c = 30. Amostras da solução analítica a cada 20 ms.
+\newcommand{\trajForteV}{\draw[curvaV] plot coordinates {
+(15.0,11.000)(16.4,13.042)(17.8,14.774)(19.2,16.282)(20.6,17.623)
+(22.0,18.832)(23.4,19.933)(24.8,20.940)(26.2,21.867)(27.6,22.721)
+(29.0,23.510)(30.4,24.239)(31.8,24.914)(33.2,25.539)(34.6,26.118)
+(36.0,26.654)(37.4,27.150)(38.8,27.610)(40.2,28.036)(41.6,28.430)
+(43.0,28.796)(44.4,29.134)(45.8,29.448)(47.2,29.739)(48.6,30.008)
+(50.0,30.258)(51.4,30.489)(52.8,30.703)(54.2,30.901)(55.6,31.085)
+(57.0,31.255)(58.4,31.413)(59.8,31.559)(61.2,31.695)(62.6,31.820)
+(64.0,31.936)(65.4,32.044)(66.8,32.144)(68.2,32.236)(69.6,32.322)
+(71,32.401)};}
+\newcommand{\molaV}[1]{\painelV{Alça (u)}{Tempo (ms)}{%
+  \eixosV{132}{72}{0}{400}{800}
+  \draw[guiaV] (15,33.4)--(71,33.4);\node[anchor=east] at (13,33.4) {120};
+  \ifnum#1=1\trajZeroV\pontoV{22}{16.919}\else\trajGestoV\pontoV{22}{21.039}\fi}}
+\newcommand{\regimeV}[1]{\painelV{Alça (u)}{Tempo (ms)}{%
+  \eixosV{132}{72}{0}{400}{800}
+  \draw[guiaV] (15,33.4)--(71,33.4);\node[anchor=east] at (13,33.4) {120};
+  \ifnum#1=1\trajLeveV\pontoV{36}{37.678}\else\trajForteV\pontoV{36}{26.654}\fi}}
+\newcommand{\retornoV}[1]{\painelV{Pedido de volta}{\ifnum#1=1 0 ms\else 16 ms\fi}{%
+  \linhaV{34}{Destino}{0 u}
+  \linhaV{21}{Posição}{\ifnum#1=1 93,51 u\else 94,84 u\fi}
+  \chaveV{8}{\ifnum#1=1 Avança a 176,58 u/s\else Recua a 1,10 u/s\fi}}}
+\newcommand{\repousoV}[1]{\painelV{Destino em 120 u}{\ifnum#1=1 500 ms\else 600 ms\fi}{%
+  \linhaV{34}{Faltam}{\ifnum#1=1 1,13 u\else 0,48 u\fi}
+  \linhaV{21}{Velocidade}{\ifnum#1=1 9,70 u/s\else 4,16 u/s\fi}
+  \chaveV{8}{\ifnum#1=1 Fora da faixa\else Dentro da faixa\fi}}}
+\newcommand{\ensaioV}[1]{\painelV{Oficina · 15h}{\ifnum#1=1 A · 0 u/s\else B · 240 u/s\fi}{%
+  \linhaV{34}{Soltura}{72 u}
+  \linhaV{21}{Após 100 ms}{\ifnum#1=1 84,68 u\else 93,51 u\fi}
+  \chaveV{8}{Sala Sol · Voltar}}}
+\newcommand{\dadosV}[1]{\painelV{\ifnum#1=1 A · Do repouso\else B · Com impulso\fi}{10 pessoas}{%
+  \foreach \i in {1,...,10}{
+    \ifnum\i<\ifnum#1=1 7\else 9\fi\relax
+      \fill[MarV] (3+6.6*\i,34) circle (2.1);
+    \else\draw[NoiteV,thick] (3+6.6*\i,34) circle (2.1);\fi}
+  \node at (39.5,24) {\ifnum#1=1 6\else 8\fi\ acertaram de primeira};
+  \linhaV{10}{Correções sem pista}{\ifnum#1=1 3\else 0\fi}}}
