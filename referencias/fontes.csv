@@ -660,3 +660,28 @@ capitulo,titulo,url,data_consulta,versao,status,observacoes
 30,prefers-reduced-motion,https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@media/prefers-reduced-motion,2026-12-30,MDN · CSS,verificado,Responder à preferência do navegador
 30,Understanding SC 2.3.3 Animation from Interactions,https://www.w3.org/WAI/WCAG22/Understanding/animation-from-interactions,2026-12-30,W3C · WCAG 2.2 · AAA,verificado,Desativar animação não essencial disparada pela interação
 30,Using moderated usability testing,https://www.gov.uk/service-manual/user-research/using-moderated-usability-testing,2026-12-30,GOV.UK · Service Manual,verificado,Tarefa neutra e registro da primeira ação sem pistas
+31,Motion,https://developer.apple.com/design/human-interface-guidelines/motion,2026-12-30,Apple · HIG,verificado,Manter a orientação e reduzir distrações
+31,Scroll views,https://developer.apple.com/design/human-interface-guidelines/scroll-views,2026-12-30,Apple · HIG,verificado,Pistas de rolagem e comportamento esperado
+31,Toolbars,https://developer.apple.com/design/human-interface-guidelines/toolbars,2026-12-30,Apple · HIG,verificado,Título da vista e acesso às ações
+31,Managing user interface state,https://developer.apple.com/documentation/swiftui/managing-user-interface-state,2026-12-30,Apple · SwiftUI,verificado,Estado local e representações derivadas
+31,onScrollGeometryChange(for:of:action:),https://developer.apple.com/documentation/swiftui/view/onscrollgeometrychange(for:of:action:),2026-12-30,Apple · SwiftUI · iOS 18,verificado,Transformar medidas em um valor comparável
+31,scrollPosition(id:anchor:),https://developer.apple.com/documentation/swiftui/view/scrollposition(id:anchor:),2026-12-30,Apple · SwiftUI · iOS 17,verificado,Identidade e alinhamento na rolagem
+31,FocusState,https://developer.apple.com/documentation/swiftui/focusstate,2026-12-30,Apple · SwiftUI,verificado,Vincular o foco a uma escolha opcional
+31,spring(duration:bounce:blendDuration:),https://developer.apple.com/documentation/swiftui/animation/spring(duration:bounce:blendduration:),2026-12-30,Apple · SwiftUI,verificado,Preservação da velocidade em animações de mola sucessivas
+31,withAnimation(_:completionCriteria:_:completion:),https://developer.apple.com/documentation/swiftui/withanimation(_:completioncriteria:_:completion:),2026-12-30,Apple · SwiftUI · iOS 17,verificado,Tratar a conclusão da animação que gerou o retorno
+31,accessibilityReduceMotion,https://developer.apple.com/documentation/swiftui/environmentvalues/accessibilityreducemotion,2026-12-30,Apple · SwiftUI,verificado,Preferência de redução de movimento
+31,AccessibilityFocusState,https://developer.apple.com/documentation/swiftui/accessibilityfocusstate,2026-12-30,Apple · SwiftUI,verificado,Distinguir o foco de tecnologias assistivas
+31,ScenePhase,https://developer.apple.com/documentation/swiftui/scenephase,2026-12-30,Apple · SwiftUI,verificado,Distinguir os estados de atividade da cena
+31,Animate with springs,https://developer.apple.com/videos/play/wwdc2023/10158/,2026-12-30,Apple · WWDC23,verificado,Velocidade na mudança de alvo
+31,Demystify SwiftUI,https://developer.apple.com/videos/play/wwdc2021/10022/,2026-12-30,Apple · WWDC21,verificado,Identidade e tempo de vida de uma vista
+31,Disclosure (Show/Hide) Pattern,https://www.w3.org/WAI/ARIA/apg/patterns/disclosure/,2026-12-30,W3C · ARIA APG,verificado,Enter e Espaço e estado de expansão do botão
+31,Understanding SC 2.4.3 Focus Order,https://www.w3.org/WAI/WCAG22/Understanding/focus-order.html,2026-12-30,W3C · WCAG 2.2 · A,verificado,Manter a sequência compreensível
+31,Understanding SC 2.4.11 Focus Not Obscured (Minimum),https://www.w3.org/WAI/WCAG22/Understanding/focus-not-obscured-minimum.html,2026-12-30,W3C · WCAG 2.2 · AA,verificado,Evitar encobrir por inteiro o elemento com foco
+31,Understanding SC 2.3.3 Animation from Interactions,https://www.w3.org/WAI/WCAG22/Understanding/animation-from-interactions.html,2026-12-30,W3C · WCAG 2.2 · AAA,verificado,Alternativa à animação não essencial disparada por interação
+31,Window: requestAnimationFrame() method,https://developer.mozilla.org/en-US/docs/Web/API/Window/requestAnimationFrame,2026-12-30,MDN · Web APIs,verificado,Um relógio para os elementos da transição
+31,HTMLElement: focus() method,https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement/focus,2026-12-30,MDN · Web APIs,verificado,Controlar a rolagem durante a devolução de foco
+31,prefers-reduced-motion,https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@media/prefers-reduced-motion,2026-12-30,MDN · CSS,verificado,Consultar a preferência do sistema
+31,State Chart XML (SCXML),https://www.w3.org/TR/scxml/,2026-12-30,W3C · SCXML 1.0,verificado,Evento e condição de uma transição
+31,Using moderated usability testing,https://www.gov.uk/service-manual/user-research/using-moderated-usability-testing,2026-12-30,GOV.UK · Service Manual,verificado,Tarefa sem orientar a primeira escolha
+31,Overview of scroll anchoring,https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Scroll_anchoring/Overview,2026-12-30,MDN · CSS,verificado,Ajustes de rolagem do navegador ao mudar o conteúdo
+31,Element: getBoundingClientRect() method,https://developer.mozilla.org/en-US/docs/Web/API/Element/getBoundingClientRect,2026-12-30,MDN · Web APIs,verificado,Medir a posição de uma linha em relação à janela de leitura

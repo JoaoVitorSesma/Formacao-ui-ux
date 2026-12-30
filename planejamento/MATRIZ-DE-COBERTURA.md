@@ -423,3 +423,15 @@ Consulta em 30 de dezembro de 2026. As [fontes](../referencias/fontes.csv) separ
 | Continuar um gesto | OpenStax · Calculus 3, seção 7.3. WWDC23 · Animate with springs | Variar a velocidade inicial e o amortecimento separadamente. Trocar o destino com a mola ainda em movimento. |
 | Distinguir ritmo e repouso | SwiftUI · Animation.spring, Spring.init, value e velocity | Comparar amostras nativas em segundos com uma previsão matemática independente. Separar a duração perceptiva da condição de parada. |
 | Preservar a tarefa | HIG · Motion. SwiftUI · accessibilityReduceMotion. MDN · prefers-reduced-motion. WCAG 2.2 · 2.3.3. GOV.UK · teste moderado | Reduzir o movimento durante a volta. Conferir o foco, a leitura da sala, a primeira resposta e as interrupções. |
+
+## Capítulo 31 · Design de comportamentos dinâmicos
+
+Consulta em 30 de dezembro de 2026. As [fontes registradas](../referencias/fontes.csv) distinguem os recursos das plataformas das escolhas do Dérive. O modelo da mola retoma a página 463. Os limites de rolagem e os grupos de pesquisa são fictícios.
+
+| Decisão | Referências | Como verificar |
+|---|---|---|
+| Reconhecer a sessão certa | W3C · SCXML. WWDC21 · Demystify SwiftUI. SwiftUI · Managing user interface state e ScenePhase | Mudar a ordem da agenda. Interromper a abertura e cancelar a volta. Entregar uma conclusão antiga e verificar a contagem. |
+| Expandir sem perder comandos | HIG · Scroll views e Toolbars. APG · Disclosure. SwiftUI · onScrollGeometryChange | Acionar com teclado. Deslocar o roteiro nas duas direções e verificar as duas fronteiras da barra. |
+| Recuperar o ponto de leitura | SwiftUI · scrollPosition, FocusState e AccessibilityFocusState. MDN · getBoundingClientRect, scroll anchoring e focus. WCAG 2.2 · 2.4.3 e 2.4.11 | Inserir uma visita antes da seleção. Confirmar a margem da linha, o foco e a alternativa se a sessão sumir. |
+| Mudar o alvo no meio | HIG · Motion. WWDC23 · Animate with springs. SwiftUI · spring e withAnimation. MDN · requestAnimationFrame | Ler posição e velocidade antes e depois das duas mudanças. Separar conclusão visual de decisão da pessoa. |
+| Concluir sem movimento | SwiftUI · accessibilityReduceMotion. MDN · prefers-reduced-motion. WCAG 2.2 · 2.3.3. GOV.UK · teste moderado | Trocar a preferência durante uma transição. Comparar o alinhamento da sessão e a primeira visita escolhida na volta. |
