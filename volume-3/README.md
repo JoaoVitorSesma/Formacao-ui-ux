@@ -246,3 +246,12 @@ Experimente os valores da segunda questão no [laboratório](../laboratorio/). P
 | [02 · A barra de 12 MB](exercicios/cap27-q02.md) | Calcular progresso, estimar o tempo e reconhecer o limite da medição. | [Gabarito 02](gabaritos/cap27-q02.md) |
 | [03 · O erro que chegou atrasado](exercicios/cap27-q03.md) | Preservar uma cópia confirmada e distinguir cancelamento de desfazer. | [Gabarito 03](gabaritos/cap27-q03.md) |
 | [04 · Uma saída convincente demais](exercicios/cap27-q04.md) | Medir recuperação e identificar quem encerrou na reserva sem verificar a cópia. | [Gabarito 04](gabaritos/cap27-q04.md) |
+
+## Capítulo 28 · Gestos e métodos de interação
+
+| Atividade | O que você vai praticar | Depois de resolver |
+|---|---|---|
+| [01 · Soltar não é cancelar](exercicios/cap28-q01.md) | Calcular o deslocamento no sentido útil e separar prévia de confirmação. | [Gabarito 01](gabaritos/cap28-q01.md) |
+| [02 · Um ingresso, três posições](exercicios/cap28-q02.md) | Desenhar a troca de ordem com destino explícito e alternativa por toque. | [Gabarito 02](gabaritos/cap28-q02.md) |
+| [03 · Um botão que se pode dizer](exercicios/cap28-q03.md) | Revisar nome acessível, ordem de foco e acesso sem acessórios. | [Gabarito 03](gabaritos/cap28-q03.md) |
+| [04 · Abriu e entendeu?](exercicios/cap28-q04.md) | Distinguir a primeira ação, a recuperação e a resposta oral correta. | [Gabarito 04](gabaritos/cap28-q04.md) |
