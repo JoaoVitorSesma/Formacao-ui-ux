@@ -411,3 +411,15 @@ Consulta em 30 de dezembro de 2026. As [fontes do capítulo](../referencias/font
 | Confirmar uma ação | HIG · Gestures, Feedback, SF Symbols e Playing haptics. WWDC23 · Animate symbols in your app. SwiftUI · sensoryFeedback | Retirar uma animação concorrente. Conferir símbolo, estado persistente e alternativa sem resposta tátil. |
 | Manter a tarefa acessível | HIG · Accessibility. Apple · Reduced Motion. SwiftUI · accessibilityReduceMotion. MDN · prefers-reduced-motion. WCAG 2.2 · 2.3.3, 2.4.3 e 4.1.3. APG · Dialog | Reduzir o movimento no meio da transição, confirmar o foco e testar o ingresso indisponível. |
 | Medir a retomada | GOV.UK · teste moderado | Separar a primeira escolha da recuperação, ajuda e interrupção. Registrar qual sessão foi reconhecida. |
+
+## Capítulo 30 · Física e matemática do Motion Design
+
+Consulta em 30 de dezembro de 2026. As [fontes](../referencias/fontes.csv) separam a orientação da Apple das equações do laboratório. O ingresso conserva a escala do capítulo 29. Para a soltura, mede-se outra grandeza, o deslocamento da alça do capítulo 28. Os parâmetros, os limiares e os resultados de UX são didáticos.
+
+| Decisão | Referências | Como verificar |
+|---|---|---|
+| Medir o movimento | OpenStax · University Physics 1, cap. 3. WWDC23 · Explore SwiftUI animation | Comparar posição e velocidade aos 240 ms. Dobrar a duração e medir a aceleração. |
+| Ler a curva de tempo | University of Washington · Parametric Curves. W3C · CSS Easing. MDN · cubic-bezier e requestAnimationFrame. SwiftUI · timingCurve | Resolver a coordenada horizontal antes de calcular o avanço. Repetir a leitura com outra taxa de quadros. |
+| Continuar um gesto | OpenStax · Calculus 3, seção 7.3. WWDC23 · Animate with springs | Variar a velocidade inicial e o amortecimento separadamente. Trocar o destino com a mola ainda em movimento. |
+| Distinguir ritmo e repouso | SwiftUI · Animation.spring, Spring.init, value e velocity | Comparar amostras nativas em segundos com uma previsão matemática independente. Separar a duração perceptiva da condição de parada. |
+| Preservar a tarefa | HIG · Motion. SwiftUI · accessibilityReduceMotion. MDN · prefers-reduced-motion. WCAG 2.2 · 2.3.3. GOV.UK · teste moderado | Reduzir o movimento durante a volta. Conferir o foco, a leitura da sala, a primeira resposta e as interrupções. |

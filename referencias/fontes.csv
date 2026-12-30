@@ -642,3 +642,21 @@ capitulo,titulo,url,data_consulta,versao,status,observacoes
 29,Dialog (Modal) Pattern,https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/,2026-12-30,W3C · ARIA APG,verificado,Entrada de foco e retorno ao controle de origem
 29,Using moderated usability testing,https://www.gov.uk/service-manual/user-research/using-moderated-usability-testing,2026-12-30,GOV.UK · Service Manual,verificado,Observar uma tarefa sem sugerir o caminho
 29,GlassEffectContainer,https://developer.apple.com/documentation/swiftui/glasseffectcontainer,2026-12-30,Apple · SwiftUI · iOS 26,verificado,Distinguir a transição de controles do material de fundo do ingresso
+30,Motion,https://developer.apple.com/design/human-interface-guidelines/motion,2026-12-30,Apple · HIG,verificado,Justificar o movimento pela tarefa e evitar distrações
+30,Animate with springs,https://developer.apple.com/videos/play/wwdc2023/10158/,2026-12-30,Apple · WWDC23,verificado,Velocidade da soltura e troca de destino durante o movimento
+30,Explore SwiftUI animation,https://developer.apple.com/videos/play/wwdc2023/10156/,2026-12-30,Apple · WWDC23,verificado,Interpolação e propriedades animáveis
+30,timingCurve(_:_:_:_:duration:),https://developer.apple.com/documentation/swiftui/animation/timingcurve(_:_:_:_:duration:),2026-12-30,Apple · SwiftUI,verificado,Dois controles da curva cúbica e duração em segundos
+30,spring(duration:bounce:blendDuration:),https://developer.apple.com/documentation/swiftui/animation/spring(duration:bounce:blendduration:),2026-12-30,Apple · SwiftUI,verificado,Ritmo perceptivo e troca entre molas na mesma propriedade
+30,Spring.init(duration:bounce:),https://developer.apple.com/documentation/swiftui/spring/init(duration:bounce:),2026-12-30,Apple · SwiftUI · iOS 17,verificado,Inicialização por duração e oscilação
+30,value(target:initialVelocity:time:),https://developer.apple.com/documentation/swiftui/spring/value(target:initialvelocity:time:),2026-12-30,Apple · SwiftUI,verificado,Posição relativa à origem para uma variação desejada
+30,velocity(target:initialVelocity:time:),https://developer.apple.com/documentation/swiftui/spring/velocity(target:initialvelocity:time:),2026-12-30,Apple · SwiftUI,verificado,Velocidade instantânea a partir da mesma condição inicial
+30,accessibilityReduceMotion,https://developer.apple.com/documentation/swiftui/environmentvalues/accessibilityreducemotion,2026-12-30,Apple · SwiftUI,verificado,Preferência do sistema para reduzir movimento
+30,University Physics Volume 1 · Ch. 3 Summary,https://openstax.org/books/university-physics-volume-1/pages/3-summary,2026-12-30,OpenStax · Física,verificado,Deslocamento e derivadas temporais em uma dimensão
+30,Calculus Volume 3 · 7.3 Applications,https://openstax.org/books/calculus-volume-3/pages/7-3-applications,2026-12-30,OpenStax · Cálculo,verificado,Sistema massa-mola e regimes de amortecimento
+30,Parametric Curves,https://courses.cs.washington.edu/courses/cse457/21au/assets/lectures/parametric-curves.pdf,2026-12-30,University of Washington · CSE 457,verificado,Base polinomial da curva cúbica de Bézier
+30,CSS Easing Functions Level 1,https://www.w3.org/TR/css-easing-1/,2026-12-30,W3C · CSS,verificado,Progresso de entrada e de saída da curva cúbica
+30,cubic-bezier(),https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/easing-function/cubic-bezier,2026-12-30,MDN · CSS,verificado,Limites dos dois controles e forma da curva
+30,Window: requestAnimationFrame() method,https://developer.mozilla.org/en-US/docs/Web/API/Window/requestAnimationFrame,2026-12-30,MDN · Web APIs,verificado,Usar tempo decorrido sob diferentes taxas de atualização
+30,prefers-reduced-motion,https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@media/prefers-reduced-motion,2026-12-30,MDN · CSS,verificado,Responder à preferência do navegador
+30,Understanding SC 2.3.3 Animation from Interactions,https://www.w3.org/WAI/WCAG22/Understanding/animation-from-interactions,2026-12-30,W3C · WCAG 2.2 · AAA,verificado,Desativar animação não essencial disparada pela interação
+30,Using moderated usability testing,https://www.gov.uk/service-manual/user-research/using-moderated-usability-testing,2026-12-30,GOV.UK · Service Manual,verificado,Tarefa neutra e registro da primeira ação sem pistas
