@@ -1,6 +1,13 @@
 # Histórico de alterações
 
-## Em preparação · Capítulo 27 · Estados, feedback e tratamento de erros
+## Em preparação · Capítulo 28 · Gestos e métodos de interação
+
+- O [Volume I](publicacao/Formacao_UI_UX_Volume_I.pdf) chega a 431 páginas. O capítulo 28 abre o módulo 6 nas páginas 412 a 431 e mantém a paginação dos capítulos anteriores.
+- Dezessete figuras acompanham a consulta da sala e a ordem dos atalhos. O texto aborda toque, deslize, arraste, ponteiro, teclado, foco, Apple Pencil, voz, olhar e controles físicos. O exemplo em SwiftUI compartilha o estado entre a alça e o controle de expansão.
+- O [laboratório 28](laboratorio/28-gestos.html) permite recuar, cancelar e repetir a tarefa sem arrastar. Inclui a abertura em três quadros, movimento reduzido e um teste de rótulos entre Detalhes e Mostrar sala.
+- O [Volume III](volume-3/) chega a 112 atividades com gabaritos. As novas propostas exploram deslocamento, destino de um atalho, ordem de foco e interpretação de respostas em um ensaio fictício.
+
+## Capítulo 27 · Estados, feedback e tratamento de erros · Integrado em 29 de dezembro de 2026
 
 - O [Volume I](publicacao/Formacao_UI_UX_Volume_I.pdf) chega a 411 páginas. O capítulo 27 ocupa as páginas 392 a 411, encerra o módulo 5 e mantém a paginação dos capítulos anteriores.
 - Dezessete figuras distinguem espera, lista vazia, falha, resultado incerto e cópia verificada. Os exemplos incluem cálculo de progresso, recuperação sem rede, resposta tardia, sinais acessíveis e apresentação de estados em SwiftUI.
