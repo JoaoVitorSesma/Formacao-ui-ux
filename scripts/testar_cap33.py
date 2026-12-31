@@ -114,8 +114,13 @@ def testar(chrome, largura):
     abrir()
     assert (item("dialog").evaluate("e => e.classList.contains('vidro')")) == aceita
     assert animacoes() == ([] if toque else [180])
+    # Mudar o movimento também dispara a verificação de preferências.
+    # Só uma mudança efetiva de fundo pode aparecer no registro.
     p.emulate_media(forced_colors="active")
     expect(item("#material")).to_contain_text("fundo opaco")
+    p.emulate_media(reduced_motion="no-preference" if toque else "reduce", forced_colors="active")
+    expect(item("#material")).to_contain_text("Deslocamento" if toque else "Troca direta")
+    expect(item("#fechar")).to_be_focused()
     expect(item("#fechar")).to_have_css("outline-style", "solid")
     acionar("#apoio summary")
     acionar("#dica")
@@ -126,6 +131,7 @@ def testar(chrome, largura):
     concluir()
     expect(item("#desfecho")).to_have_text("Concluída com ajuda")
     expect(item("#resumo")).to_contain_text("Com correção oral")
+    assert item("#resumo").inner_text().count("ajuste durante a leitura") == int(aceita)
 
     p.emulate_media(forced_colors="none", reduced_motion="no-preference")
     acionar("#nova")

@@ -228,6 +228,7 @@ function atualizar() {
     animacao.cancel();
     if (teste) teste.efeitos.push("deslocamento interrompido pela preferência");
   }
+  const mudouFundo = ingresso.classList.contains("vidro") !== c.vidro;
   ingresso.classList.toggle("vidro", c.vidro);
   for (const area of [ingresso, el("percurso")]) area.classList.toggle("grande", c.grande);
   const efeito = c.mover ? "Deslocamento de 180 ms" : "Troca direta";
@@ -236,7 +237,7 @@ function atualizar() {
   if (c.versao === "A" && !c.mover) nota += " Movimento limitado pelo ajuste ou pelo navegador.";
   if (el("vidro").checked && !c.vidro) nota += " Transparência indisponível ou reduzida.";
   el("material").textContent = efeito + " · " + fundo + "." + nota;
-  if (ingresso.open && teste) teste.efeitos.push("ajuste durante a leitura · " + fundo);
+  if (ingresso.open && teste && mudouFundo) teste.efeitos.push("ajuste durante a leitura · " + fundo);
 }
 for (const media of [movimento, transparencia, cores]) media.addEventListener("change", atualizar);
 el("config").onchange = atualizar;
