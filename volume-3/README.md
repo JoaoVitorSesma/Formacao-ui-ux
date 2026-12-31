@@ -291,3 +291,12 @@ Experimente os valores da segunda questão no [laboratório](../laboratorio/). P
 | [02 · O documento no trem](exercicios/cap32-q02.md) | Distinguir uma falta confirmada de uma consulta interrompida. | [Gabarito 02](gabaritos/cap32-q02.md) |
 | [03 · O portão e o fuso](exercicios/cap32-q03.md) | Adaptar data, quantidade e direção sem alterar o identificador. | [Gabarito 03](gabaritos/cap32-q03.md) |
 | [04 · A pessoa explicou e conseguiu?](exercicios/cap32-q04.md) | Cruzar duas respostas orais e avaliar a execução separadamente. | [Gabarito 04](gabaritos/cap32-q04.md) |
+
+## Capítulo 33 · Acessibilidade e inclusão
+
+| Atividade | O que você vai praticar | Depois de resolver |
+|---|---|---|
+| [01 · A volta à agenda](exercicios/cap33-q01.md) | Desenhar o percurso da leitura e prever o destino do foco. | [Gabarito 01](gabaritos/cap33-q01.md) |
+| [02 · A placa sobre a foto](exercicios/cap33-q02.md) | Calcular contraste e distinguir ampliação de refluxo. | [Gabarito 02](gabaritos/cap33-q02.md) |
+| [03 · Duas alças na lista](exercicios/cap33-q03.md) | Avaliar o espaço entre alvos e oferecer uma alternativa ao arraste. | [Gabarito 03](gabaritos/cap33-q03.md) |
+| [04 · Quem terminou sozinho?](exercicios/cap33-q04.md) | Separar correções, ajuda e interrupção e conferir o efeito exibido. | [Gabarito 04](gabaritos/cap33-q04.md) |
