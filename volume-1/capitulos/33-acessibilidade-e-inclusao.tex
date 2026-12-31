@@ -1,6 +1,412 @@
-% Capítulo 33: Acessibilidade e inclusão
-% Estado: planejado. Consulte planejamento/SUMARIO.md.
-% Produzir a partir do modelo em templates/capitulo.tex.
+% Estado: rascunho. Dados da oficina e registros de pesquisa fictícios.
 \chapter{Acessibilidade e inclusão}
 \label{cap:acessibilidade-e-inclusao}
-\emph{Capítulo planejado. Conteúdo e referências ainda serão desenvolvidos e validados.}
+\begingroup
+\input{figuras/cap33.tex}
+\newcommand{\pagAcesso}[3]{%
+  \clearpage\pdfbookmark[1]{#3}{acesso-#1}%
+  \rotulo{#2}\par\vspace{2mm}\tituloPagina{#3}\vspace{3mm}}
+\newcommand{\relerY}[2]{\hyperlink{acesso-#1.1}{\textcolor{Azul}{#2}}}
+\newcommand{\sepY}{\quad / \quad}
+\abertura{Você reservou duas oficinas para 18 de maio. Precisa mostrar o ingresso das 15h, descobrir a sala e voltar à lista para consultar o Jardim. Qual botão usaria?}
+
+\comparacao{fig:33-entrada}
+  {O leitor de tela pode listar só os botões. Leia cada coluna de cima para baixo.}
+  {\variante{\entradaY{1}}{Dois nomes iguais}{Se o horário ficou no cartão, quem percorre só os comandos precisa voltar para conferir a qual oficina cada um pertence.}}
+  {\variante{\entradaY{2}}{Horário no botão}{Mesmo fora do cartão, o nome permite escolher a sessão das 15h. Ainda falta descobrir a sala e retomar o percurso.}}
+
+\intertitulo{Mude a forma de chegar}
+Na figura~\ref{fig:33-entrada}, tape a primeira linha de cada painel. Se alguém inverter a ordem das oficinas, você ainda consegue fazer a escolha? Usar a posição como pista torna a tarefa frágil.
+
+\intertitulo{Defina o que conta como êxito}
+Neste exemplo do Dérive, o ingresso K82 deve revelar a sala Sol. Depois de fechá-lo, você deve conseguir seguir até o Jardim das 17h sem recomeçar a leitura.
+
+\intertitulo{Investigue a barreira}
+Uma pessoa pode usar a voz para localizar a sessão, ampliar o código e tocar para fechar. Observe cada passagem. Em qual delas a interface exige enxergar, ouvir ou mover a mão de um jeito específico?
+
+\vfill\nota{\hyperref[cap:ux-writing-e-comunicacao]{\textcolor{Azul}{Capítulo 32}}\sepY \fonteEstudo{https://developer.apple.com/design/human-interface-guidelines/accessibility}{HIG · Acesso}\sepY \relerY{pratica}{Prática}}
+
+\pagAcesso{leitura}{LEITURA / SEMÂNTICA}{Onde fazer uma pausa}
+\abertura{Feche os olhos e ouça três trechos separados. “15h.” “Oficina de azulejos.” “Sala Sol.” Qual deles ainda faz sentido se você chegar pelo meio da lista?}
+
+\comparacao{fig:33-leitura}
+  {O quadro da esquerda recorta a descrição. À direita, o botão continua independente.}
+  {\variante{\leituraY{1}}{Uma parada por trecho}{Percorrer muitos cartões exige reconstruir a relação entre hora, atividade e local a cada mudança de foco.}}
+  {\variante{\leituraY{2}}{Uma parada por atividade}{A descrição reúne o que identifica a sessão. A ação seguinte tem nome próprio e permanece disponível.}}
+
+\intertitulo{Escolha a unidade de leitura}
+Na figura~\ref{fig:33-leitura}, hora e sala descrevem a mesma oficina. Agrupe esses textos estáticos. Se a sala também abrir um mapa, deixe esse comando separado e dê a ele um nome que indique o destino.
+
+\intertitulo{Confira o nome acessível}
+Uma tecnologia assistiva identifica o controle pelo nome acessível. As diretrizes de acessibilidade para a web (WCAG 2.2, critério 2.5.3, nível A) pedem que o nome inclua o texto visível do rótulo.
+
+\intertitulo{Inspecione a função}
+Na web, prefira um botão nativo para abrir o ingresso. Confira nome, função e eventuais estados expostos ao software (4.1.2, A). Um ícone de bilhete repetido ao lado do texto pode ser decorativo.
+
+\vfill\nota{\fonteEstudo{https://developer.apple.com/design/human-interface-guidelines/voiceover}{HIG · VoiceOver}\sepY \fonteEstudo{https://developer.apple.com/documentation/swiftui/view/accessibilityelement(children:)}{SwiftUI · Grupo}\sepY \fonteEstudo{https://www.w3.org/WAI/WCAG22/Understanding/name-role-value.html}{WCAG · 4.1.2}\sepY \fonteEstudo{https://www.w3.org/WAI/WCAG22/Understanding/label-in-name.html}{WCAG · 2.5.3}}
+
+\pagAcesso{voz}{IPHONE / VOICEOVER}{Da lista até a sala}
+\abertura{O VoiceOver é o leitor de tela da Apple. Com ele ativo, o que acontece quando você toca uma vez no botão das 15h? Faça uma previsão antes de experimentar.}
+
+\comparacao{fig:33-voz}
+  {Os painéis indicam informações a localizar. A fala exata varia com idioma e ajustes.}
+  {\variante{\vozY{1}}{Seleção}{Confira qual foi o elemento selecionado. A pessoa já consegue dizer qual ingresso vai abrir?}}
+  {\variante{\vozY{2}}{Ativação}{Depois de abrir, descubra onde a leitura começou. Localize o título, a sala e o código antes de fechar.}}
+
+\intertitulo{Prepare o aparelho}
+Em um iPhone de teste, confira em Ajustes, Acessibilidade, VoiceOver como ativar e desativar o recurso. Combine uma forma de sair antes de começar. Se possível, pratique primeiro os gestos nessa tela.
+
+\intertitulo{Explore e ative}
+Toque uma vez para selecionar e ouvir um item. Deslize um dedo para a direita para ir ao próximo ou para a esquerda para voltar. Para ativar o botão selecionado na figura~\ref{fig:33-voz}, dê dois toques rápidos com um dedo.
+
+\intertitulo{Anote o que ouviu}
+O foco foi para o ingresso? Deu para distinguir K82 de L14? Registre a sequência real. O Controle por Voz permite dar comandos falados ao aparelho e merece um ensaio próprio. Ouvir um rótulo testa outra habilidade.
+
+\vfill\nota{\fonteEstudo{https://support.apple.com/pt-br/guide/iphone/iph3e2e2281/ios}{Gestos}\sepY \fonteEstudo{https://developer.apple.com/documentation/accessibility/performing-accessibility-testing-for-your-app}{Teste Apple}\sepY \fonteEstudo{https://developer.apple.com/design/human-interface-guidelines/voiceover}{HIG · VoiceOver}}
+
+\pagAcesso{foco}{WEB / TECLADO}{Siga o indicador}
+\abertura{Guarde o mouse. Pressione Tab até chegar à primeira oficina e tente prever o próximo destino. Volte com Shift e Tab. Você consegue acompanhar o caminho nos dois sentidos?}
+
+\comparacao{fig:33-foco}
+  {O número marca a vez de cada botão. As posições visuais são iguais nos dois painéis.}
+  {\variante{\focoY{1}}{Um salto inesperado}{Depois das 13h, o indicador vai ao Jardim. É fácil concluir que a oficina das 15h ficou indisponível.}}
+  {\variante{\focoY{2}}{Leitura em sequência}{A ordem dos elementos no documento acompanha os horários. Voltar um passo leva à sessão anterior.}}
+
+\intertitulo{Reconstrua a ordem}
+Na figura~\ref{fig:33-foco}, a cronologia dá sentido à lista. Organize o HTML nessa ordem e evite valores positivos de \texttt{tabindex}. Uma ordem diferente pode funcionar se preservar o significado e a operação (2.4.3, A).
+
+\intertitulo{Experimente as ações}
+Use Enter ou espaço nos botões. Confira se consegue abrir, fechar e seguir só pelo teclado. O critério 2.1.1 (A) prevê uma exceção quando a função em si depende do trajeto do movimento.
+
+\intertitulo{Olhe junto à borda}
+Exiba uma barra fixa e role a lista. O foco precisa ser visível (2.4.7, AA). Em 2.4.11 (AA), o conteúdo criado pelo autor não pode ocultar por completo o componente focado. Aqui, procure deixar o controle inteiro à vista.
+
+\vfill\nota{\fonteEstudo{https://www.w3.org/WAI/WCAG22/Understanding/keyboard.html}{WCAG · 2.1.1}\sepY \fonteEstudo{https://www.w3.org/WAI/WCAG22/Understanding/focus-order.html}{WCAG · 2.4.3}\sepY \fonteEstudo{https://www.w3.org/WAI/WCAG22/Understanding/focus-visible.html}{WCAG · 2.4.7}\sepY \fonteEstudo{https://www.w3.org/WAI/WCAG22/Understanding/focus-not-obscured-minimum.html}{WCAG · 2.4.11}}
+
+\pagAcesso{retorno}{WEB / DIÁLOGO}{Volte ao ponto certo}
+\abertura{Você abriu o ingresso das 15h e já leu o código. Ao fechar a janela, pressione Tab uma única vez. Se o Jardim ficou logo abaixo da oficina, onde o indicador deveria aparecer?}
+
+\comparacao{fig:33-retorno}
+  {O tracejado acompanha o foco antes e depois de fechar o ingresso.}
+  {\variante{\retornoY{1}}{Dentro do ingresso}{Em uma consulta breve, Fechar ingresso é um destino inicial útil. Título e conteúdo precisam continuar acessíveis.}}
+  {\variante{\retornoY{2}}{De volta à lista}{O botão que abriu o ingresso volta a receber o foco. O próximo avanço leva ao Jardim das 17h.}}
+
+\intertitulo{Ao abrir}
+Ao criar o \texttt{dialog}, associe o título visível por \texttt{aria-labelledby}. Abra com \texttt{showModal()}. Na figura~\ref{fig:33-retorno}, o fundo fica inativo. Verifique que Tab e Shift com Tab não levam às outras oficinas.
+
+\intertitulo{Ao fechar}
+Ofereça um botão e teste também Escape. Devolva o foco a quem abriu o diálogo. Se o item sumiu após uma exclusão, procure um sucessor lógico e confira se a pessoa entendeu a mudança.
+
+\intertitulo{Ao mudar de tecnologia}
+Um leitor de tela pode percorrer texto estático além dos controles. Em SwiftUI, observe primeiro onde o VoiceOver chega. Se precisar orientar a leitura, investigue \texttt{AccessibilityFocusState} e teste a volta no aparelho.
+
+\vfill\nota{\fonteEstudo{https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/}{APG · Diálogo}\sepY \fonteEstudo{https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/dialog}{MDN · Diálogo}\sepY \fonteEstudo{https://developer.apple.com/documentation/swiftui/accessibilityfocusstate}{Foco assistivo}}
+
+\pagAcesso{ampliar}{APPLE / DYNAMIC TYPE}{A sala ainda cabe?}
+\abertura{Compare “Oficina de azulejos” e “Oficina de azulejaria”. Amplie a fonte até que só o início de cada nome caiba na linha. Como saber qual atividade você escolheu?}
+
+\comparacao{fig:33-ampliar}
+  {O texto usa a mesma escala nos dois exemplos. O cartão da direita cresce em altura.}
+  {\variante{\ampliarY{1}}{Altura fixa}{O corte esconde a diferença entre as oficinas. Encolher a letra anularia a ampliação.}}
+  {\variante{\ampliarY{2}}{Altura variável}{O nome ganha espaço. A sala e a ação descem junto com o conteúdo.}}
+
+\intertitulo{Deixe o texto orientar o arranjo}
+Dynamic Type adapta a tipografia à preferência de tamanho da pessoa. Comece com estilos de texto do sistema. Na figura~\ref{fig:33-ampliar}, a altura depende do conteúdo e a ação conserva uma área própria.
+
+\intertitulo{Mude a disposição}
+Em tamanhos de acessibilidade, experimente levar o horário para cima do nome. Teste também em tamanhos intermediários. Uma janela estreita pode pedir a troca antes.
+
+\intertitulo{Confira a tarefa inteira}
+Ajuste o tamanho com o ingresso aberto. Procure a sala, leia o código e alcance Fechar. Se precisar rolar, verifique se o começo e o fim ficam acessíveis e se o foco continua no mesmo contexto.
+
+\vfill\nota{\fonteEstudo{https://developer.apple.com/design/human-interface-guidelines/typography}{HIG · Tipo}\sepY \fonteEstudo{https://developer.apple.com/documentation/swiftui/dynamictypesize/isaccessibilitysize}{Categoria}\sepY \relerY{codigo}{SwiftUI}}
+
+\pagAcesso{quebra}{WEB / AMPLIAÇÃO}{Uma direção de cada vez}
+\abertura{Uma pessoa aumenta o texto. Outra reduz a largura da janela. Em ambos os casos o botão desaparece. Como descobrir se o problema está na letra, na largura fixa ou nas duas?}
+
+\comparacao{fig:33-quebra}
+  {A linha vertical marca o limite útil. À direita, a ação ocupa a linha seguinte.}
+  {\variante{\quebraY{1}}{Conteúdo para fora}{A ação ficou à direita da área visível. Para ler cada item, é preciso ir até o fim da linha e voltar.}}
+  {\variante{\quebraY{2}}{Refluxo}{Os elementos se reorganizam conforme o espaço disponível. A lista continua percorrível na vertical.}}
+
+\intertitulo{Primeiro, aumente o texto}
+Mantenha a janela e amplie o texto até 200\%. Verifique conteúdo e funções em cada etapa. O critério 1.4.4 (AA) prevê essa ampliação sem tecnologia assistiva, exceto para legendas de vídeo e imagens de texto.
+
+\intertitulo{Depois, estreite a janela}
+Volte ao tamanho inicial e reproduza a figura~\ref{fig:33-quebra} com 320 pixels CSS de largura. Para conteúdo de rolagem vertical, 1.4.10 (AA) pede leitura e operação sem perda e sem rolagem em duas dimensões.
+
+\intertitulo{Delimite a exceção}
+Um mapa pode exigir duas dimensões para manter as relações espaciais. A lista de oficinas ao lado continua podendo se ajustar. Por fim, combine largura estreita e texto maior e abra o ingresso.
+
+\vfill\nota{\fonteEstudo{https://www.w3.org/WAI/WCAG22/Understanding/resize-text.html}{WCAG · 1.4.4}\sepY \fonteEstudo{https://www.w3.org/WAI/WCAG22/Understanding/reflow.html}{WCAG · 1.4.10}\sepY \relerY{ampliar}{Tipo}}
+
+\pagAcesso{tinta}{MEDIÇÃO / TEXTO}{Um tom faz diferença}
+\abertura{Dois textos pequenos parecem ter o mesmo cinza. Se a ferramenta mostrar só uma casa decimal, os dois podem indicar 4,5 para 1. Qual deles atende ao limite?}
+
+\comparacao{fig:33-tinta}
+  {Amostras em sRGB sobre branco. Os valores exibidos estão arredondados a três casas.}
+  {\variante{\tintaY{1}}{Cinza \#777777}{A razão de 4,478 para 1 fica abaixo do limite de 4,5 para 1. Arredondar antes de comparar muda a decisão.}}
+  {\variante{\tintaY{2}}{Cinza \#767676}{A razão de 4,542 para 1 passa por pouco. Confira novamente se a superfície ou a cor mudar.}}
+
+\intertitulo{Defina o limite}
+Para o texto comum da figura~\ref{fig:33-tinta}, aplique 1.4.3 (AA). O mínimo é 4,5 para 1. Para texto grande, é 3 para 1. Na definição da WCAG, 18 pt regulares ou 14 pt em negrito já contam como grandes.
+
+\intertitulo{Converta o cinza}
+No cinza neutro, os três canais são iguais. Divida o valor de um deles por 255 para obter $x$. Para $x\leq 0{,}04045$, use $L=x/12{,}92$. Acima disso, use $L=((x+0{,}055)/1{,}055)^{2{,}4}$. Aqui, $L$ é a luminância relativa.
+
+\intertitulo{Compare sem arredondar}
+Some 0,05 a cada luminância e divida a maior soma pela menor. Para o primeiro texto, use $x=119/255$ e $L=1$ para o branco. Repita com 118. Em cores não neutras, combine os três canais linearizados com os pesos da WCAG.
+
+\vfill\nota{\fonteEstudo{https://www.w3.org/WAI/WCAG22/Understanding/relative-luminance.html}{Luminância}\sepY \fonteEstudo{https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html}{WCAG · 1.4.3}\sepY \relerY{contorno}{Contorno}}
+
+\pagAcesso{contorno}{MEDIÇÃO / COMPONENTES}{Onde digitar o código}
+\abertura{O título “Código do ingresso” aparece acima de um campo branco sobre branco. Só a borda revela onde digitar. O texto é escuro e legível. Isso basta para localizar a área de edição?}
+
+\comparacao{fig:33-contorno}
+  {Mantenha o fundo e o texto. Meça apenas a borda que identifica o campo.}
+  {\variante{\contornoY{1}}{Limite discreto}{Com \#AAAAAA sobre branco, a razão é de cerca de 2,323 para 1. A única pista sobre a área do campo se perde com facilidade.}}
+  {\variante{\contornoY{2}}{Limite identificável}{A borda \#888888 atinge cerca de 3,545 para 1. Falta conferir se o estado de foco também pode ser percebido.}}
+
+\intertitulo{Isole a pista necessária}
+Na figura~\ref{fig:33-contorno}, cubra a borda e procure o limite da área editável. Se esse traço é necessário para identificar o controle, compare-o com o fundo adjacente. O critério 1.4.11 (AA) pede ao menos 3 para 1 neste caso.
+
+\intertitulo{Escolha o que medir}
+Um separador decorativo entre oficinas tem outra função. Retire-o e confira se a lista continua clara. Que pistas ainda comunicam forma e estado?
+
+\intertitulo{Repita em outros estados}
+Percorra a tela pelo teclado. Onde o indicador toca o fundo? Meça as cores que realmente se encontram. Troque o tema, ative cores forçadas quando disponíveis e verifique se o campo continua reconhecível.
+
+\vfill\nota{\fonteEstudo{https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html}{WCAG · 1.4.11}\sepY \fonteEstudo{https://www.w3.org/WAI/WCAG22/Understanding/focus-visible.html}{WCAG · 2.4.7}\sepY \relerY{tinta}{Contraste}}
+
+\pagAcesso{alvo}{INTERAÇÃO / DIMENSÕES}{Quanto espaço deixar}
+\abertura{Dois ícones têm 20 pixels CSS de lado. Há apenas 2 pixels CSS livres entre as áreas tocáveis. Qual é a menor mudança que separa os círculos tracejados?}
+
+\comparacao{fig:33-alvo}
+  {Os quadrados brancos são os alvos. Cada círculo de teste tem 24 pixels CSS de diâmetro.}
+  {\variante{\alvoY{1}}{Centros a 22}{Somar metade de cada largura ao vão dá $10+2+10=22$. Os círculos se cruzam. A exceção de espaçamento falha.}}
+  {\variante{\alvoY{2}}{Centros a 26}{Com vão de 6, a distância passa a 26. Sobram 2 entre os círculos. Aumentar a área ativa ainda pode facilitar o toque.}}
+
+\intertitulo{Na web}
+Em 2.5.8 (AA), parta de 24 por 24 pixels CSS. Para alvos menores, centralize os círculos como na figura~\ref{fig:33-alvo}. Cada círculo deve ficar livre de outros alvos e dos círculos de outros alvos pequenos. Um vão de 4 já permite tangência aqui.
+
+\intertitulo{Confira as condições}
+Há também exceções para controle equivalente, conteúdo em linha, tamanho definido pelo navegador sem alteração do autor e apresentação essencial. Avalie cada caso e registre qual condição se aplica.
+
+\intertitulo{No iPhone e no iPad}
+A tabela de acessibilidade da Apple indica 44 por 44 pontos como tamanho padrão de controle e 28 por 28 como mínimo nessas plataformas. Comece pelo padrão. Confira a região que responde, mesmo se o símbolo for menor. Pontos nativos e pixels CSS são unidades distintas.
+
+\vfill\nota{\fonteEstudo{https://developer.apple.com/design/human-interface-guidelines/accessibility}{HIG · Acesso}\sepY \fonteEstudo{https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html}{WCAG · 2.5.8}\sepY \relerY{arrastar}{Gesto}}
+
+\pagAcesso{arrastar}{INTERAÇÃO / ALTERNATIVAS}{Sem manter o dedo preso}
+\abertura{Você quer pôr o Jardim antes da oficina. Ao levar a linha para cima, o dedo escapa e a linha volta. Como oferecer a mesma mudança a quem consegue tocar, mas tem dificuldade para arrastar?}
+
+\comparacao{fig:33-arrastar}
+  {A ordem inicial é idêntica. A mudança afeta a ordem de visita, preservando os horários.}
+  {\variante{\arrastarY{1}}{Arrastar a linha}{É preciso alcançar a alça, manter contato e soltar na posição certa.}}
+  {\variante{\arrastarY{2}}{Subir Jardim}{Um toque troca os itens. Informe a posição e ofereça o caminho inverso.}}
+
+\intertitulo{Descreva o resultado}
+Na figura~\ref{fig:33-arrastar}, o objetivo é pôr o Jardim em primeiro. A trajetória é dispensável. Na web, 2.5.7 (AA) pede uma forma de operar com um único ponteiro sem arrastar quando o gesto não é essencial e está sob controle do autor.
+
+\intertitulo{Separe os testes}
+Oferecer só uma tecla de atalho deixaria de fora quem usa apenas o toque. Acione o botão com um toque simples. Em outra tentativa, chegue a ele por Tab e use Enter. Compare a ordem resultante.
+
+\intertitulo{Conserve a referência}
+Depois da troca, mantenha a pessoa junto ao item movido. Experimente “Jardim agora é o primeiro de dois”. Para uma lista longa, deixe escolher a posição diretamente e confira como desfazer uma troca acidental.
+
+\vfill\nota{\fonteEstudo{https://www.w3.org/WAI/WCAG22/Understanding/dragging-movements.html}{WCAG · 2.5.7}\sepY \fonteEstudo{https://www.w3.org/WAI/WCAG22/Understanding/keyboard.html}{WCAG · 2.1.1}\sepY \relerY{retorno}{Volta}}
+
+\pagAcesso{cor}{PERCEPÇÃO / ESTADO}{Se a cor desaparecer}
+\abertura{Chegou uma atualização da oficina. O aparelho está no silencioso, sem vibração, e os dois pontos da lista parecem iguais. Qual ingresso está disponível sem rede?}
+
+\comparacao{fig:33-cor}
+  {Aqui, Legível significa que a cópia local abriu. A validade na entrada depende de outra verificação.}
+  {\variante{\corY{1}}{Uma pista só}{Sem distinguir os pontos, fica impossível saber qual oficina tem cópia local. Uma legenda distante ainda exigiria comparar cores.}}
+  {\variante{\corY{2}}{Palavra junto ao horário}{Ausente e Legível descrevem a cópia em cada linha. Para o público da oficina, experimente também “Falta baixar” e “Pronto para abrir”.}}
+
+\intertitulo{Retire um canal de cada vez}
+Tape os pontos da figura~\ref{fig:33-cor}. Aplique a mesma ideia a gráficos e erros de formulário. O critério 1.4.1 (A) impede que a cor seja o único meio visual de transmitir essa diferença.
+
+\intertitulo{Avise sem interromper}
+Se o download terminar em segundo plano na página, mostre “Ingresso das 15h pronto para abrir”. Em HTML, crie antes uma região com \texttt{role="status"} e atualize seu texto. O aviso pode ser anunciado sem mover o foco (4.1.3, AA).
+
+\intertitulo{Evite o eco}
+Ouça o resultado com leitor de tela. Se a mesma notícia vier do botão, do cartão e de uma faixa, escolha onde anunciá-la. Mantenha o estado disponível para consulta depois que o aviso passar.
+
+\vfill\nota{\fonteEstudo{https://www.w3.org/WAI/WCAG22/Understanding/use-of-color.html}{WCAG · 1.4.1}\sepY \fonteEstudo{https://www.w3.org/WAI/WCAG22/Understanding/status-messages.html}{WCAG · 4.1.3}\sepY \relerY{leitura}{Leitura}}
+
+\pagAcesso{movimento}{PREFERÊNCIAS / MOVIMENTO}{A mesma chegada}
+\abertura{Uma abertura animada sugere de onde vem o ingresso. Se a pessoa pedir menos movimento, que pistas permitem reconhecer o documento e voltar à sessão certa?}
+
+\comparacao{fig:33-movimento}
+  {Três instantes de uma abertura didática. A duração foi escolhida para o exercício.}
+  {\variante{\movimentoY{1}}{Com deslocamento}{O painel sobe por 180 milissegundos. O título e a sala já podem ser lidos.}}
+  {\variante{\movimentoY{2}}{Troca direta}{O painel já aparece no destino, com o mesmo título, horário e botão de fechar.}}
+
+\intertitulo{Preserve a orientação}
+Na figura~\ref{fig:33-movimento}, o ingresso continua identificado pelas 15h. Ao reduzir a animação, mantenha essa referência e o retorno de foco. Evite condicionar a ativação do botão de fechar ao fim da transição.
+
+\intertitulo{Respeite a preferência}
+Consulte \texttt{accessibilityReduceMotion} em SwiftUI. Na web, use \texttt{prefers-reduced-motion}. Comece com a troca direta e habilite o efeito apenas quando permitido. Se a preferência mudar durante a abertura, interrompa o deslocamento.
+
+\intertitulo{Dê escolha}
+Em 2.3.3 (AAA), a animação de movimento disparada pela interação deve poder ser desativada, salvo quando essencial à função ou informação. Ofereça também uma opção local e mantenha a redução solicitada pelo sistema.
+
+\vfill\nota{\fonteEstudo{https://developer.apple.com/design/human-interface-guidelines/motion}{HIG · Movimento}\sepY \fonteEstudo{https://developer.apple.com/documentation/swiftui/environmentvalues/accessibilityreducemotion}{Movimento}\sepY \fonteEstudo{https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@media/prefers-reduced-motion}{MDN · Movimento}\sepY \fonteEstudo{https://www.w3.org/WAI/WCAG22/Understanding/animation-from-interactions.html}{WCAG · 2.3.3}}
+
+\pagAcesso{opaco}{PREFERÊNCIAS / MATERIAL}{Quando o fundo muda}
+\abertura{A sala aparece sobre uma fotografia. Em uma posição da rolagem há céu claro. Um pouco abaixo há uma porta quase preta. Como garantir a leitura ao longo do percurso?}
+
+\comparacao{fig:33-opaco}
+  {Modelo de composição em sRGB sobre preto, com texto \#111111. Não há desfoque.}
+  {\variante{\opacoY{1}}{Branco com 40\% de opacidade}{Cada canal resulta em $0{,}4\times255+0{,}6\times0=102$. O fundo vira \#666666. O contraste de 3,289 para 1 é insuficiente para este texto.}}
+  {\variante{\opacoY{2}}{Branco opaco}{O fundo permanece branco e a razão sobe para 18,883 para 1. Ao mudar de tema, escolha de novo o par de cores.}}
+
+\intertitulo{Meça depois de compor}
+A figura~\ref{fig:33-opaco} isola uma camada uniforme. Em uma imagem real, examine o trecho sob cada linha nas posições críticas. Se faltar contraste, proteja a leitura em todas as configurações.
+
+\intertitulo{Nos sistemas Apple}
+Os materiais do sistema respondem ao ambiente. Confira o resultado com Reduzir Transparência. Para fundos personalizados, consulte \texttt{accessibilityReduceTransparency} e prepare uma superfície sólida que mantenha os limites claros.
+
+\intertitulo{Na web}
+O laboratório usa uma mistura simples de cores, distinta do Liquid Glass nativo. Começa opaco. Como o suporte a \texttt{prefers-reduced-transparency} varia, só libera a camada translúcida com permissão detectável e escolha local.
+
+\vfill\nota{\fonteEstudo{https://developer.apple.com/design/human-interface-guidelines/materials}{HIG · Materiais}\sepY \fonteEstudo{https://developer.apple.com/documentation/swiftui/environmentvalues/accessibilityreducetransparency}{Transparência}\sepY \fonteEstudo{https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@media/prefers-reduced-transparency}{MDN · Opacidade}}
+
+\pagAcesso{roteiro}{VERIFICAÇÃO / EVIDÊNCIAS}{O que você verificou}
+\abertura{Uma inspeção mostra um botão chamado “Abrir ingresso das 15h”. Alguém já conseguiu descobrir a sala usando o VoiceOver no iPhone? Escreva uma frase que os dados permitem afirmar.}
+
+\comparacao{fig:33-roteiro}
+  {Complete a ficha da direita depois do ensaio no aparelho.}
+  {\variante{\roteiroY{1}}{Propriedades e percurso}{Confira o nome e a função. Feche pelo teclado e registre o destino do foco.}}
+  {\variante{\roteiroY{2}}{Uso no aparelho}{Anote versão, ajustes e método. Registre a fala relevante com autorização.}}
+
+\intertitulo{Inspecione}
+No Accessibility Inspector da Apple, examine rótulos, hierarquia e alertas do aplicativo. Na web, olhe a árvore de acessibilidade do navegador. O primeiro painel da figura~\ref{fig:33-roteiro} separa o nome do destino após fechar.
+
+\intertitulo{Reproduza}
+No simulador, explore variações de tamanho e aparência. No iPhone, repita o percurso com VoiceOver, confirme os gestos, ouça a ordem e tente retomar a lista. Registre qualquer diferença que impeça continuar.
+
+\intertitulo{Observe}
+Convide pessoas com deficiência que utilizem esses recursos no cotidiano. Combine consentimento, pausas e forma de registro. Uma sessão bem-sucedida não comprova conformidade com a WCAG.
+
+\vfill\nota{\fonteEstudo{https://www.w3.org/TR/WCAG22/}{WCAG 2.2}\sepY \fonteEstudo{https://developer.apple.com/documentation/accessibility/performing-accessibility-testing-for-your-app}{Teste Apple}\sepY \fonteEstudo{https://www.w3.org/WAI/test-evaluate/involving-users/}{WAI · Pessoas}}
+
+\pagAcesso{ensaio}{PESQUISA / COMPARAÇÃO}{Uma mudança por vez}
+\abertura{Leia a tarefa sem indicar o caminho. “Mostre o ingresso da oficina das 15h. Diga em que sala ela acontece. Feche o ingresso e consulte a próxima visita, o Jardim.”}
+
+\comparacao{fig:33-ensaio}
+  {A e B mantêm conteúdo, fundo, ordem, tamanho de texto e entrada. Muda a abertura.}
+  {\variante{\ensaioY{1}}{Condição A}{O ingresso sobe ao abrir. Confira se o deslocamento foi realmente permitido e exibido. Registre a preferência em vigor.}}
+  {\variante{\ensaioY{2}}{Condição B}{O ingresso aparece diretamente. Use o mesmo estado inicial, com ambas as oficinas disponíveis e sem seleção anterior.}}
+
+\intertitulo{Antes da tentativa}
+Na figura~\ref{fig:33-ensaio}, o teclado é comum às duas condições. Prepare sessões próprias para outros métodos. Se a pessoa preferir menos movimento, mantenha a troca direta e registre o que ocorreu fora da comparação com deslocamento.
+
+\intertitulo{Durante a tarefa}
+Observe a primeira escolha, o nome da sala dito em voz alta e o primeiro destino depois de fechar. Se precisar orientar, marque a ajuda antes da dica. Aceite a interrupção a qualquer momento.
+
+\intertitulo{Depois da tarefa}
+Pergunte “O que indicou onde você estava ao voltar?”. Em grupos distintos, distribua as condições por sorteio quando ambas forem adequadas. Se alguém repetir a tarefa, alterne a ordem entre pessoas e considere o aprendizado.
+
+\vfill\nota{\fonteEstudo{https://www.w3.org/WAI/test-evaluate/involving-users/}{WAI · Pessoas}\sepY \relerY{movimento}{Movimento}\sepY \relerY{numeros}{Dados}}
+
+\pagAcesso{numeros}{ANÁLISE / DESFECHOS}{Acertar ou se corrigir}
+\abertura{Na condição B mais pessoas terminaram de primeira. Isso significa que mais pessoas chegaram ao Jardim por conta própria? Conte os casos antes de ler a resposta.}
+
+\comparacao{fig:33-numeros}
+  {Dez tentativas fictícias por grupo. Os pontos cheios representam conclusões de primeira e sem ajuda.}
+  {\variante{\numerosY{1}}{Condição A}{Seis concluíram de primeira e duas se corrigiram sozinhas. Uma terminou com ajuda e uma parou.}}
+  {\variante{\numerosY{2}}{Condição B}{Oito concluíram de primeira. As duas restantes terminaram com ajuda. Nenhuma parou.}}
+
+\intertitulo{Classifique uma vez}
+Na figura~\ref{fig:33-numeros}, quem parou fica nessa categoria mesmo que tenha recebido ajuda. Entre quem concluiu, separe primeiro os casos com ajuda. Nos demais, registre se foi preciso corrigir a escolha ou a resposta sobre a sala.
+
+\intertitulo{Mantenha o denominador}
+Em A, $6+2=8$ de 10 concluíram sem ajuda. Em B, $8+0=8$ de 10. Se incluir a orientação, os totais sobem para 9 e 10. Dizer apenas “todos terminaram em B” esconde duas intervenções.
+
+\intertitulo{Volte ao percurso}
+Procure onde as pessoas de A conseguiram se recuperar e em que momento foi preciso intervir em B. Estes números inventados servem para praticar a contagem. Para investigar uma causa, reúna observações da tarefa e confira qual efeito cada pessoa viu.
+
+\vfill\nota{\relerY{ensaio}{Teste}\sepY \fonteEstudo{https://www.w3.org/WAI/test-evaluate/involving-users/}{WAI · Pessoas}\sepY \relerY{pratica}{Prática}}
+
+\pagAcesso{codigo}{SWIFTUI / APLICAÇÃO}{Uma descrição e um botão}
+\abertura{Ao ampliar a letra, passe a hora para cima do nome. O VoiceOver ainda encontra a descrição e a ação separadamente?}
+
+\intertitulo{01\quad Leia o tamanho no ambiente}
+Neste exemplo para iOS 15 ou posterior, o ambiente informa a categoria de texto. A tela que contém a linha fornece a ação de abrir o ingresso.
+
+{\small
+\begin{verbatim}
+import SwiftUI
+struct Oficina: View {
+    @Environment(\.dynamicTypeSize) private var tamanho
+    let abrir: () -> Void
+    var body: some View {
+        VStack(alignment: .leading) {
+            VStack(alignment: .leading) {
+                Text(tamanho.isAccessibilitySize
+                    ? "15h\nOficina de azulejos"
+                    : "15h · Oficina de azulejos")
+                Text("Sala Sol")
+            }
+            .accessibilityElement(children: .combine)
+            Button("Abrir ingresso das 15h", action: abrir)
+        }
+    }
+}
+\end{verbatim}
+}
+
+\intertitulo{02\quad Observe os limites do grupo}
+A pilha interna reúne os textos. O botão fica separado na pilha externa.
+
+\intertitulo{03\quad Aumente o texto}
+Em uma lista rolável, compare uma categoria comum com a maior de acessibilidade. Experimente um nome longo e uma janela estreita.
+
+\intertitulo{04\quad Teste a volta}
+Apresente o ingresso ao ativar o botão. Ao fechar, confira o foco no aparelho.
+
+\vfill\nota{\fonteEstudo{https://developer.apple.com/documentation/swiftui/view/accessibilityelement(children:)}{SwiftUI · Grupo}\sepY \fonteEstudo{https://developer.apple.com/documentation/swiftui/dynamictypesize/isaccessibilitysize}{Categoria}\sepY \fonteEstudo{https://developer.apple.com/documentation/swiftui/accessibilityfocusstate}{Foco assistivo}\sepY \relerY{ampliar}{Tipo}}
+
+\pagAcesso{pratica}{LABORATÓRIO / 33}{Do ingresso ao Jardim}
+\abertura{Abra \texttt{33-acessibilidade.html} na pasta \texttt{laboratorio}. Use dados fictícios. Uma pessoa executa a tarefa e outra observa. Antes de começar, combinem como interromper a sessão.}
+
+\intertitulo{01\quad Explore o percurso}
+Com o fundo opaco, escolha B e inicie. Percorra os comandos com Tab. Abra o ingresso das 15h com Enter e localize a sala Sol e o código K82. Feche com Escape. Confira se o indicador voltou à sessão certa. Pressione Tab e abra o Jardim. Repita usando o botão de fechar.
+
+\intertitulo{02\quad Varie uma condição}
+Aumente o texto no laboratório e, separadamente, use o zoom do navegador. Em uma janela estreita, procure os comandos nas duas extremidades do percurso. Experimente o fundo translúcido. Se a preferência ou o suporte do navegador impedir a mudança, anote o fundo efetivo.
+
+\intertitulo{03\quad Compare as aberturas}
+Leia a tarefa da página 527. Use o mesmo tamanho de texto e o fundo opaco nas duas versões. Veja se A teve deslocamento e se B abriu diretamente. Se ambas abriram diretamente, registre duas execuções sem deslocamento. Respeite a preferência de movimento durante todo o ensaio.
+
+\intertitulo{04\quad Registre o desfecho}
+Ouça a resposta sobre a sala. Marque uma correção oral caso a pessoa se corrija. Registre ajuda antes de dar uma pista. Ao chegar ao Jardim, confirme se a resposta final foi Sol. Interrompa se a pessoa quiser parar. Copie o resultado antes de reiniciar e classifique-o como na página 528.
+
+\intertitulo{Sem navegador}
+Desenhe cartões para as duas oficinas e o Jardim. Use uma moeda para marcar a posição atual. Ao abrir o ingresso, cubra a lista. Retire a cobertura ao fechar e peça que alguém indique onde recolocar a moeda. O papel permite discutir a ordem esperada. A fala e o foco reais exigem teste no produto.
+
+\vfill\nota{\fonteEstudo{\urlProjeto/tree/main/laboratorio}{Laboratório 33}\sepY \relerY{retorno}{Volta}\sepY \relerY{ensaio}{Teste}\sepY \relerY{numeros}{Dados}}
+
+\pagAcesso{revisao}{REVISÃO / TRANSFERÊNCIA}{Um dia no parque}
+\abertura{No mapa salvo do capítulo 32, duas visitas têm o mesmo nome. O portão da tarde mudou. Como alguém encontra a entrada certa e volta à programação sem depender da cor do traçado?}
+
+\intertitulo{01\quad Descreva o caminho}
+Escreva o nome de cada botão. Organize a leitura de horário, portão e data da última consulta. Desenhe a sequência de Tab antes de abrir os detalhes e depois de fechar. Onde o VoiceOver começa a leitura no aparelho? Separe a hipótese do resultado observado.
+\par\nota{\hyperref[cap:acessibilidade-e-inclusao]{\textcolor{Azul}{Início}}\sepY \relerY{leitura}{Leitura}\sepY \relerY{voz}{Voz}\sepY \relerY{foco}{Foco}\sepY \relerY{retorno}{Volta}\sepY \relerY{codigo}{SwiftUI}}
+
+\intertitulo{02\quad Preserve as pistas}
+Amplie o nome do portão e estreite a janela. O horário continua perto do destino? Troque o fundo da legenda e meça o texto e o contorno necessário para reconhecer a seleção. Confira se os alvos próximos ao mapa permitem tocar na visita correta.
+\par\nota{\relerY{ampliar}{Tipo}\sepY \relerY{quebra}{Refluxo}\sepY \relerY{tinta}{Texto}\sepY \relerY{contorno}{Contorno}\sepY \relerY{alvo}{Toque}\sepY \relerY{cor}{Cor}}
+
+\intertitulo{03\quad Compare duas versões}
+Ofereça uma alternativa ao arraste do mapa. Descreva o que acontece se a pessoa pedir menos movimento e transparência. Depois, escolha uma única diferença para investigar. Que registro separa quem errou e se recuperou de quem precisou de uma pista?
+\par\nota{\relerY{arrastar}{Gesto}\sepY \relerY{movimento}{Movimento}\sepY \relerY{opaco}{Fundo}\sepY \relerY{roteiro}{Roteiro}\sepY \relerY{ensaio}{Teste}\sepY \relerY{numeros}{Dados}\sepY \relerY{pratica}{Prática}}
+
+\intertitulo{Uma resposta possível}
+Ofereça uma lista por horário. Em “Ver entrada das 15h”, mostre “Portão Sul, conferido em 18 de maio às 12h” se essa atualização estiver confirmada. Ao fechar, retome a visita da tarde. Como transmitir a mesma mudança em um gráfico, uma tabela e uma linha do tempo? Essa é a questão do capítulo 34.
+
+\vfill\nota{\fonteEstudo{\urlProjeto/tree/main/volume-3}{Volume III · Exercícios}\sepY \fonteEstudo{\urlProjeto/tree/main/laboratorio}{Laboratório 33}\sepY \hyperref[cap:acessibilidade-e-inclusao]{\textcolor{Azul}{Início do capítulo}}}
+\voltarAoPlano
+\endgroup
