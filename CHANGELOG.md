@@ -1,5 +1,12 @@
 # Histórico de alterações
 
+## Em preparação · Capítulo 33 · Acessibilidade e inclusão
+
+- O [Volume I](publicacao/Formacao_UI_UX_Volume_I.pdf) chega a 531 páginas. O capítulo 33 ocupa as páginas 512 a 531 e mantém a paginação anterior.
+- Dezessete figuras mostram como percorrer a agenda, medir contraste e espaçamento e comparar o ingresso com e sem efeitos. O exemplo em SwiftUI separa a descrição da ação e adapta a linha ao tamanho do texto.
+- O [laboratório 33](laboratorio/33-acessibilidade.html) permite abrir e fechar o ingresso, verificar a volta do foco, mudar a ordem sem arrastar e distinguir uma correção autônoma de uma intervenção.
+- O [Volume III](volume-3/) chega a 132 atividades com gabaritos. Os quatro novos exercícios tratam da agenda do museu, de uma placa sobre uma foto, de alças na lista e de seis percursos fictícios.
+
 ## Em preparação · Capítulo 32 · UX Writing e comunicação
 
 - O [Volume I](publicacao/Formacao_UI_UX_Volume_I.pdf) chega a 511 páginas. O capítulo 32 abre o módulo 7 nas páginas 492 a 511.
