@@ -448,3 +448,15 @@ Consulta em 30 de dezembro de 2026. As [fontes](../referencias/fontes.csv) orien
 | Traduzir uma frase e formatar o evento | Xcode · String Catalog e testes de localização. SwiftUI · Text e LocalizedStringKey. Foundation · Date.FormatStyle. MDN · Intl.DateTimeFormat e Intl.PluralRules | Variar a quantidade, o espaço e a região. Manter o instante e o fuso do evento. |
 | Mudar a direção da leitura | HIG · Right to left. W3C Internationalization · estrutura e trechos bidirecionais | Conferir a seta e a ordem do identificador K82 em contexto da direita para a esquerda. |
 | Medir compreensão | GOV.UK · Using moderated usability testing | Variar apenas o título do aviso e distinguir a previsão oral da primeira ação e da recuperação. |
+
+## Capítulo 33 · Acessibilidade e inclusão
+
+Consulta em 30 de dezembro de 2026. As [fontes](../referencias/fontes.csv) distinguem a orientação da Apple, os critérios para conteúdo web e os parâmetros didáticos do Dérive. Os percursos e resultados de uso são fictícios.
+
+| Decisão | Referências | Como verificar |
+|---|---|---|
+| Reconhecer a sessão e recuperar o foco | HIG · VoiceOver. Manual do iPhone. SwiftUI · AccessibilityFocusState e accessibilityElement. APG · Dialog. MDN · dialog. WCAG 2.2 · 2.1.1, 2.4.3, 2.4.7, 2.4.11, 2.5.3 e 4.1.2 | Consultar a oficina das 15h, fechar e localizar a próxima visita. Separar foco do teclado e leitura assistiva. |
+| Preservar texto e ações | HIG · Typography. SwiftUI · isAccessibilitySize. WCAG 2.2 · 1.4.4 e 1.4.10 | Em iOS variar Dynamic Type. Na web ampliar texto e reduzir a janela em verificações separadas. |
+| Medir contraste, tamanho e espaçamento | HIG · Accessibility. W3C · luminância relativa. WCAG 2.2 · 1.4.1, 1.4.3, 1.4.11, 2.5.7 e 2.5.8 | Calcular a razão antes de arredondar. Comparar pontos e pixels CSS nos respectivos contextos. Tentar concluir sem arrastar. |
+| Oferecer a mesma tarefa com menos efeitos | HIG · Motion e Materials. Preferências de movimento e transparência em SwiftUI e CSS. WCAG 2.2 · 2.3.3 e 4.1.3 | Variar uma preferência por vez. Conferir a sala, a leitura do código, a mensagem e o retorno. |
+| Avaliar a experiência | Apple · Performing accessibility testing for your app. WAI · Involving Users. WCAG 2.2 | Separar execução automatizada, simulador, aparelho e observação com participantes. Distinguir primeira escolha, correção, ajuda e interrupção. |
