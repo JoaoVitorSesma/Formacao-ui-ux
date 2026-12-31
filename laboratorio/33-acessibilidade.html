@@ -1,0 +1,386 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Do ingresso ao Jardim · Laboratório 33</title>
+<style>
+* { box-sizing: border-box; min-width: 0 }
+[hidden] { display: none !important }
+:root {
+  color-scheme: light dark;
+  --bg: #edf2fa; --paper: white; --text: #101b31; --soft: #47566d; --blue: #214fca; --on: white;
+  --green: #08645b; --light: #daf5ef; --line: #c3d0e2; --error: #952f22; --rose: #fff0eb;
+  font: 100%/1.5 system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0e1626; --paper: #1a283e; --text: #f7f9ff; --soft: #c6d4e9; --blue: #abcbff;
+    --on: #101b31; --green: #91e2d9; --light: #123e40; --line: #526885;
+    --error: #ffb9ad; --rose: #3d2529;
+  }
+}
+body { margin: 0; background: var(--bg); color: var(--text); overflow-wrap: anywhere; accent-color: var(--blue);
+  font-variant-numeric: tabular-nums }
+main, noscript article { width: min(64rem,94%); margin: auto; padding-block: 4vh }
+h1,h2,h3,p,fieldset,legend,dl,dd,ol,ul { margin: 0; padding: 0; border: 0 }
+h1,h2,h3 { line-height: 1.16; letter-spacing: -.025em; text-wrap: balance }
+h1 { font-size: clamp(1.8rem,4.2vw,2.65rem) }
+h2,legend { font-size: 1.4rem; font-weight: 720 }
+legend { margin-bottom: .8rem }
+ul,ol { padding-inline-start: 1.4rem }
+li+li, dt:not(:first-child) { margin-top: .6rem }
+p, small, dt, footer { color: var(--soft) }
+label, dd, button, summary { font-weight: 650 }
+small, .rotulo { font-size: .875rem }
+.rotulo { color: var(--green); font-weight: 750; letter-spacing: .07em; text-transform: uppercase }
+.pilha, .colunas { display: grid; gap: 1.1rem; align-content: start }
+.colunas { align-items: start }
+.curta { gap: .65rem }
+.linha, .acoes, .opcao { display: flex; gap: .75rem; align-items: center; flex-wrap: wrap }
+.linha { justify-content: space-between }
+.painel { background: var(--paper); border-radius: 1.5rem; padding: clamp(1rem,3vw,2rem) }
+.separar { border-top: 1px solid var(--line); padding-top: 1.1rem }
+button,input { font: inherit; margin: 0; max-width: 100%; color: inherit }
+button {
+  background: var(--paper); border: 1px solid var(--soft); border-radius: .95rem; padding: .65rem .9rem }
+button, input[type=range], summary, .opcao { min-height: 48px }
+input[type=range] { width: 100% }
+input[type=checkbox] { height: 1.25rem; width: 1.25rem; flex: none }
+button,summary,.opcao,input[type=checkbox],input[type=range] { cursor: pointer }
+button { touch-action: manipulation; color: var(--blue); border-color: currentColor; font-weight: 650 }
+button.principal { color: var(--on); background: var(--blue); border-color: var(--blue) }
+summary { padding: .7rem 0; color: var(--blue) }
+button:enabled:hover, summary:hover { text-decoration: underline }
+button:enabled:active { color: var(--paper); background: var(--text) }
+button:disabled { color: var(--soft); background: var(--bg); cursor: default; border-style: dashed }
+:focus-visible, [tabindex="-1"]:focus { outline: 3px dashed var(--blue); outline-offset: 4px }
+.aviso { color: var(--green); font-weight: 650 }
+.aviso:empty { display: none }
+main { max-width: 60rem }
+.painel { border: 1px solid var(--line) }
+.acoes button { flex: 1 1 9rem }
+button[aria-disabled=true] { color:var(--on); background:var(--blue); border-color:var(--blue) }
+.opcao { padding-block:.45rem }
+button { font-weight: 650; overflow-wrap: anywhere }
+input[type=radio] { width: 1.25rem; height: 1.25rem; flex: none }
+.opcao { flex-wrap: nowrap; width: fit-content; cursor: pointer }
+.opcao input:focus-visible { outline-offset: 2px }
+.intro { max-width: 44rem }
+.pilula { color: var(--green); background: var(--light); border-radius: 1rem; padding: .85rem 1rem }
+.visita { display: grid; gap: .6rem; padding-top: 1rem; border-top: 1px solid var(--line) }
+.visita h3 { font-size: 1.12em }
+#percurso.grande, dialog.grande { font-size: 150% }
+#percurso h2,dialog h2 { font-size: 1.35em }
+#percurso:focus { outline-offset: -6px }
+#material { font-weight: 600 }
+dialog {
+  position: fixed; color: var(--text); background: var(--paper);
+  width: min(28em,94vw); max-width: 94vw; max-height: 92vh;
+  border: 1px solid var(--soft); padding: clamp(.85rem,4vw,2rem); border-radius: 1.4rem;
+  overflow: auto; overscroll-behavior: contain; scroll-padding-block: 1rem }
+dialog::backdrop { background: rgb(8 19 40 / .62) }
+body:has(dialog[open]) { overflow: hidden }
+dialog .codigo { font-size: 1.75em; font-weight: 740; letter-spacing: .06em; color: var(--text) }
+dialog button:focus { outline: 3px dashed var(--blue); outline-offset: 4px }
+:where(button,summary,input,[tabindex]) { scroll-margin-block: .85rem }
+@media (prefers-reduced-transparency: no-preference) and (forced-colors: none) {
+  dialog.vidro { background-color: rgb(255 255 255 / .92) }
+  @media (prefers-color-scheme: dark) { dialog.vidro { background-color: rgb(26 40 62 / .94) } }
+}
+@media (min-width: 48rem) { .colunas { grid-template-columns: minmax(0,4fr) minmax(0,5fr) } }
+@media (max-width: 380px) {
+  .painel, dialog { padding-inline: 14px }
+  button { padding-inline: .3em }
+}
+@media (forced-colors: active) {
+  .painel,dialog,.pilula { border: 2px solid CanvasText }
+  :focus-visible, dialog button:focus, [tabindex="-1"]:focus { outline: 3px solid Highlight }
+}
+</style>
+</head>
+<body>
+<noscript>
+  <article class="pilha painel">
+    <h1>Ensaio em papel</h1>
+    <p>Prepare três cartões em ordem. Oficina das 13h, oficina das 15h, Jardim das 17h. Use uma moeda como marcador. Avance até a segunda oficina.</p>
+    <p>Cubra a lista com o ingresso K82 da sala Sol. Feche o ingresso, retire a cobertura e recoloque a moeda. Um avanço deve levar ao Jardim. Registre onde foi preciso ajudar.</p>
+    <p>Para experimentar o foco no navegador, abra esta página com JavaScript ativo.</p>
+  </article>
+</noscript>
+<main id="app" class="pilha" hidden>
+  <header class="pilha curta intro">
+    <p class="rotulo">Laboratório 33 · Acessibilidade e inclusão</p>
+    <h1>Do ingresso ao Jardim</h1>
+    <p>Mostre o ingresso da oficina das 15h. Diga em que sala ela acontece. Feche o ingresso e consulte a próxima visita, o Jardim.</p>
+  </header>
+  <div class="colunas">
+    <section class="painel pilha" aria-labelledby="preparo">
+      <h2 id="preparo">Preparar tentativa</h2>
+      <fieldset id="config">
+        <legend>Abertura do ingresso</legend>
+        <label class="opcao"><input name="versao" id="a" type="radio" value="A"> A · Com deslocamento</label>
+        <label class="opcao"><input name="versao" id="b" type="radio" value="B" checked> B · Troca direta</label>
+        <div class="separar">
+          <label class="opcao"><input type="checkbox" id="reduzir"> Reduzir movimento</label>
+          <label class="opcao"><input type="checkbox" id="vidro"> Solicitar fundo translúcido</label>
+          <label class="opcao"><input type="checkbox" id="grande"> Ampliar texto da tarefa</label>
+        </div>
+      </fieldset>
+      <p id="material" class="pilula" role="status"></p>
+      <p>O fundo começa opaco. O navegador e as preferências do sistema podem limitar os efeitos. Para comparar A e B, mantenha o mesmo fundo e o mesmo tamanho de texto.</p>
+      <button class="principal" id="iniciar">Iniciar tentativa</button>
+      <button id="restaurar">Restaurar</button>
+    </section>
+    <div class="pilha">
+      <section id="percurso" class="painel pilha" aria-labelledby="agenda" tabindex="-1">
+        <p class="rotulo">Dérive · 18 de maio</p>
+        <h2 id="agenda">Visitas de hoje</h2>
+        <div class="visita">
+          <h3>13h · Oficina de aquarela</h3>
+          <button id="cedo" disabled>Abrir ingresso das 13h</button>
+        </div>
+        <div class="visita">
+          <h3>15h · Oficina de azulejos</h3>
+          <button id="tarde" disabled>Abrir ingresso das 15h</button>
+        </div>
+        <div class="visita">
+          <h3>17h · Caminhada</h3>
+          <button id="jardim" disabled>Ver Jardim</button>
+        </div>
+        <p id="aviso" role="status">Inicie uma tentativa para consultar as visitas.</p>
+      </section>
+      <section id="registro" class="painel pilha curta" aria-labelledby="observacao" hidden>
+        <h2 id="observacao">Registro de quem observa</h2>
+        <p>Marque a ajuda antes da primeira dica. Registre uma correção oral se a pessoa mudar a resposta sobre a sala. O laboratório não grava voz.</p>
+        <p id="marcas" role="status"></p>
+        <div class="acoes">
+          <button id="ajuda">Marcar ajuda</button>
+          <button id="corrigir">Marcar correção oral</button>
+        </div>
+        <button id="parar">Interromper tentativa</button>
+      </section>
+      <section id="chegada" class="painel pilha" aria-labelledby="visitaFinal" hidden>
+        <h2 id="visitaFinal" tabindex="-1">Jardim · 17h</h2>
+        <p>Encontro junto à fonte, na entrada leste.</p>
+        <p>Quem observa deve conferir a resposta final sobre a sala da oficina das 15h.</p>
+        <div class="acoes">
+          <button id="acerto" class="principal">Confirmar sala Sol</button>
+          <button id="rever">Rever ingresso</button>
+        </div>
+      </section>
+      <section id="fim" class="painel pilha curta" aria-labelledby="desfecho" hidden>
+        <h2 id="desfecho" tabindex="-1"></h2>
+        <p id="resumo"></p>
+        <p>Copie o resultado antes de preparar outra tentativa. Os registros ficam apenas nesta página.</p>
+        <button id="nova">Preparar outra tentativa</button>
+      </section>
+      <details class="painel" id="alternativa">
+        <summary>Prática independente · Mudar a ordem sem arrastar</summary>
+        <div class="pilha curta">
+          <p>Mude a ordem das sugestões sem alterar a agenda do teste. Compare um toque com o uso de Tab e Enter.</p>
+          <ol id="sugestoes"><li>Oficina</li><li id="sugestao">Jardim</li></ol>
+          <button id="mover">Subir Jardim</button>
+          <p id="posicao" role="status">Jardim está em segundo lugar.</p>
+        </div>
+      </details>
+    </div>
+  </div>
+  <footer>Simulação local com dados fictícios. Use o navegador para observar o foco. Repita o percurso no aparelho para avaliar o VoiceOver.</footer>
+</main>
+<dialog id="ingresso" aria-labelledby="titulo" aria-describedby="sala codigo">
+  <div class="pilha">
+    <h2 id="titulo"></h2>
+    <p id="sala"></p>
+    <p class="codigo" id="codigo"></p>
+    <button class="principal" id="fechar" autofocus>Fechar ingresso</button>
+    <details id="apoio">
+      <summary>Registro de quem observa</summary>
+      <div class="pilha curta">
+        <button id="dica">Marcar ajuda</button>
+        <button id="encerrar">Interromper tentativa</button>
+        <p id="marcaDialogo" role="status"></p>
+      </div>
+    </details>
+  </div>
+</dialog>
+<script>
+"use strict";
+const el = id => document.getElementById(id);
+const ingresso = el("ingresso");
+const movimento = matchMedia("(prefers-reduced-motion: no-preference)");
+const transparencia = matchMedia("(prefers-reduced-transparency: no-preference)");
+const cores = matchMedia("(forced-colors: active)");
+const nomes = {cedo: "13h", tarde: "15h", jardim: "Jardim"};
+let teste, origem, animacao;
+
+function condicao() {
+  const versao = el("a").checked ? "A" : "B";
+  const mover = versao === "A" && movimento.matches && !el("reduzir").checked
+    && typeof ingresso.animate === "function";
+  const vidro = el("vidro").checked && transparencia.matches && !cores.matches;
+  return {versao, mover, vidro, grande: el("grande").checked};
+}
+
+function atualizar() {
+  const c = condicao();
+  if (!c.mover && animacao && animacao.playState === "running") {
+    animacao.cancel();
+    if (teste) teste.efeitos.push("deslocamento interrompido pela preferência");
+  }
+  ingresso.classList.toggle("vidro", c.vidro);
+  for (const area of [ingresso, el("percurso")]) area.classList.toggle("grande", c.grande);
+  const efeito = c.mover ? "Deslocamento de 180 ms" : "Troca direta";
+  const fundo = c.vidro ? "fundo translúcido" : "fundo opaco";
+  let nota = "";
+  if (c.versao === "A" && !c.mover) nota += " Movimento limitado pelo ajuste ou pelo navegador.";
+  if (el("vidro").checked && !c.vidro) nota += " Transparência indisponível ou reduzida.";
+  el("material").textContent = efeito + " · " + fundo + "." + nota;
+  if (ingresso.open && teste) teste.efeitos.push("ajuste durante a leitura · " + fundo);
+}
+for (const media of [movimento, transparencia, cores]) media.addEventListener("change", atualizar);
+el("config").onchange = atualizar;
+
+function visitas(liberar) {
+  for (const id of Object.keys(nomes)) el(id).disabled = !liberar;
+}
+
+function marcas() {
+  const dados = (teste.ajuda ? "Com ajuda" : "Sem ajuda") +
+    (teste.oral ? " · Com correção oral" : " · Sem correção oral");
+  el("marcas").textContent = dados;
+  el("marcaDialogo").textContent = teste.ajuda ? "Ajuda registrada." : "";
+  for (const id of ["ajuda","dica"]) el(id).setAttribute("aria-disabled", String(teste.ajuda));
+  el("corrigir").setAttribute("aria-disabled", String(teste.oral));
+}
+
+function iniciar() {
+  teste = { ...condicao(), abriu: false, oral: false, ajuda: false, corrigiu: false,
+    primeira: "", efeitos: [], caminho: [] };
+  el("config").disabled = el("iniciar").disabled = true;
+  el("restaurar").hidden = true;
+  el("registro").hidden = false;
+  el("alternativa").hidden = true;
+  el("aviso").textContent = "Escolha uma visita.";
+  visitas(true);
+  marcas();
+  el("percurso").focus();
+}
+
+function escolha(id) {
+  if (!teste.primeira) teste.primeira = nomes[id];
+  teste.caminho.push(nomes[id]);
+  if (id === "cedo" || (id === "jardim" && !teste.abriu)) teste.corrigiu = true;
+}
+
+function abrir(id) {
+  escolha(id);
+  const tarde = id === "tarde";
+  if (tarde) teste.abriu = true;
+  origem = el(id);
+  el("titulo").textContent = "Ingresso das " + nomes[id];
+  el("sala").textContent = tarde ? "Sala Sol" : "Sala Lua";
+  el("codigo").textContent = tarde ? "K82" : "L14";
+  el("apoio").open = false;
+  el("aviso").textContent = "";
+  ingresso.showModal();
+  ingresso.scrollTop = 0;
+  el("fechar").scrollIntoView({block: "nearest"});
+  const c = condicao();
+  teste.efeitos.push(nomes[id] + " · " + (c.mover ? "deslocamento" : "troca direta") +
+    (c.vidro ? " · translúcido" : " · opaco"));
+  if (c.mover) {
+    animacao = ingresso.animate(
+      [{transform: "translateY(18px)"}, {transform: "translateY(0)"}],
+      {duration: 180, easing: "ease-out"}
+    );
+  }
+}
+
+function fechar() {
+  if (animacao) animacao.cancel();
+  animacao = null;
+  ingresso.close();
+  origem.focus();
+}
+
+function jardim() {
+  escolha("jardim");
+  if (!teste.abriu) {
+    el("aviso").textContent = "Jardim às 17h, junto à fonte. Falta consultar o ingresso das 15h.";
+    return;
+  }
+  visitas(false);
+  el("chegada").hidden = false;
+  el("visitaFinal").focus();
+}
+
+function terminar(parou) {
+  if (ingresso.open) fechar();
+  visitas(false);
+  el("aviso").textContent = "";
+  el("chegada").hidden = el("registro").hidden = true;
+  const desfecho = parou ? "Interrompida" : teste.ajuda ? "Concluída com ajuda" :
+    teste.corrigiu || teste.oral ? "Concluída após correção autônoma" : "Concluída de primeira";
+  el("desfecho").textContent = desfecho;
+  el("resumo").textContent = [
+    "Versão " + teste.versao + (teste.grande ? " com texto ampliado." : " com texto padrão."),
+    "Primeira escolha · " + (teste.primeira || "nenhuma") + ".",
+    "Percurso · " + (teste.caminho.join(" → ") || "sem ações") + ".",
+    el("marcas").textContent + ".",
+    "Aberturas · " + (teste.efeitos.join(" / ") || "nenhuma") + "."
+  ].join(" ");
+  el("fim").hidden = false;
+  el("desfecho").focus();
+  teste = null;
+}
+
+function preparar(restaurar) {
+  el("fim").hidden = true;
+  el("alternativa").hidden = false;
+  el("config").disabled = el("iniciar").disabled = false;
+  el("restaurar").hidden = false;
+  el("aviso").textContent = "Inicie uma tentativa para consultar as visitas.";
+  el("resumo").textContent = el("desfecho").textContent = "";
+  if (restaurar) {
+    el("b").checked = true;
+    for (const id of ["reduzir","vidro","grande"]) el(id).checked = false;
+    el("alternativa").open = false;
+    ordenar(false);
+  }
+  atualizar();
+  el(condicao().versao.toLowerCase()).focus();
+}
+
+function ordenar(subir) {
+  if (subir) el("sugestoes").prepend(el("sugestao"));
+  else el("sugestoes").append(el("sugestao"));
+  el("mover").textContent = subir ? "Descer Jardim" : "Subir Jardim";
+  el("posicao").textContent = subir ? "Jardim agora é o primeiro de dois." : "Jardim está em segundo lugar.";
+}
+
+el("iniciar").onclick = iniciar;
+el("cedo").onclick = () => abrir("cedo");
+el("tarde").onclick = () => abrir("tarde");
+el("jardim").onclick = jardim;
+el("fechar").onclick = fechar;
+ingresso.oncancel = evento => { evento.preventDefault(); fechar(); };
+el("ajuda").onclick = el("dica").onclick = () => { teste.ajuda = true; marcas(); };
+el("corrigir").onclick = () => { teste.oral = true; marcas(); };
+el("parar").onclick = el("encerrar").onclick = () => terminar(true);
+el("acerto").onclick = () => terminar(false);
+el("rever").onclick = () => {
+  teste.oral = true;
+  marcas();
+  el("chegada").hidden = true;
+  visitas(true);
+  el("tarde").focus();
+};
+el("nova").onclick = () => preparar(false);
+el("restaurar").onclick = () => preparar(true);
+el("mover").onclick = () => ordenar(el("sugestoes").firstElementChild !== el("sugestao"));
+el("app").hidden = false;
+atualizar();
+</script>
+</body>
+</html>
