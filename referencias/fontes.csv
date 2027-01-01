@@ -741,3 +741,27 @@ capitulo,titulo,url,data_consulta,versao,status,observacoes
 33,Understanding SC 2.3.3 · Animation from Interactions,https://www.w3.org/WAI/WCAG22/Understanding/animation-from-interactions.html,2026-12-30,W3C · WCAG 2.2 · AAA,verificado,Desligar movimento não essencial disparado por interação
 33,"Understanding SC 4.1.2 · Name, Role, Value",https://www.w3.org/WAI/WCAG22/Understanding/name-role-value.html,2026-12-30,W3C · WCAG 2.2 · A,verificado,Informação programática do controle
 33,Understanding SC 4.1.3 · Status Messages,https://www.w3.org/WAI/WCAG22/Understanding/status-messages.html,2026-12-30,W3C · WCAG 2.2 · AA,verificado,Informar atualizações sem mudar o foco
+34,Charting data,https://developer.apple.com/design/human-interface-guidelines/charting-data,2027-01-01,Apple · HIG,verificado,Enquadrar a pergunta e manter a continuidade entre visualizações
+34,Charts,https://developer.apple.com/design/human-interface-guidelines/charts,2027-01-01,Apple · HIG,verificado,Marcas e domínio dos eixos. Títulos e descrições para VoiceOver
+34,Maps,https://developer.apple.com/design/human-interface-guidelines/maps,2027-01-01,Apple · HIG,verificado,Anotações e sobreposições. Destacar o ponto selecionado
+34,Lists and tables,https://developer.apple.com/design/human-interface-guidelines/lists-and-tables,2027-01-01,Apple · HIG,verificado,Cabeçalhos informativos e legibilidade do texto das linhas
+34,Pickers,https://developer.apple.com/design/human-interface-guidelines/pickers,2027-01-01,Apple · HIG,verificado,Ordem previsível e seleção de datas e horários no contexto
+34,Accessibility,https://developer.apple.com/design/human-interface-guidelines/accessibility,2027-01-01,Apple · HIG,verificado,Texto maior e pistas além da cor. Descrever conteúdo para VoiceOver
+34,Design an effective chart,https://developer.apple.com/videos/play/wwdc2022/110340/,2027-01-01,Apple · WWDC22,verificado,Escolha de marcas e lacunas entre observações. Audio Graphs
+34,Design app experiences with charts,https://developer.apple.com/videos/play/wwdc2022/110342/,2027-01-01,Apple · WWDC22,verificado,Resumo e detalhe. Preservar seleção e contexto ao mudar de visualização
+34,Hello Swift Charts,https://developer.apple.com/videos/play/wwdc2022/10136/,2027-01-01,Apple · WWDC22,verificado,Construção declarativa de um gráfico com marcas
+34,Swift Charts: Raise the bar,https://developer.apple.com/videos/play/wwdc2022/10137/,2027-01-01,Apple · WWDC22,verificado,Descrições acessíveis e valores das marcas
+34,BarMark,https://developer.apple.com/documentation/charts/barmark,2027-01-01,Apple · Swift Charts · iOS 16+,verificado,Barras verticais por categoria com valores numéricos
+34,Chart,https://developer.apple.com/documentation/charts/chart,2027-01-01,Apple · Swift Charts · iOS 16+,verificado,Compor o gráfico em SwiftUI
+34,ChartContent,https://developer.apple.com/documentation/charts/chartcontent,2027-01-01,Apple · Swift Charts,verificado,accessibilityLabel e accessibilityValue com Text
+34,Chart view modifiers,https://developer.apple.com/documentation/swiftui/view-chart-view,2027-01-01,Apple · SwiftUI,verificado,Domínio de chartYScale
+34,Date,https://developer.apple.com/documentation/foundation/date,2027-01-01,Apple · Foundation,verificado,Instante independente da apresentação local
+34,TimeZone,https://developer.apple.com/documentation/foundation/timezone,2027-01-01,Apple · Foundation,verificado,Região de tempo e deslocamento em relação ao instante
+34,Date.FormatStyle,https://developer.apple.com/documentation/foundation/date/formatstyle,2027-01-01,Apple · Foundation,verificado,Formatação de data e hora em contexto
+34,Intl.DateTimeFormat,https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl/DateTimeFormat,2027-01-01,MDN · JavaScript,verificado,Apresentar o mesmo instante em locais e fusos distintos
+34,Tables with Two Headers,https://www.w3.org/WAI/tutorials/tables/two-headers/,2027-01-01,W3C · WAI,verificado,Associar células a cabeçalhos por linha e coluna
+34,Complex Images,https://www.w3.org/WAI/tutorials/images/complex/,2027-01-01,W3C · WAI,verificado,Descrição breve e equivalente detalhado em texto e tabela
+34,Understanding SC 1.4.1 · Use of Color,https://www.w3.org/WAI/WCAG22/Understanding/use-of-color.html,2027-01-01,W3C · WCAG 2.2 · A,verificado,Evitar que apenas a cor identifique uma rota ou um estado
+34,Understanding SC 1.4.11 · Non-text Contrast,https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html,2027-01-01,W3C · WCAG 2.2 · AA,verificado,Contraste de elementos gráficos necessários à compreensão
+34,Understanding SC 4.1.3 · Status Messages,https://www.w3.org/WAI/WCAG22/Understanding/status-messages.html,2027-01-01,W3C · WCAG 2.2 · AA,verificado,Anunciar novos resultados preservando o foco
+34,Understanding SC 1.4.10 · Reflow,https://www.w3.org/WAI/WCAG22/Understanding/reflow.html,2027-01-01,W3C · WCAG 2.2 · AA,verificado,Distinguir visualizações espaciais e conteúdo que pode refluir

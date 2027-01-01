@@ -460,3 +460,15 @@ Consulta em 30 de dezembro de 2026. As [fontes](../referencias/fontes.csv) disti
 | Medir contraste, tamanho e espaçamento | HIG · Accessibility. W3C · luminância relativa. WCAG 2.2 · 1.4.1, 1.4.3, 1.4.11, 2.5.7 e 2.5.8 | Calcular a razão antes de arredondar. Comparar pontos e pixels CSS nos respectivos contextos. Tentar concluir sem arrastar. |
 | Oferecer a mesma tarefa com menos efeitos | HIG · Motion e Materials. Preferências de movimento e transparência em SwiftUI e CSS. WCAG 2.2 · 2.3.3 e 4.1.3 | Variar uma preferência por vez. Conferir a sala, a leitura do código, a mensagem e o retorno. |
 | Avaliar a experiência | Apple · Performing accessibility testing for your app. WAI · Involving Users. WCAG 2.2 | Separar execução automatizada, simulador, aparelho e observação com participantes. Distinguir primeira escolha, correção, ajuda e interrupção. |
+
+## Capítulo 34 · Visualização de dados e informações
+
+Consulta em 1º de janeiro de 2027. As [fontes](../referencias/fontes.csv) fundamentam a escolha de representações e a implementação. Os caminhos, as estimativas, o horário limite e os registros de uso do Dérive são fictícios.
+
+| Decisão | Referências | Como verificar |
+|---|---|---|
+| Escolher a representação pela pergunta | HIG · Charting data e Charts. WWDC22 · Design an effective chart e Design app experiences with charts | Conferir valores, origem das barras, lacunas e continuidade ao alternar resumo, comparação e detalhe. |
+| Consultar um valor exato | HIG · Lists and tables. WAI · Tables with Two Headers | Relacionar o valor a trajeto, cabeçalho, unidade e instante da estimativa. |
+| Localizar uma visita | HIG · Maps e Pickers. Foundation · Date, TimeZone e Date.FormatStyle. MDN · Intl.DateTimeFormat | Reconstituir data, duração, caminho e portão na lista. Conferir se a troca de fuso preserva os intervalos. |
+| Disponibilizar a mesma informação sem o gráfico | HIG · Accessibility. WAI · Complex Images. WCAG 2.2 · 1.4.1, 1.4.10, 1.4.11 e 4.1.3 | Ler o percurso sem cor, verificar a alternativa textual e alterar a saída sem perder a seleção. |
+| Descrever marcas em Swift Charts | WWDC22 · Hello Swift Charts e Swift Charts: Raise the bar. Apple · Chart, BarMark, ChartContent e Chart view modifiers | Conferir os domínios. No aparelho, comparar os nomes e os minutos anunciados com a lista textual. |
