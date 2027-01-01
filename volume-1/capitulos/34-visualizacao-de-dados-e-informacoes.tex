@@ -1,6 +1,411 @@
-% Capítulo 34: Visualização de dados e informações
-% Estado: planejado. Consulte planejamento/SUMARIO.md.
-% Produzir a partir do modelo em templates/capitulo.tex.
+% Estado: rascunho. Visitas, estimativas e registros de pesquisa fictícios.
 \chapter{Visualização de dados e informações}
 \label{cap:visualizacao-de-dados-e-informacoes}
-\emph{Capítulo planejado. Conteúdo e referências ainda serão desenvolvidos e validados.}
+\begingroup
+\input{figuras/cap34.tex}
+\newcommand{\pagInfo}[3]{%
+  \clearpage\pdfbookmark[1]{#3}{info-#1}%
+  \rotulo{#2}\par\vspace{2mm}\tituloPagina{#3}\vspace{3mm}}
+\newcommand{\relerZ}[2]{\hyperlink{info-#1.1}{\textcolor{Azul}{#2}}}
+\newcommand{\sepZ}{\quad / \quad}
+\abertura{A oficina da sala Sol acaba às 16h35. A visita ao Jardim começa às 17h. A caminhada pela Ponte leva 22 minutos. Você sairia tranquilo por esse caminho?}
+
+\comparacao{fig:34-plano}
+  {O encontro no Portão Sul foi marcado para cinco minutos antes do início da visita.}
+  {\variante{\planoZ{1}}{Entre as atividades}{Há 25 minutos entre a oficina e a visita. Pela Ponte, parecem sobrar três.}}
+  {\variante{\planoZ{2}}{Até o encontro}{O grupo espera até as 16h55. Pela Ponte, você chegaria às 16h57.}}
+
+\intertitulo{Qual é a pergunta?}
+Na figura~\ref{fig:34-plano}, cada horário está correto. Para decidir por onde sair, procure o último instante em que o grupo ainda espera no portão. Essa escolha muda o caminho recomendado.
+
+\intertitulo{Reúna os dados}
+No Dérive deste capítulo, a saída é imediata. Às 16h30, a estimativa era de 12 minutos pelo Lago e 22 pela Ponte. As duas rotas vão da sala Sol ao Portão Sul. Toda a programação é fictícia.
+
+\intertitulo{Faça uma previsão}
+Até quando dá para ficar na oficina? Guarde a resposta. Confira se a agenda, o gráfico, o mapa e a lista textual permitem a mesma decisão.
+
+\vfill\nota{\hyperref[cap:acessibilidade-e-inclusao]{\textcolor{Azul}{Capítulo 33}}\sepZ \fonteEstudo{https://developer.apple.com/design/human-interface-guidelines/charting-data}{HIG · Dados}\sepZ \relerZ{pratica}{Prática}}
+
+\pagInfo{escolha}{REPRESENTAÇÃO / PERGUNTA}{Ler ou comparar}
+\abertura{Tente responder em duas etapas. Quantos minutos leva o caminho pelo Lago? Qual é a diferença de duração entre os caminhos? Em qual painel você procurou cada resposta?}
+
+\comparacao{fig:34-escolha}
+  {Estimativas das 16h30 para a mesma saída. A unidade é o minuto.}
+  {\variante{\escolhaZ{1}}{Consulta exata}{A linha reúne o nome do caminho e o número que você precisa recuperar. É fácil ditar o valor para quem está ao lado.}}
+  {\variante{\escolhaZ{2}}{Comparação visual}{O comprimento de cada barra representa a duração. A extremidade da Ponte fica dez minutos à direita da outra.}}
+
+\intertitulo{Escolha a marca}
+Uma marca é a forma que representa uma observação. Na figura~\ref{fig:34-escolha}, cada barra corresponde a um caminho. A posição vertical identifica a opção. A extensão horizontal codifica os minutos.
+
+\intertitulo{Faça a conta inversa}
+Cubra os números das pontas. A barra do Lago termina entre 10 e 15. Isso ajuda a comparar, mas fica difícil saber se são 12 ou 13 minutos. Devolva o rótulo quando a decisão depender de um minuto.
+
+\intertitulo{Escreva o título pela tarefa}
+“Duração a pé até o Portão Sul” explica a medida e o destino. Para um resumo, experimente “Pelo Lago, a caminhada leva 10 minutos a menos”. Mantenha as estimativas disponíveis para conferir a conclusão.
+
+\vfill\nota{\fonteEstudo{https://developer.apple.com/design/human-interface-guidelines/charting-data}{HIG · Dados}\sepZ \fonteEstudo{https://developer.apple.com/design/human-interface-guidelines/charts}{HIG · Gráficos}\sepZ \fonteEstudo{https://developer.apple.com/videos/play/wwdc2022/110340/}{WWDC · Marcas}}
+
+\pagInfo{eixo}{GRÁFICOS / ESCALA}{Seis vezes mais longa?}
+\abertura{Que proporção os comprimentos das primeiras barras sugerem? Compare com a razão entre os valores impressos nas pontas.}
+
+\comparacao{fig:34-eixo}
+  {A escala termina em 25 minutos nos dois casos. A origem muda de 10 para zero.}
+  {\variante{\eixoZ{1}}{Começo em 10}{Sobram 2 unidades de comprimento para o Lago e 12 para a Ponte. A barra maior mede seis vezes a menor.}}
+  {\variante{\eixoZ{2}}{Começo em zero}{Agora os comprimentos representam 12 e 22. A razão entre as durações é de aproximadamente 1,83.}}
+
+\intertitulo{Confira a origem}
+Compare as extremidades esquerdas na figura~\ref{fig:34-eixo}. Quando o comprimento comunica uma quantidade positiva, partir de zero preserva a proporção. Escrever os valores corretos sobre as barras não corrige a distorção.
+
+\intertitulo{Escolha uma escala comum}
+Se os caminhos aparecerem em cartões separados, use o mesmo intervalo nos dois gráficos. Ao trocar de opção, confira se o limite de 25 continua visível. Se surgir uma rota de 32 minutos, amplie as duas escalas.
+
+\intertitulo{Quando um recorte ajuda?}
+Para examinar pequenas oscilações de uma estimativa, você pode marcar a posição dos pontos numa faixa menor. Deixe os limites explícitos. A leitura passa a depender da posição dos pontos ao longo do eixo.
+
+\vfill\nota{\fonteEstudo{https://developer.apple.com/design/human-interface-guidelines/charts}{HIG · Gráficos}\sepZ \relerZ{escolha}{Marcas}\sepZ \relerZ{lacuna}{Lacuna}}
+
+\pagInfo{lacuna}{SÉRIES / AUSÊNCIA}{O atalho que nunca existiu}
+\abertura{Às 16h10, uma falha impediu a consulta pelo Lago. Observe o primeiro gráfico. Quanto tempo a pessoa teria levado para atravessar o parque naquele instante?}
+
+\comparacao{fig:34-lacuna}
+  {Uma amostra a cada dez minutos. Só há três estimativas disponíveis em quatro horários.}
+  {\variante{\lacunaZ{1}}{Zero inventado}{Ao substituir a lacuna por zero, a linha sugere uma caminhada instantânea e uma subida de 16 minutos logo depois.}}
+  {\variante{\lacunaZ{2}}{Intervalo desconhecido}{A interrupção do traço preserva a dúvida. Entre 16h20 e 16h30, a estimativa disponível cai de 16 para 12 minutos.}}
+
+\intertitulo{Diferencie as medidas}
+Na figura~\ref{fig:34-lacuna}, o eixo horizontal localiza as consultas. O vertical representa minutos de caminhada previstos. A queda de quatro minutos descreve uma mudança na previsão. Ninguém cronometrou a travessia.
+
+\intertitulo{Escolha o que conectar}
+Em uma série, a linha sugere continuidade. Aqui, ligamos apenas amostras de horários consecutivos. Se a pergunta exigir só os valores observados, pontos isolados dispensam a suposição sobre os intervalos.
+
+\intertitulo{Confira a tabela de origem}
+Marque 16h10 como “Sem leitura”. Se calcular a média das estimativas disponíveis, divida $14+16+12$ por três. O resultado é 14 minutos. Dividir por quatro produziria 10,5 e esconderia a falha.
+
+\vfill\nota{\fonteEstudo{https://developer.apple.com/videos/play/wwdc2022/110340/}{WWDC · Marcas}\sepZ \fonteEstudo{https://developer.apple.com/design/human-interface-guidelines/charts}{HIG · Gráficos}\sepZ \relerZ{linhas}{Tabela}}
+
+\pagInfo{linhas}{TABELA / UNIDADES}{O que significa 16h47?}
+\abertura{Leia apenas o título e os cabeçalhos de cada tabela. Você consegue distinguir a hora em que a previsão foi feita da hora em que a caminhada deve terminar?}
+
+\comparacao{fig:34-linhas}
+  {Duas rotas estimadas às 16h30. A saída prevista da sala Sol é às 16h35.}
+  {\variante{\linhasZ{1}}{Termos amplos}{Tempo pode indicar uma duração ou um instante. Hora também pode se referir à consulta, à saída ou à chegada.}}
+  {\variante{\linhasZ{2}}{Uma medida por coluna}{Cruze a linha Lago com a coluna Chegada. Os 12 minutos explicam por que o resultado é 16h47.}}
+
+\intertitulo{Associe nome e valor}
+Na figura~\ref{fig:34-linhas}, cubra a primeira linha. O que 22 significa sozinho? Em HTML, use \texttt{caption} para explicar a tabela e células \texttt{th} com \texttt{scope} igual a \texttt{col} ou \texttt{row} para associar cada valor aos cabeçalhos.
+
+\intertitulo{Mantenha a linha inteira}
+Ordene por duração e depois por nome. O horário de chegada deve acompanhar a rota. Guarde o identificador do caminho selecionado. O número da linha muda quando a ordem se altera.
+
+\intertitulo{Reorganize na tela estreita}
+Se as colunas não couberem, ofereça uma lista por rota com os rótulos repetidos. Para comparar valores lado a lado em uma tabela ampla, limite a rolagem horizontal à região que precisa dela.
+
+\vfill\nota{\fonteEstudo{https://developer.apple.com/design/human-interface-guidelines/lists-and-tables}{HIG · Tabelas}\sepZ \fonteEstudo{https://www.w3.org/WAI/tutorials/tables/two-headers/}{WAI · Tabela}\sepZ \fonteEstudo{https://www.w3.org/WAI/WCAG22/Understanding/reflow.html}{WCAG · Refluxo}}
+
+\pagInfo{painel}{DASHBOARD / HIERARQUIA}{Oito minutos para quê?}
+\abertura{O relógio marca 16h30. Um painel exibe 12, 8 e 5. Qual desses números diz se ainda dá tempo de conversar com a professora depois da oficina?}
+
+\comparacao{fig:34-painel}
+  {A rota é a mesma. O segundo resumo permite refazer a conta da folga.}
+  {\variante{\painelZ{1}}{Três destaques}{Os valores têm o mesmo peso visual. O 5 indica antecedência em relação à visita. O 8 depende da hora de saída.}}
+  {\variante{\painelZ{2}}{Uma decisão}{Com a saída às 16h35, a chegada está prevista para 16h47. Até as 16h55, restam oito minutos de folga.}}
+
+\intertitulo{Defina o indicador}
+Em um painel de acompanhamento, ou dashboard, um indicador resume uma medida relevante. Na figura~\ref{fig:34-painel}, a folga é o limite de chegada menos a chegada estimada. Seu sinal tem significado.
+
+\intertitulo{Mostre a base da conta}
+Dê destaque à resposta mais útil. Logo abaixo, mostre as duas horas usadas no cálculo. Deixe no detalhe a duração, a hora da consulta e a regra de cinco minutos de antecedência. Identifique cada uma pelo nome.
+
+\intertitulo{Evite uma falsa contagem regressiva}
+Os oito minutos supõem uma saída futura às 16h35 e um trajeto de 12 minutos. Se a pessoa mudar a saída, recalcule o painel. Se a estimativa envelhecer, mostre quando ela foi obtida.
+
+\vfill\nota{\fonteEstudo{https://developer.apple.com/videos/play/wwdc2022/110342/}{WWDC · Contexto}\sepZ \fonteEstudo{https://developer.apple.com/design/human-interface-guidelines/charting-data}{HIG · Dados}\sepZ \relerZ{saldo}{Limite}}
+
+\pagInfo{semana}{CALENDÁRIO / CONTEXTO}{Do mês para a visita}
+\abertura{Em qual dia estão as duas atividades? Agora descubra quanto dura a visita ao Jardim. Em que momento vale trocar a grade de datas por uma agenda?}
+
+\comparacao{fig:34-semana}
+  {Semana de 16 a 22 de maio de 2027. A terça-feira, dia 18, continua selecionada.}
+  {\variante{\semanaZ{1}}{Presença de eventos}{Dois pontos indicam duas atividades no dia. Eles ocupam pouco espaço, mas nada revelam sobre a duração de cada uma.}}
+  {\variante{\semanaZ{2}}{Detalhe do dia}{O Jardim começa às 17h e termina às 17h40. A oficina dura 95 minutos. A distância entre as linhas é apenas espaçamento.}}
+
+\intertitulo{Escolha a escala de tempo}
+Use o calendário para localizar dias e a agenda para ler compromissos. Na figura~\ref{fig:34-semana}, selecione a terça-feira e mantenha o dia visível ao consultar horários. Ao voltar ao mês, preserve a seleção.
+
+\intertitulo{Escreva a data por extenso}
+As iniciais de quarta e quinta coincidem em português. Um leitor de tela precisa de um nome mais claro, como “terça-feira, 18 de maio de 2027, duas atividades”, junto do estado de seleção.
+
+\intertitulo{Respeite a região}
+O exemplo começa no domingo. Confira a ordem dos dias, os formatos e o primeiro dia da semana usados pela pessoa. Diferencie um dia vazio de um dia cuja agenda ainda está carregando.
+
+\vfill\nota{\fonteEstudo{https://developer.apple.com/design/human-interface-guidelines/pickers}{HIG · Seleção}\sepZ \fonteEstudo{https://developer.apple.com/design/human-interface-guidelines/lists-and-tables}{HIG · Tabelas}\sepZ \relerZ{fuso}{Fuso}}
+
+\pagInfo{faixa}{LINHA DO TEMPO / ESCALA}{O minuto ocupa espaço}
+\abertura{Na grade anterior, a distância entre linhas era livre. Aqui, cada intervalo de dez minutos ocupa a mesma largura. Localize a chegada de cada trajeto antes de ler a legenda.}
+
+\comparacao{fig:34-faixa}
+  {Trecho de 16h35 a 17h05. A linha tracejada indica o encontro às 16h55.}
+  {\variante{\faixaZ{1}}{Pelo Lago}{A caminhada de 12 minutos ocupa pouco mais de um intervalo da escala. O trecho livre termina no limite de chegada.}}
+  {\variante{\faixaZ{2}}{Pela Ponte}{A caminhada de 22 minutos atravessa a marca das 16h55. Os dois minutos finais já ultrapassam o prazo.}}
+
+\intertitulo{Instante ou duração?}
+Na figura~\ref{fig:34-faixa}, uma linha vertical marca um instante. Uma faixa liga o começo ao fim de um período. A borda inicial é a saída. A final indica a chegada. As duas opções partem juntas.
+
+\intertitulo{Reproduza a geometria}
+Para desenhar meia hora em 60 milímetros, divida 60 por 30. Cada minuto ocupa 2 milímetros. A partir da origem, marque o limite em 40, a chegada pelo Lago em 24 e a chegada pela Ponte em 44 milímetros.
+
+\intertitulo{Separe as alternativas}
+Uma faixa empilhada depois da outra sugeriria 34 minutos de percurso. Como você escolhe apenas um caminho, desenhe as duas opções em linhas paralelas com a mesma origem.
+
+\vfill\nota{\fonteEstudo{https://developer.apple.com/design/human-interface-guidelines/charts}{HIG · Gráficos}\sepZ \relerZ{mapa}{Mapa}\sepZ \relerZ{saldo}{Limite}}
+
+\pagInfo{saldo}{INDICADORES / LIMITE}{Até que minuto dá?}
+\abertura{Na saída da oficina, alguém pede para conversar por oito minutos. Mantendo a estimativa pelo Lago, o grupo ainda estará no portão? O que muda se a conversa durar nove?}
+
+\comparacao{fig:34-saldo}
+  {O limite é inclusivo neste exercício. Os horários e durações usam minutos inteiros.}
+  {\variante{\saldoZ{1}}{Saída às 16h43}{Somar 12 minutos leva a 16h55. A visita ainda é possível pela regra combinada, sem nenhum minuto de reserva.}}
+  {\variante{\saldoZ{2}}{Saída às 16h44}{A chegada passa para 16h56. Um único minuto muda a resposta, mesmo com a mesma duração de caminhada.}}
+
+\intertitulo{Resolva de trás para a frente}
+Subtraia a duração do prazo. Na figura~\ref{fig:34-saldo}, 16h55 menos 12 minutos dá 16h43. Pela Ponte, seria preciso sair até 16h33, dois minutos antes do fim da oficina.
+
+\intertitulo{Dê nome aos três casos}
+Quando a diferença for positiva, escreva quanto tempo sobra. Para zero, prefira “No limite”. Para valores negativos, informe quantos minutos depois do prazo a pessoa deve chegar. Um sinal sozinho exige interpretação.
+
+\intertitulo{Declare a precisão}
+O modelo usa durações inteiras e constantes. Em um produto que recebe segundos, avalie o limite antes de arredondar. Se o percurso puder variar, diga que a hora é estimada e ofereça a opção de rever a saída.
+
+\vfill\nota{\relerZ{painel}{Painel}\sepZ \relerZ{faixa}{Tempo}\sepZ \relerZ{pratica}{Prática}}
+
+\pagInfo{fuso}{DATAS / FUSO}{Qual relógio vale?}
+\abertura{A agenda de uma pessoa em outro país marca 20h para a visita ao Jardim. Mudou o compromisso ou a forma de mostrar o horário?}
+
+\comparacao{fig:34-fuso}
+  {Mesmos instantes em 18 de maio de 2027. O parque fictício usa UTC menos três horas.}
+  {\variante{\fusoZ{1}}{Hora do parque}{A oficina termina às 16h35. O encontro é até as 16h55. A visita começa às 17h. São 20 minutos para caminhar.}}
+  {\variante{\fusoZ{2}}{Tempo universal}{Em UTC, o intervalo começa às 19h35 e termina às 19h55. A duração da caminhada continua em minutos.}}
+
+\intertitulo{Separe o instante da escrita}
+Na figura~\ref{fig:34-fuso}, some três horas a cada horário local. O relógio mudou, mas o prazo e a saída avançaram juntos. Em Foundation, \texttt{Date} representa um instante. O fuso entra na apresentação desse valor.
+
+\intertitulo{Guarde o contexto}
+Para uma visita marcada no horário local, conserve também o fuso do local. Um deslocamento fixo serve a esta simulação. Em calendários reais, uma região pode ter regras diferentes conforme a data. Formate o instante para a região de leitura.
+
+\intertitulo{Teste a virada do dia}
+No mesmo parque, uma saída às 22h30 do dia 18 aparece à 1h30 de 19 de maio em UTC. Confira o cabeçalho da agenda, o cartão e a seleção. Se só a hora mudar, a pessoa pode abrir o dia errado.
+
+\vfill\nota{\fonteEstudo{https://developer.apple.com/documentation/foundation/date}{Date}\sepZ \fonteEstudo{https://developer.apple.com/documentation/foundation/timezone}{TimeZone}\sepZ \fonteEstudo{https://developer.apple.com/documentation/foundation/date/formatstyle}{FormatStyle}\sepZ \fonteEstudo{https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl/DateTimeFormat}{MDN · Datas}}
+
+\pagInfo{mapa}{MAPAS / TRAJETO}{Dois pontos e uma barreira}
+\abertura{A sala Sol e o Portão Sul aparecem próximos no mapa. Há água entre eles. Que informação você precisa antes de escolher a saída que parece mais curta?}
+
+\comparacao{fig:34-mapa}
+  {Esquema fictício sem escala. Os tempos vêm da previsão de caminhada de cada percurso.}
+  {\variante{\mapaZ{1}}{Só os extremos}{A linha direta atravessa a água. Ela ajuda a localizar os extremos, mas não descreve um trajeto que possa ser seguido.}}
+  {\variante{\mapaZ{2}}{Conexões possíveis}{O traço contínuo passa pela Ponte. O tracejado acompanha a margem do Lago. As durações distinguem as alternativas.}}
+
+\intertitulo{Escolha o que o mapa explica}
+Na figura~\ref{fig:34-mapa}, os pontos localizam origem e destino. As linhas mostram por onde se pode passar. Um esquema pode preservar as conexões sem representar distâncias reais. Não converta o tamanho do traço em minutos.
+
+\intertitulo{Mantenha a seleção visível}
+Destaque a rota selecionada pelo nome e pelo desenho do traço. Em um mapa interativo, preserve o destino ao ampliar. Se vários pontos se sobrepuserem, ofereça uma forma de separá-los e de consultar a lista.
+
+\intertitulo{Ofereça a sequência por escrito}
+“Saia da sala Sol, siga pela margem do Lago e encontre o grupo no Portão Sul.” Acrescente saída, duração e chegada. Inclua informações sobre degraus ou obstáculos somente quando houver dados do percurso.
+
+\vfill\nota{\fonteEstudo{https://developer.apple.com/design/human-interface-guidelines/maps}{HIG · Mapas}\sepZ \fonteEstudo{https://www.w3.org/WAI/tutorials/images/complex/}{WAI · Figura}\sepZ \relerZ{sinais}{Cor}}
+
+\pagInfo{portao}{ATUALIZAÇÃO / PROCEDÊNCIA}{Qual portão está valendo?}
+\abertura{O mapa salvo ontem indica o Portão Norte. Alguém mencionou uma mudança de entrada para hoje. Antes de desenhar a caminhada, descubra o que o produto conseguiu confirmar.}
+
+\comparacao{fig:34-portao}
+  {O mapa salvo é o mesmo nos dois casos. Muda a disponibilidade do aviso de hoje.}
+  {\variante{\portaoZ{1}}{Consulta sem resposta}{A cópia indica onde ficava a entrada anterior. A falha ao atualizar deixa o portão de hoje em aberto.}}
+  {\variante{\portaoZ{2}}{Aviso confirmado}{O aviso das 12h de 18 de maio identifica o Portão Sul. As duas estimativas das 16h30 já usam esse destino.}}
+
+\intertitulo{Dê uma data ao dado}
+Na figura~\ref{fig:34-portao}, a idade do mapa importa porque a entrada mudou. Informe quando a informação foi obtida e para qual visita vale. Escurecer o traço antigo não esclarece a dúvida.
+
+\intertitulo{Evite misturar versões}
+Se o destino ainda estiver em aberto, conserve a agenda e explique por que a chegada e a folga estão indisponíveis. Ao receber o novo portão, confira se o cálculo usa estimativas para esse mesmo destino.
+
+\intertitulo{Confira a recuperação}
+No laboratório, simule a falta do aviso e recupere a confirmação. Verifique se mapa, lista e painel mudam juntos. A atualização pode ser anunciada sem abandonar o controle que a pessoa acabou de usar.
+
+\vfill\nota{\fonteEstudo{https://developer.apple.com/design/human-interface-guidelines/maps}{HIG · Mapas}\sepZ \fonteEstudo{https://www.w3.org/WAI/WCAG22/Understanding/status-messages.html}{WCAG · Aviso}\sepZ \relerZ{lacuna}{Lacuna}}
+
+\pagInfo{sinais}{ACESSIBILIDADE / COR}{Antes ou depois?}
+\abertura{Imagine que a impressão saiu em preto e branco. Oito minutos parecem muito melhores que dois. Qual marca quer dizer que o grupo já terá saído?}
+
+\comparacao{fig:34-sinais}
+  {Diferenças em relação ao mesmo limite. As palavras preservam o sentido de cada número.}
+  {\variante{\sinaisZ{1}}{Só a cor dá o sentido}{O 2 poderia indicar dois minutos de sobra ou dois minutos de atraso. Sem reconhecer a cor, a pessoa precisa refazer a conta.}}
+  {\variante{\sinaisZ{2}}{Número com direção}{“8 min antes” e “2 min depois” dizem em que lado do limite fica a chegada. A linha de referência continua útil.}}
+
+\intertitulo{Retire a cor}
+Cubra os círculos na figura~\ref{fig:34-sinais}. Se a conclusão desaparecer, adicione palavras, formas ou padrões. Na web, o critério 1.4.1 da WCAG 2.2 exige outra pista visual quando a cor transmite uma informação.
+
+\intertitulo{Examine os elementos necessários}
+Quando a posição de uma linha em relação ao fundo é necessária para interpretar o gráfico, confira se o contraste entre as cores adjacentes atinge 3 para 1 conforme 1.4.11. Distinga as guias decorativas.
+
+\intertitulo{Confira a leitura ampliada}
+Faça a palavra “depois” passar à linha seguinte. Ela ainda pertence à Ponte ou parece parte do próximo cartão? Mantenha a duração e o sentido próximos. Ouça a frase inteira com o leitor de tela.
+
+\vfill\nota{\fonteEstudo{https://www.w3.org/WAI/WCAG22/Understanding/use-of-color.html}{WCAG · Cor}\sepZ \fonteEstudo{https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html}{WCAG · Contraste}\sepZ \fonteEstudo{https://developer.apple.com/design/human-interface-guidelines/accessibility}{HIG · Acesso}}
+
+\pagInfo{selecao}{INTERAÇÃO / CONSISTÊNCIA}{A seleção sobrevive?}
+\abertura{Selecione a Ponte e altere a saída para 16h40. O painel ainda mostra uma chegada às 16h57. Quanto tempo de caminhada esse painel está sugerindo?}
+
+\comparacao{fig:34-selecao}
+  {O percurso pela Ponte dura 22 minutos. A saída mudou cinco minutos em ambas as telas.}
+  {\variante{\selecaoZ{1}}{Resultado antigo}{De 16h40 até 16h57 há 17 minutos. A tela conservou a chegada calculada para a saída anterior.}}
+  {\variante{\selecaoZ{2}}{Resultado recalculado}{A partir de 16h40, caminhar 22 minutos leva até 17h02. O atraso em relação a 16h55 passa a sete minutos.}}
+
+\intertitulo{Identifique o que mudou}
+Na figura~\ref{fig:34-selecao}, a pessoa mudou apenas a hora de saída. O caminho, a duração estimada e o limite continuam iguais. A chegada e a folga dependem da nova hora e precisam ser recalculadas.
+
+\intertitulo{Use uma origem comum}
+Guarde a rota pelo identificador, a hora de saída e a confirmação do destino. Calcule os resultados uma vez a partir desse conjunto. Entregue os mesmos valores à linha do tempo, à lista e ao resumo.
+
+\intertitulo{Desconfie da resposta antiga}
+Se duas consultas estiverem em curso, a primeira pode terminar por último. Confira a qual destino e saída pertence cada resposta antes de exibi-la. Permita rever a escolha sem perder o foco.
+
+\vfill\nota{\fonteEstudo{https://developer.apple.com/videos/play/wwdc2022/110342/}{WWDC · Contexto}\sepZ \fonteEstudo{https://www.w3.org/WAI/WCAG22/Understanding/status-messages.html}{WCAG · Aviso}\sepZ \relerZ{mapa}{Mapa}}
+
+\pagInfo{voz}{LEITURA ASSISTIVA / GRÁFICO}{O que se ouve?}
+\abertura{Você recebe pelo telefone a descrição “Gráfico com duas barras”. Que perguntas ainda precisa fazer para descobrir por onde caminhar e quando chegar?}
+
+\comparacao{fig:34-voz}
+  {A fala exata depende do aparelho e dos ajustes.}
+  {\variante{\vozZ{1}}{Nome da forma}{Contar as barras identifica o desenho, mas deixa de fora as duas rotas, os minutos e a conclusão da comparação.}}
+  {\variante{\vozZ{2}}{Resumo e detalhe}{A descrição localiza o destino e o caminho escolhido. Para avaliar a outra opção, ofereça também os valores da Ponte.}}
+
+\intertitulo{Comece pelo resultado}
+Na figura~\ref{fig:34-voz}, acrescente “Pelo Lago, a chegada fica oito minutos antes do limite”. A seguir, dê acesso aos valores de cada caminho. Em uma página web, uma tabela próxima pode servir de equivalente detalhado.
+
+\intertitulo{Inspecione as marcas}
+O Swift Charts oferece recursos de acessibilidade para gráficos, incluindo descrições de marcas e gráficos sonoros, ou Audio Graphs. Confira se cada barra informa a rota e os minutos e se a unidade fica clara fora do título.
+
+\intertitulo{Verifique a tarefa}
+No iPhone, percorra o gráfico com VoiceOver. Descubra a rota mais rápida, consulte o tempo da Ponte e volte ao resumo. Repita com a lista textual. Registre a ordem ouvida e qualquer repetição que atrapalhe a consulta.
+
+\vfill\nota{\fonteEstudo{https://developer.apple.com/videos/play/wwdc2022/10137/}{WWDC · Voz}\sepZ \fonteEstudo{https://developer.apple.com/design/human-interface-guidelines/charts}{HIG · Gráficos}\sepZ \fonteEstudo{https://www.w3.org/WAI/tutorials/images/complex/}{WAI · Figura}\sepZ \relerZ{codigo}{SwiftUI}}
+
+\pagInfo{ensaio}{PESQUISA / EQUIVALÊNCIA}{Sem olhar o desenho}
+\abertura{“Você vai pelo Lago assim que a oficina acabar. Em que horário deve chegar e onde encontra o grupo?” Registre as duas respostas antes de perguntar como a pessoa decidiu.}
+
+\comparacao{fig:34-ensaio}
+  {Os dois formatos informam origem, caminho, duração, chegada, destino e prazo.}
+  {\variante{\ensaioZ{1}}{Esquema com horários}{A pessoa percebe que Sol é a sala e Sul é o portão de chegada?}}
+  {\variante{\ensaioZ{2}}{Sequência textual}{A pessoa associa a chegada ao portão? Pergunte quanto dura a caminhada.}}
+
+\intertitulo{Controle a comparação}
+Na figura~\ref{fig:34-ensaio}, a saída é às 16h35 e a caminhada leva 12 minutos. Conserve dados, tamanho de texto e método de entrada. Mude a representação. Se os formatos exigirem recursos distintos, documente essa diferença.
+
+\intertitulo{Respeite a forma de uso}
+Convide pessoas que usem as tecnologias relevantes. Ofereça uma alternativa acessível desde o começo. Registre qual representação foi utilizada, se houve troca e em que ponto foi necessária ajuda.
+
+\intertitulo{Combine o critério}
+Conte uma resposta completa quando a pessoa disser 16h47 e Portão Sul. Aceite formulações equivalentes. Anote também o caminho e os 12 minutos. A resposta completa, sozinha, não revela como a pessoa chegou a ela.
+
+\vfill\nota{\fonteEstudo{https://developer.apple.com/design/human-interface-guidelines/accessibility}{HIG · Acesso}\sepZ \relerZ{voz}{Voz}\sepZ \relerZ{dados}{Dados}}
+
+\pagInfo{dados}{ANÁLISE / RESPOSTAS}{As duas respostas certas}
+\abertura{Na lista, três pessoas acertaram a hora e três acertaram o portão. Quantas acertaram os dois? Antes de olhar a última linha, tente construir dois conjuntos diferentes.}
+
+\comparacao{fig:34-dados}
+  {Oito consultas fictícias, quatro por formato. Os totais contam pessoas em cada grupo.}
+  {\variante{\dadosZ{1}}{Esquema com horários}{Todas acertaram a chegada. As três que acertaram o portão também acertaram a hora. Houve três respostas completas.}}
+  {\variante{\dadosZ{2}}{Lista textual}{Uma pessoa acertou só a hora e outra só o portão. As duas restantes acertaram ambos os itens.}}
+
+\intertitulo{Reconstrua os casos}
+Na figura~\ref{fig:34-dados}, numere os leitores da lista de 1 a 4. Se 1, 2 e 3 acertaram a chegada e 2, 3 e 4 acertaram o portão, os nomes comuns às duas listas são 2 e 3. Essa parte comum é a interseção.
+
+\intertitulo{Veja por que os totais enganam}
+Agora atribua os dois acertos aos mesmos leitores 1, 2 e 3. As contagens isoladas continuam em três de quatro, mas já há três respostas completas. Conserve as duas respostas na mesma linha por tentativa.
+
+\intertitulo{Decida o que investigar}
+Quatro casos inventados por formato servem para praticar a leitura dos dados. Investigue se houve confusão entre sala e portão, se a pessoa encontrou a unidade e se o horário limite foi confundido com a chegada.
+
+\vfill\nota{\relerZ{ensaio}{Teste}\sepZ \relerZ{linhas}{Tabela}\sepZ \relerZ{pratica}{Prática}}
+
+\pagInfo{codigo}{SWIFT CHARTS / APLICAÇÃO}{Uma barra por caminho}
+\abertura{Desenhe as duas durações previstas às 16h30. O que um leitor de tela deve anunciar quando chegar à barra da Ponte?}
+
+\intertitulo{01\quad Defina os valores}
+Exemplo para iOS 16 ou posterior. A altura representa minutos, de 0 a 25 nesta amostra.
+
+{\small
+\begin{verbatim}
+import SwiftUI
+import Charts
+struct Caminhos: View {
+    var body: some View {
+        Chart {
+            BarMark(x: .value("Rota", "Lago"), y: .value("Minutos", 12))
+                .accessibilityLabel(Text("Via Lago"))
+                .accessibilityValue(Text("12 minutos"))
+            BarMark(x: .value("Rota", "Ponte"), y: .value("Minutos", 22))
+                .accessibilityLabel(Text("Via Ponte"))
+                .accessibilityValue(Text("22 minutos"))
+        }
+        .chartYScale(domain: 0...25)
+        .frame(height: 200)
+    }
+}
+\end{verbatim}
+}
+
+\intertitulo{02\quad Confira a representação}
+Compare as barras verticais com as horizontais da página 533. Inclua o destino no título.
+
+\intertitulo{03\quad Ouça os valores}
+Procure a Ponte e os 22 minutos com VoiceOver. Teste também com texto ampliado.
+
+\intertitulo{04\quad Prepare a próxima leitura}
+Gere as barras e a lista a partir dos mesmos dados. Acima de 25 minutos, expanda a escala.
+
+\vfill\nota{\fonteEstudo{https://developer.apple.com/videos/play/wwdc2022/10136/}{WWDC · Charts}\sepZ \fonteEstudo{https://developer.apple.com/documentation/charts/chart}{Chart}\sepZ \fonteEstudo{https://developer.apple.com/documentation/charts/barmark}{BarMark}\sepZ \fonteEstudo{https://developer.apple.com/documentation/charts/chartcontent}{ChartContent}\sepZ \fonteEstudo{https://developer.apple.com/documentation/swiftui/view-chart-view}{Escala}}
+
+\pagInfo{pratica}{LABORATÓRIO / 34}{Cinco minutos depois}
+\abertura{Abra \texttt{34-informacao.html} na pasta \texttt{laboratorio}. A oficina termina às 16h35. A previsão para cada caminho permanece fixa enquanto você varia a saída.}
+
+\intertitulo{01\quad Compare os caminhos}
+Com o Lago selecionado, procure a chegada às 16h47 e a folga de oito minutos. Escolha a Ponte e confira a chegada às 16h57. Leia a tabela. Em que coluna aparece a duração de 22 minutos? Confirme no mapa que os dois caminhos terminam no mesmo portão.
+
+\intertitulo{02\quad Atrase a saída}
+Mantenha a Ponte e avance cinco minutos. Leia a linha do tempo. A chegada deve passar para 17h02. Confira os sete minutos de atraso em relação ao limite e os dois minutos em relação ao início da visita. Volte ao Lago e procure a última saída possível.
+
+\intertitulo{03\quad Confira o limite}
+Teste 16h43 e 16h44 pelo Lago. Verifique se o resultado muda de “No limite” para um minuto depois. Alterne entre o relógio do parque e UTC. A hora de chegada muda, mas a duração e a diferença até o limite devem continuar iguais.
+
+\intertitulo{04\quad Retire uma informação}
+Simule a falta de confirmação do portão. Descubra o que ainda é possível consultar. Recupere o aviso e o trajeto escolhido. Selecione a leitura só em texto. Peça a outra pessoa que encontre origem, duração, portão e chegada. Aplique a tarefa da página 547 depois de restaurar a saída inicial.
+
+\intertitulo{Sem navegador}
+Marque 16h35 e 17h05 nas pontas de um segmento de 60 milímetros. Coloque o limite a 40 milímetros da origem. Recorte tiras de 24 e 44 milímetros. Avance o começo de cada tira em 10 milímetros e compare a chegada com o prazo. Refaça a conta da atividade 01 do capítulo 34.
+
+\vfill\nota{\fonteEstudo{\urlProjeto/tree/main/laboratorio}{Laboratório 34}\sepZ \relerZ{faixa}{Tempo}\sepZ \relerZ{saldo}{Limite}\sepZ \relerZ{ensaio}{Teste}}
+
+\pagInfo{revisao}{REVISÃO / TRANSFERÊNCIA}{O último barco}
+\abertura{A exposição termina às 18h10. O barco parte às 18h40, mas o embarque fecha às 18h32. A pé, o cais fica a 18 minutos pela praça ou a 24 pela orla. A última consulta da orla falhou.}
+
+\intertitulo{01\quad Separe previsão e confirmação}
+A estimativa da orla vem de uma consulta anterior. Como distinguir esse valor do tempo atual desconhecido? Escolha uma representação para comparar as duas durações disponíveis e outra para conferir a idade de cada dado. Qual indicador deve aparecer primeiro?
+\par\nota{\hyperref[cap:visualizacao-de-dados-e-informacoes]{\textcolor{Azul}{Início}}\sepZ \relerZ{escolha}{Marcas}\sepZ \relerZ{eixo}{Eixos}\sepZ \relerZ{lacuna}{Lacuna}\sepZ \relerZ{linhas}{Tabela}\sepZ \relerZ{painel}{Painel}}
+
+\intertitulo{02\quad Calcule e localize}
+Coloque os dois compromissos na agenda. Desenhe a janela até o fechamento do embarque e calcule o último horário de saída pela praça. Como indicar a entrada do cais se o mapa salvo aponta para outro píer? O que permanece igual ao trocar de fuso?
+\par\nota{\relerZ{semana}{Agenda}\sepZ \relerZ{faixa}{Tempo}\sepZ \relerZ{saldo}{Limite}\sepZ \relerZ{fuso}{Fuso}\sepZ \relerZ{mapa}{Mapa}\sepZ \relerZ{portao}{Entrada}}
+
+\intertitulo{03\quad Tente sem o gráfico}
+Escreva uma descrição curta para cada caminho. Mude a saída para 18h15 e ouça o novo resultado. Peça a alguém que informe a chegada e diga se ainda dá para embarcar. Como separar um acerto de horário de uma decisão correta?
+\par\nota{\relerZ{sinais}{Cor}\sepZ \relerZ{selecao}{Seleção}\sepZ \relerZ{voz}{Voz}\sepZ \relerZ{ensaio}{Teste}\sepZ \relerZ{dados}{Dados}\sepZ \relerZ{codigo}{Swift}\sepZ \relerZ{pratica}{Prática}}
+
+\intertitulo{Uma resposta possível}
+Pela praça, sair às 18h10 leva ao cais às 18h28. Sobram quatro minutos. O último horário de saída é 18h14. Às 18h15, a chegada passa um minuto do limite. A previsão da orla precisa de atualização. No capítulo 35, leve a rota escolhida para outra janela e outro aparelho.
+
+\vfill\nota{\fonteEstudo{\urlProjeto/tree/main/volume-3}{Volume III · Exercícios}\sepZ \fonteEstudo{\urlProjeto/tree/main/laboratorio}{Laboratório 34}\sepZ \hyperref[cap:visualizacao-de-dados-e-informacoes]{\textcolor{Azul}{Início do capítulo}}}
+\voltarAoPlano
+\endgroup
