@@ -300,3 +300,12 @@ Experimente os valores da segunda questão no [laboratório](../laboratorio/). P
 | [02 · A placa sobre a foto](exercicios/cap33-q02.md) | Calcular contraste e distinguir ampliação de refluxo. | [Gabarito 02](gabaritos/cap33-q02.md) |
 | [03 · Duas alças na lista](exercicios/cap33-q03.md) | Avaliar o espaço entre alvos e oferecer uma alternativa ao arraste. | [Gabarito 03](gabaritos/cap33-q03.md) |
 | [04 · Quem terminou sozinho?](exercicios/cap33-q04.md) | Separar correções, ajuda e interrupção e conferir o efeito exibido. | [Gabarito 04](gabaritos/cap33-q04.md) |
+
+## Capítulo 34 · Visualização de dados e informações
+
+| Atividade | O que você vai praticar | Depois de resolver |
+|---|---|---|
+| [01 · Duas tiras até o portão](exercicios/cap34-q01.md) | Representar intervalos em escala e descobrir a última saída possível. | [Gabarito 01](gabaritos/cap34-q01.md) |
+| [02 · Uma medição que faltou](exercicios/cap34-q02.md) | Distinguir uma lacuna de uma espera nula e conferir a escala das barras. | [Gabarito 02](gabaritos/cap34-q02.md) |
+| [03 · A visita que muda de dia](exercicios/cap34-q03.md) | Manter instantes, duração e destino coerentes entre agenda, mapa e lista. | [Gabarito 03](gabaritos/cap34-q03.md) |
+| [04 · Duas respostas na mesma tentativa](exercicios/cap34-q04.md) | Calcular acertos conjuntos e investigar uma divergência entre formatos. | [Gabarito 04](gabaritos/cap34-q04.md) |
