@@ -1,0 +1,422 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A tempo do encontro · Laboratório 34</title>
+<style>
+* { box-sizing: border-box; min-width: 0 }
+[hidden] { display: none !important }
+:root {
+  color-scheme: light dark;
+  --bg: #edf2fa; --paper: white; --text: #101b31; --soft: #47566d; --blue: #214fca; --on: white;
+  --green: #08645b; --light: #daf5ef; --line: #c3d0e2; --error: #952f22; --rose: #fff0eb;
+  font: 100%/1.5 system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0e1626; --paper: #1a283e; --text: #f7f9ff; --soft: #c6d4e9; --blue: #abcbff;
+    --on: #101b31; --green: #91e2d9; --light: #123e40; --line: #526885;
+    --error: #ffb9ad; --rose: #3d2529;
+  }
+}
+body { margin: 0; background: var(--bg); color: var(--text); overflow-wrap: anywhere; accent-color: var(--blue);
+  font-variant-numeric: tabular-nums }
+main, noscript article { width: min(64rem,94%); margin: auto; padding-block: 4vh }
+h1,h2,h3,p,fieldset,legend,dl,dd,ol,ul { margin: 0; padding: 0; border: 0 }
+h1,h2,h3 { line-height: 1.16; letter-spacing: -.025em; text-wrap: balance }
+h1 { font-size: clamp(1.8rem,4.2vw,2.65rem) }
+h2,legend { font-size: 1.4rem; font-weight: 720 }
+legend { margin-bottom: .8rem }
+ul,ol { padding-inline-start: 1.4rem }
+li+li, dt:not(:first-child) { margin-top: .6rem }
+p, small, dt, footer { color: var(--soft) }
+label, dd, button, summary { font-weight: 650 }
+small, .rotulo { font-size: .875rem }
+.rotulo { color: var(--green); font-weight: 750; letter-spacing: .07em; text-transform: uppercase }
+.pilha, .colunas { display: grid; gap: 1.1rem; align-content: start }
+.colunas { align-items: start }
+.curta { gap: .65rem }
+.linha, .acoes, .opcao { display: flex; gap: .75rem; align-items: center; flex-wrap: wrap }
+.linha { justify-content: space-between }
+.painel { background: var(--paper); border-radius: 1.5rem; padding: clamp(1rem,3vw,2rem) }
+.separar { border-top: 1px solid var(--line); padding-top: 1.1rem }
+button,input { font: inherit; margin: 0; max-width: 100%; color: inherit }
+button {
+  background: var(--paper); border: 1px solid var(--soft); border-radius: .95rem; padding: .65rem .9rem }
+button, input[type=range], summary, .opcao { min-height: 48px }
+input[type=range] { width: 100% }
+input[type=checkbox] { height: 1.25rem; width: 1.25rem; flex: none }
+button,summary,.opcao,input[type=checkbox],input[type=range] { cursor: pointer }
+button { touch-action: manipulation; color: var(--blue); border-color: currentColor; font-weight: 650 }
+button.principal { color: var(--on); background: var(--blue); border-color: var(--blue) }
+summary { padding: .7rem 0; color: var(--blue) }
+button:enabled:hover, summary:hover { text-decoration: underline }
+button:enabled:active { color: var(--paper); background: var(--text) }
+button:disabled { color: var(--soft); background: var(--bg); cursor: default; border-style: dashed }
+:focus-visible, [tabindex="-1"]:focus { outline: 3px dashed var(--blue); outline-offset: 4px }
+.aviso { color: var(--green); font-weight: 650 }
+.aviso:empty { display: none }
+main { max-width: 60rem }
+.painel { border: 1px solid var(--line) }
+.acoes button { flex: 1 1 9rem }
+button[aria-disabled=true] { color:var(--soft); background:var(--bg); border-style:dashed; cursor:default }
+.opcao { padding-block:.45rem }
+button { font-weight: 650; overflow-wrap: anywhere }
+input[type=radio] { width: 1.25rem; height: 1.25rem; flex: none }
+.opcao { flex-wrap: nowrap; width: fit-content; cursor: pointer }
+.opcao input:focus-visible { outline-offset: 2px }
+body { line-height: 1.48 }
+main { max-width: 66rem }
+figure { margin: 0 }
+section,figure { min-width: 0 }
+.intro { max-width: 46rem }
+legend { font-size: 1.08rem; margin-bottom: .4rem }
+.linha strong { font-size: 1.2rem }
+.rota { display: flex; gap: .5rem; flex-wrap: wrap }
+.rota .opcao { border: 1px solid var(--soft); padding: .55rem .75rem; border-radius: .85rem; flex: 1 1 7rem }
+.opcao:has(:checked) { color: var(--blue) }
+.rota .opcao:has(:checked) { border: 2px solid var(--blue); background: var(--bg) }
+button { min-width: min(100%,3rem) }
+.acoes button { flex-basis: 6rem }
+#agora { color: var(--green); background: var(--light); padding: 1.2rem; border-radius: 1.2rem }
+#agora.atraso { background: var(--rose); color: var(--error) }
+#agora.neutro { color: var(--text); background: var(--bg) }
+#agora h2 { font-size: clamp(1.55rem,3.5vw,2.15rem) }
+#agora p { color: inherit }
+#agora .rotulo { text-wrap: balance }
+#percursos { width: 100%; height: auto; display: block; color: var(--soft) }
+#percursos .agua { fill: var(--bg); stroke: var(--line) }
+.trajeto { fill: none; stroke: currentColor; stroke-width: 2.5; stroke-linejoin: round }
+#viaLago { stroke-dasharray: 7 5 }
+.trajeto.ativa { stroke: var(--blue); stroke-width: 6 }
+#percursos .ponto { fill: var(--text) }
+.extremos { display: flex; justify-content: space-between; gap: .7rem; font-weight: 700 }
+.extremos span:last-child { text-align: right }
+.legenda { font-weight: 650; color: var(--text); text-align: center }
+.trilho { background: var(--bg); height: 1.2rem; position: relative; border-radius: .2rem }
+.barra { height: 100%; background: var(--blue) }
+#tempo { padding: .3rem 0; text-align: center }
+#tempo .trilho { height: 1.55rem; margin: 1rem 0 .6rem }
+#tempo .trilho::after { content:""; position: absolute; top: -.85rem; bottom: -.25rem; left: 50%;
+  border-left: 3px dashed var(--text); box-shadow: -2px 0 var(--paper) }
+#trecho { position: absolute; display: flex }
+#cedo { flex: 1; background: var(--blue) }
+#tarde { background: var(--error); border-left: 1px solid var(--paper) }
+
+#tempo .extremos, .eixo { color: var(--soft); font-size: .95rem }
+.tabela { overflow-x: auto; padding-block: .4rem }
+table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; white-space: nowrap }
+th,td { padding: .8rem .4rem; border-bottom: 1px solid var(--line); text-align: right }
+th:first-child { text-align: left }
+tr.escolhida { background: var(--bg); color: var(--blue) }
+tr.escolhida th { text-decoration: underline; text-underline-offset: .2em }
+caption { text-align: left; font-weight: 700; padding-bottom: .65rem; white-space: normal; overflow-wrap: normal }
+#roteiro strong { color: var(--text) }
+#rotaTexto { color: var(--text) }
+.eixo { display: flex; justify-content: space-between }
+.eixo span { display: flex; justify-content: center; width: 0; overflow-wrap: normal }
+.medidas { padding: .3rem .75rem .1rem }
+.medidas .trilho { box-shadow: -2px 0 var(--soft); border-radius: 0 }
+#explicacao { color: var(--text) }
+.painel { padding: clamp(1rem,3vw,1.65rem) }
+:focus-visible { scroll-margin-block: 1rem }
+@media(min-width: 52rem) {
+  .colunas { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); align-items: start }
+}
+@media(max-width: 380px) {
+  .painel, #agora { padding: 14px }
+  .opcao { gap: .45rem }
+  .acoes button { padding-inline: .45rem }
+}
+@media(forced-colors: active) {
+  .painel,#agora,.trilho { border: 1px solid CanvasText }
+  .trajeto, .trajeto.ativa { stroke: CanvasText }
+  #percursos .agua { fill: Canvas; stroke: CanvasText }
+  #percursos .ponto { fill: CanvasText }
+  .barra,#cedo,#tarde { background: Highlight; forced-color-adjust: none }
+  #tempo .trilho::after { border-color: CanvasText; box-shadow: -2px 0 Canvas }
+  :focus-visible { outline: 3px solid Highlight }
+}
+</style>
+</head>
+<body>
+<noscript>
+  <article class="pilha painel">
+    <h1>Ensaio em papel</h1>
+    <p>Em 18 de maio de 2027 a oficina termina às 16h35. O encontro é no Portão Sul até as 16h55. O Jardim começa às 17h. Use o horário do parque.</p>
+    <ol>
+      <li>Da sala Sol, siga pelo Lago por 12 minutos. A chegada prevista às 16h47 deixa oito minutos de folga.</li>
+      <li>Da mesma sala, siga pela Ponte por 22 minutos. A chegada prevista às 16h57 fica dois minutos depois do limite.</li>
+    </ol>
+    <p>Desenhe uma linha de meia hora em 60 mm. Marque o limite a 40 mm. Repita com a saída cinco minutos depois, avançando cada tira em 10 mm.</p>
+  </article>
+</noscript>
+<main id="app" class="pilha" hidden>
+  <header class="intro pilha curta">
+    <p class="rotulo">Laboratório 34 · Visualização de dados</p>
+    <h1>A tempo do encontro</h1>
+    <p>Você vai da oficina ao Jardim. O grupo se reúne cinco minutos antes da visita. Qual caminho permite ficar até o fim da oficina e chegar a tempo?</p>
+  </header>
+  <div class="colunas">
+    <div class="pilha">
+      <section aria-labelledby="parametros" class="painel pilha">
+        <h2 id="parametros">Planejar a caminhada</h2>
+        <fieldset id="rotas">
+          <legend>Caminho</legend>
+          <div class="rota">
+            <label class="opcao"><input id="lago" type="radio" name="via" checked> Lago</label>
+            <label class="opcao"><input id="ponte" type="radio" name="via"> Ponte</label>
+          </div>
+        </fieldset>
+        <div>
+          <div class="linha"><label for="demora">Saída da sala Sol</label><strong id="hora"></strong></div>
+          <input type="range" min="0" max="15" value="0" step="1" id="demora" aria-describedby="escala">
+          <div class="acoes">
+            <button id="menos" aria-label="−1 min, voltar um minuto">−1 min</button>
+            <button id="mais" aria-label="+1 min, avançar um minuto">+1 min</button>
+            <button id="cinco" aria-label="+5 min, avançar cinco minutos">+5 min</button>
+          </div>
+          <p id="escala"></p>
+        </div>
+        <div class="separar">
+          <label class="opcao"><input type="checkbox" id="utc"> Mostrar em UTC</label>
+          <label class="opcao"><input type="checkbox" id="texto"> Ler só em texto</label>
+          <label class="opcao"><input type="checkbox" id="falha"> Simular portão sem confirmação</label>
+        </div>
+        <button id="restaurar">Restaurar</button>
+      </section>
+      <section class="painel pilha curta" aria-labelledby="dia">
+        <p class="rotulo" id="local"></p>
+        <h2 id="dia">Terça-feira, 18 de maio de 2027</h2>
+        <ol id="agenda"></ol>
+        <p id="fonte"></p>
+      </section>
+    </div>
+    <div class="pilha">
+      <section class="painel pilha" aria-label="Resultado da caminhada">
+        <div class="pilha curta" role="status" aria-atomic="true" id="agora">
+          <p id="nome" class="rotulo"></p>
+          <h2 id="saldo"></h2>
+          <p id="resultado"></p>
+        </div>
+        <div id="roteiro" class="pilha">
+          <div class="pilha curta">
+            <h2>Da sala Sol ao portão</h2>
+            <p id="rotaTexto"></p>
+            <p id="ultima"></p>
+          </div>
+          <figure class="visual separar" id="tempo">
+            <figcaption id="prazo"></figcaption>
+            <div aria-hidden="true" class="trilho"><div class="barra" id="trecho"><div id="cedo"></div><div id="tarde"></div></div></div>
+            <div class="extremos" aria-hidden="true"><span id="inicio"></span><span id="fim"></span></div>
+            <p id="tempoTexto"></p>
+          </figure>
+          <figure class="visual separar" id="mapa">
+            <figcaption class="linha"><h3>Mapa esquemático</h3><small>Sem escala</small></figcaption>
+            <p id="rotuloPonte" class="legenda"></p>
+            <svg id="percursos" viewBox="0 0 440 124" aria-hidden="true" focusable="false">
+              <path class="agua" d="M110 62 C130 18 221 48 248 38 S358 58 310 78 S132 101 110 62Z"/>
+              <path class="trajeto" id="viaPonte" d="M12 62 L85 12 H355 L428 62"/>
+              <path class="trajeto" id="viaLago" d="M12 62 Q109 121 220 113 T428 62"/>
+              <circle class="ponto" cx="12" cy="62" r="7"/>
+              <rect class="ponto" x="421" y="55" width="14" height="14" rx="1"/>
+            </svg>
+            <p id="rotuloLago" class="legenda"></p>
+            <div class="extremos"><span>Sala Sol</span><span>Portão Sul</span></div>
+          </figure>
+        </div>
+        <p id="indisponivel" hidden>O mapa de ontem indica o Portão Norte. Falta confirmar a entrada de hoje. Confira o aviso da organização antes de escolher a rota. Desmarque a simulação para recuperar o aviso.</p>
+      </section>
+    </div>
+  </div>
+  <div class="colunas" id="comparacao">
+    <section class="painel pilha" aria-labelledby="opcoes">
+      <h2 id="opcoes">Dois caminhos</h2>
+      <div class="tabela visual" role="region" aria-label="Tabela de percursos, role para consultar todas as colunas" tabindex="0">
+        <table>
+          <caption id="base"></caption>
+          <thead><tr><th scope="col">Rota</th><th scope="col">Minutos</th><th scope="col">Chegada</th><th scope="col">Até o limite</th></tr></thead>
+          <tbody id="tabela"></tbody>
+        </table>
+      </div>
+      <div id="lista" class="pilha curta"></div>
+    </section>
+    <section id="grafico" class="painel pilha visual" aria-labelledby="barras">
+      <h2 id="barras">Duração a pé em minutos</h2>
+      <div class="medidas pilha curta" aria-hidden="true">
+        <div class="linha"><b>Lago</b><span id="minLago"></span></div>
+        <div class="trilho"><div class="barra" id="barraLago"></div></div>
+        <div class="linha"><b>Ponte</b><span id="minPonte"></span></div>
+        <div class="trilho"><div class="barra" id="barraPonte"></div></div>
+        <div class="eixo" id="eixo"></div>
+      </div>
+      <label class="opcao"><input type="checkbox" id="corte"> Testar eixo a partir de 10</label>
+      <p id="explicacao" role="status"></p>
+    </section>
+  </div>
+  <footer class="pilha curta">
+    <p>Estudo do Dérive com dados fictícios. As duas estimativas de caminhada permanecem fixas. Todos os horários da tela usam o mesmo relógio.</p>
+    <details>
+      <summary>Como reproduzir sem a tela</summary>
+      <p>Para a janela de 40 minutos do laboratório, marque 16h35 e 17h15 nas pontas de uma linha de 80 mm. Use 2 mm por minuto. Desenhe tiras de 24 e 44 mm a partir da saída. Compare as pontas com o limite a 40 mm. Mova a origem de cada tira em 10 mm para atrasar cinco minutos.</p>
+    </details>
+  </footer>
+</main>
+<script>
+"use strict";
+const el = id => document.getElementById(id);
+const rotas = [
+  {nome: "Lago", minutos: 12, trecho: "siga pela margem do Lago"},
+  {nome: "Ponte", minutos: 22, trecho: "atravesse a Ponte"}
+];
+// Minutos após a meia-noite local de 18 de maio. O parque fictício tem fuso UTC−03 fixo.
+const fimOficina = 16 * 60 + 35;
+const visita = 17 * 60;
+const limite = visita - 5;
+const janela = 40;
+const maximo = Number(el("demora").max);
+const relogios = ["Etc/GMT+3", "UTC"].map(timeZone =>
+  new Intl.DateTimeFormat("pt-BR", {hour:"2-digit", minute:"2-digit", hourCycle:"h23", timeZone}));
+
+function hora(minutos) {
+  const instante = new Date(Date.UTC(2027, 4, 18, 3, minutos));
+  return relogios[el("utc").checked ? 1 : 0].format(instante).replace(":", "h");
+}
+
+function diferenca(minutos) {
+  if (minutos === 0) return "No limite";
+  return Math.abs(minutos) + " min " + (minutos > 0 ? "antes" : "depois");
+}
+
+function calcular(rota, saida) {
+  const chegada = saida + rota.minutos;
+  return {...rota, chegada, saldo: limite - chegada, ultima: limite - rota.minutos};
+}
+
+function preencher(id, dados, tag) {
+  el(id).replaceChildren(...dados.map(texto => {
+    const no = document.createElement(tag);
+    no.textContent = texto;
+    return no;
+  }));
+}
+
+function tabela(dados, selecionada, saida) {
+  el("base").textContent = "Saída às " + hora(saida) + " · Prazo às " + hora(limite);
+  el("tabela").replaceChildren();
+  for (const r of dados) {
+    const linha = el("tabela").insertRow();
+    const nome = document.createElement("th");
+    nome.scope = "row";
+    nome.textContent = r.nome;
+    linha.append(nome);
+    if (r === selecionada) linha.className = "escolhida";
+    for (const valor of [r.minutos, hora(r.chegada), diferenca(r.saldo)]) {
+      linha.insertCell().textContent = valor;
+    }
+  }
+  preencher("lista", dados.map(r => r.nome + " · " + r.minutos + " min a pé. Chegada às " +
+    hora(r.chegada) + ". " + (r.saldo ? diferenca(r.saldo) + " do limite." : "No limite.")), "p");
+}
+
+function desenhar(dados, selecionada, saida) {
+  const corte = el("corte").checked;
+  const origem = corte ? 10 : 0;
+  for (const r of dados) {
+    el("min" + r.nome).textContent = r.minutos + " min";
+    el("barra" + r.nome).style.width = (r.minutos - origem) * 100 / (25 - origem) + "%";
+    el("via" + r.nome).classList.toggle("ativa", r === selecionada);
+    el("rotulo" + r.nome).textContent = r.nome + " · " + r.minutos + " min" +
+      (r === selecionada ? " · Em uso" : "");
+  }
+  preencher("eixo", corte ? [10,15,20,25] : [0,5,10,15,20,25], "span");
+  const explicacao = corte
+    ? "Escala distorcida. Ao tirar 10 minutos de cada barra, a Ponte parece seis vezes tão longa quanto o Lago. Os tempos continuam em 22 e 12 minutos."
+    : "Escala a partir de zero. A Ponte leva 22 minutos e o Lago, 12. A duração pela Ponte é cerca de 1,83 vezes a do Lago.";
+  if (el("explicacao").textContent !== explicacao) el("explicacao").textContent = explicacao;
+  el("inicio").textContent = hora(fimOficina);
+  el("fim").textContent = hora(fimOficina + janela);
+  el("prazo").textContent = "Limite às " + hora(limite);
+  el("trecho").style.left = (saida - fimOficina) * 100 / janela + "%";
+  el("trecho").style.width = selecionada.minutos * 100 / janela + "%";
+  const excesso = Math.max(0, -selecionada.saldo);
+  el("tarde").hidden = !excesso;
+  el("tarde").style.width = excesso * 100 / selecionada.minutos + "%";
+  el("tempoTexto").textContent = "Faixa de " + hora(saida) + " a " + hora(selecionada.chegada) +
+    ". O tracejado marca o encontro.";
+}
+
+function atualizar() {
+  const atraso = Number(el("demora").value);
+  const saida = fimOficina + atraso;
+  const falha = el("falha").checked;
+  const texto = el("texto").checked;
+  const escolhida = el("ponte").checked ? rotas[1] : rotas[0];
+  el("local").textContent = el("utc").checked ? "Tempo universal · UTC" : "Hora do parque · UTC−03";
+  el("hora").textContent = hora(saida);
+  el("demora").setAttribute("aria-valuetext", hora(saida) + ", " + atraso + " min após a oficina");
+  el("escala").textContent = "Escolha uma saída entre " + hora(fimOficina) + " e " + hora(fimOficina + maximo) + ".";
+  el("menos").setAttribute("aria-disabled", String(atraso === 0));
+  el("mais").setAttribute("aria-disabled", String(atraso === maximo));
+  el("cinco").setAttribute("aria-disabled", String(atraso + 5 > maximo));
+  preencher("agenda", [
+    hora(15 * 60) + " a " + hora(fimOficina) + " · Oficina na sala Sol, 95 min.",
+    "Até " + hora(limite) + " · " + (falha ? "Encontro em local a confirmar." : "Encontro no Portão Sul."),
+    hora(visita) + " a " + hora(visita + 40) + " · Visita ao Jardim, 40 min."
+  ], "li");
+  el("roteiro").hidden = el("comparacao").hidden = falha;
+  el("indisponivel").hidden = !falha;
+  el("rotas").disabled = falha;
+  document.querySelectorAll(".visual").forEach(no => { no.hidden = texto; });
+  el("lista").hidden = !texto;
+  el("agora").className = "pilha curta";
+  if (falha) {
+    el("fonte").textContent = "A consulta ao aviso de hoje falhou.";
+    el("agora").classList.add("neutro");
+    el("nome").textContent = "Entrada a confirmar";
+    el("saldo").textContent = "Chegada indisponível";
+    el("resultado").textContent = "Sem o portão confirmado, não há como estimar o trajeto nem a folga.";
+    return;
+  }
+  const dados = rotas.map(r => calcular(r, saida));
+  const rota = dados.find(r => r.nome === escolhida.nome);
+  el("fonte").textContent = "Entrada confirmada às " + hora(12 * 60) +
+    ". Estimativas de caminhada das " + hora(16 * 60 + 30) + ".";
+  el("nome").textContent = "Via " + rota.nome + " · " + rota.minutos + "\u00a0min";
+  el("saldo").textContent = rota.saldo > 0 ? rota.saldo + " min de folga" :
+    rota.saldo === 0 ? "No limite" : -rota.saldo + " min depois do limite";
+  el("agora").classList.toggle("atraso", rota.saldo < 0);
+  el("resultado").textContent = "Saída às " + hora(saida) + ". Chegada prevista às " +
+    hora(rota.chegada) + " no Portão Sul. Encontro até " + hora(limite) + ".";
+  el("rotaTexto").textContent = "Saia da sala Sol às " + hora(saida) + ", " + rota.trecho +
+    " por " + rota.minutos + " minutos e chegue ao Portão Sul às " + hora(rota.chegada) + ".";
+  el("ultima").textContent = "Última saída para chegar a tempo · " + hora(rota.ultima) +
+    (rota.ultima < fimOficina ? ", antes do fim da oficina." : ".");
+  tabela(dados, rota, saida);
+  desenhar(dados, rota, saida);
+}
+
+for (const id of ["lago","ponte","utc","texto","falha"]) el(id).onchange = atualizar;
+el("demora").oninput = atualizar;
+el("corte").onchange = atualizar;
+for (const [id, passo] of [["menos",-1],["mais",1],["cinco",5]]) {
+  el(id).onclick = () => {
+    const alvo = Number(el("demora").value) + passo;
+    if (alvo < 0 || alvo > maximo) return;
+    el("demora").value = alvo;
+    atualizar();
+  };
+}
+el("restaurar").onclick = () => {
+  el("demora").value = 0;
+  el("lago").checked = true;
+  for (const id of ["utc","texto","corte","falha"]) el(id).checked = false;
+  atualizar();
+  el("lago").focus();
+};
+el("app").hidden = false;
+atualizar();
+</script>
+</body>
+</html>

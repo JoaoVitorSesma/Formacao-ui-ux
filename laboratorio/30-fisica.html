@@ -1,0 +1,515 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>O ingresso em movimento · Laboratório 30</title>
+<style>
+* { box-sizing: border-box; min-width: 0 }
+[hidden] { display: none !important }
+:root {
+  color-scheme: light dark;
+  --bg: #edf2fa; --paper: white; --text: #101b31; --soft: #47566d; --blue: #214fca; --on: white;
+  --green: #08645b; --light: #daf5ef; --line: #c3d0e2; --error: #952f22; --rose: #fff0eb;
+  font: 100%/1.5 system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0e1626; --paper: #1a283e; --text: #f7f9ff; --soft: #c6d4e9; --blue: #abcbff;
+    --on: #101b31; --green: #91e2d9; --light: #123e40; --line: #526885;
+    --error: #ffb9ad; --rose: #3d2529;
+  }
+}
+body { margin: 0; background: var(--bg); color: var(--text); overflow-wrap: anywhere; accent-color: var(--blue);
+  font-variant-numeric: tabular-nums }
+main, noscript article { width: min(64rem,94%); margin: auto; padding-block: 4vh }
+h1,h2,h3,p,fieldset,legend,dl,dd,ol,ul { margin: 0; padding: 0; border: 0 }
+h1,h2,h3 { line-height: 1.16; letter-spacing: -.025em; text-wrap: balance }
+h1 { font-size: clamp(1.8rem,4.2vw,2.65rem) }
+h2,legend { font-size: 1.4rem; font-weight: 720 }
+legend { margin-bottom: .8rem }
+ul,ol { padding-inline-start: 1.4rem }
+li+li, dt:not(:first-child) { margin-top: .6rem }
+p, small, dt, footer { color: var(--soft) }
+label, dd, button, summary { font-weight: 650 }
+small, .rotulo { font-size: .875rem }
+.rotulo { color: var(--green); font-weight: 750; letter-spacing: .07em; text-transform: uppercase }
+.pilha, .colunas { display: grid; gap: 1.1rem; align-content: start }
+.colunas { align-items: start }
+.curta { gap: .65rem }
+.linha, .acoes, .opcao { display: flex; gap: .75rem; align-items: center; flex-wrap: wrap }
+.linha { justify-content: space-between }
+.painel { background: var(--paper); border-radius: 1.5rem; padding: clamp(1rem,3vw,2rem) }
+.separar { border-top: 1px solid var(--line); padding-top: 1.1rem }
+button,input { font: inherit; margin: 0; max-width: 100%; color: inherit }
+button {
+  background: var(--paper); border: 1px solid var(--soft); border-radius: .95rem; padding: .65rem .9rem }
+button, input[type=range], summary, .opcao { min-height: 48px }
+input[type=range] { width: 100% }
+input[type=checkbox] { height: 1.25rem; width: 1.25rem; flex: none }
+button,summary,.opcao,input[type=checkbox],input[type=range] { cursor: pointer }
+button { touch-action: manipulation; color: var(--blue); border-color: currentColor; font-weight: 650 }
+button.principal { color: var(--on); background: var(--blue); border-color: var(--blue) }
+summary { padding: .7rem 0; color: var(--blue) }
+button:enabled:hover, summary:hover { text-decoration: underline }
+button:enabled:active { color: var(--paper); background: var(--text) }
+button:disabled { color: var(--soft); background: var(--bg); cursor: default; border-style: dashed }
+:focus-visible, [tabindex="-1"]:focus { outline: 3px dashed var(--blue); outline-offset: 4px }
+.aviso { color: var(--green); font-weight: 650 }
+.aviso:empty { display: none }
+main { max-width: 60rem }
+.painel { border: 1px solid var(--line) }
+.acoes button { flex: 1 1 9rem }
+button[aria-pressed=true] { color:var(--on); background:var(--blue); border-color:var(--blue) }
+.opcao { padding-block:.45rem }
+select { font:inherit; color:var(--text); background:var(--paper); width:100%; min-height:48px;
+  border:1px solid var(--soft); border-radius:.75rem; padding:.4rem }
+svg { width:100%; display:block; overflow:visible; color:var(--text) }
+#grafico { background:var(--bg); border-radius:1rem }
+#desenho { max-height:9rem; background:var(--bg); border-radius:1rem }
+svg text { fill:currentColor; font: 12px system-ui,sans-serif }
+svg .forte { font-weight:700 }
+svg .claro { fill:var(--paper); font-size:14px; font-weight:bold }
+#cartao { fill:var(--green) }
+.eixo { stroke:var(--soft); stroke-width:.8 }
+.traco { fill:none; stroke:var(--green); stroke-width:2 }
+#v { stroke:var(--blue) }
+circle { fill:var(--error); stroke:var(--paper); stroke-width:1 }
+#cursor { stroke:var(--soft); stroke-dasharray:3 3 }
+.dados { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(8rem,100%),1fr)); gap:.65rem }
+.dados div, .ficha { background:var(--light); border-radius:1rem; padding:.75rem }
+.dados dt { font-size:.9rem }
+#resumo { font-weight:650; color:var(--green) }
+.dados dd { font-size:1.08rem; color:var(--green) }
+#prova { max-width:38rem; margin:auto }
+#prova h2 { font-size:1.8rem }
+#pista { padding:.4rem; background:var(--bg); border-radius:1rem; overflow:hidden }
+#passo { background:var(--green); width:22%; height:1.2rem; border-radius:.8rem }
+@media (min-width:50rem) { .colunas { grid-template-columns:1.12fr 1fr } }
+@media (min-width:50rem) and (min-height:58rem) { #leitura { position:sticky; top:1rem } }
+@media (max-width:23rem) { .painel { padding:.65rem } }
+@media (forced-colors:active) {
+  .painel,.ficha,button[aria-pressed=true] { outline:2px solid CanvasText }
+  .traco, #v, .eixo, #cursor { stroke:CanvasText }
+  #passo { background:CanvasText }
+  circle, #cartao { fill:CanvasText }
+  svg .claro { fill:Canvas }
+}
+</style>
+</head>
+<body>
+<noscript><article class="pilha">
+<h1>Ensaio em papel</h1>
+<p>Marque o tempo de 0 a 480 ms em passos de 120 ms. Para uma subida de 112 unidades, marque 0, 28, 56, 84 e 112 na reta. Para a curva suave, marque 0, 17,5, 56, 94,5 e 112. Compare as inclinações no centro.</p>
+<p>Em outra régua, indique a posição 72 da alça. Depois de 100 ms, marque 84,68 para a partida em repouso e 93,51 para a saída a 240 u/s. Escolha uma das duas e mostre o destino “15h · Sala Sol”. Cubra o nome e peça à pessoa que indique a sala. Anote a primeira resposta, a ajuda e a conclusão.</p>
+</article></noscript>
+<main id="app" hidden>
+<section class="pilha" id="estudo">
+  <header class="linha"><span class="rotulo">Dérive · Laboratório 30</span><button id="reset">Restaurar</button></header>
+  <h1>O ingresso em movimento</h1>
+  <p>Compare as velocidades no meio da abertura. Depois, solte a alça e peça a volta antes de chegar.</p>
+  <div class="acoes" role="group" aria-label="Medida em estudo">
+    <button id="borda" aria-pressed="true">Borda</button>
+    <button id="alca" aria-pressed="false">Alça</button>
+  </div>
+  <div class="colunas">
+    <section id="leitura" class="pilha curta painel" aria-label="Leitura do movimento">
+      <div class="linha"><h2 id="fase">Abertura</h2><strong id="relogio"></strong></div>
+      <svg id="desenho" viewBox="0 0 320 126" aria-hidden="true">
+        <g id="folha">
+          <rect id="cartao" x="12" width="296" rx="11" y="51" height="24"/>
+          <text class="claro" x="160" y="68" text-anchor="middle">15h · Sala Sol</text>
+          <text class="claro" id="codigo" x="160" y="94" text-anchor="middle">K82</text>
+        </g>
+        <g id="trilho">
+          <text x="160" y="21" class="forte" text-anchor="middle">Alça · sentido de abertura →</text>
+          <path class="eixo" d="M12 61H308"/>
+          <g id="marcas"></g>
+          <circle id="pino" cy="61" r="8"/>
+          <text x="160" y="117" text-anchor="middle" id="alvo"></text>
+        </g>
+      </svg>
+      <label for="tempo">Instante da trajetória</label>
+      <input type="range" min="0" max="480" step="1" value="240" id="tempo">
+      <div class="acoes"><button id="rodar" class="principal">Reproduzir</button><button id="voltar" hidden>Voltar</button></div>
+      <div class="dados">
+        <div><dl><dt id="nomePos">Borda</dt><dd id="pos"></dd></dl></div>
+        <div><dl><dt id="nomeVel">Velocidade</dt><dd id="vel"></dd></dl></div>
+        <div><dl><dt>Aceleração</dt><dd id="ace"></dd></dl></div>
+      </div>
+      <svg id="grafico" viewBox="0 0 320 218" role="img" aria-labelledby="tituloGraf descricaoGraf">
+        <title id="tituloGraf">Posição e velocidade pelo tempo</title>
+        <desc id="descricaoGraf"></desc>
+        <text id="tituloX" class="forte" x="12" y="18"></text>
+        <text class="forte" x="12" y="114">Velocidade (u/s)</text>
+        <g id="escalas"></g>
+        <path class="traco" id="x"/><path class="traco" id="v"/>
+        <path id="cursor"/><circle id="amostraX" r="4"/><circle id="amostraV" r="4"/>
+        <text x="54" y="209" text-anchor="middle">0</text>
+        <text x="178" y="209" text-anchor="middle">Tempo (ms)</text>
+        <text x="300" y="209" id="fim" text-anchor="end"></text>
+      </svg>
+      <p id="diagnostico"></p>
+    </section>
+    <div class="pilha">
+      <section class="pilha painel">
+        <div class="pilha curta" id="painelBorda">
+          <h2>Curva e duração</h2>
+          <label for="curva">Ritmo</label>
+          <select id="curva"><option value="suave">Suave</option><option value="reta">Reta</option><option value="in">Acelera</option><option value="out">Freia</option><option value="bez">Bézier B</option></select>
+          <label for="duracao">Duração (ms)</label>
+          <select id="duracao"><option>400</option><option selected>480</option><option>960</option></select>
+          <div class="acoes" id="fracoes"><button>0%</button><button>25%</button><button>50%</button><button>62,5%</button><button>75%</button><button>100%</button></div>
+          <p id="formula"></p>
+          <p>O gráfico acompanha a subida da borda. Subtraia a subida de 116 para localizar a borda na grade.</p>
+        </div>
+        <div class="pilha curta" id="painelAlca" hidden>
+          <h2>Depois da soltura</h2>
+          <label for="saida">Velocidade inicial (u/s)</label>
+          <select id="saida"><option>0</option><option selected>240</option><option>720</option><option>-240</option></select>
+          <label for="amort">Amortecimento</label>
+          <select id="amort"><option>10</option><option selected>20</option><option>30</option></select>
+          <div class="acoes" id="tempos"><button>0 ms</button><button>16 ms</button><button>100 ms</button><button>300 ms</button><button>500 ms</button><button>600 ms</button></div>
+          <button id="retomar">Retomar soltura</button>
+          <p id="inicio"></p>
+          <p>O curso útil vai de 0 a 120 u. O gráfico também mostra os excessos. A massa vale 1 e a rigidez, 100. Ao trocar um parâmetro, o estudo volta à abertura no mesmo instante selecionado.</p>
+          <p>Escolha 100 ms e use Voltar. O novo relógio começa em zero e mantém a posição e a velocidade. Se a reprodução estiver ativa, a volta continua em movimento.</p>
+        </div>
+        <div class="pilha curta separar">
+          <p id="resumo"></p><button id="ver">Ver no gráfico</button>
+          <label class="opcao"><input type="checkbox" id="lento">Câmera lenta (4×)</label>
+          <label class="opcao"><input type="checkbox" id="reduzir">Reduzir movimento</label>
+          <p id="aviso" role="status"></p>
+        </div>
+      </section>
+      <fieldset class="painel">
+        <legend>Teste da oficina</legend>
+        <div class="pilha curta">
+          <p>Escolha uma versão por pessoa. Observe se ela tenta abrir de novo e anote separadamente. Registre a ajuda antes de orientar.</p>
+          <label class="opcao"><input type="radio" id="a" name="versao" checked>A · Repouso</label>
+          <label class="opcao"><input type="radio" id="b" name="versao">B · Com impulso</label>
+          <button id="iniciar" class="principal">Iniciar teste</button>
+        </div>
+      </fieldset>
+    </div>
+  </div>
+  <footer>Estudo offline · Unidades de desenho (u) · Dados fictícios. Nenhum registro é enviado ou salvo. Os gráficos usam o modelo das páginas 454 a 466. Em Borda, os eixos verticais são fixos. Em Alça, a escala se amplia se o movimento exceder a faixa.</footer>
+</section>
+<section class="pilha painel" id="prova" hidden>
+  <h2>Oficina das 15h</h2>
+  <p>Consulte a sala, volte ao roteiro e escolha o nome que acabou de ler.</p>
+  <button id="abrir" class="principal">Consultar sala</button>
+  <div id="sala" class="pilha ficha" hidden>
+    <h3>15h · Sala Sol</h3>
+    <div id="pista" aria-hidden="true"><div id="passo"></div></div>
+    <button id="fechar">Voltar ao roteiro</button>
+  </div>
+  <div class="pilha" id="escolhas" hidden>
+    <h3>Qual era a sala?</h3>
+    <button id="mar">Sala Mar</button><button id="sol">Sala Sol</button><button id="lua">Sala Lua</button>
+  </div>
+  <p id="orientacao" role="status"></p>
+  <div id="observador" class="pilha separar">
+    <span class="rotulo">Observador</span>
+    <div class="acoes"><button id="ajuda">Registrar ajuda</button><button id="parar">Interromper</button></div>
+  </div>
+  <p id="resultado" role="status"></p>
+  <button id="sair" hidden>Encerrar teste</button>
+</section>
+</main>
+<script>
+"use strict";
+const el = id => document.getElementById(id);
+const numero = x => (Math.abs(x) < .005 ? 0 : x).toLocaleString("pt-BR",{maximumFractionDigits:2,useGrouping:false});
+const sistema = matchMedia("(prefers-reduced-motion: reduce)");
+const direto = () => sistema.matches || el("reduzir").checked;
+const limitar = (n,a,b) => Math.max(a,Math.min(b,n));
+const nota = (id,txt) => { el(id).textContent = txt; };
+let alca=false, t=240, duracao=480, passo=null, origem, escalas, rodada=null, animacao=null;
+const modelos = {
+  reta: "Na reta, o progresso segue a fração de tempo.",
+  suave: "Suave usa p = 3τ² − 2τ³. No meio, o cartão passa pela metade com velocidade máxima.",
+  in: "Acelera usa p = τ². O cartão chega ao destino ainda em movimento.",
+  out: "Freia usa p = 1 − (1 − τ)². O cartão já começa em movimento.",
+  bez: "Bézier B usa os controles (1/2, 0) e (5/6, 1). A meia altura ocorre em 62,5% do tempo."
+};
+
+// Derivadas em relação à fração de tempo. No fim, mostra-se o limite pela esquerda.
+function borda(ms) {
+  const u = ms/duracao, T = duracao/1000;
+  const tipo = el("curva").value;
+  let p, v, a;
+  if (tipo==="reta") [p,v,a]=[u,1,0];
+  else if (tipo==="in") [p,v,a]=[u*u,2*u,2];
+  else if (tipo==="out") [p,v,a]=[u*(2-u),2-2*u,-2];
+  else {
+    const especial = tipo==="bez";
+    const s = especial ? (3-Math.sqrt(9-8*u))/2 : u;
+    const dx = especial ? 1.5-s : 1;
+    p=s*s*(3-2*s);
+    v=6*s*(1-s)/dx;
+    a=(6-12*s+(especial ? v : 0))/(dx*dx);
+  }
+  return [112*p,112*v/T,112*a/(T*T)];
+}
+
+// Solução para massa 1, rigidez 100. O relógio local começa no pedido de troca.
+function mola(ms,{x,v,d,c}) {
+  const q=ms/1000, z=x-d, h=c/2, w=Math.sqrt(Math.abs(100-h*h));
+  const C=c===20 ? 1 : c<20 ? Math.cos(w*q) : Math.cosh(w*q);
+  const S=c===20 ? q : (c<20 ? Math.sin(w*q) : Math.sinh(w*q))/w;
+  const e=Math.exp(-h*q);
+  const pos=d+e*(z*C+(v+h*z)*S);
+  const vel=e*(v*C-(100*z+h*v)*S);
+  return [pos,vel,100*(d-pos)-c*vel];
+}
+const amostra = ms => alca ? mola(ms,origem) : borda(ms);
+const perto = (x,v,d) => Math.abs(d-x)<=1 && Math.abs(v)<=10;
+function marca(pai,tipo,atributos,txt="") {
+  const no=document.createElementNS("http://www.w3.org/2000/svg",tipo);
+  for (const [chave,valor] of Object.entries(atributos)) no.setAttribute(chave,valor);
+  no.textContent=txt;
+  el(pai).append(no);
+}
+function grafico() {
+  const serie=Array.from({length:301},(_,i)=>amostra(duracao*i/300));
+  el("escalas").replaceChildren();
+  escalas=[0,1].map(j=>{
+    const dados=serie.map(p=>p[j]);
+    // Uma escala comum preserva a comparação entre curvas e durações.
+    const minimo=Math.min(alca && j ? -100 : 0,Math.floor(Math.min(...dados)+1e-8));
+    const maximo=Math.max(j ? (alca ? 350 : 560) : (alca ? 140 : 112),Math.ceil(Math.max(...dados)-1e-8));
+    const y=n=>91+j*96-(n-minimo)*62/(maximo-minimo);
+    for (const valor of new Set([minimo,maximo,0])) {
+      marca("escalas","path",{d:"M54 "+y(valor)+"h246",class:"eixo"});
+      if (valor===0 && minimo<0 && (Math.abs(y(0)-y(minimo))<14 || Math.abs(y(0)-y(maximo))<14)) continue;
+      marca("escalas","text",{x:48,y:y(valor)+4,"text-anchor":"end"},numero(valor));
+    }
+    el(j?"v":"x").setAttribute("d",dados.map((n,i)=>(i?"L":"M")+(54+246*i/300)+" "+y(n)).join(" "));
+    return y;
+  });
+  nota("fim",duracao);
+  nota("tituloX",alca?"Posição da alça (u)":"Subida (u)");
+  el("tempo").max=duracao;
+  el("folha").style.display=alca?"none":"";
+  el("trilho").style.display=alca?"":"none";
+  if (alca) {
+    const xs=serie.map(p=>p[0]);
+    const min=Math.min(-10,Math.floor(Math.min(...xs))-5);
+    const max=Math.max(140,Math.ceil(Math.max(...xs))+5);
+    escalas.push(n=>14+(n-min)*292/(max-min));
+    el("marcas").replaceChildren();
+    for (const n of [0,60,120]) {
+      const cx=escalas[2](n);
+      marca("marcas","path",{d:"M"+cx+" 49v24",class:"eixo"});
+      marca("marcas","text",{x:cx,y:90,"text-anchor":"middle"},n);
+    }
+    nota("alvo","Destino em "+origem.d+" u");
+    nota("inicio","Início em "+numero(origem.x)+" u a "+numero(origem.v)+" u/s. Alvo em "+origem.d+" u.");
+  }
+  nota("fase",alca?(origem.d?"Soltura":"Retorno"):"Abertura");
+  nota("nomePos",alca?"Posição":"Borda");
+  nota("nomeVel",alca?"Velocidade":"Vel. de subida");
+  nota("formula",modelos[el("curva").value]);
+}
+function mostrar(ms) {
+  t=limitar(ms,0,duracao);
+  const [x,v,a]=amostra(t);
+  const instante=numero(t)+" ms"+(alca?"":" · "+numero(100*t/duracao)+"%");
+  el("tempo").value=Math.round(t);
+  nota("relogio",instante);
+  nota("pos",numero(alca?x:116-x)+" u");
+  nota("vel",numero(v)+" u/s");
+  nota("resumo",instante+" · "+(alca?"Alça":"Borda")+" em "+numero(alca?x:116-x)+" u · "+numero(v)+" u/s");
+  nota("ace",numero(a)+" u/s²");
+  const leitura=(alca?"Alça em ":"Subida de ")+numero(x)+" u. Velocidade de "+numero(v)+" u/s.";
+  nota("descricaoGraf",instante+". "+leitura);
+  el("tempo").setAttribute("aria-valuetext",instante+". "+leitura+" Aceleração de "+numero(a)+" u/s².");
+  const cx=54+246*t/duracao;
+  el("cursor").setAttribute("d","M"+cx+" 28V94M"+cx+" 124V190");
+  [x,v].forEach((n,j)=>{
+    const circulo=el(j?"amostraV":"amostraX");
+    circulo.setAttribute("cx",cx);
+    circulo.setAttribute("cy",escalas[j](n));
+  });
+  if (alca) {
+    el("pino").setAttribute("cx",escalas[2](x));
+    nota("diagnostico",(perto(x,v,origem.d)?"Dentro":"Fora")+" da faixa de repouso. Distância ao alvo de "+
+      numero(Math.abs(origem.d-x))+" u. Limites de 1 u e 10 u/s em módulo.");
+  } else {
+    const y=50-x*46/112;
+    el("cartao").setAttribute("y",y);
+    el("cartao").setAttribute("height",126-2*y);
+    el("codigo").style.display=t===duracao?"":"none";
+    nota("diagnostico","Subida de "+numero(x)+" u em 112 u. As taxas nas pontas são as da curva pelo lado de dentro.");
+  }
+}
+function parar() {
+  if (passo!==null) cancelAnimationFrame(passo);
+  passo=null;
+  nota("rodar","Reproduzir");
+}
+function rodar() {
+  if (direto()) return;
+  if (passo!==null) return parar();
+  if (t>=duracao) mostrar(0);
+  const de=t, inicio=performance.now(), fator=el("lento").checked?4:1;
+  nota("rodar","Pausar");
+  function quadro(agora) {
+    mostrar(de+Math.max(0,agora-inicio)/fator);
+    if (t>=duracao) parar();
+    else passo=requestAnimationFrame(quadro);
+  }
+  passo=requestAnimationFrame(quadro);
+}
+function selecionar(ms) { parar(); mostrar(ms); }
+function iniciarCurva(ms) {
+  parar();
+  duracao=alca?1500:Number(el("duracao").value);
+  origem={x:72,v:Number(el("saida").value),c:Number(el("amort").value),d:120};
+  el("voltar").hidden=!alca;
+  nota("voltar","Voltar");
+  grafico();
+  mostrar(ms);
+}
+function modo(usarAlca) {
+  alca=usarAlca;
+  el("alca").setAttribute("aria-pressed",String(alca));
+  el("borda").setAttribute("aria-pressed",String(!alca));
+  el("painelBorda").hidden=alca;
+  el("painelAlca").hidden=!alca;
+  iniciarCurva(alca?100:Number(el("duracao").value)/2);
+}
+el("ver").onclick=()=>{ el("tempo").focus(); el("tempo").scrollIntoView({block:"center"}); };
+el("borda").onclick=()=>modo(false);
+el("alca").onclick=()=>modo(true);
+el("retomar").onclick=()=>iniciarCurva(100);
+el("voltar").onclick=()=>{
+  const [x,v]=amostra(t), continuar=passo!==null;
+  parar();
+  origem={x,v,c:origem.c,d:origem.d===0?120:0};
+  nota("voltar",origem.d?"Voltar":"Reabrir");
+  grafico();
+  mostrar(0);
+  if (continuar) rodar();
+};
+el("tempo").oninput=()=>selecionar(el("tempo").valueAsNumber);
+el("rodar").onclick=rodar;
+el("lento").onchange=()=>{ if(passo!==null){ parar(); rodar(); } };
+el("curva").onchange=()=>iniciarCurva(t);
+el("duracao").onchange=()=>iniciarCurva(t/duracao*Number(el("duracao").value));
+for (const id of ["saida","amort"]) el(id).onchange=()=>iniciarCurva(t);
+[...el("fracoes").children].forEach((b,i)=>b.onclick=()=>selecionar(duracao*[0,.25,.5,.625,.75,1][i]));
+for (const b of el("tempos").children) b.onclick=()=>selecionar(parseInt(b.textContent,10));
+document.addEventListener("visibilitychange",()=>{ if(document.hidden) parar(); });
+
+// O ensaio não depende dos parâmetros do gráfico. Muda somente a velocidade inicial.
+function cancelar() {
+  if (animacao!==null) cancelAnimationFrame(animacao);
+  animacao=null;
+}
+function posicao(n) { el("passo").style.transform="translateX("+(n/120*345)+"%)"; }
+function preferencia() {
+  const reduzir=direto();
+  if (reduzir) parar();
+  el("lento").disabled=el("rodar").disabled=reduzir;
+  nota("aviso",reduzir?"Movimento reduzido. Escolha amostras estáticas. O teste usa troca direta.":
+       "O tempo do gráfico é o da trajetória, inclusive em câmera lenta.");
+  if (reduzir && animacao!==null) {
+    cancelar();
+    rodada.efeito="Movimento interrompido pela preferência";
+    posicao(120);
+  }
+}
+el("reduzir").onchange=preferencia;
+sistema.addEventListener("change",preferencia);
+el("iniciar").onclick=()=>{
+  parar();
+  rodada={versao:el("a").checked?"A":"B",primeira:"",ajuda:false,efeito:"Sem consulta",consultas:0};
+  el("estudo").hidden=true;
+  el("prova").hidden=false;
+  el("abrir").hidden=el("observador").hidden=el("ajuda").disabled=false;
+  el("sair").hidden=el("sala").hidden=el("escolhas").hidden=true;
+  nota("orientacao","");
+  nota("resultado","");
+  nota("abrir","Consultar sala");
+  el("abrir").focus();
+};
+el("abrir").onclick=()=>{
+  rodada.consultas++;
+  nota("orientacao","");
+  el("escolhas").hidden=el("abrir").hidden=true;
+  el("sala").hidden=false;
+  el("fechar").focus();
+  const inicio=performance.now(), estado={x:72,d:120,v:rodada.versao==="A"?0:240,c:20};
+  if (direto()) {
+    rodada.efeito="Troca direta";
+    posicao(120);
+    return;
+  }
+  rodada.efeito="Saída a "+estado.v+" u/s";
+  function abrir(agora) {
+    const [x,v]=mola(Math.max(0,agora-inicio),estado);
+    if (perto(x,v,120)) {
+      posicao(120);
+      animacao=null;
+    } else {
+      posicao(x);
+      animacao=requestAnimationFrame(abrir);
+    }
+  }
+  abrir(inicio);
+};
+el("fechar").onclick=()=>{
+  if (animacao!==null) rodada.efeito+=" · volta antecipada";
+  cancelar();
+  el("sala").hidden=true;
+  el("escolhas").hidden=false;
+  el("abrir").hidden=false;
+  nota("abrir","Consultar sala novamente");
+  el("abrir").focus();
+};
+function concluir(desfecho) {
+  cancelar();
+  el("abrir").hidden=el("sala").hidden=el("escolhas").hidden=el("observador").hidden=true;
+  nota("orientacao","");
+  nota("resultado",desfecho+". Versão "+rodada.versao+". "+rodada.efeito+
+    ". Consultas: "+rodada.consultas+". Primeira resposta: "+(rodada.primeira||"nenhuma")+". Ajuda: "+(rodada.ajuda?"sim":"não")+".");
+  el("sair").hidden=false;
+  el("sair").focus();
+}
+for (const b of el("escolhas").children) b.onclick=()=>{
+  rodada.primeira ||= b.textContent;
+  if (b.id==="sol") concluir(rodada.ajuda?"Acertou com ajuda":
+    rodada.primeira===b.textContent?"Acertou de primeira":"Correção sem pista");
+  else nota("orientacao","Escolha registrada. Tente outra sala ou consulte o roteiro de novo.");
+};
+el("parar").onclick=()=>concluir("Interrompeu");
+el("ajuda").onclick=()=>{
+  rodada.ajuda=true;
+  el("ajuda").disabled=true;
+  nota("orientacao","Ajuda registrada.");
+  el(el("sala").hidden?"abrir":"fechar").focus();
+};
+el("sair").onclick=()=>{
+  rodada=null;
+  el("prova").hidden=true;
+  el("estudo").hidden=false;
+  el("iniciar").focus();
+};
+function restaurar() {
+  el("curva").value="suave";
+  el("duracao").value="480";
+  el("saida").value="240";
+  el("amort").value="20";
+  el("lento").checked=el("reduzir").checked=false;
+  el("a").checked=true;
+  modo(false);
+  preferencia();
+}
+el("reset").onclick=()=>{ restaurar(); el("borda").focus(); };
+restaurar();
+el("app").hidden=false;
+</script>
+</body>
+</html>

@@ -1,0 +1,226 @@
+% Diagramas originais do Dérive. Coordenadas em milímetros de impressão.
+\definecolor{NoiteU}{HTML}{153F75}
+\definecolor{VerdeU}{HTML}{075C53}
+\definecolor{GeloU}{HTML}{CCF0E9}
+\definecolor{RioU}{HTML}{C9E1FE}
+\definecolor{AlertaU}{HTML}{932E22}
+\definecolor{ClaroU}{HTML}{FFE2D9}
+\tikzset{planoU/.style={x=1mm,y=1mm,inner sep=0pt,line cap=round,line join=round,
+  text=Tinta,font=\tipo{11}{13}},forteU/.style={font=\bfseries\tipo{11.5}{13}},
+  miniU/.style={font=\tipo{10}{12}},cantoU/.style={rounded corners=2mm}}
+\newcommand{\quadroU}[1]{%
+ \begin{tikzpicture}[planoU]
+  \fill[Nevoa,rounded corners=3mm] (0,0) rectangle (79,53);
+  #1
+ \end{tikzpicture}}
+\newcommand{\boxU}[3]{\fill[#3,cantoU] (4,#1) rectangle (75,#2);}
+\newcommand{\esqU}[3]{\node[anchor=west] at (#1,#2) {#3};}
+\newcommand{\dirU}[2]{\node[anchor=east,miniU] at (71,#1) {#2};}
+\newcommand{\forteU}[3]{\node[anchor=west,forteU] at (#1,#2) {#3};}
+\newcommand{\meioU}[2]{\node[miniU] at (39.5,#1) {#2};}
+\newcommand{\acaoU}[3]{%
+  \boxU{#1-5}{#1+5}{#2}
+  \node[text=white,forteU] at (39.5,#1) {#3};}
+\newcommand{\fichaU}[3]{%
+  \boxU{#1-8}{#1+8}{white}
+  \forteU{8}{#1+3}{#2}\esqU{8}{#1-3}{#3}}
+\newcommand{\cabU}[2]{\forteU{5}{46}{#1}\dirU{46}{#2}}
+\newcommand{\linhaU}[3]{\boxU{#1-5}{#1+5}{white}\esqU{8}{#1}{#2}\dirU{#1}{#3}}
+\newcommand{\setaU}[4]{\draw[NoiteU,thick,->] (#1,#2)--(#3,#4);}
+\newcommand{\focoU}[2]{\draw[NoiteU,dashed,thick,cantoU] (3,#1) rectangle (76,#2);}
+\newcommand{\diaU}{%
+  \cabU{18 de maio}{Roteiro}
+  \linhaU{35}{10h · Museu}{Visita}
+  \acaoU{22}{VerdeU}{15h · Sala Sol}
+  \linhaU{9}{17h · Jardim}{Visita}}
+\newcommand{\ticketU}{%
+  \fill[VerdeU,rounded corners=3mm] (4,4) rectangle (75,49);
+  \node[text=white,forteU] at (39.5,42) {15h · Sala Sol};
+  \node[text=white,miniU] at (39.5,34) {18 de maio · Oficina};
+  \draw[white,dashed] (9,28)--(70,28);
+  \node[text=white,font=\bfseries\tipo{18}{20}] at (39.5,20) {K82};
+  \node[text=white,miniU] at (39.5,10) {Cópia neste aparelho};}
+\newcommand{\origemU}[1]{\quadroU{\ifnum#1=1\diaU\else\ticketU\fi}}
+\newcommand{\intencaoU}[1]{\quadroU{%
+  \cabU{Oficina}{18 de maio}
+  \ifnum#1=1
+    \fichaU{30}{Ingresso}{Cópia neste aparelho}
+    \acaoU{12}{NoiteU}{Voltar}
+  \else
+    \fichaU{30}{15h · Sala Sol}{Ingresso K82}
+    \acaoU{12}{NoiteU}{Voltar ao roteiro}
+  \fi}}
+% A moldura de 200 por 288 unidades é reduzida uniformemente em cada miniatura.
+\newcommand{\passoU}[5]{%
+  \begin{scope}[shift={(#1,25)}]
+    \fill[white,rounded corners=1mm] (-10,14.4) rectangle (10,-14.4);
+    \foreach \y in {-9,9}{
+      \draw[NoiteU] (-7,\y)--(7,\y);
+      \draw[NoiteU] (-7,\y-1.4)--(-2,\y-1.4);}
+    \fill[VerdeU,rounded corners=.9mm] (-#2,#3) rectangle (#2,-#3);
+    \node[miniU,text=white] at (0,0) {#4};
+    \node[miniU] at (0,-19) {#5};
+  \end{scope}}
+\newcommand{\partidaU}{\passoU{14}{9}{2.8}{15h}{0\%}}
+\newcommand{\chegadaU}{\passoU{65}{9.6}{14}{K82}{100\%}}
+\newcommand{\corteU}[1]{\quadroU{%
+  \partidaU\chegadaU
+  \ifnum#1=1
+   \cabU{Corte}{Troca direta}
+   \passoU{39.5}{9.6}{14}{K82}{50\%}
+  \else
+   \cabU{Expansão}{Com percurso}
+   \passoU{39.5}{9.3}{8.4}{15h}{50\%}
+  \fi}}
+\newcommand{\zoomU}[1]{\quadroU{%
+  \partidaU\chegadaU
+  \ifnum#1=1
+    \cabU{Zoom}{Escala igual}
+    \passoU{39.5}{5.76}{8.4}{15h}{50\%}
+  \else
+    \cabU{Mudança de forma}{Outra proporção}
+    \passoU{39.5}{9.3}{8.4}{15h}{50\%}
+  \fi}}
+\newcommand{\formaU}[1]{\quadroU{%
+  \cabU{Ao expandir}{15h · Sala Sol}
+  \ifnum#1=1
+    \fill[VerdeU,rounded corners=5mm] (7,20) rectangle (72,32);
+    \node[text=white,forteU] at (39.5,26){15h · Sala Sol};
+    \meioU{7}{180 por 56 unidades}
+  \else
+    \fill[VerdeU,rounded corners=2mm] (6,10) rectangle (73,40);
+    \node[text=white,forteU] at (39.5,32){15h · Sala Sol};
+    \draw[white,dashed] (11,25)--(68,25);
+    \node[text=white,miniU] at (39.5,18){18 de maio · Oficina};
+    \meioU{5}{186 por 168 unidades}
+  \fi}}
+\newcommand{\tempoU}[1]{\quadroU{%
+  \ifnum#1=1
+   \cabU{Primeira metade}{Tempo}
+   \partidaU
+   \passoU{39.5}{9.094}{4.55}{15h}{25\%}
+   \passoU{65}{9.3}{8.4}{15h}{50\%}
+  \else
+   \cabU{Segunda metade}{Tempo}
+   \passoU{14}{9.3}{8.4}{15h}{50\%}
+   \passoU{39.5}{9.506}{12.25}{15h}{75\%}
+   \chegadaU
+  \fi}}
+\newcommand{\posicaoU}[1]{\quadroU{%
+  \cabU{Borda superior}{Unidades}
+  \draw[NoiteU,->] (7,12)--(73,12);
+  \draw[NoiteU,->] (7,12)--(7,42);
+  \foreach \x/\t in {10/0,25/25,40/50,55/75,70/100}
+    \node[miniU] at (\x,6){\t\%};
+  \ifnum#1=1
+    \draw[NoiteU,thick] (10,13)--(70,38);
+    \foreach \x/\y in {10/13,25/19.25,40/25.5,55/31.75,70/38}
+      \fill[NoiteU] (\x,\y) circle (1.2);
+    \esqU{12}{35}{28 em 25\%}
+  \else
+    \draw[VerdeU,thick] (10,13)..controls (30,13) and (50,38)..(70,38);
+    \foreach \x/\y in {10/13,25/16.90625,40/25.5,55/34.09375,70/38}
+      \fill[VerdeU] (\x,\y) circle (1.2);
+    \esqU{12}{35}{17,5 em 25\%}
+  \fi
+  \dirU{19}{Total de 112}}}
+\newcommand{\atencaoU}[1]{\quadroU{%
+  \cabU{18 de maio}{Roteiro}
+  \ifnum#1=1
+    \boxU{29}{40}{ClaroU}\forteU{9}{34.5}{10h · Museu}
+    \foreach \x in {55,61,67}{\setaU{\x}{31}{\x}{38}}
+  \else\linhaU{34.5}{10h · Museu}{Visita}\fi
+  \acaoU{21}{VerdeU}{15h · Sala Sol}
+  \setaU{39.5}{15}{39.5}{7}
+  \draw[VerdeU,dashed,cantoU] (4,4) rectangle (75,27);}}
+\newcommand{\planosU}[1]{\quadroU{%
+  \cabU{Camadas}{Meio da abertura}
+  \ifnum#1=1
+    \fill[white,cantoU] (5,4) rectangle (74,40);
+    \fill[RioU,cantoU] (10,10) rectangle (69,36);
+    \fill[VerdeU,cantoU] (15,17) rectangle (64,32);
+    \node[text=white,forteU] at (39.5,24.5){15h · Sala Sol};
+  \else
+    \acaoU{35}{VerdeU}{Título e cartão}
+    \boxU{17}{27}{RioU}\meioU{22}{Limite de recorte}
+    \boxU{4}{14}{white}\meioU{9}{Agenda em repouso}
+  \fi}}
+\newcommand{\gestoU}[1]{\quadroU{%
+  \cabU{Prévia da sala}{Soltura em 72 px}
+  \draw[NoiteU] (9,28)--(69,28);
+  \foreach \x/\t in {9/0,45/72,69/120}{
+    \draw[NoiteU] (\x,25)--(\x,31);
+    \node[miniU] at (\x,20){\t};}
+  \fill[VerdeU] (45,28) circle (2);
+  \ifnum#1=1
+    \setaU{44}{34}{9}{34}\setaU{9}{38}{69}{38}
+    \meioU{8}{Volta a zero e reinicia}
+  \else
+    \setaU{45}{34}{69}{34}
+    \meioU{8}{Completa os 48 px restantes}
+  \fi}}
+\newcommand{\voltaU}[1]{\quadroU{%
+  \diaU
+  \ifnum#1=1\focoU{29}{41}\else\focoU{16}{28}\fi}}
+\newcommand{\microU}[1]{\quadroU{%
+  \cabU{Atalhos}{18 de maio}
+  \ifnum#1=1
+    \linhaU{34}{1 · Mapa}{}
+    \acaoU{22}{NoiteU}{2 · Subir ingresso}
+    \linhaU{9}{3 · Lista}{}
+  \else
+    \acaoU{34}{VerdeU}{1 · Ingresso · 15h}
+    \linhaU{22}{2 · Mapa}{}
+    \linhaU{9}{3 · Lista}{}
+  \fi}}
+\newcommand{\simboloU}[1]{\quadroU{%
+  \cabU{Ingresso K82}{Cópia local}
+  \fill[white,cantoU] (4,5) rectangle (75,40);
+  \ifnum#1=1
+    \foreach \x in {15,39.5,64}{\draw[NoiteU,very thick] (\x-4,27)--(\x,31)--(\x+4,27);}
+    \meioU{12}{O que a seta confirmou?}
+  \else
+    \draw[VerdeU,very thick] (33,29)--(38,24)--(47,34);
+    \meioU{12}{Ingresso no topo dos atalhos}
+  \fi}}
+\newcommand{\tatoU}[1]{\quadroU{%
+  \cabU{Mudança de ordem}{Tempo}
+  \draw[NoiteU,->] (6,22)--(73,22);
+  \foreach \x/\t in {13/Toque,39/Troca,65/Leitura}{
+    \draw[NoiteU,dashed] (\x,18)--(\x,33);
+    \node[miniU] at (\x,12){\t};}
+  \ifnum#1=1
+    \draw[AlertaU,very thick] (9,22)--(13,37)--(17,22);
+  \else
+    \draw[VerdeU,very thick] (35,22)--(39,37)--(43,22);
+  \fi}}
+\newcommand{\reduzirU}[1]{\quadroU{%
+  \ifnum#1=1
+    \cabU{Com movimento}{Três instantes}
+    \partidaU\passoU{39.5}{9.3}{8.4}{15h}{50\%}\chegadaU
+  \else
+    \cabU{Troca direta}{Dois estados}
+    \passoU{20}{9}{2.8}{15h}{Antes}
+    \setaU{33}{25}{46}{25}
+    \passoU{59}{9.6}{14}{K82}{Depois}
+  \fi}}
+\newcommand{\ensaioU}[1]{\quadroU{%
+  \ifnum#1=1
+    \cabU{A · Corte}{Volta ao roteiro}
+    \passoU{14}{9.6}{14}{K82}{Início}
+    \passoU{39.5}{9}{2.8}{15h}{Meio}
+  \else
+    \cabU{B · Mudança de forma}{Volta}
+    \passoU{14}{9.6}{14}{K82}{Início}
+    \passoU{39.5}{9.3}{8.4}{15h}{Meio}
+  \fi
+  \passoU{65}{9}{2.8}{15h}{Fim}}}
+\newcommand{\dadosU}[1]{\quadroU{%
+  \ifnum#1=1\cabU{A · Corte}{12 pessoas}\def\contaU{7}\else
+    \cabU{B · Mudança de forma}{12 pessoas}\def\contaU{9}\fi
+  \foreach \i in {1,...,12}{
+    \draw[NoiteU] (6*\i+.5,33) circle (1.9);
+    \ifnum\i>\contaU\else\fill[VerdeU] (6*\i+.5,33) circle (1.9);\fi}
+  \meioU{23}{\contaU\ escolheram Jardim de primeira}
+  \boxU{5}{16}{white}
+  \ifnum#1=1\meioU{10.5}{3 corrigiram sem ajuda}\else\meioU{10.5}{1 corrigiu sem ajuda}\fi}}

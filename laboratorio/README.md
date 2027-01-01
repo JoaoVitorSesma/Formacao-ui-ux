@@ -440,13 +440,91 @@ Na figura 27.15, selecione uma versão e use **Iniciar teste** antes de passar a
 
 Reúna quatro quadrados, cada um representando 1 MB. Ao completar a transferência, mantenha a ficha do ingresso coberta até o fim da leitura. Compare K81 de ontem com K82 de hoje. Repita sem ficha e depois com a ficha fechada em um envelope que não pode ser aberto. Que mensagem cabe em cada caso?
 
+## 28 · Gestos e métodos de interação
+
+Baixe [28-gestos.html](28-gestos.html), abra o arquivo no navegador e acompanhe as páginas 412 a 431 do [Volume I](../publicacao/Formacao_UI_UX_Volume_I.pdf). **Restaurar** reinicia a ficha, os atalhos e os quadros. O laboratório usa um ingresso fictício e funciona sem rede.
+
+1. Puxe a alça azul para baixo. A linha marca 60 dos 120 px CSS da faixa. Solte antes da linha e depois sobre ela. Repita passando de 60 e recuando. A [atividade 01](../volume-3/exercicios/cap28-q01.md) explora a diferença entre recuar e cancelar. Com a sala aberta, suba para recolher.
+2. Experimente **Mostrar sala** com Enter ou Espaço. Avance com Tab até **Ver orientação**. Use Escape e confira onde o foco reaparece. Fora da alça, role a página. Na [atividade 03](../volume-3/exercicios/cap28-q03.md), adapte o percurso para uma legenda.
+3. Em **Atalhos**, arraste Ingresso sobre Lista e solte. Depois solte na faixa acima de Mapa. Use **Restaurar ordem** e **Subir ingresso**. Compare a posição e o horário com a [atividade 02](../volume-3/exercicios/cap28-q02.md). A página simula a reordenação local de um atalho.
+4. Abra **Três quadros da abertura**. Pause a reprodução de 850 ms por quadro ou use as setas na barra. Aos 72 px, a mensagem antecipa a abertura. Reduza o movimento na página ou no sistema. A alça então fica parada até a soltura e a reprodução automática fica indisponível.
+5. Escolha A ou B e use **Iniciar teste**. Entregue uma só versão por pessoa. Anote a primeira ação, se houve ajuda e o nome da sala que a pessoa disse. Uma tentativa pela alça que não abriu o detalhe ou uma visita à agenda antes do acerto conta como recuperação se a pessoa conseguir abrir depois sem pista. Use **Registrar ajuda** antes de orientar e **Interromper** se a pessoa desistir. Copie o resultado antes de encerrar. Compare a simulação da página 427 com os dados independentes da [atividade 04](../volume-3/exercicios/cap28-q04.md).
+
+Sem navegador, faça a régua de 12 cm da página 430. Cubra o nome da sala até uma soltura válida ou até a pessoa indicar o botão. Use três cartões de papel para ensaiar a mudança de ordem.
+
+## 29 · Animações e microinterações
+
+Baixe [29-movimento.html](29-movimento.html) e abra o arquivo sem rede. Acompanhe as páginas 432 a 451 do [Volume I](../publicacao/Formacao_UI_UX_Volume_I.pdf). O objetivo é reencontrar a oficina e escolher a visita seguinte. **Restaurar** volta ao roteiro de 18 de maio.
+
+1. Em **Forma**, percorra os cinco instantes pelos botões ou pelas setas na barra. Anote a altura da borda superior a cada 120 ms. Na metade, a borda está em 60. Qual foi a distância percorrida no primeiro quarto? Compare com a fotografia da [atividade 01](../volume-3/exercicios/cap29-q01.md).
+2. Em 50%, alterne **Zoom** e **Forma**. Compare a largura de cada cartão com a linha original de 180 unidades. Use **Câmera lenta**, ative **Mover Museu** e tente seguir a oficina. Repita com o Museu parado. Pause e peça **Voltar**. Na [atividade 02](../volume-3/exercicios/cap29-q02.md), decida como reconhecer a visita se a agenda mudar.
+3. Use **Retirar cópia local** e abra a ficha. Qual informação permanece quando K82 desaparece? Com **Reduzir movimento** ou a preferência do sistema, a troca é direta. Confira os dois extremos. Em **Atalhos**, bloqueie a ordem e tente subir o ingresso. Desbloqueie e repita. Leia a posição final antes de responder à [atividade 03](../volume-3/exercicios/cap29-q03.md).
+4. Escolha uma versão por pessoa em **Teste de retomada**. Inicie com o ingresso aberto. Depois da volta, observe a primeira escolha. Use **Registrar ajuda** antes de dar uma pista e **Interromper** se a pessoa desistir. Copie o resultado antes de encerrar, inclusive a transição exibida. A preferência por menos movimento pode levar a um corte na versão B. Compare os dados fictícios da página 448 com os grupos independentes da [atividade 04](../volume-3/exercicios/cap29-q04.md).
+
+Sem navegador, desenhe os cinco cartões da página 450 e percorra a sequência de trás para a frente. Repita só com as pontas. Em que ponto da agenda o leitor procura a próxima visita?
+
+## 30 · Física e matemática do Motion Design
+
+Baixe [30-fisica.html](30-fisica.html) e abra no navegador sem rede. Use as páginas 452 a 471 do [Volume I](../publicacao/Formacao_UI_UX_Volume_I.pdf). A oficina das 15h continua a mesma. **Restaurar** recupera a curva suave em 240 ms e mantém a preferência de movimento do sistema.
+
+1. Em **Borda**, escolha 480 ms e 50%. Alterne Reta e Suave. A borda está em 60 u nos dois casos. Compare a velocidade na curva de baixo e dobre a duração. A [atividade 01](../volume-3/exercicios/cap30-q01.md) aplica a mesma conta a um letreiro.
+2. Mude para **Bézier B** em 480 ms. Compare 50% e 62,5%. Qual desses instantes corresponde à metade do deslocamento? Use **Ver no gráfico** para alcançar a barra pelas setas. A [atividade 02](../volume-3/exercicios/cap30-q02.md) traz outros controles.
+3. Em **Alça**, escolha 240 u/s e amortecimento 20. Aos 100 ms, use **Voltar** com a reprodução parada. A nova trajetória começa na posição anterior com a mesma velocidade. Avance 16 ms e observe o sentido. Use **Retomar soltura** para repetir com outra velocidade. Na [atividade 03](../volume-3/exercicios/cap30-q03.md), troque o alvo e calcule o instante da inversão.
+4. Em 300 ms, compare os amortecimentos 10, 20 e 30. Reproduza em câmera lenta e pause. Com movimento reduzido, os gráficos continuam disponíveis para leitura estática e a consulta da sala usa troca direta.
+5. Em **Teste da oficina**, escolha uma versão por pessoa. Observe se ela tenta repetir a abertura. Ao voltar, registre qual sala escolheu primeiro. Use **Registrar ajuda** antes de orientar e **Interromper** se ela desistir. Copie o resultado antes de encerrar. O contador de consultas registra as aberturas efetivadas. Para analisar tentativas de repetição observadas, use a [atividade 04](../volume-3/exercicios/cap30-q04.md).
+
+Sem navegador, desenhe os gráficos em papel quadriculado como na página 470. Compare a inclinação no meio do percurso e confira as posições da alça nas páginas 463 a 466.
+
+## 31 · Design de comportamentos dinâmicos
+
+Baixe [31-comportamento.html](31-comportamento.html) e abra no navegador sem rede. Use as páginas 472 a 491 do [Volume I](../publicacao/Formacao_UI_UX_Volume_I.pdf). Os dados da oficina e das tentativas são fictícios. **Restaurar** reinicia a experiência.
+
+1. Marque **Passo a passo** antes de abrir a oficina das 15h. Avance 200 ms, abra **Como chegar**, peça **Voltar ao roteiro**, avance 100 ms e escolha **Reabrir**. Avance 32 ms. Confira 50,51% e uma só consulta. Use **Enviar fim anterior**. O fim da ordem 2 deve ser ignorado. Refaça a [atividade 01](../volume-3/exercicios/cap31-q01.md).
+2. Inclua a mostra das 14h, desmarque **Passo a passo** e volte ao roteiro. Compare as margens em pixels. Pressione Tab para alcançar o Jardim. Retorne à oficina e remova a sessão das 15h. Ao voltar, confira o aviso e a diferença entre a sessão removida e a das 13h. A [atividade 02](../volume-3/exercicios/cap31-q02.md) explora o limite da rolagem.
+3. Experimente **Simular pausa e retomada do app** durante a primeira abertura, com o caminho expandido. Repita durante a volta. O destino muda. Compare duas velocidades na [atividade 03](../volume-3/exercicios/cap31-q03.md).
+4. A preferência de redução do sistema sempre permite a troca direta. Para estudá-la com movimento permitido, marque **Reduzir movimento** durante a volta. A faixa vai ao destino e o foco volta à linha.
+5. No teste, comece uma versão por pessoa. O foco na volta deve ficar na oficina em A e B. Só varia a margem. Confira a visibilidade da próxima visita. Registre a ajuda antes de dar uma pista. Copie o desfecho antes de preparar outra tentativa. Use a [atividade 04](../volume-3/exercicios/cap31-q04.md) para treinar a contagem.
+
+Sem navegador, numere os pedidos e entregue os avisos fora de ordem, como na página 490. Com cartões de papel, mude a ordem das visitas e reposicione a sessão das 15h.
+
+## 32 · UX Writing e comunicação
+
+Baixe [32-escrita.html](32-escrita.html) e abra no navegador sem rede. Siga as páginas 492 a 511 do [Volume I](../publicacao/Formacao_UI_UX_Volume_I.pdf). **Restaurar** recupera a oficina das 15h com conexão simulada e a cópia legível. O laboratório usa dados fictícios em memória.
+
+1. Em **Ingresso**, desligue a conexão. Abra a cópia. Retire a oficina do roteiro e verifique que K82 continua disponível. Desfaça a remoção. Compare com a [atividade 01](../volume-3/exercicios/cap32-q01.md).
+2. Escolha **Incerta**, acione **Conferir de novo** e simule uma cópia **Ausente**. Veja as opções, recupere a conexão e baixe o ingresso. Observe a diferença entre transferência concluída e documento conferido. Teste os seis casos da página 506 e resolva a [atividade 02](../volume-3/exercicios/cap32-q02.md).
+3. Em **Texto**, compare K8, K80 e K82. Varie a região e a quantidade. No exemplo em árabe, confira a seta de retorno e a sequência K82. A data refere-se a outra oficina, em 5 de junho de 2027, às 15h em São Paulo. A [atividade 03](../volume-3/exercicios/cap32-q03.md) transfere o problema para um portão.
+4. Em **Teste**, escolha A ou B por sorteio. Mostre uma versão por pessoa, sem revelar as opções de correção. Registre separadamente se ela entendeu a ausência da cópia e se propôs conectar e baixar. Libere a interação só depois de ouvir a explicação. Anote a primeira ação, a ajuda antes de oferecê-la e a eventual interrupção. Copie o resultado antes da próxima tentativa. Refaça a tabela da [atividade 04](../volume-3/exercicios/cap32-q04.md).
+
+Sem navegador, cubra uma das versões da página 507 e faça o percurso em papel da página 510. Repita com uma cópia legível para conferir se a pessoa tenta buscar conexão sem necessidade.
+
+## 33 · Acessibilidade e inclusão
+
+Baixe [33-acessibilidade.html](33-acessibilidade.html) e abra o arquivo sem rede. Acompanhe as páginas 512 a 531 do [Volume I](../publicacao/Formacao_UI_UX_Volume_I.pdf). As visitas e respostas do exercício são fictícias. A página guarda o percurso apenas durante a tentativa, sem gravar áudio.
+
+1. Com **B · Troca direta** e fundo opaco, inicie a tentativa. Avance com Tab até a oficina das 15h, abra com Enter e confira a sala Sol e o código K82. Use Escape e confira se o próximo Tab leva ao Jardim. Repita com **Fechar ingresso**. Compare com a [atividade 01](../volume-3/exercicios/cap33-q01.md).
+2. Em outra tentativa, amplie o texto da tarefa. Experimente o zoom e uma janela estreita. Solicite o fundo translúcido. Sem suporte detectável, com cores forçadas ou com a preferência de redução, o fundo fica opaco. Faça a [atividade 02](../volume-3/exercicios/cap33-q02.md).
+3. Fora da tentativa, abra **Prática independente**. Use **Subir Jardim** e **Descer Jardim** com teclado e com um toque. Confira o anúncio de posição e a ordem da lista. A agenda do teste permanece em ordem cronológica. Resolva a [atividade 03](../volume-3/exercicios/cap33-q03.md).
+4. Compare A e B com a mesma tarefa, o mesmo método de entrada, texto e fundo opaco. A solicita um deslocamento de 180 ms. A redução local ou do sistema prevalece. Anote o efeito aplicado e o que a pessoa percebeu. Use o roteiro da página 527 e respeite a escolha de interromper.
+5. Quem observa marca a ajuda antes da dica, inclusive dentro do ingresso, e registra correções orais. No Jardim, confirme a sala apenas se a resposta estiver correta. **Rever ingresso** permite a correção. Copie o desfecho antes de preparar outra tentativa. **Restaurar** recupera B e o fundo opaco. Classifique os seis casos da [atividade 04](../volume-3/exercicios/cap33-q04.md).
+
+## 34 · Visualização de dados e informações
+
+Baixe [34-informacao.html](34-informacao.html) e abra o arquivo sem rede. Consulte as páginas 532 a 551 do [Volume I](../publicacao/Formacao_UI_UX_Volume_I.pdf). O parque é fictício e usa UTC−03. As previsões permanecem fixas para isolar o efeito da escolha de rota e da hora de saída.
+
+1. Comece pelo Lago. Compare a chegada às 16h47 com o prazo de 16h55. Selecione a Ponte com as setas ou por toque. Avance cinco minutos e confira a chegada às 17h02. A janela do laboratório vai até 17h15 para acomodar todas as saídas. A [atividade 01](../volume-3/exercicios/cap34-q01.md) usa os primeiros 30 minutos dessa escala.
+2. Em **Duração a pé em minutos**, teste o eixo a partir de 10. As barras passam a representar 2 e 12 unidades de comprimento, embora os valores permaneçam 12 e 22 minutos. Volte ao zero e resolva a [atividade 02](../volume-3/exercicios/cap34-q02.md).
+3. Escolha o Lago e compare 16h43 com 16h44. Use as setas no controle de saída ou os botões de um minuto. Alterne para UTC. A chegada avança três horas e a diferença em relação ao prazo permanece igual. Compare com a [atividade 03](../volume-3/exercicios/cap34-q03.md).
+4. Simule o portão sem confirmação. A agenda fica disponível. A estimativa de chegada, o traçado e as comparações voltam ao desmarcar a opção. Verifique se o percurso anterior foi preservado.
+5. Use **Restaurar** e depois **Ler só em texto**. Sem o mapa ou a tabela, localize origem, destino, duração e chegada. Refaça o teste da página 547 e confira as respostas da [atividade 04](../volume-3/exercicios/cap34-q04.md). Sem JavaScript, use o ensaio em papel no próprio arquivo.
+
 ## Escopo dos laboratórios
 
 O código original segue a licença [MIT](../LICENSES/MIT.txt). Os exemplos funcionam sem servidor. A escolha dos arquivos locais não define a tecnologia do futuro site. Liquid Glass, rolagem e outras experiências serão estudados nos respectivos capítulos.
 
 ### Testes dos laboratórios
 
-A verificação dos pull requests usa Chrome no Ubuntu 24.04 e registra a versão no log. Para reproduzir com Chrome instalado, instale `playwright==1.56.0` em um ambiente Python separado. Na raiz, execute `python3 scripts/testar_cap01.py`, `python3 scripts/testar_cap02.py`, `python3 scripts/testar_cap03.py`, `python3 scripts/testar_cap04.py`, `python3 scripts/testar_cap05.py`, `python3 scripts/testar_cap06.py`, `python3 scripts/testar_cap07.py`, `python3 scripts/testar_cap08.py`, `python3 scripts/testar_cap09.py`, `python3 scripts/testar_cap10.py`, `python3 scripts/testar_cap11.py`, `python3 scripts/testar_cap12.py`, `python3 scripts/testar_cap13.py`, `python3 scripts/testar_cap14.py`, `python3 scripts/testar_cap15.py`, `python3 scripts/testar_cap16.py`, `python3 scripts/testar_cap17.py`, `python3 scripts/testar_cap18.py`, `python3 scripts/testar_cap19.py`, `python3 scripts/testar_cap20.py`, `python3 scripts/testar_cap21.py`, `python3 scripts/testar_cap22.py`, `python3 scripts/testar_cap23.py`, `python3 scripts/testar_cap24.py`, `python3 scripts/testar_cap25.py`, `python3 scripts/testar_cap26.py` e `python3 scripts/testar_cap27.py`.
+A verificação dos pull requests usa Chrome no Ubuntu 24.04 e registra a versão no log. Para reproduzir com Chrome instalado, instale `playwright==1.56.0` em um ambiente Python separado. Na raiz, execute `python3 scripts/testar_cap01.py`, `python3 scripts/testar_cap02.py`, `python3 scripts/testar_cap03.py`, `python3 scripts/testar_cap04.py`, `python3 scripts/testar_cap05.py`, `python3 scripts/testar_cap06.py`, `python3 scripts/testar_cap07.py`, `python3 scripts/testar_cap08.py`, `python3 scripts/testar_cap09.py`, `python3 scripts/testar_cap10.py`, `python3 scripts/testar_cap11.py`, `python3 scripts/testar_cap12.py`, `python3 scripts/testar_cap13.py`, `python3 scripts/testar_cap14.py`, `python3 scripts/testar_cap15.py`, `python3 scripts/testar_cap16.py`, `python3 scripts/testar_cap17.py`, `python3 scripts/testar_cap18.py`, `python3 scripts/testar_cap19.py`, `python3 scripts/testar_cap20.py`, `python3 scripts/testar_cap21.py`, `python3 scripts/testar_cap22.py`, `python3 scripts/testar_cap23.py`, `python3 scripts/testar_cap24.py`, `python3 scripts/testar_cap25.py`, `python3 scripts/testar_cap26.py`, `python3 scripts/testar_cap27.py`, `python3 scripts/testar_cap28.py`, `python3 scripts/testar_cap29.py`, `python3 scripts/testar_cap30.py`, `python3 scripts/testar_cap31.py`, `python3 scripts/testar_cap32.py`, `python3 scripts/testar_cap33.py` e `python3 scripts/testar_cap34.py`.
 
 - [Capítulo 1](../scripts/testar_cap01.py) — gravação, segundo acionamento, retorno ao roteiro, conservação do rascunho, nova tentativa e restauração durante a espera.
 - [Capítulo 2](../scripts/testar_cap02.py) — seleção, foco, marcador, convite, histórico, mapa oculto, retorno à edição e restauração com redução de movimento. Também verifica o estado final após a animação.
@@ -475,5 +553,12 @@ A verificação dos pull requests usa Chrome no Ubuntu 24.04 e registra a versã
 - [Capítulo 25](../scripts/testar_cap25.py) — alça e controles de altura, soltura e interrupção do gesto, Escape por camada, rascunho, descarte, retomada, ajuda e troca direta.
 - [Capítulo 26](../scripts/testar_cap26.py) — oferta e recusa do aviso, retirada do pedido, viagem com e sem cópia, consulta da equipe, prévia de texto, teste de rótulos e movimento reduzido.
 - [Capítulo 27](../scripts/testar_cap27.py) — barra cheia, verificação local, pasta inacessível, tentativa cancelada, erro tardio, desfazer e refazer, rótulos e movimento reduzido.
+- [Capítulo 28](../scripts/testar_cap28.py) — distância e direção na soltura, cancelamento, foco, reordenação com e sem arraste, geometria dos rótulos e três quadros da abertura.
+- [Capítulo 29](../scripts/testar_cap29.py) — medidas em cinco instantes, pausa, inversão, cópia ausente, ordem bloqueada, retomada por teclado e redução de movimento durante a volta.
+- [Capítulo 30](../scripts/testar_cap30.py) — interpolação, velocidades, aceleração, três regimes de amortecimento, reversão durante a abertura e consulta sem movimento.
+- [Capítulo 31](../scripts/testar_cap31.py) — reversão, avisos atrasados, redução durante a volta, foco após inserção ou remoção, limites da barra e desfechos de retomada.
+- [Capítulo 32](../scripts/testar_cap32.py) — seis combinações de rede e cópia, entrada de código, três idiomas, geometria do aviso e respostas orais separadas da execução.
+- [Capítulo 33](../scripts/testar_cap33.py) — ordem de foco, fechamento pelo botão e por Escape, preferências, troca de posição e separação dos quatro desfechos.
+- [Capítulo 34](../scripts/testar_cap34.py) — escalas, limite inclusivo, mapa, lista textual, mudança de fuso e recuperação do portão.
 
-Os testes verificam funcionamento offline, teclado e foco em 1280 px, toque simulado em 320 e 390 px, ampliação de texto em 320 px e alternativa sem JavaScript. Em telas estreitas, os testes iniciam com movimento reduzido. Os capítulos 18 a 27 também verificam o movimento permitido e a opção local para desativá-lo. A simulação não substitui a leitura com VoiceOver nem o uso em telefone físico.
+Os testes verificam funcionamento offline, teclado e foco em 1280 px, toque simulado em 320 e 390 px, ampliação de texto em 320 px e alternativa sem JavaScript. Em telas estreitas, os testes iniciam com movimento reduzido. Os capítulos 18 a 31 e o capítulo 33 também verificam o movimento permitido e a opção local para desativá-lo. Os laboratórios 32 e 34 usam trocas diretas nas duas condições de movimento. A simulação não substitui a leitura com VoiceOver nem o uso em telefone físico.

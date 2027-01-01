@@ -1,0 +1,451 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A oficina de azulejos · Laboratório 28</title>
+<style>
+* { box-sizing: border-box; min-width: 0 }
+[hidden] { display: none !important }
+:root {
+  color-scheme: light dark;
+  --bg: #edf2fa; --paper: white; --text: #101b31; --soft: #47566d; --blue: #214fca; --on: white;
+  --green: #08645b; --light: #daf5ef; --line: #c3d0e2; --error: #952f22; --rose: #fff0eb;
+  font: 100%/1.5 system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0e1626; --paper: #1a283e; --text: #f7f9ff; --soft: #c6d4e9; --blue: #abcbff;
+    --on: #101b31; --green: #91e2d9; --light: #123e40; --line: #526885;
+    --error: #ffb9ad; --rose: #3d2529;
+  }
+}
+body { margin: 0; background: var(--bg); color: var(--text); overflow-wrap: anywhere; accent-color: var(--blue);
+  font-variant-numeric: tabular-nums }
+main, noscript article { width: min(64rem,94%); margin: auto; padding-block: 4vh }
+h1,h2,h3,p,fieldset,legend,dl,dd,ol,ul { margin: 0; padding: 0; border: 0 }
+h1,h2,h3 { line-height: 1.16; letter-spacing: -.025em; text-wrap: balance }
+h1 { font-size: clamp(1.8rem,4.2vw,2.65rem) }
+h2,legend { font-size: 1.4rem; font-weight: 720 }
+legend { margin-bottom: .8rem }
+ul,ol { padding-inline-start: 1.4rem }
+li+li, dt:not(:first-child) { margin-top: .6rem }
+p, small, dt, footer { color: var(--soft) }
+label, dd, button, summary { font-weight: 650 }
+small, .rotulo { font-size: .875rem }
+.rotulo { color: var(--green); font-weight: 750; letter-spacing: .07em; text-transform: uppercase }
+.pilha, .colunas { display: grid; gap: 1.1rem; align-content: start }
+.colunas { align-items: start }
+.curta { gap: .65rem }
+.linha, .acoes, .opcao { display: flex; gap: .75rem; align-items: center; flex-wrap: wrap }
+.linha { justify-content: space-between }
+.painel { background: var(--paper); border-radius: 1.5rem; padding: clamp(1rem,3vw,2rem) }
+.separar { border-top: 1px solid var(--line); padding-top: 1.1rem }
+button,input { font: inherit; margin: 0; max-width: 100%; color: inherit }
+button {
+  background: var(--paper); border: 1px solid var(--soft); border-radius: .95rem; padding: .65rem .9rem }
+button, input[type=range], summary, .opcao { min-height: 48px }
+input[type=range] { width: 100% }
+input[type=checkbox] { height: 1.25rem; width: 1.25rem; flex: none }
+button,summary,.opcao,input[type=checkbox],input[type=range] { cursor: pointer }
+button { touch-action: manipulation; color: var(--blue); border-color: currentColor; font-weight: 650 }
+button.principal { color: var(--on); background: var(--blue); border-color: var(--blue) }
+summary { padding: .7rem 0; color: var(--blue) }
+button:enabled:hover, summary:hover { text-decoration: underline }
+button:enabled:active { color: var(--paper); background: var(--text) }
+button:disabled { color: var(--soft); background: var(--bg); cursor: default; border-style: dashed }
+:focus-visible, [tabindex="-1"]:focus { outline: 3px dashed var(--blue); outline-offset: 4px }
+.aviso { color: var(--green); font-weight: 650 }
+.aviso:empty { display: none }
+main { max-width: 60rem }
+.painel { border: 1px solid var(--line) }
+.acoes button { flex: 1 1 9rem }
+.resultado, #detalhe { color: var(--green); background: var(--light); padding: 1rem; border-radius: 1rem }
+.opcao { flex-wrap: nowrap }
+.opcao input { width: 1.25rem; height: 1.25rem; flex: none }
+#oficina, #cena { background: var(--bg); border-radius: 1.1rem; padding: 1rem }
+#oficina .linha b { font-size: 1.15rem }
+#principal { display: grid; align-items: center }
+#principal span { grid-area: 1 / 1 }
+#reserva { visibility: hidden }
+#trilho, #mini { position: relative; height: 172px; background: var(--paper); border-radius: .95rem }
+#trilho::before, #mini::before {
+  content: ""; position: absolute; inset: 50% 10% auto; border-top: 2px dashed var(--soft) }
+#nivel, #miniNivel {
+  position: absolute; height: var(--curso,0px); top: 26px; inset-inline: 10%;
+  background: var(--light); border-radius: .6rem; pointer-events: none }
+#alca, #marca {
+  position: absolute; top: var(--curso,0px); left: 50%; translate: -50% 0; width: min(150px,90%);
+  height: 52px; display: grid; place-items: center; border-radius: 1rem }
+#alca::after, #marca::after { content:""; width: 48%; border-top: 6px solid var(--blue); border-radius: 8px }
+#alca:hover, #alca.ativa { background: var(--bg) }
+#alca, #mover { touch-action: none; cursor: grab; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none }
+#alca.ativa, #mover.ativa { cursor: grabbing; outline: 2px solid var(--blue) }
+#medida { color: var(--text); font-weight: 650 }
+#destino { display: grid; place-items: center; min-height: 56px; padding: .5rem;
+  border: 2px dashed var(--soft); border-radius: .95rem; text-align: center; color: var(--soft) }
+#destino.valido, #destino.feito { border: 2px solid var(--green); color: var(--green); background: var(--light); font-weight: 700 }
+#lista { list-style-position: inside; padding: 0 }
+#lista li { padding: .85rem; background: var(--bg); border-radius: .8rem }
+#lista #mover { background: var(--light); color: var(--green); font-weight: 700 }
+#mover span { display: block; font-size: .9rem }
+#cena { text-align: center }
+#passos { min-height: 3em }
+#teste, #tarefa { max-width: 34rem; margin-inline: auto; width: 100% }
+main.estudo { max-width: 32rem }
+@media (min-width: 48rem) {
+  main:not(.estudo) .colunas { grid-template-columns: 1fr 1fr }
+}
+@media (forced-colors: active) {
+  .painel, #trilho, #mini, #lista li, #detalhe { outline: 1px solid CanvasText }
+  #alca::after, #marca::after { border-color: ButtonText }
+  #destino.valido { border-color: Highlight }
+}
+</style>
+</head>
+<body>
+<noscript>
+<article class="pilha painel">
+  <h1>Ensaio em papel</h1>
+  <p>Desenhe uma régua de 12 cm e marque o meio. Um clipe representa a alça. Esconda o cartão “Sala Sol” e deixe o botão Mostrar sala ao lado da régua.</p>
+  <p>Cada centímetro vale 10 px. Desça até 9,2 cm. Volte até 3,6 e solte. A sala continua oculta. Repita soltando em 6,4 e revele o cartão. Para recolher, suba pelo menos 6 cm. Cancelar mantém o estado de partida.</p>
+  <p>Repita apontando para o botão. Com cartões Mapa, Ingresso e Lista, ponha Ingresso antes de Mapa. Peça a alguém para realizar a mesma troca ao ouvir “Subir ingresso”.</p>
+</article>
+</noscript>
+<main class="pilha" id="app" hidden>
+  <header id="cabecalho" class="pilha curta">
+    <div class="linha">
+      <span class="rotulo">Dérive · Laboratório 28</span>
+      <button id="restaurar">Restaurar</button>
+    </div>
+    <h1>Em que sala é a oficina?</h1>
+    <p>Abra pelo botão ou puxe a alça azul. Cruze a linha, recue e solte. Depois tente recolher a sala pelo caminho inverso.</p>
+  </header>
+  <h1 id="tarefa" hidden tabindex="-1">Você chegou para a oficina de azulejos. Em que sala ela acontece?</h1>
+  <div class="colunas">
+    <section class="painel pilha" aria-label="Visita">
+      <div id="oficina" class="linha">
+        <div><b>Oficina de azulejos</b><p>18 de maio · K82</p></div><b>15h</b>
+      </div>
+      <div id="ficha" class="pilha curta">
+        <button id="principal" class="principal" aria-controls="detalhe" aria-expanded="false">
+          <span id="rotulo">Mostrar sala</span><span id="reserva" aria-hidden="true">Mostrar sala</span>
+        </button>
+        <div id="detalhe" class="pilha curta" hidden>
+          <h2>Sala Sol</h2>
+          <button id="orientar" aria-expanded="false" aria-controls="orientacao">Ver orientação</button>
+          <strong id="orientacao" hidden>Mesa ao lado da porta</strong>
+        </div>
+        <div id="trilho" aria-hidden="true"><div id="nivel"></div><div id="alca"></div></div>
+        <div id="medida" hidden></div>
+        <p id="retorno" role="status" class="aviso"></p>
+        <button id="agenda">Ver agenda</button>
+      </div>
+      <div id="horarios" class="pilha" hidden>
+        <h2 id="tituloAgenda" tabindex="-1">Agenda de 18 de maio</h2>
+        <p>14:50 · Encontro na fonte</p><p>15:00 · Oficina de azulejos</p>
+        <button id="voltar">Voltar</button>
+      </div>
+      <div id="dica" class="pilha curta separar">
+        <h2>Onde soltar</h2>
+        <p>Parta da alça. São 120 px CSS de curso e 60 px até a linha. Para mudar de estado, chegue à linha ou passe dela no sentido indicado e solte. Escape cancela o arraste.</p>
+        <p>O limiar serve ao exercício. Fora da alça você pode rolar a página.</p>
+      </div>
+    </section>
+    <div id="livre" class="pilha">
+      <section class="painel pilha curta" aria-labelledby="atalhos">
+        <span class="rotulo">Ordem de consulta</span>
+        <h2 id="atalhos">Atalhos</h2>
+        <p>Arraste Ingresso até a faixa pontilhada ou faça a mesma troca com o botão.</p>
+        <div id="destino">Inserir antes de Mapa</div>
+        <ol id="lista">
+          <li id="mapa">Mapa</li>
+          <li id="mover">Ingresso<span id="instrucao">Arraste para subir</span></li>
+          <li>Lista</li>
+        </ol>
+        <button id="subir">Subir ingresso</button>
+        <p id="ordem" class="aviso" role="status"></p>
+      </section>
+      <details class="painel" id="movimento">
+        <summary>Três quadros da abertura</summary>
+        <div class="pilha curta">
+          <div id="cena" class="pilha curta" aria-hidden="true">
+            <b>Ingresso K82</b>
+            <div id="mini"><div id="miniNivel"></div><div id="marca"></div></div>
+            <b id="passos"></b>
+          </div>
+          <label for="quadro" id="estado">Recolhido</label>
+          <input id="quadro" type="range" min="0" max="2" value="0" step="1" aria-label="Quadro da abertura">
+          <div class="acoes"><button id="tocar">Reproduzir</button><button id="inicio">Voltar ao início</button></div>
+          <label class="opcao"><input id="reduzir" type="checkbox">Reduzir movimento também na ficha</label>
+          <p id="modo"></p>
+        </div>
+      </details>
+      <fieldset class="painel pilha curta" id="versoes">
+        <legend>Teste do rótulo</legend>
+        <p>Escolha uma versão por pessoa. Entregue a tela após iniciar. Anote a resposta oral separadamente.</p>
+        <div class="acoes">
+          <label class="opcao"><input type="radio" name="versao" id="a" checked>A · Detalhes</label>
+          <label class="opcao"><input type="radio" name="versao" id="b">B · Mostrar sala</label>
+        </div>
+        <button id="iniciar">Iniciar teste</button>
+      </fieldset>
+      <footer>Simulação web offline. Dados fictícios. Nenhuma resposta fica salva.</footer>
+    </div>
+  </div>
+  <section id="teste" class="painel pilha curta" hidden aria-label="Registro do observador">
+    <h2>Observador</h2>
+    <div id="acoes" class="acoes"><button id="ajuda">Registrar ajuda</button><button id="parar">Interromper</button></div>
+    <p id="resultado" role="status"></p>
+    <button id="sair">Encerrar teste</button>
+  </section>
+</main>
+<script>
+"use strict";
+const el = id => document.getElementById(id);
+const sistema = matchMedia("(prefers-reduced-motion: reduce)");
+const reduzido = () => sistema.matches || el("reduzir").checked;
+let aberta = false, gesto = null, rodada = null;
+
+function mostrarSala(valor) {
+  aberta = valor;
+  el("principal").setAttribute("aria-expanded", String(aberta));
+  el("rotulo").textContent = aberta ? "Recolher sala" : rodada?.versao === "A" ? "Detalhes" : "Mostrar sala";
+  if (!aberta && el("detalhe").contains(document.activeElement)) el("principal").focus();
+  el("detalhe").hidden = !aberta;
+  el("orientar").setAttribute("aria-expanded","false");
+  el("orientar").textContent = "Ver orientação";
+  el("orientacao").hidden = true;
+  posicao(aberta ? 120 : 0);
+  el("medida").hidden = true;
+}
+function posicao(px) {
+  el("trilho").style.setProperty("--curso", px + "px");
+}
+function registrar(via, sucesso) {
+  if (!rodada || rodada.fim) return;
+  rodada.primeira ||= via;
+  if (!sucesso) {
+    rodada.retentativa = true;
+    return;
+  }
+  const tipo = rodada.ajuda ? "Com ajuda" : rodada.retentativa ? "Recuperação sem ajuda" : "De primeira";
+  concluir(tipo + " · Abertura por " + via);
+}
+function concluir(texto) {
+  rodada.fim = true;
+  el("acoes").hidden = true;
+  el("resultado").className = "resultado";
+  el("resultado").textContent = rodada.versao + " · " + texto + ". Primeira ação: " +
+    (rodada.primeira || "nenhuma") + ". Ajuda: " + (rodada.ajuda ? "sim" : "não") + ". Anote a resposta oral.";
+}
+el("principal").onclick = () => {
+  cancelar();
+  mostrarSala(!aberta);
+  if (aberta) registrar("botão", true);
+  el("retorno").textContent = "";
+};
+el("orientar").onclick = () => {
+  const mostrar = el("orientacao").hidden;
+  el("orientacao").hidden = !mostrar;
+  el("orientar").textContent = mostrar ? "Ocultar orientação" : "Ver orientação";
+  el("orientar").setAttribute("aria-expanded",String(mostrar));
+};
+function agenda(abrir) {
+  cancelar();
+  el("horarios").hidden = !abrir;
+  el("ficha").hidden = abrir;
+  if (abrir) registrar("agenda", false);
+  el(abrir ? "tituloAgenda" : "agenda").focus();
+}
+el("agenda").onclick = () => agenda(true);
+el("voltar").onclick = () => agenda(false);
+
+function destino(e) {
+  const r = el("destino").getBoundingClientRect();
+  return e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top && e.clientY <= r.bottom;
+}
+function indicar(valido) {
+  el("destino").classList.toggle("valido",valido);
+  el("instrucao").textContent = valido ? "Solte para subir" : "Arraste para subir";
+}
+function noTopo() { return el("lista").firstElementChild === el("mover"); }
+function subir() {
+  cancelar();
+  el("lista").prepend(el("mover"));
+  el("destino").textContent = "Ordem atualizada";
+  el("destino").className = "feito";
+  el("instrucao").textContent = "Primeiro atalho";
+  el("mover").style.cursor = "auto";
+  el("mover").style.touchAction = "auto";
+  el("subir").textContent = "Restaurar ordem";
+  el("ordem").textContent = "Ingresso, posição 1 de 3. Oficina às 15h.";
+}
+function restaurarOrdem() {
+  el("mapa").after(el("mover"));
+  el("destino").textContent = "Inserir antes de Mapa";
+  el("destino").className = "";
+  el("instrucao").textContent = "Arraste para subir";
+  el("mover").removeAttribute("style");
+  el("subir").textContent = "Subir ingresso";
+  el("ordem").textContent = "Ingresso, posição 2 de 3.";
+}
+el("subir").onclick = () => noTopo() ? restaurarOrdem() : subir();
+
+function atualizar(e) {
+  if (!gesto || gesto.id !== e.pointerId) return;
+  if (gesto.ordem) return indicar(destino(e));
+  const delta = e.clientY - gesto.y;
+  const avanco = aberta ? -delta : delta;
+  const acao = avanco >= 60 ? (aberta ? "recolher" : "abrir") :
+    (aberta ? "manter aberto" : "manter recolhido");
+  if (!reduzido()) posicao(Math.max(0, Math.min(120, (aberta ? 120 : 0) + delta)));
+  el("medida").hidden = false;
+  el("medida").textContent = Math.floor(avanco) + " px · Solte para " + acao + ".";
+}
+function terminar(e, interrompido) {
+  if (!gesto || (e && e.pointerId !== gesto.id)) return;
+  const {id, alvo, ordem, y} = gesto;
+  gesto = null;
+  alvo.classList.remove("ativa");
+  if (alvo.hasPointerCapture(id)) alvo.releasePointerCapture(id);
+  if (ordem) {
+    indicar(false);
+    if (!interrompido && destino(e)) subir();
+    else el("ordem").textContent = "Ordem mantida. Ingresso, posição 2 de 3.";
+    return;
+  }
+  const avanco = interrompido ? 0 : (e.clientY - y) * (aberta ? -1 : 1);
+  const muda = !interrompido && avanco >= 60;
+  registrar("alça", muda && !aberta);
+  if (muda) mostrarSala(!aberta);
+  else {
+    posicao(aberta ? 120 : 0);
+    el("medida").hidden = true;
+  }
+  const mensagem = interrompido ? "Arraste cancelado" : Math.floor(avanco) + " px";
+  el("retorno").textContent = mensagem + (aberta ? " · Detalhe aberto." : " · Detalhe recolhido.");
+}
+function cancelar() { terminar(null, true); }
+for (const alvo of [el("alca"),el("mover")]) {
+  const ordem = alvo.id === "mover";
+  // Restrinja a supressão do toque de compatibilidade à alça ativa.
+  alvo.addEventListener("touchstart", e => {
+    if (e.cancelable && e.touches.length === 1 && gesto?.alvo === alvo) e.preventDefault();
+  }, {passive:false});
+  alvo.onpointerdown = e => {
+    if (gesto || e.button !== 0 || !e.isPrimary || (ordem && noTopo())) return;
+    e.preventDefault();
+    alvo.setPointerCapture(e.pointerId);
+    gesto = {id:e.pointerId, alvo, ordem, y:e.clientY};
+    alvo.classList.add("ativa");
+    el(ordem ? "ordem" : "retorno").textContent = "";
+    atualizar(e);
+  };
+  alvo.onpointermove = atualizar;
+  alvo.onpointerup = e => terminar(e,false);
+  alvo.onlostpointercapture = alvo.onpointercancel = e => terminar(e,true);
+}
+window.addEventListener("blur",cancelar);
+document.addEventListener("keydown",e => {
+  if (e.key !== "Escape") return;
+  if (gesto) cancelar();
+  else if (!el("horarios").hidden) agenda(false);
+  else if (aberta && el("ficha").contains(document.activeElement)) {
+    mostrarSala(false);
+    el("retorno").textContent = "";
+    el("principal").focus();
+  }
+});
+
+let relogio;
+function desenhar(n) {
+  const quadro = reduzido() && n === 1 ? 0 : n;
+  el("cena").dataset.passo = quadro;
+  el("mini").style.setProperty("--curso",[0,72,120][quadro] + "px");
+  const nome = ["Recolhido","72 px · Solte para abrir","Aberto · Sala Sol"][n];
+  el("passos").textContent = nome;
+  el("estado").textContent = "Quadro " + (n+1) + " de 3 · " + nome;
+  el("quadro").value = n;
+  el("quadro").setAttribute("aria-valuetext",el("estado").textContent);
+}
+function pausar() {
+  clearInterval(relogio);
+  relogio = null;
+  el("tocar").textContent = "Reproduzir";
+}
+function ajustarMovimento() {
+  cancelar();
+  pausar();
+  el("tocar").disabled = reduzido();
+  el("modo").textContent = reduzido() ? "Movimento reduzido. Use a barra. A alça muda de posição apenas na soltura." :
+    "850 ms por quadro para observação. Pause ou use as setas na barra.";
+  desenhar(+el("quadro").value);
+}
+el("tocar").onclick = () => {
+  if (relogio || reduzido()) return pausar();
+  if (+el("quadro").value === 2) desenhar(0);
+  el("tocar").textContent = "Pausar";
+  relogio = setInterval(() => {
+    desenhar(+el("quadro").value + 1);
+    if (+el("quadro").value === 2) pausar();
+  },850);
+};
+el("quadro").oninput = () => { pausar(); desenhar(+el("quadro").value); };
+el("inicio").onclick = () => { pausar(); desenhar(0); };
+el("movimento").ontoggle = () => { if (!el("movimento").open) pausar(); };
+el("reduzir").onchange = ajustarMovimento;
+sistema.addEventListener("change",ajustarMovimento);
+document.addEventListener("visibilitychange",() => {
+  if (document.hidden) { cancelar(); pausar(); }
+});
+
+function preparar(versao) {
+  cancelar();
+  pausar();
+  rodada = versao ? {versao, primeira:"", retentativa:false, ajuda:false, fim:false} : null;
+  el("app").classList.toggle("estudo", !!rodada);
+  for (const id of ["cabecalho","livre","dica"]) el(id).hidden = !!rodada;
+  el("tarefa").hidden = el("teste").hidden = !rodada;
+  el("horarios").hidden = true;
+  el("ficha").hidden = false;
+  el("acoes").hidden = el("ajuda").disabled = false;
+  el("resultado").textContent = el("resultado").className = el("retorno").textContent = "";
+  mostrarSala(false);
+}
+el("iniciar").onclick = () => {
+  preparar(el("a").checked ? "A" : "B");
+  el("tarefa").focus();
+};
+el("ajuda").onclick = () => {
+  if (!rodada || rodada.fim) return;
+  rodada.ajuda = true;
+  el("ajuda").disabled = true;
+  el("resultado").textContent = "Ajuda registrada.";
+  el(el("horarios").hidden ? "principal" : "voltar").focus();
+};
+el("parar").onclick = () => {
+  if (!rodada || rodada.fim) return;
+  cancelar();
+  concluir("Interrompida");
+  el("sair").focus();
+};
+el("sair").onclick = () => {
+  preparar(null);
+  el("iniciar").focus();
+};
+function restaurar() {
+  preparar(null);
+  restaurarOrdem();
+  el("a").checked = true;
+  el("ordem").textContent = "";
+  el("movimento").open = el("reduzir").checked = false;
+  desenhar(0);
+  ajustarMovimento();
+}
+el("restaurar").onclick = () => { restaurar(); el("principal").focus(); };
+restaurar();
+el("app").hidden = false;
+</script>
+</body>
+</html>

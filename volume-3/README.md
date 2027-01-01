@@ -246,3 +246,66 @@ Experimente os valores da segunda questão no [laboratório](../laboratorio/). P
 | [02 · A barra de 12 MB](exercicios/cap27-q02.md) | Calcular progresso, estimar o tempo e reconhecer o limite da medição. | [Gabarito 02](gabaritos/cap27-q02.md) |
 | [03 · O erro que chegou atrasado](exercicios/cap27-q03.md) | Preservar uma cópia confirmada e distinguir cancelamento de desfazer. | [Gabarito 03](gabaritos/cap27-q03.md) |
 | [04 · Uma saída convincente demais](exercicios/cap27-q04.md) | Medir recuperação e identificar quem encerrou na reserva sem verificar a cópia. | [Gabarito 04](gabaritos/cap27-q04.md) |
+
+## Capítulo 28 · Gestos e métodos de interação
+
+| Atividade | O que você vai praticar | Depois de resolver |
+|---|---|---|
+| [01 · Soltar não é cancelar](exercicios/cap28-q01.md) | Calcular o deslocamento no sentido útil e separar prévia de confirmação. | [Gabarito 01](gabaritos/cap28-q01.md) |
+| [02 · Um ingresso, três posições](exercicios/cap28-q02.md) | Desenhar a troca de ordem com destino explícito e alternativa por toque. | [Gabarito 02](gabaritos/cap28-q02.md) |
+| [03 · Um botão que se pode dizer](exercicios/cap28-q03.md) | Revisar nome acessível, ordem de foco e acesso sem acessórios. | [Gabarito 03](gabaritos/cap28-q03.md) |
+| [04 · Abriu e entendeu?](exercicios/cap28-q04.md) | Distinguir a primeira ação, a recuperação e a resposta oral correta. | [Gabarito 04](gabaritos/cap28-q04.md) |
+
+## Capítulo 29 · Animações e microinterações
+
+| Atividade | O que você vai praticar | Depois de resolver |
+|---|---|---|
+| [01 · A borda da fotografia](exercicios/cap29-q01.md) | Reconstruir cinco quadros distinguindo a posição da borda do tempo decorrido. | [Gabarito 01](gabaritos/cap29-q01.md) |
+| [02 · Duas visitas às 15h](exercicios/cap29-q02.md) | Escolher um elemento compartilhado e preservar a referência quando a lista muda. | [Gabarito 02](gabaritos/cap29-q02.md) |
+| [03 · O visto apareceu cedo](exercicios/cap29-q03.md) | Distinguir o toque de uma mudança confirmada e testar a resposta sem efeitos. | [Gabarito 03](gabaritos/cap29-q03.md) |
+| [04 · A volta parece melhor?](exercicios/cap29-q04.md) | Calcular primeira escolha, recuperação e conclusão sem perder as interrupções. | [Gabarito 04](gabaritos/cap29-q04.md) |
+
+## Capítulo 30 · Física e matemática do Motion Design
+
+| Atividade | O que você vai praticar | Depois de resolver |
+|---|---|---|
+| [01 · O letreiro da estação](exercicios/cap30-q01.md) | Comparar a mesma posição com duas velocidades e redimensionar a duração. | [Gabarito 01](gabaritos/cap30-q01.md) |
+| [02 · O relógio da miniatura](exercicios/cap30-q02.md) | Recuperar o tempo a partir dos controles de uma curva de Bézier. | [Gabarito 02](gabaritos/cap30-q02.md) |
+| [03 · A gaveta do mapa](exercicios/cap30-q03.md) | Calcular uma soltura e interromper a mola sem saltar para o destino. | [Gabarito 03](gabaritos/cap30-q03.md) |
+| [04 · Acertou ou tentou de novo?](exercicios/cap30-q04.md) | Separar a identificação da sala de uma tentativa de repetir o comando. | [Gabarito 04](gabaritos/cap30-q04.md) |
+
+## Capítulo 31 · Design de comportamentos dinâmicos
+
+| Atividade | O que você vai praticar | Depois de resolver |
+|---|---|---|
+| [01 · Dois lugares na fila](exercicios/cap31-q01.md) | Distinguir a identidade de uma entrada da ordem dos pedidos. | [Gabarito 01](gabaritos/cap31-q01.md) |
+| [02 · A parada do bonde](exercicios/cap31-q02.md) | Compensar uma inserção e reconhecer o limite físico da lista. | [Gabarito 02](gabaritos/cap31-q02.md) |
+| [03 · A legenda da foto](exercicios/cap31-q03.md) | Calcular a resposta da mola a uma troca de destino aos 100 ms. | [Gabarito 03](gabaritos/cap31-q03.md) |
+| [04 · A primeira escolha ficou registrada?](exercicios/cap31-q04.md) | Classificar correções, pistas e desistências em um teste de retorno. | [Gabarito 04](gabaritos/cap31-q04.md) |
+
+## Capítulo 32 · UX Writing e comunicação
+
+| Atividade | O que você vai praticar | Depois de resolver |
+|---|---|---|
+| [01 · Remover o quê?](exercicios/cap32-q01.md) | Nomear a ação pelo efeito e corrigir uma promessa indevida. | [Gabarito 01](gabaritos/cap32-q01.md) |
+| [02 · O documento no trem](exercicios/cap32-q02.md) | Distinguir uma falta confirmada de uma consulta interrompida. | [Gabarito 02](gabaritos/cap32-q02.md) |
+| [03 · O portão e o fuso](exercicios/cap32-q03.md) | Adaptar data, quantidade e direção sem alterar o identificador. | [Gabarito 03](gabaritos/cap32-q03.md) |
+| [04 · A pessoa explicou e conseguiu?](exercicios/cap32-q04.md) | Cruzar duas respostas orais e avaliar a execução separadamente. | [Gabarito 04](gabaritos/cap32-q04.md) |
+
+## Capítulo 33 · Acessibilidade e inclusão
+
+| Atividade | O que você vai praticar | Depois de resolver |
+|---|---|---|
+| [01 · A volta à agenda](exercicios/cap33-q01.md) | Desenhar o percurso da leitura e prever o destino do foco. | [Gabarito 01](gabaritos/cap33-q01.md) |
+| [02 · A placa sobre a foto](exercicios/cap33-q02.md) | Calcular contraste e distinguir ampliação de refluxo. | [Gabarito 02](gabaritos/cap33-q02.md) |
+| [03 · Duas alças na lista](exercicios/cap33-q03.md) | Avaliar o espaço entre alvos e oferecer uma alternativa ao arraste. | [Gabarito 03](gabaritos/cap33-q03.md) |
+| [04 · Quem terminou sozinho?](exercicios/cap33-q04.md) | Separar correções, ajuda e interrupção e conferir o efeito exibido. | [Gabarito 04](gabaritos/cap33-q04.md) |
+
+## Capítulo 34 · Visualização de dados e informações
+
+| Atividade | O que você vai praticar | Depois de resolver |
+|---|---|---|
+| [01 · Duas tiras até o portão](exercicios/cap34-q01.md) | Representar intervalos em escala e descobrir a última saída possível. | [Gabarito 01](gabaritos/cap34-q01.md) |
+| [02 · Uma medição que faltou](exercicios/cap34-q02.md) | Distinguir uma lacuna de uma espera nula e conferir a escala das barras. | [Gabarito 02](gabaritos/cap34-q02.md) |
+| [03 · A visita que muda de dia](exercicios/cap34-q03.md) | Manter instantes, duração e destino coerentes entre agenda, mapa e lista. | [Gabarito 03](gabaritos/cap34-q03.md) |
+| [04 · Duas respostas na mesma tentativa](exercicios/cap34-q04.md) | Calcular acertos conjuntos e investigar uma divergência entre formatos. | [Gabarito 04](gabaritos/cap34-q04.md) |

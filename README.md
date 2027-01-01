@@ -6,7 +6,7 @@
 
 <a href="publicacao/Formacao_UI_UX_Volume_I.pdf"><img src="volume-1/editorial/do-esboco-ao-icone.png" width="300" alt="Abrir o Volume I em PDF — Do esboço ao ícone"></a>
 
-**Novidade no Volume I · Estados, feedback e tratamento de erros, páginas 392 a 411.** A barra chegou a 100%. Já é seguro sair do hotel sem internet? [Interrompa a conferência e tente abrir o ingresso sem rede](laboratorio/27-estados.html). A edição de 411 páginas reúne os capítulos 1 a 27 e encerra o módulo 5.
+**Novidade no Volume I · Visualização de dados e informações, páginas 532 a 551.** O Jardim abre às 17h, mas o grupo espera só até as 16h55. [Compare o Lago e a Ponte e descubra a última saída possível](laboratorio/34-informacao.html). A edição de 551 páginas reúne os capítulos 1 a 34.
 
 | Capítulo | Páginas | O que você vai praticar |
 |---|---|---|
@@ -37,8 +37,15 @@
 | 25 · Apresentação de interfaces | 354 a 371 | Escolher entre folha e tela cheia, interromper o arrasto e voltar à nota ou à agenda sem perder o contexto. |
 | 26 · Padrões de experiência | 372 a 391 | Preparar o ingresso antes de perder a rede, mapear a ajuda na portaria e decidir quando dispensar um lembrete. |
 | 27 · Estados, feedback e tratamento de erros | 392 a 411 | Distinguir uma falha de uma conferência pendente, recuperar o ingresso sem rede e desfazer uma edição. |
+| 28 · Gestos e métodos de interação | 412 a 431 | Abrir a sala da oficina por gesto ou botão, recuar antes de soltar e mudar a ordem dos atalhos. |
+| 29 · Animações e microinterações | 432 a 451 | Seguir a oficina em cinco quadros, interromper a abertura do ingresso e reencontrar a visita seguinte. |
+| 30 · Física e matemática do Motion Design | 452 a 471 | Ler posição e velocidade, traçar uma curva de Bézier e inverter o movimento da alça depois de soltar. |
+| 31 · Design de comportamentos dinâmicos | 472 a 491 | Interromper a volta, reorganizar o roteiro e recuperar a sessão, a margem e o foco. |
+| 32 · UX Writing e comunicação | 492 a 511 | Escrever avisos para quem está sem conexão ou sem cópia e testar se a pessoa sabe como abrir o ingresso. |
+| 33 · Acessibilidade e inclusão | 512 a 531 | Encontrar o ingresso das 15h, conferir a sala e voltar ao roteiro com teclado, texto ampliado e redução de efeitos. |
+| 34 · Visualização de dados e informações | 532 a 551 | Comparar dois caminhos até o Jardim e conferir chegada, portão e folga com ou sem o gráfico. |
 
-[Experimentar os 27 laboratórios](laboratorio/) · [Resolver as 108 atividades](volume-3/)
+[Experimentar os 34 laboratórios](laboratorio/) · [Resolver as 136 atividades](volume-3/)
 
 Formação independente em UI/UX, em português, com as *Human Interface Guidelines* da Apple como referência principal. O projeto acompanha a criação do **Dérive**, um aplicativo de viagens, para estudar como decisões de interface afetam tarefas como editar um evento, consultar um roteiro ou navegar por um mapa.
 

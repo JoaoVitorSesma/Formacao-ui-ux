@@ -22,11 +22,11 @@ jobs:
       - run: python3 scripts/validar.py
 
   laboratorio:
-    name: Interação nos laboratórios 1 a 27
+    name: Interação nos laboratórios 1 a 34
     if: github.event_name == 'pull_request'
     needs: estrutura
     runs-on: ubuntu-24.04
-    timeout-minutes: 5
+    timeout-minutes: 7
     steps:
       - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
         with:
@@ -63,6 +63,13 @@ jobs:
           "$RUNNER_TEMP/teste/bin/python" scripts/testar_cap25.py
           "$RUNNER_TEMP/teste/bin/python" scripts/testar_cap26.py
           "$RUNNER_TEMP/teste/bin/python" scripts/testar_cap27.py
+          "$RUNNER_TEMP/teste/bin/python" scripts/testar_cap28.py
+          "$RUNNER_TEMP/teste/bin/python" scripts/testar_cap29.py
+          "$RUNNER_TEMP/teste/bin/python" scripts/testar_cap30.py
+          "$RUNNER_TEMP/teste/bin/python" scripts/testar_cap31.py
+          "$RUNNER_TEMP/teste/bin/python" scripts/testar_cap32.py
+          "$RUNNER_TEMP/teste/bin/python" scripts/testar_cap33.py
+          "$RUNNER_TEMP/teste/bin/python" scripts/testar_cap34.py
 
   apostila:
     name: Compilação do Volume I

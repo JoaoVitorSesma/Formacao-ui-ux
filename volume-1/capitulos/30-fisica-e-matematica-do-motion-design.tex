@@ -1,6 +1,411 @@
-% Capítulo 30: Física e matemática do Motion Design
-% Estado: planejado. Consulte planejamento/SUMARIO.md.
-% Produzir a partir do modelo em templates/capitulo.tex.
+% Estado: em revisão. Modelos didáticos e dados fictícios da oficina.
+% Mantenha os dois termos de Motion Design na mesma linha do título.
+\begingroup
+\let\tituloBaseV\tituloPagina
+\renewcommand{\tituloPagina}[1]{\parshape=2 0pt 100mm 0pt \linewidth\tituloBaseV{#1}}
 \chapter{Física e matemática do Motion Design}
 \label{cap:fisica-e-matematica-do-motion-design}
-\emph{Capítulo planejado. Conteúdo e referências ainda serão desenvolvidos e validados.}
+\endgroup
+\begingroup
+\input{figuras/cap30.tex}
+\newcommand{\pagFis}[3]{%
+  \clearpage\pdfbookmark[1]{#3}{fisica-#1}%
+  \rotulo{#2}\par\vspace{2mm}\tituloPagina{#3}\vspace{3mm}}
+\newcommand{\relerV}[2]{\hyperlink{fisica-#1.1}{\textcolor{Azul}{#2}}}
+\newcommand{\sepV}{\quad / \quad}
+\abertura{Você pausa duas aberturas do ingresso aos 240 ms. Os cartões coincidem. Se avançar um instante, qual borda estará mais alta?}
+
+\comparacao{fig:30-partida}
+  {A seta mostra a velocidade de subida. A posição é a mesma nas duas imagens.}
+  {\variante{\partidaV{1}}{Ritmo constante}{Em 480 ms, a borda sobe 112 unidades. A cada segundo, nesse ritmo, subiria cerca de 233,3 unidades.}}
+  {\variante{\partidaV{2}}{Partida suave}{A subida também dura 480 ms. Ao passar pela metade, a borda se move a 350 unidades por segundo.}}
+
+\intertitulo{Faça uma previsão}
+Cubra as setas e as velocidades da figura~\ref{fig:30-partida}. Uma foto basta para saber se o ingresso está abrindo, fechando ou parado?
+
+\intertitulo{Volte à oficina}
+Acompanhe a borda do ingresso do capítulo 29. Depois, solte a alça do capítulo 28 e use a velocidade do dedo para continuar o movimento.
+
+\intertitulo{Como estudar}
+Use as escalas e uma calculadora. Descubra o que ajustar se o cartão parecer parar na soltura ou ultrapassar a área de leitura.
+
+\vfill\nota{\fonteEstudo{https://developer.apple.com/design/human-interface-guidelines/motion}{HIG · Movimento}\sepV \fonteEstudo{https://developer.apple.com/videos/play/wwdc2023/10156/}{WWDC23 · Animação}\sepV \hyperref[cap:animacoes-e-microinteracoes]{\textcolor{Azul}{Capítulo 29}}\sepV \relerV{pratica}{Prática}}
+
+\pagFis{regua}{POSIÇÃO / REFERÊNCIA}{De onde começa a medida?}
+\abertura{Encoste uma régua no alto do desenho. A borda começa na marca 116. Ela sobe 17,5 unidades. O número que você lê aumenta ou diminui?}
+
+\comparacao{fig:30-regua}
+  {O zero está no topo. A faixa verde marca o início do cartão, em detalhe.}
+  {\variante{\reguaV{1}}{Antes da abertura}{A borda está em 116. A distância já percorrida vale zero.}}
+  {\variante{\reguaV{2}}{Após 120 ms}{A borda está em 98,5. A seta aponta para cima, no sentido das marcas menores.}}
+
+\intertitulo{Escolha o eixo}
+Na figura~\ref{fig:30-regua}, chame a coordenada vertical de $y$ e a subida acumulada de $d$. Enquanto a borda sobe, $d$ aumenta e $y$ diminui. A relação é $y=116-d$. Ao fim, $d=112$ e $y=4$.
+
+\intertitulo{Dê nome à unidade}
+Usaremos u para uma unidade da grade de 200 por 288 do cartão. Um deslocamento de 112 u pode ocupar mais espaço no papel ou na tela se você ampliar o desenho. A conta na grade continua igual.
+
+\intertitulo{E na volta?}
+A borda volta de 4 para 116. A variação de $d$ é $-112$ u. O percurso de ida e volta soma 224 u. O deslocamento total é zero porque o cartão termina onde começou.
+
+\vfill\nota{\fonteEstudo{https://openstax.org/books/university-physics-volume-1/pages/3-summary}{OpenStax · Cinemática}\sepV \hyperref[cap:fisica-e-matematica-do-motion-design]{\textcolor{Azul}{Início}}\sepV \relerV{subida}{Subida}}
+
+\pagFis{subida}{INTERPOLAÇÃO / PROGRESSO}{Do relógio ao desenho}
+\abertura{Trace uma vertical em 120 ms nos dois gráficos. A que altura ela encontra cada linha? Repita a leitura aos 240 e aos 360 ms.}
+
+\comparacao{fig:30-subida}
+  {Os eixos são iguais. Os pontos marcam três amostras interiores do percurso.}
+  {\variante{\subidaV{1}}{Reta}{A cada 120 ms, a subida aumenta 28 u. Os pontos ficam em 28, 56 e 84 u.}}
+  {\variante{\subidaV{2}}{Curva suave}{As três alturas são 17,5, 56 e 94,5 u. A curva ganha inclinação e depois a perde.}}
+
+\intertitulo{Duas frações}
+Divida o tempo decorrido $t$ pela duração $T$ para obter $\tau=t/T$. O progresso $p$ diz quanto do deslocamento foi percorrido. Na figura~\ref{fig:30-subida}, a reta usa $p=\tau$. A curva do capítulo 29 usa $p=3\tau^2-2\tau^3$.
+
+\intertitulo{Como interpolar}
+Interpolar é obter um valor intermediário a partir dos extremos. Para a borda, $y=116+(4-116)p$. Aos 120 ms, $\tau=0{,}25$ e a curva dá $p=0{,}15625$. Logo $y=116-112\times0{,}15625=98{,}5$ u.
+
+\intertitulo{Mude o que está sendo animado}
+Se o mesmo progresso controlar uma largura de 180 a 192 u, ela vale $180+12p$. No primeiro quarto, chega a 181,875 u. No fim, confira se largura e borda chegam juntas aos valores previstos.
+
+\vfill\nota{\fonteEstudo{https://developer.apple.com/videos/play/wwdc2023/10156/}{WWDC23 · Animação}\sepV \fonteEstudo{https://www.w3.org/TR/css-easing-1/}{W3C · Easing}\sepV \relerV{regua}{Eixo}\sepV \relerV{taxa}{Velocidade}}
+
+\pagFis{taxa}{CINEMÁTICA / VELOCIDADE}{A velocidade de um instante}
+\abertura{Você tem duas amostras separadas por 240 ms. Pode dividir a diferença de posições pelo tempo. O que essa conta diz sobre o instante central?}
+
+\comparacao{fig:30-taxa}
+  {A inclinação da reta tracejada representa uma taxa de variação da subida.}
+  {\variante{\taxaV{1}}{Entre dois pontos}{A reta secante liga as amostras de 120 e 360 ms. A altura do triângulo mede a variação da subida.}}
+  {\variante{\taxaV{2}}{Em um ponto}{A tangente acompanha a direção da curva aos 240 ms. Aumente a escala perto do ponto e observe a inclinação.}}
+
+\intertitulo{Quanto vale a média?}
+Na figura~\ref{fig:30-taxa}A, a subida varia $94{,}5-17{,}5=77$ u em $0{,}24$ s. A velocidade média é $77/0{,}24\approx320{,}83$ u/s. No percurso inteiro, é $112/0{,}48\approx233{,}33$ u/s.
+
+\intertitulo{Encurte o intervalo}
+Entre 200 e 280 ms, a mesma conta dá cerca de 346,76 u/s. À medida que as duas amostras se aproximam do meio, a média se aproxima de 350 u/s. Esse limite é a derivada da subida em relação ao tempo.
+
+\intertitulo{Calcule sem aproximar}
+Derivando $d=112(3\tau^2-2\tau^3)$, obtemos $v=(112/T)\,6\tau(1-\tau)$. Use segundos. Com $T=0{,}48$ e $\tau=0{,}5$, resulta $v=350$ u/s. Para a coordenada $y$, o sinal se inverte.
+
+\vfill\nota{\fonteEstudo{https://openstax.org/books/university-physics-volume-1/pages/3-summary}{OpenStax · Cinemática}\sepV \relerV{subida}{Subida}\sepV \relerV{derivada}{Aceleração}}
+
+\pagFis{derivada}{CINEMÁTICA / ACELERAÇÃO}{Aceleração zero, cartão rápido}
+\abertura{Quando a curva da esquerda alcança o topo, a linha da direita cruza o zero. Se você parar de acelerar por um instante, para de se mover?}
+
+\comparacao{fig:30-derivada}
+  {Leia os dois gráficos na mesma vertical. Os extremos da aceleração estão arredondados.}
+  {\variante{\derivadaV{1}}{Velocidade de subida}{Começa em zero, chega a 350 u/s aos 240 ms e volta a zero aos 480 ms.}}
+  {\variante{\derivadaV{2}}{Aceleração da subida}{É positiva na primeira metade e negativa na segunda. Troca de sinal no pico de velocidade.}}
+
+\intertitulo{Uma taxa sobre a outra}
+A aceleração mede a variação da velocidade por segundo. Derive $v$ mais uma vez. Para a curva suave, $a=(112/T^2)(6-12\tau)$ em u/s$^2$. Os gráficos da figura~\ref{fig:30-derivada} mostram o intervalo da abertura.
+
+\intertitulo{Faça duas leituras}
+Aos 120 ms, $v=262{,}5$ u/s e $a\approx1458{,}33$ u/s$^2$. Aos 360 ms, a velocidade é a mesma e a aceleração vale cerca de $-1458{,}33$ u/s$^2$. Nos dois instantes a borda ainda sobe.
+
+\intertitulo{O que acontece na chegada?}
+O cartão chega com velocidade zero. Logo antes, ainda desacelera. Se ele ficar parado dali em diante, a aceleração passa a zero. É possível unir posições e velocidades e ainda ter uma mudança brusca de aceleração.
+
+\vfill\nota{\fonteEstudo{https://openstax.org/books/university-physics-volume-1/pages/3-summary}{OpenStax · Cinemática}\sepV \relerV{taxa}{Velocidade}\sepV \relerV{duracao}{Duração}}
+
+\pagFis{duracao}{PARÂMETRO / DURAÇÃO}{Se a abertura demorar o dobro}
+\abertura{Um colega sugere alongar a abertura para que o título fique mais fácil de acompanhar. Que outras grandezas vão mudar?}
+
+\comparacao{fig:30-duracao}
+  {O eixo horizontal termina em 960 ms nos dois casos. A subida total é de 112 u.}
+  {\variante{\duracaoV{1}}{480 ms}{O pico de 350 u/s ocorre aos 240 ms. Depois de 480 ms, o cartão fica parado.}}
+  {\variante{\duracaoV{2}}{960 ms}{O pico de 175 u/s ocorre aos 480 ms. A curva ocupa o dobro do tempo e metade da altura.}}
+
+\intertitulo{Altere uma variável}
+Conserve os extremos e a função de progresso. Na figura~\ref{fig:30-duracao}, ao comparar a mesma fração da abertura, $1/T$ cai pela metade e $1/T^2$ cai a um quarto. A aceleração inicial passa de cerca de 2917 a 729 u/s$^2$.
+
+\intertitulo{Leia a área}
+A área sob cada curva de velocidade representa o deslocamento. A metade da altura compensa o dobro da largura. Nos dois casos a borda chega à marca 4. Para conferir, some faixas estreitas de velocidade vezes tempo.
+
+\intertitulo{O que observar no portão?}
+Se K82 só aparece no destino, acrescentar 480 ms também atrasa a leitura. Peça que alguém mostre o ingresso. Registre se tenta tocar de novo ou espera. Uma alternativa é deixar o código disponível numa ficha estável desde o início.
+
+\vfill\nota{\fonteEstudo{https://developer.apple.com/design/human-interface-guidelines/motion}{HIG · Movimento}\sepV \fonteEstudo{https://openstax.org/books/university-physics-volume-1/pages/3-summary}{OpenStax · Cinemática}\sepV \relerV{ritmo}{Ritmo}\sepV \relerV{pratica}{Prática}}
+
+\pagFis{ritmo}{EASING / DISTRIBUIÇÃO}{Metade do tempo, quanto falta?}
+\abertura{Em 240 ms a oficina pode ter percorrido um quarto, metade ou três quartos do caminho. Antes de olhar a legenda, aponte o cartão que está mais perto do fim.}
+
+\comparacao{fig:30-ritmo}
+  {Dois exemplos quadráticos para isolar o ritmo. A duração continua em 480 ms.}
+  {\variante{\ritmoV{1}}{Acelera até o fim do trecho}{Com $p=\tau^2$, a subida no meio é $112\times0{,}25=28$ u. Faltam 84 u.}}
+  {\variante{\ritmoV{2}}{Freia até o fim}{Com $p=1-(1-\tau)^2$, a subida no meio é 84 u. Faltam 28 u.}}
+
+\intertitulo{Distribua o tempo}
+Uma função de ritmo, ou \emph{easing}, associa o tempo normalizado ao progresso. Na figura~\ref{fig:30-ritmo}, uma curva começa devagar e outra termina devagar. A inclinação indica onde a borda se desloca mais por milissegundo.
+
+\intertitulo{Inspecione as pontas}
+Em A, a velocidade chega a $2\times112/0{,}48\approx466{,}67$ u/s antes de o cartão parar. Em B, a abertura já começa nessa velocidade. Experimente emendar as duas curvas a um cartão inicialmente parado.
+
+\intertitulo{Quando escolher outra curva?}
+Se o título deve partir e chegar em repouso, a curva suave resolve as duas pontas. Se o dedo já está movendo o cartão, meça a velocidade na soltura. Um início em repouso pode criar a impressão de freada.
+
+\vfill\nota{\fonteEstudo{https://www.w3.org/TR/css-easing-1/}{W3C · Easing}\sepV \fonteEstudo{https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/easing-function/cubic-bezier}{MDN · Bézier}\sepV \relerV{bezier}{Bézier}\sepV \relerV{soltura}{Soltura}}
+
+\pagFis{bezier}{PARAMETRIZAÇÃO / CURVAS}{Dois controles de Bézier}
+\abertura{O ponto cheio marca o meio do parâmetro de desenho. Nos dois painéis ele está à meia altura. Em que instante isso acontece?}
+
+\comparacao{fig:30-bezier}
+  {Os círculos vazios são controles. A curva parte de $(0,0)$ e chega a $(1,1)$.}
+  {\variante{\bezierV{1}}{Tempo uniforme no parâmetro}{Controles $(1/3,0)$ e $(2/3,1)$. A meia altura ocorre aos 240 ms.}}
+  {\variante{\bezierV{2}}{Meia altura mais tarde}{Controles $(1/2,0)$ e $(5/6,1)$. A meia altura ocorre aos 300 ms.}}
+
+\intertitulo{Uma receita por coordenada}
+Para cada eixo, tome os controles internos $b$ e $c$. Com $0\leq s\leq1$, calcule $B(s)=3(1-s)^2sb+3(1-s)s^2c+s^3$. Use as abscissas para obter $X(s)$ e as ordenadas para obter $Y(s)$.
+
+\intertitulo{Resolva o relógio primeiro}
+Na figura~\ref{fig:30-bezier}A, $X(s)=s$. Em B, $X(s)=(3s-s^2)/2$. Nos dois casos, $Y(s)=3s^2-2s^3$. Em B, $s=0{,}5$ dá $X=0{,}625$. Multiplique por 480 ms para achar os 300 ms.
+
+\intertitulo{E aos 240 ms?}
+Em B, resolva $X(s)=0{,}5$. A raiz no intervalo é $s=(3-\sqrt{5})/2\approx0{,}382$. Então $112Y(s)\approx36{,}54$ u. Usar $s=0{,}5$ por engano daria 56 u. No CSS, as abscissas dos controles devem ficar entre 0 e 1.
+
+\vfill\nota{\fonteEstudo{https://courses.cs.washington.edu/courses/cse457/21au/assets/lectures/parametric-curves.pdf}{UW · Curvas}\sepV \fonteEstudo{https://www.w3.org/TR/css-easing-1/}{W3C · Easing}\sepV \fonteEstudo{https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/easing-function/cubic-bezier}{MDN · Bézier}\sepV \fonteEstudo{https://developer.apple.com/documentation/swiftui/animation/timingcurve(_:_:_:_:duration:)}{SwiftUI · Curva}}
+
+\pagFis{amostra}{REPRODUÇÃO / AMOSTRAGEM}{Quando um quadro atrasa}
+\abertura{Você anima uma abertura em 400 ms. Se o navegador mostrar metade dos quadros esperados, o ingresso deve demorar o dobro para chegar?}
+
+\comparacao{fig:30-amostra}
+  {Amostras ideais da mesma curva suave, incluindo as duas extremidades.}
+  {\variante{\amostraV{1}}{30 atualizações por segundo}{São 12 intervalos de cerca de 33,33 ms. A amostra de índice 6 cai aos 200 ms.}}
+  {\variante{\amostraV{2}}{60 atualizações por segundo}{São 24 intervalos de cerca de 16,67 ms. A amostra de índice 12 cai aos 200 ms.}}
+
+\intertitulo{Use o relógio}
+A figura~\ref{fig:30-amostra} começa com a amostra de índice zero. Em ambos os casos, depois de 200 ms, a borda subiu 56 u. Se você avançar uma quantidade fixa por quadro, a duração dependerá da taxa de atualização.
+
+\intertitulo{Refaça um quadro perdido}
+Suponha que o relógio salte de 100 para 200 ms. A posição prevista da borda passa de 98,5 para 60. O salto fica visível. Recuperar a posição correta mantém a duração de referência, mas não recupera as imagens perdidas.
+
+\intertitulo{No navegador}
+Em cada chamada de \texttt{requestAnimationFrame}, subtraia o instante inicial da marca de tempo recebida. Divida por 400 ms e limite a fração ao intervalo de zero a um. No laboratório, ao ocultar a página, a reprodução do estudo pausa.
+
+\vfill\nota{\fonteEstudo{https://developer.mozilla.org/en-US/docs/Web/API/Window/requestAnimationFrame}{MDN · Quadros}\sepV \relerV{duracao}{Duração}\sepV \relerV{pratica}{Prática}}
+
+\pagFis{soltura}{GESTO / CONDIÇÕES INICIAIS}{O instante em que o dedo solta}
+\abertura{Volte à alça da oficina. Duas pessoas soltam no mesmo ponto. Uma parou ali. A outra ainda puxava. Como distinguir os dois gestos?}
+
+\comparacao{fig:30-soltura}
+  {A régua representa o curso da alça. O sentido positivo abre a ficha.}
+  {\variante{\solturaV{1}}{Primeira leitura}{A alça está em 60 u, na metade do curso. O dedo ainda está em contato.}}
+  {\variante{\solturaV{2}}{Última leitura}{A alça está em 72 u. Nos últimos 50 ms, avançou 12 u no sentido de abertura.}}
+
+\intertitulo{Troque de régua}
+Na figura~\ref{fig:30-soltura}, $x$ mede a alça ao longo do gesto, de 0 a 120 u. No laboratório 28, cada unidade desse curso correspondia a um pixel CSS. A borda que subia 112 u no estudo anterior era outra medida.
+
+\intertitulo{Estime a velocidade de saída}
+A média recente é $(72-60)/0{,}05=240$ u/s. Usaremos esse valor como estimativa de $v_0$. Se a leitura anterior fosse 84 u, obteríamos $-240$ u/s. Compare várias amostras se a última oscilar por ruído.
+
+\intertitulo{Separe destino e partida}
+Pela regra da oficina, soltar em 60 u ou mais a partir da ficha fechada pede abertura. Aos 72 u, o alvo é 120 u. O sistema ainda precisa saber de onde partir e com qual velocidade. Um gesto cancelado preserva o estado anterior.
+
+\vfill\nota{\hyperref[cap:gestos-e-metodos-de-interacao]{\textcolor{Azul}{Capítulo 28}}\sepV \fonteEstudo{https://developer.apple.com/videos/play/wwdc2023/10158/}{WWDC23 · Molas}\sepV \fonteEstudo{https://openstax.org/books/university-physics-volume-1/pages/3-summary}{OpenStax · Cinemática}\sepV \relerV{forca}{Forças}}
+
+\pagFis{forca}{MODELO / FORÇAS}{Por que a mola freia?}
+\abertura{A alça está a 48 u do destino e segue a 240 u/s. Se a mola ainda puxa para abrir, por que o cartão pode começar a perder velocidade?}
+
+\comparacao{fig:30-forca}
+  {No instante da soltura, os efeitos têm sentidos opostos. O comprimento indica intensidade relativa.}
+  {\variante{\forcaV{1}}{Força restauradora}{Para uma rigidez $k=100$, o termo $k(120-72)$ vale 4800 no sentido de abrir.}}
+  {\variante{\forcaV{2}}{Resistência ao movimento}{Para um amortecimento $c=20$, o termo $-cv$ vale $-4800$. Ele se opõe à velocidade.}}
+
+\intertitulo{Monte a equação}
+Na figura~\ref{fig:30-forca}, considere a alça ligada a um alvo fixo $D$. A massa $m$ representa a inércia. O modelo linear sem força externa após soltar é $ma=k(D-x)-cv$. Adotamos massa unitária e tempo em segundos.
+
+\intertitulo{Confira as unidades}
+As razões $k/m$ e $c/m$ valem $100$ s$^{-2}$ e $20$ s$^{-1}$. Multiplicando pela distância em u e pela velocidade em u/s, chegamos a u/s$^2$. São parâmetros de simulação. Nenhum deles mede o peso físico do telefone.
+
+\intertitulo{Siga o próximo instante}
+As duas parcelas se anulam na soltura. A alça avança porque já tem velocidade. O espaço até o alvo diminui e a resistência passa a dominar. Se a velocidade mudar de sinal, a resistência também muda de sentido.
+
+\vfill\nota{\fonteEstudo{https://openstax.org/books/calculus-volume-3/pages/7-3-applications}{OpenStax · Molas}\sepV \fonteEstudo{https://developer.apple.com/videos/play/wwdc2023/10158/}{WWDC23 · Molas}\sepV \relerV{mola}{Mola}}
+
+\pagFis{mola}{MOLA / EXEMPLO RESOLVIDO}{Uma freada na soltura}
+\abertura{O dedo avança a 240 u/s. Compare continuar com esse valor e reiniciar em repouso. Quanto a alça percorre nos primeiros 100 ms?}
+
+\comparacao{fig:30-mola}
+  {Partida em 72 u, destino em 120 u e mesmos parâmetros. O ponto cheio marca 100 ms.}
+  {\variante{\molaV{1}}{Velocidade zerada}{A posição chega a 84,68 u. A alça avança cerca de 12,68 u desde a soltura.}}
+  {\variante{\molaV{2}}{Velocidade preservada}{A posição chega a 93,51 u. A alça avança cerca de 21,51 u no mesmo intervalo.}}
+
+\intertitulo{Por que aparece uma exponencial?}
+Com $m=1$, $k=100$ e $c=20$, o desvio $z=x-120$ satisfaz $z''+20z'+100z=0$. A equação característica é $(r+10)^2=0$. A raiz repetida dá $z=(A+Bt)e^{-10t}$, com $t$ em segundos.
+
+\intertitulo{Use as duas pistas do gesto}
+Em $t=0$, $A=72-120=-48$. Ao derivar, $v_0=B-10A$. Portanto $B=v_0-480$. Na figura~\ref{fig:30-mola}B, $B=-240$. A posição em 0,1 s é $120+(-48-24)e^{-1}\approx93{,}51$ u.
+
+\intertitulo{Uma coincidência útil}
+A velocidade vale $[B-10(A+Bt)]e^{-10t}$. Em 0,1 s, o termo com $B$ se cancela. As duas versões passam por 176,58 u/s, em posições diferentes. Um único valor de velocidade também pode esconder a diferença.
+
+\vfill\nota{\fonteEstudo{https://openstax.org/books/calculus-volume-3/pages/7-3-applications}{OpenStax · Molas}\sepV \fonteEstudo{https://developer.apple.com/videos/play/wwdc2023/10158/}{WWDC23 · Molas}\sepV \relerV{regime}{Regimes}\sepV \relerV{retorno}{Retorno}}
+
+\pagFis{regime}{MOLA / AMORTECIMENTO}{Passou do ponto?}
+\abertura{A linha tracejada indica a posição aberta. Qual trajetória exige espaço adicional depois da chegada? Observe o que acontece aos 300 ms.}
+
+\comparacao{fig:30-regime}
+  {As duas alças saem de 72 u a 240 u/s. Só o amortecimento muda.}
+  {\variante{\regimeV{1}}{Subamortecida, $c=10$}{Aos 300 ms chega a 129,17 u. Cruza o alvo e oscila ao redor dele.}}
+  {\variante{\regimeV{2}}{Superamortecida, $c=30$}{Aos 300 ms chega a 105,54 u. Com essa soltura, aproxima-se do alvo pelo mesmo lado.}}
+
+\intertitulo{Encontre a fronteira}
+A razão de amortecimento é $\zeta=c/(2\sqrt{mk})$. Com $m=1$ e $k=100$, divida $c$ por 20. A figura~\ref{fig:30-regime} mostra $\zeta=0{,}5$ e $1{,}5$. Entre elas, o caso crítico da página anterior tem $\zeta=1$.
+
+\intertitulo{O que a razão garante?}
+Com $0<\zeta<1$, há oscilação amortecida. No caso crítico, pode haver uma passagem pelo alvo com velocidade inicial suficiente. Experimente $v_0=720$ u/s. O fator $-48+240t$ troca de sinal aos 200 ms.
+
+\intertitulo{Proteja a leitura}
+A alça pode ultrapassar 120 u no modelo. Em uma ficha com pouco espaço, verifique se isso cobre o nome da sala. Mantenha o texto em uma região estável. Compare também a abertura direta com redução de movimento.
+
+\vfill\nota{\fonteEstudo{https://openstax.org/books/calculus-volume-3/pages/7-3-applications}{OpenStax · Molas}\sepV \fonteEstudo{https://developer.apple.com/videos/play/wwdc2023/10158/}{WWDC23 · Molas}\sepV \fonteEstudo{https://developer.apple.com/design/human-interface-guidelines/motion}{HIG · Movimento}\sepV \relerV{pratica}{Prática}}
+
+\pagFis{retorno}{INTERRUPÇÃO / INÉRCIA}{Pedir a volta em movimento}
+\abertura{Na versão B do exemplo resolvido, peça a volta 100 ms após soltar. O alvo muda para zero. A alça recua imediatamente?}
+
+\comparacao{fig:30-retorno}
+  {O relógio recomeça no pedido de volta. A posição e a velocidade vêm da abertura.}
+  {\variante{\retornoV{1}}{No pedido}{A alça segue abrindo. O novo destino fica atrás dela. A mola começa a frear o avanço.}}
+  {\variante{\retornoV{2}}{Dezesseis milissegundos depois}{A alça está cerca de 1,33 u adiante do ponto da troca. Já começou a recuar.}}
+
+\intertitulo{Transfira o estado}
+Na figura~\ref{fig:30-retorno}, chame de $q$ o tempo desde o pedido. Use o modelo crítico com $D=0$, $A=x_0-D\approx93{,}51$ e $B=v_0+10A\approx1111{,}71$. A posição passa a ser $x=D+(A+Bq)e^{-10q}$.
+
+\intertitulo{Ache a inversão}
+A velocidade é $(v_0-10Bq)e^{-10q}$. Ela zera em $q=v_0/(10B)\approx0{,}0159$ s. O pequeno avanço vem da velocidade herdada. A decisão de fechar já foi tomada.
+
+\intertitulo{Se a pessoa precisar sair agora}
+A ação de voltar deve estar disponível durante a abertura. Se avançar mais um pouco confundir ou incomodar, use a troca direta. Ao fechar, devolva o foco ao controle que abriu a oficina. Teste uma nova abertura antes do fim.
+
+\vfill\nota{\fonteEstudo{https://developer.apple.com/videos/play/wwdc2023/10158/}{WWDC23 · Molas}\sepV \fonteEstudo{https://developer.apple.com/documentation/swiftui/animation/spring(duration:bounce:blendduration:)}{SwiftUI · Animação}\sepV \relerV{mola}{Mola}\sepV \relerV{pratica}{Prática}}
+
+\pagFis{repouso}{CRITÉRIO / REPOUSO}{A ficha já parou?}
+\abertura{O cartão pode passar pelo destino em alta velocidade. Também pode parar por um instante longe dele. Como decidir quando encerrar o desenho?}
+
+\comparacao{fig:30-repouso}
+  {Mola crítica com saída a 240 u/s. Confira a distância ao alvo e o módulo da velocidade.}
+  {\variante{\repousoV{1}}{Aos 500 ms}{O movimento já é lento. A distância ao destino ainda excede uma unidade.}}
+  {\variante{\repousoV{2}}{Aos 600 ms}{As duas medidas estão dentro dos limites escolhidos para o exercício.}}
+
+\intertitulo{Defina uma regra observável}
+Na figura~\ref{fig:30-repouso}, pedimos $|x-D|\leq1$ u e $|v|\leq10$ u/s ao mesmo tempo. No laboratório, o gráfico continua mostrando a solução matemática. A ficha do teste pode encerrar o movimento ao satisfazer os dois limites.
+
+\intertitulo{Distinga as durações}
+Uma mola ideal amortecida se aproxima do repouso de modo gradual. No SwiftUI, o parâmetro \texttt{duration} de uma mola perceptiva controla o ritmo percebido. Ele pode diferir do tempo até a estabilização segundo uma tolerância escolhida.
+
+\intertitulo{O que já pode funcionar?}
+Deixe a pessoa voltar desde o início e mantenha a sala legível durante a abertura. A posição da alça não comprova que uma reserva foi salva. Confirme essa mudança separadamente.
+
+\vfill\nota{\fonteEstudo{https://developer.apple.com/documentation/swiftui/animation/spring(duration:bounce:blendduration:)}{SwiftUI · Animação}\sepV \fonteEstudo{https://developer.apple.com/documentation/swiftui/spring/init(duration:bounce:)}{Spring}\sepV \fonteEstudo{https://openstax.org/books/calculus-volume-3/pages/7-3-applications}{OpenStax · Molas}\sepV \relerV{ensaio}{Teste}}
+
+\pagFis{ensaio}{PESQUISA / PROTOCOLO}{Quem encontrou a sala?}
+\abertura{“Você chegou à oficina das 15h. Consulte a sala, volte ao roteiro e escolha o nome que acabou de ler.” O que você observaria antes de dar uma pista?}
+
+\comparacao{fig:30-ensaio}
+  {A mesma soltura simulada termina em 72 u. Muda a velocidade entregue à mola crítica.}
+  {\variante{\ensaioV{1}}{A · Reinício em repouso}{A mola parte com velocidade zero. O nome da sala aparece em uma área fixa.}}
+  {\variante{\ensaioV{2}}{B · Continuação do gesto}{A mola recebe 240 u/s. Texto, horário, botões e posição da informação permanecem iguais.}}
+
+\intertitulo{Teste uma hipótese}
+Na figura~\ref{fig:30-ensaio}, zerar a velocidade pode levar alguém a pensar que o gesto falhou. Observe tentativas de abrir de novo e pergunte o que a pessoa esperava. Acertar a sala mede outra parte da tarefa.
+
+\intertitulo{Prepare a comparação}
+Distribua uma versão por pessoa e mantenha aparelho, pergunta e tamanho de texto. A animação representa um gesto gravado. Para avaliar a sensação sob o dedo, repita com arraste real em um aparelho. Anote se a pessoa preferiu a troca direta.
+
+\intertitulo{Registre sem induzir}
+Após a volta, marque a primeira sala indicada. Separe correção independente, acerto com orientação e interrupção. Registre ajuda antes da pista. Se a pessoa desistir, preserve a tentativa na contagem.
+
+\vfill\nota{\fonteEstudo{https://www.gov.uk/service-manual/user-research/using-moderated-usability-testing}{Teste moderado}\sepV \fonteEstudo{https://developer.apple.com/documentation/swiftui/environmentvalues/accessibilityreducemotion}{Preferência}\sepV \fonteEstudo{https://www.w3.org/WAI/WCAG22/Understanding/animation-from-interactions}{WCAG · 2.3.3}\sepV \relerV{dados}{Resultados}}
+
+\pagFis{dados}{PESQUISA / INTERPRETAÇÃO}{Mais acertos, menos autonomia?}
+\abertura{Duas turmas fictícias de dez pessoas fizeram a tarefa. A turma B acertou mais na primeira tentativa. Quantas chegaram à resposta sem ajuda em cada versão?}
+
+\comparacao{fig:30-dados}
+  {Cada ponto preenchido representa um acerto direto sem pista. As turmas são independentes.}
+  {\variante{\dadosV{1}}{A · Reinício em repouso}{Seis acertaram de primeira, três corrigiram sozinhas e uma acertou após receber ajuda.}}
+  {\variante{\dadosV{2}}{B · Continuação do gesto}{Oito acertaram de primeira, uma acertou com ajuda e uma interrompeu a tarefa.}}
+
+\intertitulo{Escolha o denominador}
+Na figura~\ref{fig:30-dados}, mantenha dez pessoas por grupo. O acerto direto passa de 60\% a 80\%. Ao somar as correções sem pista, A chega a 90\% e B a 80\%. Incluindo ajuda, os totais são 100\% e 90\%.
+
+\intertitulo{O que o gráfico não responde?}
+A pergunta sobre a sala exige atenção e memória. Os pontos não contam quantas pessoas tentaram reabrir a ficha nem quem percebeu uma freada. Registre essas ocorrências em campos próprios e ouça o relato após a tarefa.
+
+\intertitulo{Que decisão vale testar?}
+Se a sala for difícil de lembrar, experimente mantê-la no roteiro. Fixe o mesmo movimento nas duas versões desse novo teste. Se houver desconforto, ofereça a alternativa direta. Os números desta página servem para praticar a análise.
+
+\vfill\nota{\fonteEstudo{https://www.gov.uk/service-manual/user-research/using-moderated-usability-testing}{Teste moderado}\sepV \fonteEstudo{https://developer.apple.com/design/human-interface-guidelines/motion}{HIG · Movimento}\sepV \fonteEstudo{https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@media/prefers-reduced-motion}{MDN · Redução}\sepV \relerV{ensaio}{Teste}}
+
+\pagFis{codigo}{APLICAÇÃO / SWIFTUI}{Consulte uma mola no SwiftUI}
+\abertura{No iOS 17 ou posterior, use um playground com SwiftUI para obter duas amostras da mesma abertura. O que a API considera como origem?}
+
+\intertitulo{01\quad Informe a variação}
+A alça parte de 72 e quer chegar a 120. A sobrecarga com \texttt{target} recebe a variação de 48. Somamos a origem ao deslocamento calculado. Aqui cada unidade representa um ponto da interface.
+{\small
+\begin{verbatim}
+import SwiftUI
+
+let mola = Spring(duration: 0.48, bounce: 0.0)
+let origem = 72.0
+let percurso = 120.0 - origem
+
+for v0 in [0.0, 240.0] {
+    for t in [0.0, 0.1, 0.48, 1.0] {
+        let dx = mola.value(target: percurso,
+                            initialVelocity: v0, time: t)
+        let v = mola.velocity(target: percurso,
+                              initialVelocity: v0, time: t)
+        print(v0, t, origem + dx, v)
+    }
+}
+\end{verbatim}
+}
+
+\intertitulo{02\quad Confira a primeira e a última leitura}
+Em zero, espere a posição 72 e a velocidade pedida em pontos por segundo. Compare as duas trajetórias aos 100 ms. Depois, verifique a proximidade de 120 e de velocidade zero. A mola aqui usa duração perceptiva de 0,48 s e oscilação zero. O exercício anterior fixou $m$, $k$ e $c$. Os parâmetros são diferentes.
+
+\intertitulo{03\quad Aplique à vista}
+Para reproduzir a curva suave de duração fixa, use \texttt{Animation.timingCurve(1.0/3, 0, 2.0/3, 1, duration: 0.48)}. Consulte \texttt{accessibilityReduceMotion} na vista e ofereça a troca direta. Preserve o título e o retorno do foco.
+
+\vfill\nota{\fonteEstudo{https://developer.apple.com/documentation/swiftui/spring/init(duration:bounce:)}{Spring}\sepV \fonteEstudo{https://developer.apple.com/documentation/swiftui/spring/value(target:initialvelocity:time:)}{Posição}\sepV \fonteEstudo{https://developer.apple.com/documentation/swiftui/spring/velocity(target:initialvelocity:time:)}{Velocidade}\sepV \fonteEstudo{https://developer.apple.com/documentation/swiftui/animation/timingcurve(_:_:_:_:duration:)}{SwiftUI · Curva}\sepV \fonteEstudo{https://developer.apple.com/documentation/swiftui/environmentvalues/accessibilityreducemotion}{Preferência}}
+
+\pagFis{pratica}{LABORATÓRIO / DÉRIVE}{Do gráfico ao gesto}
+\abertura{Baixe o laboratório 30 e abra o HTML sem rede. Os gráficos usam unidades de desenho e o relógio indica milissegundos. Restaurar recupera os valores iniciais.}
+
+\intertitulo{01\quad Faça uma previsão}
+Em Borda, fixe 480 ms e 50\%. Alterne Reta e Suave. Confira a posição da borda e a velocidade de subida. Passe para Bézier B e avance até 62,5\%. Volte a Suave e dobre a duração. Observe o pico da velocidade e o valor da aceleração em 25\%.
+
+\intertitulo{02\quad Transfira a velocidade}
+Em Alça, mantenha o amortecimento em 20. Compare as saídas a 0 e 240 u/s em 100 ms. Use a segunda e peça Voltar nesse instante. Avance 16 ms na nova trajetória. Explique por que a posição ainda supera 93,51 u.
+
+\intertitulo{03\quad Altere uma coisa por vez}
+Retome a soltura. Com 240 u/s, compare os amortecimentos 10, 20 e 30 aos 300 ms. Depois mantenha 20 e experimente 720 u/s. Reduza o movimento. Leia as amostras no gráfico estático e use os comandos diretos para conferir a sala e voltar.
+
+\intertitulo{04\quad Conduza a tarefa}
+No teste, distribua uma versão por pessoa. Anote tentativas de repetir o gesto. Registre ajuda antes de orientar e copie o resultado antes de encerrar. A simulação não mede o toque real. Use os números fictícios da página 468 para praticar.
+
+\intertitulo{Sem navegador}
+Em uma folha quadriculada, marque 0, 120, 240, 360 e 480 ms. Para cada intervalo use 3 cm. Na vertical, reserve 1 cm para 14 u. Trace a reta e a curva suave. Alinhe uma régua horizontal na altura de 28 u e encontre os instantes em que cada curva cruza a régua.
+
+\vfill\nota{\fonteEstudo{\urlProjeto/tree/main/laboratorio}{Laboratório 30}\sepV \relerV{bezier}{Bézier}\sepV \relerV{mola}{Soltura}\sepV \relerV{retorno}{Volta}\sepV \relerV{dados}{Resultados}}
+
+\pagFis{revisao}{REVISÃO / TRANSFERÊNCIA}{Uma fotografia em movimento}
+\abertura{Na saída da oficina, você puxa uma foto para fechar o álbum. A foto ainda desce quando você solta. A miniatura original está fora da tela. Como preservar a orientação?}
+
+\intertitulo{01\quad Desenhe o percurso}
+Marque um ponto fixo na foto. Escolha os eixos e registre o sentido positivo. Em que instante a foto percorre metade da distância? Mostre duas curvas de mesma duração que dão respostas diferentes. Em qual delas a velocidade final é compatível com o destino?
+\par\nota{\hyperref[cap:fisica-e-matematica-do-motion-design]{\textcolor{Azul}{Início}}\sepV \relerV{regua}{Eixo}\sepV \relerV{subida}{Progresso}\sepV \relerV{taxa}{Velocidade}\sepV \relerV{derivada}{Aceleração}\sepV \relerV{duracao}{Duração}}
+
+\intertitulo{02\quad Escolha a resposta}
+Que medida do gesto você levaria para a animação? Compare reiniciar em repouso e preservar a velocidade do dedo. Quanto espaço existe além do alvo? Se o título sair da área legível, o que pode ficar parado? Experimente uma volta antes de terminar.
+\par\nota{\relerV{ritmo}{Ritmo}\sepV \relerV{bezier}{Bézier}\sepV \relerV{amostra}{Quadros}\sepV \relerV{soltura}{Gesto}\sepV \relerV{forca}{Forças}\sepV \relerV{mola}{Mola}\sepV \relerV{regime}{Regimes}}
+
+\intertitulo{03\quad Retome o álbum}
+Com a animação desligada, como reconhecer a foto que acabou de fechar? Defina onde devolver o foco e peça à pessoa que escolha a foto seguinte. Registre primeira escolha, recuperação independente, ajuda e interrupção. Qual resultado faria você revisar a transição?
+\par\nota{\relerV{retorno}{Volta}\sepV \relerV{repouso}{Parada}\sepV \relerV{ensaio}{Teste}\sepV \relerV{dados}{UX}\sepV \relerV{codigo}{SwiftUI}\sepV \relerV{pratica}{Prática}}
+
+\intertitulo{Quando chega outro comando}
+Se a pessoa pedir uma nova abertura antes de terminar a volta, quais dados precisam sobreviver? No capítulo 31, vamos organizar esses eventos em uma máquina de estados e acompanhar a posição de leitura, a sessão e o foco.
+
+\vfill\nota{\fonteEstudo{\urlProjeto/tree/main/volume-3}{Volume III · Exercícios}\sepV \fonteEstudo{\urlProjeto/tree/main/laboratorio}{Laboratório 30}\sepV \hyperref[cap:fisica-e-matematica-do-motion-design]{\textcolor{Azul}{Início do capítulo}}}
+\voltarAoPlano
+\endgroup

@@ -1,0 +1,484 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Do roteiro ao ingresso · Laboratório 29</title>
+<style>
+* { box-sizing: border-box; min-width: 0 }
+[hidden] { display: none !important }
+:root {
+  color-scheme: light dark;
+  --bg: #edf2fa; --paper: white; --text: #101b31; --soft: #47566d; --blue: #214fca; --on: white;
+  --green: #08645b; --light: #daf5ef; --line: #c3d0e2; --error: #952f22; --rose: #fff0eb;
+  font: 100%/1.5 system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0e1626; --paper: #1a283e; --text: #f7f9ff; --soft: #c6d4e9; --blue: #abcbff;
+    --on: #101b31; --green: #91e2d9; --light: #123e40; --line: #526885;
+    --error: #ffb9ad; --rose: #3d2529;
+  }
+}
+body { margin: 0; background: var(--bg); color: var(--text); overflow-wrap: anywhere; accent-color: var(--blue);
+  font-variant-numeric: tabular-nums }
+main, noscript article { width: min(64rem,94%); margin: auto; padding-block: 4vh }
+h1,h2,h3,p,fieldset,legend,dl,dd,ol,ul { margin: 0; padding: 0; border: 0 }
+h1,h2,h3 { line-height: 1.16; letter-spacing: -.025em; text-wrap: balance }
+h1 { font-size: clamp(1.8rem,4.2vw,2.65rem) }
+h2,legend { font-size: 1.4rem; font-weight: 720 }
+legend { margin-bottom: .8rem }
+ul,ol { padding-inline-start: 1.4rem }
+li+li, dt:not(:first-child) { margin-top: .6rem }
+p, small, dt, footer { color: var(--soft) }
+label, dd, button, summary { font-weight: 650 }
+small, .rotulo { font-size: .875rem }
+.rotulo { color: var(--green); font-weight: 750; letter-spacing: .07em; text-transform: uppercase }
+.pilha, .colunas { display: grid; gap: 1.1rem; align-content: start }
+.colunas { align-items: start }
+.curta { gap: .65rem }
+.linha, .acoes, .opcao { display: flex; gap: .75rem; align-items: center; flex-wrap: wrap }
+.linha { justify-content: space-between }
+.painel { background: var(--paper); border-radius: 1.5rem; padding: clamp(1rem,3vw,2rem) }
+.separar { border-top: 1px solid var(--line); padding-top: 1.1rem }
+button,input { font: inherit; margin: 0; max-width: 100%; color: inherit }
+button {
+  background: var(--paper); border: 1px solid var(--soft); border-radius: .95rem; padding: .65rem .9rem }
+button, input[type=range], summary, .opcao { min-height: 48px }
+input[type=range] { width: 100% }
+input[type=checkbox] { height: 1.25rem; width: 1.25rem; flex: none }
+button,summary,.opcao,input[type=checkbox],input[type=range] { cursor: pointer }
+button { touch-action: manipulation; color: var(--blue); border-color: currentColor; font-weight: 650 }
+button.principal { color: var(--on); background: var(--blue); border-color: var(--blue) }
+summary { padding: .7rem 0; color: var(--blue) }
+button:enabled:hover, summary:hover { text-decoration: underline }
+button:enabled:active { color: var(--paper); background: var(--text) }
+button:disabled { color: var(--soft); background: var(--bg); cursor: default; border-style: dashed }
+:focus-visible, [tabindex="-1"]:focus { outline: 3px dashed var(--blue); outline-offset: 4px }
+.aviso { color: var(--green); font-weight: 650 }
+.aviso:empty { display: none }
+main { max-width: 60rem }
+.painel { border: 1px solid var(--line) }
+.acoes button { flex: 1 1 9rem }
+.resultado, #detalhe { color: var(--green); background: var(--light); padding: 1rem; border-radius: 1rem }
+.opcao { flex-wrap: nowrap }
+.opcao input { width: 1.25rem; height: 1.25rem; flex: none }
+fieldset legend { font-size: 1.2rem }
+.escolhas { display: flex; flex-wrap: wrap; align-items: center; gap: .35rem 1rem }
+.opcao { gap: .5rem }
+.opcao input { margin-left: 3px }
+.figura { background: var(--bg); border-radius: 1.25rem; padding: .55rem }
+#cena { display:block; width:min(100%,16rem); height:auto; margin:auto; font-size:12px; font-weight:600 }
+#cena .papel { fill: var(--paper) }
+#cena .tinta { fill: var(--text) }
+#cena .suave { fill: var(--soft) }
+#cena .branco { fill: white }
+#cartao { fill: #075c53 }
+#valores { display:flex; flex-wrap:wrap; justify-content:space-between; gap:.65rem }
+#valores div { flex: 1 1 5rem }
+dd { font-size:1.25rem; color: var(--green) }
+#percentuais { display:flex; justify-content:space-between; gap:.2rem; flex-wrap:wrap }
+#percentuais button { flex:1 0 3.1rem; padding:.25rem }
+#percentuais [aria-pressed=true], #oficina { background:var(--green); color:var(--paper) }
+#ordem li { padding: .6rem; background:var(--bg); border-radius:.65rem }
+#ordem li::marker { color:var(--soft) }
+#ordem #ingresso { background:var(--light); color:var(--green); font-weight:700 }
+#lista button { width:100%; text-align:left }
+#lista, #bilhete, #folha { grid-area: 1 / 1 }
+#visita { display:grid; position:relative; isolation:isolate }
+#lista { min-height:18rem }
+#bilhete { min-height:18rem }
+#pausa[aria-disabled=true] { color:var(--soft); border-style:dashed }
+#lista { display:grid; gap:.75rem; grid-template-rows:repeat(3,1fr) }
+#lista button, #bilhete { padding:1rem }
+#bilhete, #folha { background:var(--green); color:var(--paper); border-radius:1rem }
+#bilhete { display:grid; align-content:space-between; gap:1rem; z-index:2 }
+#bilhete p { color:inherit }
+#bilhete b { font-size:1.65rem }
+#folha { position:absolute; inset:0; z-index:1; display:grid; align-items:center; padding-inline:1rem; font-weight:700 }
+#folha span { position:relative }
+#folha::before { content:""; position:absolute; inset:0; background:var(--green); border-radius:1rem;
+  transform:scaleY(var(--escala)); transform-origin:center }
+#folha { background:transparent }
+#lista[inert] { visibility:hidden }
+#visita.movendo #lista { visibility:visible }
+#visita.movendo #oficina { visibility:hidden }
+#prova { max-width:32rem; width:100%; margin-inline:auto }
+#aviso { font-weight:650; color:var(--text) }
+#legenda { min-height:3em }
+@media (min-width: 48rem) {
+  .colunas { grid-template-columns:1fr 1fr }
+  .leitura { position:sticky; top:1rem }
+}
+@media (forced-colors:active) {
+  .painel, #bilhete, #lista button, #folha::before { outline:1px solid CanvasText }
+  #cena { forced-color-adjust:none }
+  #percentuais [aria-pressed=true] { border:3px double Highlight }
+  #bilhete, #folha::before { background:Canvas }
+}
+</style>
+</head>
+<body>
+<noscript><article class="painel pilha">
+  <h1>Ensaio em papel</h1>
+  <p>Em 18 de maio há Museu às 10h, oficina na Sala Sol às 15h e Jardim às 17h. Faça cinco cópias desse roteiro. Sobre cada cópia, desenhe o cartão da oficina em torno da altura 144.</p>
+  <p>Use uma grade de 200 por 288. A borda superior fica nas posições 116, 98,5, 60, 21,5 e 4. A inferior fica à mesma distância do centro. Escreva 15h · Sala Sol nos cinco cartões e K82 no último.</p>
+  <p>Percorra a sequência até a metade e volte. Compare com a troca entre o primeiro e o último. Qual visita vem depois da oficina?</p>
+</article></noscript>
+<main id="app" hidden>
+<div id="laboratorio" class="pilha">
+  <header class="pilha curta">
+    <div class="linha"><span class="rotulo">Dérive · Laboratório 29</span><button id="restaurar">Restaurar</button></div>
+    <h1>Do roteiro ao ingresso</h1>
+    <p>Siga a oficina das 15h. Pare na metade e compare a largura do cartão em Zoom e Forma.</p>
+  </header>
+  <div class="colunas">
+    <section class="pilha curta painel leitura" aria-label="Reprodução da transição">
+      <div class="figura">
+        <svg id="cena" viewBox="0 0 200 288" role="img" aria-labelledby="descricao">
+          <title id="descricao">Oficina entre Museu e Jardim</title>
+          <defs><clipPath id="limite"><rect id="janela"/></clipPath></defs>
+          <g text-anchor="middle">
+            <text x="100" y="22" class="suave" font-size="11">18 DE MAIO</text>
+            <g id="museu"><rect class="papel" x="10" y="43" width="180" height="56" rx="13"/>
+              <text class="tinta" x="100" y="76">10h · Museu</text></g>
+            <rect class="papel" x="10" y="189" width="180" height="56" rx="13"/>
+            <text class="tinta" x="100" y="222">17h · Jardim</text>
+            <rect id="cartao"/>
+            <g clip-path="url(#limite)" class="branco">
+              <text id="titulo" x="100" y="148" font-size="14" font-weight="750">15h · Sala Sol</text>
+              <text id="dia" x="100" y="106">18 de maio · Oficina</text>
+              <g id="codigo">
+                <path d="M20 125H180" stroke="white" stroke-dasharray="3 4"/>
+                <text id="numero" x="100" y="174" font-size="28" font-weight="750">K82</text>
+                <text id="local" x="100" y="204" font-size="12">Cópia neste aparelho</text>
+                <text id="ajuste" x="100" y="225" font-size="11">Ingresso da oficina</text>
+              </g>
+            </g>
+          </g>
+        </svg>
+      </div>
+      <div class="acoes">
+        <button id="abrir" class="principal">Abrir</button>
+        <button id="voltar">Voltar</button>
+        <button id="pausa" aria-disabled="true">Pausar</button>
+      </div>
+      <label for="tempo" id="instante">Tempo da abertura</label>
+      <input id="tempo" type="range" value="0" min="0" max="100" step="1">
+      <div id="percentuais" aria-label="Instantes da abertura" role="group">
+        <button>0%</button><button>25%</button><button>50%</button><button>75%</button><button>100%</button>
+      </div>
+      <dl id="valores">
+        <div><dt>Borda</dt><dd id="borda"></dd></div>
+        <div><dt>Largura</dt><dd id="largura"></dd></div>
+        <div><dt>Altura</dt><dd id="altura"></dd></div>
+      </dl>
+      <p id="legenda" role="status"></p>
+    </section>
+    <div class="pilha">
+      <section class="painel pilha curta">
+        <fieldset>
+          <legend>Como abrir o ingresso</legend>
+          <div class="escolhas">
+            <label class="opcao"><input type="radio" name="modo" id="corte">Corte</label>
+            <label class="opcao"><input type="radio" name="modo" id="zoom">Zoom</label>
+            <label class="opcao"><input type="radio" name="modo" id="forma" checked>Forma</label>
+          </div>
+        </fieldset>
+        <p id="modelo"></p>
+        <div class="pilha separar" style="gap:.2rem">
+          <label class="opcao"><input type="checkbox" id="lenta">Câmera lenta (4×)</label>
+          <label class="opcao"><input type="checkbox" id="distrair">Mover Museu</label>
+          <label class="opcao"><input type="checkbox" id="semCopia">Retirar cópia local</label>
+          <label class="opcao"><input type="checkbox" id="reduzir">Reduzir movimento</label>
+        </div>
+        <p id="modo"></p>
+        <p>As medidas usam a grade de 200 por 288 do desenho. A borda é medida a partir do topo. O tempo de referência é de 480 ms. A reprodução lenta preserva a escala do estudo.</p>
+      </section>
+      <section class="painel pilha curta">
+        <h2>Atalhos</h2>
+        <p>O ingresso pode subir? Experimente bloquear a ordem antes de tentar.</p>
+        <ol id="ordem"><li id="mapa">Mapa</li><li id="ingresso">Ingresso · 15h</li><li>Lista</li></ol>
+        <label class="opcao"><input type="checkbox" id="bloqueada">Bloquear ordem</label>
+        <button id="subir">Subir ingresso</button>
+        <p id="resposta" class="aviso" role="status"></p>
+      </section>
+    </div>
+  </div>
+  <section class="painel pilha">
+    <h2>Teste de retomada</h2>
+    <p>Escolha uma versão por pessoa. A rodada começa na ficha da oficina com a cópia disponível. A preferência por menos movimento continua valendo.</p>
+    <fieldset>
+      <legend>Transição na volta</legend>
+      <div class="escolhas">
+        <label class="opcao"><input type="radio" name="versao" id="a" checked>A · Corte</label>
+        <label class="opcao"><input type="radio" name="versao" id="b">B · Forma</label>
+      </div>
+    </fieldset>
+    <button id="iniciar" class="principal">Iniciar teste</button>
+  </section>
+  <footer>Laboratório offline · Dados fictícios · Diagrama de estudo, sem simulação de resposta tátil. Nenhum registro é enviado ou salvo.</footer>
+</div>
+<section id="prova" class="pilha" hidden>
+  <h1>Qual é a próxima visita?</h1>
+  <p>Você acabou de mostrar o ingresso. Volte ao roteiro e escolha a visita que vem logo depois da oficina.</p>
+  <div class="painel pilha">
+    <h2>18 de maio</h2>
+    <div id="visita">
+      <div id="lista" inert>
+        <button id="primeiro">10h · Museu</button>
+        <button id="oficina">15h · Sala Sol</button>
+        <button id="jardim">17h · Jardim</button>
+      </div>
+      <div id="folha" aria-hidden="true" hidden><span>15h · Sala Sol</span></div>
+      <div id="bilhete">
+        <strong>15h · Sala Sol</strong>
+        <p>Oficina de azulejos</p>
+        <b>K82</b>
+        <button id="retomar">Voltar ao roteiro</button>
+      </div>
+    </div>
+    <p id="aviso" tabindex="-1" role="status"></p>
+  </div>
+  <section class="painel pilha curta">
+    <h2>Observador</h2>
+    <div class="acoes" id="controles"><button id="ajuda">Registrar ajuda</button><button id="parar">Interromper</button></div>
+    <p id="resultado" role="status"></p>
+    <button id="sair">Encerrar teste</button>
+  </section>
+</section>
+</main>
+<script>
+"use strict";
+const el = id => document.getElementById(id);
+const sistema = matchMedia("(prefers-reduced-motion: reduce)");
+const reduzir = () => sistema.matches || el("reduzir").checked;
+const direto = () => reduzir() || el("corte").checked;
+const limitar = valor => Math.max(0, Math.min(1,valor));
+const curva = t => t*t*(3-2*t);
+const numero = n => n.toLocaleString("pt-BR",{maximumFractionDigits:2});
+const instantes = [...el("percentuais").querySelectorAll("button")];
+let t = 0, sentido = 1, pedido = null, pausado = false;
+let rodada = null, retorno = null;
+
+function desenhar(fracao) {
+  t = limitar(fracao);
+  const p = curva(t);
+  const zoom = el("zoom").checked && t > 0 && !direto();
+  const w = zoom ? 192*(.2+.8*p) : 180+12*p;
+  const h = 56+224*p;
+  const y = 144-h/2;
+  const falta = el("semCopia").checked;
+  for (const id of ["janela","cartao"]) {
+    const r = el(id);
+    for (const [atributo,valor] of Object.entries({x:100-w/2,y,width:w,height:h,rx:Math.min(w/4,22-10*p)})) {
+      r.setAttribute(atributo,valor);
+    }
+  }
+  const deslocar = el("distrair").checked && !direto() && t>0 && t<1;
+  el("museu").setAttribute("transform","translate(0,"+(deslocar ? -10*Math.sin(3*Math.PI*t)**2 : 0)+")");
+  const escala = zoom ? Math.min(1,w/120) : 1;
+  el("titulo").setAttribute("transform","translate(100,"+(148-98*p)+") scale("+escala+")");
+  el("titulo").setAttribute("x",0);
+  el("titulo").setAttribute("y",0);
+  el("dia").setAttribute("y",169-91*p);
+  el("dia").style.opacity = limitar((p-.35)/.15);
+  el("codigo").style.visibility = t===1 ? "visible" : "hidden";
+  el("numero").textContent = falta ? "Sem cópia" : "K82";
+  el("numero").setAttribute("font-size",falta ? 20 : 28);
+  el("local").textContent = falta ? "Consulte a reserva" : "Cópia neste aparelho";
+  el("ajuste").textContent = falta ? "e tente guardar de novo" : "Ingresso da oficina";
+  const texto = t===0 ? "18 de maio. 10h Museu, 15h Sala Sol, 17h Jardim." :
+    t===1 ? "15h · Sala Sol. " + (falta ? "Sem cópia. Consulte a reserva e tente guardar de novo." : "Ingresso K82 neste aparelho.") :
+    "15h · Sala Sol. Abertura em " + numero(t*100) + "%.";
+  el("descricao").textContent = texto;
+  for (const [id,valor] of Object.entries({borda:y,largura:w,altura:h})) el(id).textContent = numero(valor);
+  el("tempo").value = Math.round(100*t);
+  const relogio = numero(100*t) + "% · " + numero(t*480) + " ms";
+  el("instante").textContent = relogio;
+  el("tempo").setAttribute("aria-valuetext",relogio);
+  instantes.forEach((botao,i)=>botao.setAttribute("aria-pressed",String(t===i/4)));
+  if (pedido===null) el("legenda").textContent = texto;
+}
+
+function parar() {
+  if (pedido!==null) cancelAnimationFrame(pedido);
+  pedido = null;
+  pausado = false;
+  el("pausa").setAttribute("aria-disabled","true");
+  el("pausa").textContent = "Pausar";
+}
+function pausar() {
+  if (pedido===null) return;
+  parar();
+  pausado = t>0 && t<1;
+  desenhar(t);
+  if (pausado) {
+    el("pausa").setAttribute("aria-disabled","false");
+    el("pausa").textContent = "Continuar";
+  }
+}
+function mover(destino) {
+  parar();
+  sentido = destino===1 ? 1 : -1;
+  if (direto() || destino===t) return desenhar(destino);
+  const origem = t;
+  const inicio = performance.now();
+  const duracao = el("lenta").checked ? 1920 : 480;
+  el("pausa").setAttribute("aria-disabled","false");
+  el("legenda").textContent = destino===1 ? "Abrindo a oficina das 15h." : "Voltando ao roteiro.";
+  function proximo(agora) {
+    const valor = limitar(origem + sentido*Math.max(0,agora-inicio)/duracao);
+    if (valor===destino) parar();
+    else pedido = requestAnimationFrame(proximo);
+    desenhar(valor);
+  }
+  pedido = requestAnimationFrame(proximo);
+}
+function ajustar() {
+  const emCurso = pedido!==null || pausado;
+  parar();
+  const sem = direto();
+  el("tempo").disabled = el("lenta").disabled = el("distrair").disabled = sem;
+  instantes.forEach((botao,i)=>botao.disabled = sem && i>0 && i<4);
+  el("modelo").textContent = el("corte").checked ? "Corte troca a lista pela ficha em uma ação." :
+    el("zoom").checked ? "Zoom amplia a ficha na mesma proporção nos dois eixos. Observe a troca de contorno logo no começo." :
+    "Forma mantém a largura próxima à da linha e expande as bordas para cima e para baixo.";
+  el("modo").textContent = reduzir() ? "Movimento reduzido. Abrir e Voltar fazem a troca direta." :
+    sem ? "O corte mostra apenas os dois extremos." : "Use as setas na barra ou escolha um dos cinco instantes.";
+  if (sem && emCurso) desenhar(Number(sentido>0));
+  else if (sem) desenhar(Number(t>=.5));
+  else desenhar(t);
+  if (rodada && retorno!==null && reduzir()) {
+    rodada.exibida = "Forma interrompida por redução";
+    mostrarRoteiro();
+  }
+}
+el("abrir").onclick = ()=>mover(1);
+el("voltar").onclick = ()=>mover(0);
+el("pausa").onclick = ()=> {
+  if (pausado) mover(Number(sentido>0));
+  else pausar();
+};
+el("tempo").oninput = ()=>{ parar(); desenhar(el("tempo").valueAsNumber/100); };
+instantes.forEach((botao,i)=>botao.onclick = ()=>{ parar(); desenhar(i/4); });
+for (const id of ["corte","zoom","forma","reduzir"]) el(id).onchange = ajustar;
+for (const id of ["semCopia","distrair"]) el(id).onchange = ()=>desenhar(t);
+el("lenta").onchange = ()=>{ if (pedido!==null) mover(Number(sentido>0)); };
+sistema.addEventListener("change",ajustar);
+document.addEventListener("visibilitychange",()=>{ if (document.hidden) pausar(); });
+
+function ordenar(subir) {
+  if (subir) el("ordem").prepend(el("ingresso"));
+  else el("mapa").after(el("ingresso"));
+  el("subir").textContent = subir ? "Restaurar ordem" : "Subir ingresso";
+  el("resposta").textContent = subir ? "✓ Ingresso, posição 1 de 3." : "Ordem restaurada. Ingresso, posição 2 de 3.";
+}
+el("subir").onclick = ()=>{
+  const podeSubir = el("ordem").firstElementChild===el("mapa");
+  if (el("bloqueada").checked) {
+    el("resposta").textContent = "Ordem bloqueada. Ingresso continua em " + (podeSubir ? "segundo." : "primeiro.");
+  } else ordenar(podeSubir);
+};
+el("bloqueada").onchange = ()=>{ el("resposta").textContent = ""; };
+
+function pararRetorno() {
+  if (retorno!==null) cancelAnimationFrame(retorno);
+  retorno = null;
+  el("visita").classList.remove("movendo");
+  el("folha").hidden = true;
+}
+function mostrarRoteiro() {
+  pararRetorno();
+  el("bilhete").hidden = true;
+  el("lista").inert = false;
+  el("aviso").textContent = "";
+  el("oficina").focus();
+}
+el("iniciar").onclick = ()=>{
+  parar();
+  rodada = {versao:el("a").checked ? "A" : "B", exibida:"sem volta", primeira:"", ajuda:false, fim:false};
+  el("laboratorio").hidden = true;
+  el("prova").hidden = false;
+  el("lista").inert = true;
+  el("bilhete").hidden = false;
+  el("controles").hidden = false;
+  el("ajuda").disabled = false;
+  el("aviso").textContent = el("resultado").textContent = el("resultado").className = "";
+  el("retomar").focus();
+};
+el("retomar").onclick = ()=>{
+  if (!rodada || rodada.fim || retorno!==null) return;
+  if (rodada.versao==="A" || reduzir()) {
+    rodada.exibida = "Corte";
+    mostrarRoteiro();
+    return;
+  }
+  rodada.exibida = "Forma";
+  el("bilhete").hidden = true;
+  el("folha").hidden = false;
+  el("visita").classList.add("movendo");
+  el("aviso").textContent = "Voltando ao roteiro.";
+  el("aviso").focus({preventScroll:true});
+  const inicio = performance.now();
+  const final = el("oficina").offsetHeight/el("visita").offsetHeight;
+  function voltar(agora) {
+    const f = limitar((agora-inicio)/480);
+    el("folha").style.setProperty("--escala",1-(1-final)*curva(f));
+    if (f===1) mostrarRoteiro();
+    else retorno = requestAnimationFrame(voltar);
+  }
+  voltar(inicio);
+};
+function concluir(desfecho) {
+  if (!rodada || rodada.fim) return;
+  rodada.fim = true;
+  pararRetorno();
+  el("visita").hidden = true;
+  el("aviso").textContent = "";
+  el("controles").hidden = true;
+  el("resultado").className = "resultado";
+  el("resultado").textContent = desfecho + ". Versão " + rodada.versao + ". Transição exibida: " +
+    rodada.exibida + ". Primeira escolha: " + (rodada.primeira || "nenhuma") + ". Ajuda: " + (rodada.ajuda ? "sim" : "não") + ".";
+  el("sair").focus();
+}
+for (const botao of el("lista").children) {
+  botao.onclick = ()=>{
+    if (!rodada || rodada.fim || el("lista").inert) return;
+    rodada.primeira ||= botao.textContent;
+    if (botao.id==="jardim") {
+      concluir(rodada.ajuda ? "Acertou com ajuda" : rodada.primeira===botao.textContent ?
+        "Acertou de primeira" : "Recuperação sem ajuda");
+    } else el("aviso").textContent = "Escolha registrada. Confira qual visita vem depois da oficina.";
+  };
+}
+el("ajuda").onclick = ()=>{
+  rodada.ajuda = true;
+  el("ajuda").disabled = true;
+  el("resultado").textContent = "Ajuda registrada.";
+  if (retorno===null) el(el("bilhete").hidden ? "oficina" : "retomar").focus();
+};
+el("parar").onclick = ()=>concluir("Interrompeu");
+el("sair").onclick = ()=>{
+  pararRetorno();
+  rodada = null;
+  el("prova").hidden = true;
+  el("visita").hidden = false;
+  el("laboratorio").hidden = false;
+  el("iniciar").focus();
+};
+function restaurar() {
+  parar();
+  el("forma").checked = el("a").checked = true;
+  for (const id of ["reduzir","semCopia","distrair","lenta","bloqueada"]) el(id).checked = false;
+  ordenar(false);
+  el("resposta").textContent = "";
+  t = 0;
+  ajustar();
+}
+el("restaurar").onclick = ()=>{ restaurar(); el("abrir").focus(); };
+restaurar();
+el("app").hidden = false;
+</script>
+</body>
+</html>

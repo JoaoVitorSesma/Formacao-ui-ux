@@ -582,3 +582,186 @@ capitulo,titulo,url,data_consulta,versao,status,observacoes
 27,Using moderated usability testing,https://www.gov.uk/service-manual/user-research/using-moderated-usability-testing,2026-12-29,GOV.UK · Service Manual,verificado,Manter instruções neutras e observar os caminhos da recuperação
 27,The progress indicator element,https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/progress,2026-12-29,MDN Web Docs,verificado,Nome acessível e valor ausente na espera indeterminada
 27,Navigator: onLine property,https://developer.mozilla.org/en-US/docs/Web/API/Navigator/onLine,2026-12-29,MDN Web Docs,verificado,Evitar usar o sinal de conectividade como prova de acesso ao serviço
+28,Gestures,https://developer.apple.com/design/human-interface-guidelines/gestures,2026-12-29,Apple HIG,verificado,"Distinguir toque, deslize e arraste e oferecer atalhos opcionais"
+28,Buttons,https://developer.apple.com/design/human-interface-guidelines/buttons,2026-12-29,Apple HIG,verificado,Dar um nome claro ao comando de revelar a sala
+28,Feedback,https://developer.apple.com/design/human-interface-guidelines/feedback,2026-12-29,Apple HIG,verificado,Distinguir prévia de resultado confirmado
+28,Drag and drop,https://developer.apple.com/design/human-interface-guidelines/drag-and-drop,2026-12-29,Apple HIG,verificado,"Explicar origem, destino e efeitos de mover ou copiar"
+28,Pointing devices,https://developer.apple.com/design/human-interface-guidelines/pointing-devices,2026-12-29,Apple HIG,verificado,Indicar o alvo do ponteiro sem depender da passagem do cursor
+28,Keyboards,https://developer.apple.com/design/human-interface-guidelines/keyboards,2026-12-29,Apple HIG,verificado,Permitir acesso aos comandos pela navegação com teclado
+28,Focus and selection,https://developer.apple.com/design/human-interface-guidelines/focus-and-selection,2026-12-29,Apple HIG,verificado,"Distinguir foco, seleção e ativação"
+28,Apple Pencil and Scribble,https://developer.apple.com/design/human-interface-guidelines/apple-pencil-and-scribble,2026-12-29,Apple HIG · iPadOS,verificado,Respeitar preferências e oferecer alternativas ao apertar ou tocar a caneta
+28,"Usar o Controle por Voz no iPhone, iPad ou iPod touch",https://support.apple.com/pt-br/111778,2026-12-29,Suporte Apple · iOS e iPadOS,verificado,Consultar os nomes disponíveis para um comando de voz
+28,Learn basic gestures and controls on Apple Vision Pro,https://support.apple.com/pt-br/guide/apple-vision-pro/tan1e2a29e00/visionos,2026-12-29,Guia Apple Vision Pro · visionOS,verificado,Apontar com o olhar e selecionar com indicador e polegar
+28,Digital Crown,https://developer.apple.com/design/human-interface-guidelines/digital-crown,2026-12-29,Apple HIG · watchOS,verificado,Usar a rotação para percorrer conteúdo no relógio
+28,Action button,https://developer.apple.com/design/human-interface-guidelines/action-button,2026-12-29,Apple HIG · iPhone e Apple Watch,verificado,Respeitar a escolha de um atalho pela pessoa em aparelho compatível
+28,Motion,https://developer.apple.com/design/human-interface-guidelines/motion,2026-12-29,Apple HIG,verificado,Preservar a mudança de estado ao reduzir movimento
+28,Accessibility,https://developer.apple.com/design/human-interface-guidelines/accessibility,2026-12-29,Apple HIG,verificado,Repetir uma tarefa por métodos de entrada diferentes
+28,DragGesture,https://developer.apple.com/documentation/swiftui/draggesture,2026-12-29,Apple SwiftUI,verificado,Reconhecer o arraste e usar o valor na conclusão
+28,translation,https://developer.apple.com/documentation/swiftui/draggesture/value/translation,2026-12-29,Apple SwiftUI,verificado,Calcular o deslocamento desde o início do gesto
+28,GestureState,https://developer.apple.com/documentation/swiftui/gesturestate,2026-12-29,Apple SwiftUI,verificado,Repor o estado transitório após o gesto
+28,DisclosureGroup,https://developer.apple.com/documentation/swiftui/disclosuregroup,2026-12-29,Apple SwiftUI,verificado,Agrupar controle e conteúdo que pode ser expandido
+28,draggable(_:),https://developer.apple.com/documentation/swiftui/view/draggable(_:),2026-12-29,Apple SwiftUI,verificado,Representar um item transferível no SwiftUI
+28,Understanding SC 2.5.2 Pointer Cancellation,https://www.w3.org/WAI/WCAG22/Understanding/pointer-cancellation.html,2026-12-29,W3C · WCAG 2.2,verificado,Evitar ativação irreversível ao pressionar
+28,Understanding SC 2.5.7 Dragging Movements,https://www.w3.org/WAI/WCAG22/Understanding/dragging-movements.html,2026-12-29,W3C · WCAG 2.2,verificado,Fornecer alternativa com ponteiro único sem arraste
+28,Understanding SC 2.5.3 Label in Name,https://www.w3.org/WAI/WCAG22/Understanding/label-in-name.html,2026-12-29,W3C · WCAG 2.2,verificado,Incluir o texto visível no nome acessível
+28,Understanding SC 2.4.3 Focus Order,https://www.w3.org/WAI/WCAG22/Understanding/focus-order.html,2026-12-29,W3C · WCAG 2.2,verificado,Conferir a ordem de foco ao expandir e recolher o detalhe
+28,Understanding SC 2.1.1 Keyboard,https://www.w3.org/WAI/WCAG22/Understanding/keyboard.html,2026-12-29,W3C · WCAG 2.2,verificado,Verificar operação por teclado
+28,Understanding SC 2.3.3 Animation from Interactions,https://www.w3.org/WAI/WCAG22/Understanding/animation-from-interactions.html,2026-12-29,W3C · WCAG 2.2,verificado,Permitir desligar deslocamentos visuais não essenciais
+28,Understanding SC 2.5.1 Pointer Gestures,https://www.w3.org/WAI/WCAG22/Understanding/pointer-gestures.html,2026-12-29,W3C · WCAG 2.2,verificado,Distinguir trajetória exigida de simples deslocamento
+28,Disclosure (Show/Hide) Pattern,https://www.w3.org/WAI/ARIA/apg/patterns/disclosure/,2026-12-29,W3C · ARIA APG,verificado,Expor o estado expandido e ativar com Enter ou Espaço
+28,Element: setPointerCapture() method,https://developer.mozilla.org/en-US/docs/Web/API/Element/setPointerCapture,2026-12-29,MDN Web Docs,verificado,Receber eventos de um ponteiro fora da área inicial
+28,Element: pointercancel event,https://developer.mozilla.org/en-US/docs/Web/API/Element/pointercancel_event,2026-12-29,MDN Web Docs,verificado,Descartar uma prévia interrompida pelo navegador
+28,touch-action,https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/touch-action,2026-12-29,MDN Web Docs,verificado,Restringir a captura do gesto à área que precisa dela
+28,Using moderated usability testing,https://www.gov.uk/service-manual/user-research/using-moderated-usability-testing,2026-12-29,GOV.UK · Service Manual,verificado,Planejar uma tarefa neutra e registrar caminhos e orientação
+28,Eyes,https://developer.apple.com/design/human-interface-guidelines/eyes,2026-12-29,Apple HIG · visionOS,verificado,Manter alvos separados e evitar confundir atenção com intenção
+28,VoiceOver,https://developer.apple.com/design/human-interface-guidelines/voiceover,2026-12-29,Apple HIG,verificado,Descrever o controle e seu estado para leitura assistida
+28,Voice Control evaluation criteria,https://developer.apple.com/help/app-store-connect/manage-app-accessibility/voice-control-evaluation-criteria,2026-12-29,Apple · App Store Connect,verificado,Conferir o acesso aos fluxos por comandos de voz
+29,Motion,https://developer.apple.com/design/human-interface-guidelines/motion,2026-12-30,Apple · Human Interface Guidelines,verificado,Usar movimento para orientar e evitar distrações
+29,Tab bars,https://developer.apple.com/design/human-interface-guidelines/tab-bars,2026-12-30,Apple · Human Interface Guidelines,verificado,Manter a navegação principal estável durante uma consulta
+29,Feedback,https://developer.apple.com/design/human-interface-guidelines/feedback,2026-12-30,Apple · Human Interface Guidelines,verificado,Sinal imediato e resultado da ação
+29,Gestures,https://developer.apple.com/design/human-interface-guidelines/gestures,2026-12-30,Apple · Human Interface Guidelines,verificado,Acompanhamento do dedo e alternativa por botão
+29,Playing haptics,https://developer.apple.com/design/human-interface-guidelines/playing-haptics,2026-12-30,Apple · Human Interface Guidelines,verificado,Relacionar a resposta tátil com o evento e manter pistas visuais
+29,SF Symbols,https://developer.apple.com/design/human-interface-guidelines/sf-symbols,2026-12-30,Apple · Human Interface Guidelines,verificado,Usar símbolos que comuniquem o estado da ação
+29,Accessibility,https://developer.apple.com/design/human-interface-guidelines/accessibility,2026-12-30,Apple · Human Interface Guidelines,verificado,Testar a tarefa com movimento reduzido
+29,Enhance your UI animations and transitions,https://developer.apple.com/videos/play/wwdc2024/10145/,2026-12-30,Apple · WWDC24,verificado,Transição de zoom em navegação e identidade da origem
+29,Animate symbols in your app,https://developer.apple.com/videos/play/wwdc2023/10258/,2026-12-30,Apple · WWDC23,verificado,Efeitos discretos e troca de símbolo
+29,Applying Liquid Glass to custom views,https://developer.apple.com/documentation/SwiftUI/Applying-Liquid-Glass-to-custom-views,2026-12-30,Apple · SwiftUI · iOS 26,verificado,Coordenar formas com identidade dentro de um GlassEffectContainer
+29,Explore SwiftUI animation,https://developer.apple.com/videos/play/wwdc2023/10156/,2026-12-30,Apple · WWDC23,verificado,Separar valor de destino e apresentação intermediária
+29,Reduced Motion evaluation criteria,https://developer.apple.com/help/app-store-connect/manage-app-accessibility/reduced-motion-evaluation-criteria,2026-12-30,Apple · App Store Connect,verificado,Conferir o percurso principal com Reduzir Movimento
+29,matchedGeometryEffect(id:in:properties:anchor:isSource:),https://developer.apple.com/documentation/swiftui/view/matchedgeometryeffect(id:in:properties:anchor:issource:),2026-12-30,Apple · SwiftUI,verificado,Vincular geometria por identificador e espaço de nomes
+29,matchedTransitionSource(id:in:),https://developer.apple.com/documentation/swiftui/view/matchedtransitionsource(id:in:),2026-12-30,Apple · SwiftUI · iOS 18,verificado,Identificar a origem da transição de navegação
+29,zoom(sourceID:in:),https://developer.apple.com/documentation/swiftui/navigationtransition/zoom(sourceid:in:),2026-12-30,Apple · SwiftUI · iOS 18,verificado,Relacionar o destino à origem do zoom
+29,accessibilityReduceMotion,https://developer.apple.com/documentation/swiftui/environmentvalues/accessibilityreducemotion,2026-12-30,Apple · SwiftUI,verificado,Consultar a preferência para reduzir o movimento
+29,sensoryFeedback(_:trigger:),https://developer.apple.com/documentation/swiftui/view/sensoryfeedback(_:trigger:),2026-12-30,Apple · SwiftUI · iOS 17,verificado,Acionar um sinal associado a uma mudança de valor
+29,withAnimation(_:_:),https://developer.apple.com/documentation/swiftui/withanimation(_:_:),2026-12-30,Apple · SwiftUI,verificado,Animar uma mudança de estado local
+29,Understanding SC 2.3.3 Animation from Interactions,https://www.w3.org/WAI/WCAG22/Understanding/animation-from-interactions.html,2026-12-30,W3C · WCAG 2.2 · AAA,verificado,Oferecer alternativa à animação não essencial disparada pela interação
+29,Understanding SC 2.4.3 Focus Order,https://www.w3.org/WAI/WCAG22/Understanding/focus-order.html,2026-12-30,W3C · WCAG 2.2 · A,verificado,Manter uma sequência lógica de navegação
+29,Understanding SC 4.1.3 Status Messages,https://www.w3.org/WAI/WCAG22/Understanding/status-messages.html,2026-12-30,W3C · WCAG 2.2 · AA,verificado,Anunciar mudanças sem deslocar o foco
+29,prefers-reduced-motion,https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@media/prefers-reduced-motion,2026-12-30,MDN · CSS,verificado,Consultar a preferência do sistema no navegador
+29,Window: requestAnimationFrame() method,https://developer.mozilla.org/en-US/docs/Web/API/Window/requestAnimationFrame,2026-12-30,MDN · Web APIs,verificado,Calcular o andamento pelo tempo informado no quadro
+29,Dialog (Modal) Pattern,https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/,2026-12-30,W3C · ARIA APG,verificado,Entrada de foco e retorno ao controle de origem
+29,Using moderated usability testing,https://www.gov.uk/service-manual/user-research/using-moderated-usability-testing,2026-12-30,GOV.UK · Service Manual,verificado,Observar uma tarefa sem sugerir o caminho
+29,GlassEffectContainer,https://developer.apple.com/documentation/swiftui/glasseffectcontainer,2026-12-30,Apple · SwiftUI · iOS 26,verificado,Distinguir a transição de controles do material de fundo do ingresso
+30,Motion,https://developer.apple.com/design/human-interface-guidelines/motion,2026-12-30,Apple · HIG,verificado,Justificar o movimento pela tarefa e evitar distrações
+30,Animate with springs,https://developer.apple.com/videos/play/wwdc2023/10158/,2026-12-30,Apple · WWDC23,verificado,Velocidade da soltura e troca de destino durante o movimento
+30,Explore SwiftUI animation,https://developer.apple.com/videos/play/wwdc2023/10156/,2026-12-30,Apple · WWDC23,verificado,Interpolação e propriedades animáveis
+30,timingCurve(_:_:_:_:duration:),https://developer.apple.com/documentation/swiftui/animation/timingcurve(_:_:_:_:duration:),2026-12-30,Apple · SwiftUI,verificado,Dois controles da curva cúbica e duração em segundos
+30,spring(duration:bounce:blendDuration:),https://developer.apple.com/documentation/swiftui/animation/spring(duration:bounce:blendduration:),2026-12-30,Apple · SwiftUI,verificado,Ritmo perceptivo e troca entre molas na mesma propriedade
+30,Spring.init(duration:bounce:),https://developer.apple.com/documentation/swiftui/spring/init(duration:bounce:),2026-12-30,Apple · SwiftUI · iOS 17,verificado,Inicialização por duração e oscilação
+30,value(target:initialVelocity:time:),https://developer.apple.com/documentation/swiftui/spring/value(target:initialvelocity:time:),2026-12-30,Apple · SwiftUI,verificado,Posição relativa à origem para uma variação desejada
+30,velocity(target:initialVelocity:time:),https://developer.apple.com/documentation/swiftui/spring/velocity(target:initialvelocity:time:),2026-12-30,Apple · SwiftUI,verificado,Velocidade instantânea a partir da mesma condição inicial
+30,accessibilityReduceMotion,https://developer.apple.com/documentation/swiftui/environmentvalues/accessibilityreducemotion,2026-12-30,Apple · SwiftUI,verificado,Preferência do sistema para reduzir movimento
+30,University Physics Volume 1 · Ch. 3 Summary,https://openstax.org/books/university-physics-volume-1/pages/3-summary,2026-12-30,OpenStax · Física,verificado,Deslocamento e derivadas temporais em uma dimensão
+30,Calculus Volume 3 · 7.3 Applications,https://openstax.org/books/calculus-volume-3/pages/7-3-applications,2026-12-30,OpenStax · Cálculo,verificado,Sistema massa-mola e regimes de amortecimento
+30,Parametric Curves,https://courses.cs.washington.edu/courses/cse457/21au/assets/lectures/parametric-curves.pdf,2026-12-30,University of Washington · CSE 457,verificado,Base polinomial da curva cúbica de Bézier
+30,CSS Easing Functions Level 1,https://www.w3.org/TR/css-easing-1/,2026-12-30,W3C · CSS,verificado,Progresso de entrada e de saída da curva cúbica
+30,cubic-bezier(),https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/easing-function/cubic-bezier,2026-12-30,MDN · CSS,verificado,Limites dos dois controles e forma da curva
+30,Window: requestAnimationFrame() method,https://developer.mozilla.org/en-US/docs/Web/API/Window/requestAnimationFrame,2026-12-30,MDN · Web APIs,verificado,Usar tempo decorrido sob diferentes taxas de atualização
+30,prefers-reduced-motion,https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@media/prefers-reduced-motion,2026-12-30,MDN · CSS,verificado,Responder à preferência do navegador
+30,Understanding SC 2.3.3 Animation from Interactions,https://www.w3.org/WAI/WCAG22/Understanding/animation-from-interactions,2026-12-30,W3C · WCAG 2.2 · AAA,verificado,Desativar animação não essencial disparada pela interação
+30,Using moderated usability testing,https://www.gov.uk/service-manual/user-research/using-moderated-usability-testing,2026-12-30,GOV.UK · Service Manual,verificado,Tarefa neutra e registro da primeira ação sem pistas
+31,Motion,https://developer.apple.com/design/human-interface-guidelines/motion,2026-12-30,Apple · HIG,verificado,Manter a orientação e reduzir distrações
+31,Scroll views,https://developer.apple.com/design/human-interface-guidelines/scroll-views,2026-12-30,Apple · HIG,verificado,Pistas de rolagem e comportamento esperado
+31,Toolbars,https://developer.apple.com/design/human-interface-guidelines/toolbars,2026-12-30,Apple · HIG,verificado,Título da vista e acesso às ações
+31,Managing user interface state,https://developer.apple.com/documentation/swiftui/managing-user-interface-state,2026-12-30,Apple · SwiftUI,verificado,Estado local e representações derivadas
+31,onScrollGeometryChange(for:of:action:),https://developer.apple.com/documentation/swiftui/view/onscrollgeometrychange(for:of:action:),2026-12-30,Apple · SwiftUI · iOS 18,verificado,Transformar medidas em um valor comparável
+31,scrollPosition(id:anchor:),https://developer.apple.com/documentation/swiftui/view/scrollposition(id:anchor:),2026-12-30,Apple · SwiftUI · iOS 17,verificado,Identidade e alinhamento na rolagem
+31,FocusState,https://developer.apple.com/documentation/swiftui/focusstate,2026-12-30,Apple · SwiftUI,verificado,Vincular o foco a uma escolha opcional
+31,spring(duration:bounce:blendDuration:),https://developer.apple.com/documentation/swiftui/animation/spring(duration:bounce:blendduration:),2026-12-30,Apple · SwiftUI,verificado,Preservação da velocidade em animações de mola sucessivas
+31,withAnimation(_:completionCriteria:_:completion:),https://developer.apple.com/documentation/swiftui/withanimation(_:completioncriteria:_:completion:),2026-12-30,Apple · SwiftUI · iOS 17,verificado,Tratar a conclusão da animação que gerou o retorno
+31,accessibilityReduceMotion,https://developer.apple.com/documentation/swiftui/environmentvalues/accessibilityreducemotion,2026-12-30,Apple · SwiftUI,verificado,Preferência de redução de movimento
+31,AccessibilityFocusState,https://developer.apple.com/documentation/swiftui/accessibilityfocusstate,2026-12-30,Apple · SwiftUI,verificado,Distinguir o foco de tecnologias assistivas
+31,ScenePhase,https://developer.apple.com/documentation/swiftui/scenephase,2026-12-30,Apple · SwiftUI,verificado,Distinguir os estados de atividade da cena
+31,Animate with springs,https://developer.apple.com/videos/play/wwdc2023/10158/,2026-12-30,Apple · WWDC23,verificado,Velocidade na mudança de alvo
+31,Demystify SwiftUI,https://developer.apple.com/videos/play/wwdc2021/10022/,2026-12-30,Apple · WWDC21,verificado,Identidade e tempo de vida de uma vista
+31,Disclosure (Show/Hide) Pattern,https://www.w3.org/WAI/ARIA/apg/patterns/disclosure/,2026-12-30,W3C · ARIA APG,verificado,Enter e Espaço e estado de expansão do botão
+31,Understanding SC 2.4.3 Focus Order,https://www.w3.org/WAI/WCAG22/Understanding/focus-order.html,2026-12-30,W3C · WCAG 2.2 · A,verificado,Manter a sequência compreensível
+31,Understanding SC 2.4.11 Focus Not Obscured (Minimum),https://www.w3.org/WAI/WCAG22/Understanding/focus-not-obscured-minimum.html,2026-12-30,W3C · WCAG 2.2 · AA,verificado,Evitar encobrir por inteiro o elemento com foco
+31,Understanding SC 2.3.3 Animation from Interactions,https://www.w3.org/WAI/WCAG22/Understanding/animation-from-interactions.html,2026-12-30,W3C · WCAG 2.2 · AAA,verificado,Alternativa à animação não essencial disparada por interação
+31,Window: requestAnimationFrame() method,https://developer.mozilla.org/en-US/docs/Web/API/Window/requestAnimationFrame,2026-12-30,MDN · Web APIs,verificado,Um relógio para os elementos da transição
+31,HTMLElement: focus() method,https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement/focus,2026-12-30,MDN · Web APIs,verificado,Controlar a rolagem durante a devolução de foco
+31,prefers-reduced-motion,https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@media/prefers-reduced-motion,2026-12-30,MDN · CSS,verificado,Consultar a preferência do sistema
+31,State Chart XML (SCXML),https://www.w3.org/TR/scxml/,2026-12-30,W3C · SCXML 1.0,verificado,Evento e condição de uma transição
+31,Using moderated usability testing,https://www.gov.uk/service-manual/user-research/using-moderated-usability-testing,2026-12-30,GOV.UK · Service Manual,verificado,Tarefa sem orientar a primeira escolha
+31,Overview of scroll anchoring,https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Scroll_anchoring/Overview,2026-12-30,MDN · CSS,verificado,Ajustes de rolagem do navegador ao mudar o conteúdo
+31,Element: getBoundingClientRect() method,https://developer.mozilla.org/en-US/docs/Web/API/Element/getBoundingClientRect,2026-12-30,MDN · Web APIs,verificado,Medir a posição de uma linha em relação à janela de leitura
+32,Writing,https://developer.apple.com/design/human-interface-guidelines/writing,2026-12-30,Apple HIG · multiplataforma,verificado,Voz e tom em cada contexto e linguagem orientada à ação
+32,Right to left,https://developer.apple.com/design/human-interface-guidelines/right-to-left,2026-12-30,Apple HIG · multiplataforma,verificado,Navegação espelhada e elementos visuais que mantêm a orientação
+32,Alerts,https://developer.apple.com/design/human-interface-guidelines/alerts,2026-12-30,Apple HIG · multiplataforma,verificado,Ações comuns reversíveis e decisões de alto impacto
+32,Buttons,https://developer.apple.com/design/human-interface-guidelines/buttons,2026-12-30,Apple HIG · multiplataforma,verificado,Rótulos que antecipam o efeito do botão
+32,Feedback,https://developer.apple.com/design/human-interface-guidelines/feedback,2026-12-30,Apple HIG · multiplataforma,verificado,Retorno adequado à importância do resultado
+32,Writing for interfaces,https://developer.apple.com/videos/play/wwdc2022/10037/,2026-12-30,Apple · WWDC22 · 10037,verificado,Objetivo da tela e escolha das palavras em contexto
+32,Add personality to your app through UX writing,https://developer.apple.com/videos/play/wwdc2024/10140/,2026-12-30,Apple · WWDC24 · 10140,verificado,Voz do produto e tom adequado à situação
+32,Localizing and varying text with a string catalog,https://developer.apple.com/documentation/xcode/localizing-and-varying-text-with-a-string-catalog,2026-12-30,Apple · Xcode,verificado,Extração de frases com contexto e variações de plural
+32,Testing localizations when running your app,https://developer.apple.com/documentation/xcode/testing-localizations-when-running-your-app,2026-12-30,Apple · Xcode,verificado,Idioma e região do aplicativo no esquema de execução
+32,Text,https://developer.apple.com/documentation/swiftui/text,2026-12-30,Apple · SwiftUI,verificado,Inicializadores de Text e comentário para tradução
+32,LocalizedStringKey,https://developer.apple.com/documentation/swiftui/localizedstringkey,2026-12-30,Apple · SwiftUI,verificado,Diferença entre literal localizável e variável String
+32,Date.FormatStyle,https://developer.apple.com/documentation/foundation/date/formatstyle,2026-12-30,Apple · Foundation,verificado,Apresentação de data e hora segundo a localidade
+32,Understanding SC 3.2.4 · Consistent Identification,https://www.w3.org/WAI/WCAG22/Understanding/consistent-identification.html,2026-12-30,W3C · WCAG 2.2 · AA,verificado,Identificação consistente da mesma função em páginas de um conjunto
+32,Understanding SC 2.5.3 · Label in Name,https://www.w3.org/WAI/WCAG22/Understanding/label-in-name.html,2026-12-30,W3C · WCAG 2.2 · A,verificado,Rótulo visível no nome acessível
+32,Understanding SC 3.3.3 · Error Suggestion,https://www.w3.org/WAI/WCAG22/Understanding/error-suggestion.html,2026-12-30,W3C · WCAG 2.2 · AA,verificado,Sugestão conhecida para erro de entrada detectado e exceções
+32,Understanding SC 4.1.3 · Status Messages,https://www.w3.org/WAI/WCAG22/Understanding/status-messages.html,2026-12-30,W3C · WCAG 2.2 · AA,verificado,Identificação de mensagens de estado sem transferir foco
+32,Structural markup and right-to-left text in HTML,https://www.w3.org/International/questions/qa-html-dir,2026-12-30,W3C · Internationalization,verificado,O atributo dir e o sentido do bloco
+32,Inline markup and bidirectional text in HTML,https://www.w3.org/International/articles/inline-bidi-markup/,2026-12-30,W3C · Internationalization,verificado,Isolamento de sequências em outro sentido com bdi e dir
+32,Intl.DateTimeFormat,https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl/DateTimeFormat,2026-12-30,MDN · JavaScript,verificado,Idioma e fuso explícito ao formatar o instante da oficina
+32,Intl.PluralRules,https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl/PluralRules,2026-12-30,MDN · JavaScript,verificado,Categorias de plural por localidade
+32,Using moderated usability testing,https://www.gov.uk/service-manual/user-research/using-moderated-usability-testing,2026-12-30,GOV.UK · Service Manual,verificado,Tarefa plausível e instruções neutras para pensar em voz alta
+32,Error message,https://design-system.service.gov.uk/components/error-message/,2026-12-30,GOV.UK · Design System,verificado,Explicar a correção junto à entrada preservada
+33,Accessibility,https://developer.apple.com/design/human-interface-guidelines/accessibility,2026-12-30,Apple HIG · multiplataforma,verificado,Tamanho de controle padrão e mínimo no iOS e iPadOS. Alternativas de interação
+33,Typography,https://developer.apple.com/design/human-interface-guidelines/typography,2026-12-30,Apple HIG · multiplataforma,verificado,Dynamic Type e adaptação de layout a tamanhos maiores
+33,Motion,https://developer.apple.com/design/human-interface-guidelines/motion,2026-12-30,Apple HIG · multiplataforma,verificado,Pistas de orientação com menos movimento
+33,Materials,https://developer.apple.com/design/human-interface-guidelines/materials,2026-12-30,Apple HIG · multiplataforma,verificado,Separar controles e conteúdo preservando a leitura
+33,AccessibilityFocusState,https://developer.apple.com/documentation/swiftui/accessibilityfocusstate,2026-12-30,SwiftUI · iOS 15,verificado,Observar e solicitar foco assistivo
+33,accessibilityReduceMotion,https://developer.apple.com/documentation/swiftui/environmentvalues/accessibilityreducemotion,2026-12-30,SwiftUI · iOS 13,verificado,Ler a preferência de movimento
+33,accessibilityReduceTransparency,https://developer.apple.com/documentation/swiftui/environmentvalues/accessibilityreducetransparency,2026-12-30,SwiftUI · iOS 13,verificado,Fundos opacos quando a preferência está ativa
+33,isAccessibilitySize,https://developer.apple.com/documentation/swiftui/dynamictypesize/isaccessibilitysize,2026-12-30,SwiftUI · iOS 15,verificado,Consultar categorias de acessibilidade de Dynamic Type
+33,Performing accessibility testing for your app,https://developer.apple.com/documentation/accessibility/performing-accessibility-testing-for-your-app,2026-12-30,Apple · Accessibility,verificado,Testar tarefas com tecnologias assistivas e documentar o ambiente
+33,VoiceOver,https://developer.apple.com/design/human-interface-guidelines/voiceover,2026-12-30,Apple HIG · VoiceOver,verificado,Ordem de leitura e descrições de elementos
+33,accessibilityElement(children:),https://developer.apple.com/documentation/swiftui/view/accessibilityelement(children:),2026-12-30,Apple · SwiftUI,verificado,Agrupamento de informações relacionadas
+33,Use gestos do VoiceOver no iPhone,https://support.apple.com/pt-br/guide/iphone/iph3e2e2281/ios,2026-12-30,Apple · Manual do iPhone,verificado,Avançar e ativar o elemento selecionado
+33,Dialog (Modal) Pattern,https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/,2026-12-30,W3C · ARIA APG,verificado,Foco inicial e retorno ao elemento de origem
+33,prefers-reduced-transparency,https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@media/prefers-reduced-transparency,2026-12-30,MDN · CSS,verificado,Preferência de transparência e suporte desigual
+33,prefers-reduced-motion,https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@media/prefers-reduced-motion,2026-12-30,MDN · CSS,verificado,Consulta de mídia para redução de movimento
+33,Involving Users in Evaluating Web Accessibility,https://www.w3.org/WAI/test-evaluate/involving-users/,2026-12-30,W3C · WAI,verificado,Incluir pessoas com deficiência na avaliação
+33,Web Content Accessibility Guidelines (WCAG) 2.2,https://www.w3.org/TR/WCAG22/,2026-12-30,W3C · Recomendação,verificado,Critérios e limites de uma alegação de conformidade
+33,The Dialog element,https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/dialog,2026-12-30,MDN · HTML,verificado,Abertura modal e comandos de fechamento
+33,Relative Luminance,https://www.w3.org/WAI/WCAG22/Understanding/relative-luminance.html,2026-12-30,W3C · WCAG 2.2,verificado,Linearização de componentes sRGB e cálculo de luminância
+33,Understanding SC 1.4.1 · Use of Color,https://www.w3.org/WAI/WCAG22/Understanding/use-of-color.html,2026-12-30,W3C · WCAG 2.2 · A,verificado,Estado identificável sem depender da cor
+33,Understanding SC 1.4.3 · Contrast (Minimum),https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html,2026-12-30,W3C · WCAG 2.2 · AA,verificado,Contraste do texto e comparação sem arredondar
+33,Understanding SC 1.4.11 · Non-text Contrast,https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html,2026-12-30,W3C · WCAG 2.2 · AA,verificado,Informação visual necessária ao controle
+33,Understanding SC 1.4.4 · Resize Text,https://www.w3.org/WAI/WCAG22/Understanding/resize-text.html,2026-12-30,W3C · WCAG 2.2 · AA,verificado,Ampliação de texto em até 200%
+33,Understanding SC 1.4.10 · Reflow,https://www.w3.org/WAI/WCAG22/Understanding/reflow.html,2026-12-30,W3C · WCAG 2.2 · AA,verificado,Conteúdo vertical em 320 px CSS e exceções
+33,Understanding SC 2.1.1 · Keyboard,https://www.w3.org/WAI/WCAG22/Understanding/keyboard.html,2026-12-30,W3C · WCAG 2.2 · A,verificado,Operação por teclado
+33,Understanding SC 2.4.3 · Focus Order,https://www.w3.org/WAI/WCAG22/Understanding/focus-order.html,2026-12-30,W3C · WCAG 2.2 · A,verificado,Percurso significativo
+33,Understanding SC 2.4.7 · Focus Visible,https://www.w3.org/WAI/WCAG22/Understanding/focus-visible.html,2026-12-30,W3C · WCAG 2.2 · AA,verificado,Perceber o foco do teclado
+33,Understanding SC 2.4.11 · Focus Not Obscured (Minimum),https://www.w3.org/WAI/WCAG22/Understanding/focus-not-obscured-minimum.html,2026-12-30,W3C · WCAG 2.2 · AA,verificado,Evitar foco totalmente encoberto
+33,Understanding SC 2.5.3 · Label in Name,https://www.w3.org/WAI/WCAG22/Understanding/label-in-name.html,2026-12-30,W3C · WCAG 2.2 · A,verificado,Rótulo no nome acessível
+33,Understanding SC 2.5.7 · Dragging Movements,https://www.w3.org/WAI/WCAG22/Understanding/dragging-movements.html,2026-12-30,W3C · WCAG 2.2 · AA,verificado,Alternativa com um ponteiro sem arrastar
+33,Understanding SC 2.5.8 · Target Size (Minimum),https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html,2026-12-30,W3C · WCAG 2.2 · AA,verificado,Dimensão em pixels CSS e exceção de espaçamento
+33,Understanding SC 2.3.3 · Animation from Interactions,https://www.w3.org/WAI/WCAG22/Understanding/animation-from-interactions.html,2026-12-30,W3C · WCAG 2.2 · AAA,verificado,Desligar movimento não essencial disparado por interação
+33,"Understanding SC 4.1.2 · Name, Role, Value",https://www.w3.org/WAI/WCAG22/Understanding/name-role-value.html,2026-12-30,W3C · WCAG 2.2 · A,verificado,Informação programática do controle
+33,Understanding SC 4.1.3 · Status Messages,https://www.w3.org/WAI/WCAG22/Understanding/status-messages.html,2026-12-30,W3C · WCAG 2.2 · AA,verificado,Informar atualizações sem mudar o foco
+34,Charting data,https://developer.apple.com/design/human-interface-guidelines/charting-data,2027-01-01,Apple · HIG,verificado,Enquadrar a pergunta e manter a continuidade entre visualizações
+34,Charts,https://developer.apple.com/design/human-interface-guidelines/charts,2027-01-01,Apple · HIG,verificado,Marcas e domínio dos eixos. Títulos e descrições para VoiceOver
+34,Maps,https://developer.apple.com/design/human-interface-guidelines/maps,2027-01-01,Apple · HIG,verificado,Anotações e sobreposições. Destacar o ponto selecionado
+34,Lists and tables,https://developer.apple.com/design/human-interface-guidelines/lists-and-tables,2027-01-01,Apple · HIG,verificado,Cabeçalhos informativos e legibilidade do texto das linhas
+34,Pickers,https://developer.apple.com/design/human-interface-guidelines/pickers,2027-01-01,Apple · HIG,verificado,Ordem previsível e seleção de datas e horários no contexto
+34,Accessibility,https://developer.apple.com/design/human-interface-guidelines/accessibility,2027-01-01,Apple · HIG,verificado,Texto maior e pistas além da cor. Descrever conteúdo para VoiceOver
+34,Design an effective chart,https://developer.apple.com/videos/play/wwdc2022/110340/,2027-01-01,Apple · WWDC22,verificado,Escolha de marcas e lacunas entre observações. Audio Graphs
+34,Design app experiences with charts,https://developer.apple.com/videos/play/wwdc2022/110342/,2027-01-01,Apple · WWDC22,verificado,Resumo e detalhe. Preservar seleção e contexto ao mudar de visualização
+34,Hello Swift Charts,https://developer.apple.com/videos/play/wwdc2022/10136/,2027-01-01,Apple · WWDC22,verificado,Construção declarativa de um gráfico com marcas
+34,Swift Charts: Raise the bar,https://developer.apple.com/videos/play/wwdc2022/10137/,2027-01-01,Apple · WWDC22,verificado,Descrições acessíveis e valores das marcas
+34,BarMark,https://developer.apple.com/documentation/charts/barmark,2027-01-01,Apple · Swift Charts · iOS 16+,verificado,Barras verticais por categoria com valores numéricos
+34,Chart,https://developer.apple.com/documentation/charts/chart,2027-01-01,Apple · Swift Charts · iOS 16+,verificado,Compor o gráfico em SwiftUI
+34,ChartContent,https://developer.apple.com/documentation/charts/chartcontent,2027-01-01,Apple · Swift Charts,verificado,accessibilityLabel e accessibilityValue com Text
+34,Chart view modifiers,https://developer.apple.com/documentation/swiftui/view-chart-view,2027-01-01,Apple · SwiftUI,verificado,Domínio de chartYScale
+34,Date,https://developer.apple.com/documentation/foundation/date,2027-01-01,Apple · Foundation,verificado,Instante independente da apresentação local
+34,TimeZone,https://developer.apple.com/documentation/foundation/timezone,2027-01-01,Apple · Foundation,verificado,Região de tempo e deslocamento em relação ao instante
+34,Date.FormatStyle,https://developer.apple.com/documentation/foundation/date/formatstyle,2027-01-01,Apple · Foundation,verificado,Formatação de data e hora em contexto
+34,Intl.DateTimeFormat,https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl/DateTimeFormat,2027-01-01,MDN · JavaScript,verificado,Apresentar o mesmo instante em locais e fusos distintos
+34,Tables with Two Headers,https://www.w3.org/WAI/tutorials/tables/two-headers/,2027-01-01,W3C · WAI,verificado,Associar células a cabeçalhos por linha e coluna
+34,Complex Images,https://www.w3.org/WAI/tutorials/images/complex/,2027-01-01,W3C · WAI,verificado,Descrição breve e equivalente detalhado em texto e tabela
+34,Understanding SC 1.4.1 · Use of Color,https://www.w3.org/WAI/WCAG22/Understanding/use-of-color.html,2027-01-01,W3C · WCAG 2.2 · A,verificado,Evitar que apenas a cor identifique uma rota ou um estado
+34,Understanding SC 1.4.11 · Non-text Contrast,https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html,2027-01-01,W3C · WCAG 2.2 · AA,verificado,Contraste de elementos gráficos necessários à compreensão
+34,Understanding SC 4.1.3 · Status Messages,https://www.w3.org/WAI/WCAG22/Understanding/status-messages.html,2027-01-01,W3C · WCAG 2.2 · AA,verificado,Anunciar novos resultados preservando o foco
+34,Understanding SC 1.4.10 · Reflow,https://www.w3.org/WAI/WCAG22/Understanding/reflow.html,2027-01-01,W3C · WCAG 2.2 · AA,verificado,Distinguir visualizações espaciais e conteúdo que pode refluir

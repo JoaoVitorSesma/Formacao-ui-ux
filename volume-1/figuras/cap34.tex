@@ -1,0 +1,212 @@
+% Pares originais do Dérive. Tempos em minutos, mapas esquemáticos.
+\definecolor{MarZ}{HTML}{144E88}
+\definecolor{MataZ}{HTML}{086354}
+\definecolor{BarroZ}{HTML}{923818}
+\definecolor{GuiaZ}{HTML}{526782}
+\tikzset{baseZ/.style={x=1mm,y=1mm,inner sep=0pt,outer sep=0pt,text=Tinta,
+ line cap=round,line join=round,font=\tipo{10}{12}},
+ forteZ/.style={font=\bfseries\tipo{11}{13}},cantoZ/.style={rounded corners=1.8mm}}
+\newcommand{\telaZ}[3]{%
+ \begin{tikzpicture}[baseZ]
+  \fill[Nevoa,rounded corners=3mm] (0,0) rectangle (79,53);
+  \node[anchor=west,forteZ] at (5,46) {#1};
+  \node[anchor=east] at (74,46) {#2};
+  #3
+ \end{tikzpicture}}
+\newcommand{\centroZ}[2]{\node at (39.5,#1) {#2};}
+\newcommand{\linhaZ}[3]{%
+ \fill[white,cantoZ] (5,#1-5) rectangle (74,#1+5);
+ \node[anchor=west] at (8,#1) {#2};
+ \node[anchor=east,forteZ] at (71,#1) {#3};}
+\newcommand{\faixaForteZ}[2]{%
+ \fill[MarZ,cantoZ] (5,#1-5) rectangle (74,#1+5);
+ \node[text=white,forteZ] at (39.5,#1) {#2};}
+\newcommand{\planoZ}[1]{\telaZ{18 de maio}{Jardim}{%
+ \linhaZ{35}{Fim da oficina}{16h35}
+ \ifnum#1=1
+  \linhaZ{22}{Início da visita}{17h00}
+  \centroZ{9}{25 min entre atividades}
+ \else
+  \linhaZ{22}{Portão Sul até}{16h55}
+  \faixaForteZ{9}{20 min para chegar}
+ \fi}}
+% Barras horizontais. O mesmo domínio à direita de 25 min nas duas escalas.
+\newcommand{\barrasZ}[1]{%
+ \foreach \i in {#1,15,20,25}{
+  \pgfmathsetmacro{\px}{19+52*(\i-#1)/(25-#1)}
+  \draw[GuiaZ!45] (\px,12)--(\px,39);
+  \node at (\px,8) {\i};}
+ \ifnum#1=0
+  \foreach \i in {5,10}{
+   \draw[GuiaZ!45] (19+2.08*\i,12)--(19+2.08*\i,39);
+   \node at (19+2.08*\i,8) {\i};}
+ \fi
+ \foreach \nome/\y/\v in {Lago/33/12,Ponte/20/22}{
+  \pgfmathsetmacro{\fim}{19+52*(\v-#1)/(25-#1)}
+  \node[anchor=west] at (4,\y) {\nome};
+  \fill[MarZ] (19,\y-3) rectangle (\fim,\y+3);
+  \node[anchor=west,forteZ] at (\fim+1.5,\y) {\v};}
+ \draw[GuiaZ,thick] (19,12)--(19,39);}
+\newcommand{\escolhaZ}[1]{\telaZ{Caminhada}{minutos}{%
+ \ifnum#1=1
+  \linhaZ{32}{Lago}{12 min}
+  \linhaZ{19}{Ponte}{22 min}
+  \centroZ{7}{Estimativas das 16h30}
+ \else \barrasZ{0}\fi}}
+\newcommand{\eixoZ}[1]{\telaZ{Caminhada}{minutos}{%
+ \ifnum#1=1 \barrasZ{10}\else \barrasZ{0}\fi}}
+\newcommand{\lacunaZ}[1]{\telaZ{Via Lago}{minutos}{%
+ \foreach \v in {0,8,16}{
+   \draw[GuiaZ!50] (12,13+1.45*\v)--(74,13+1.45*\v);
+   \node[anchor=east] at (10,13+1.45*\v) {\v};}
+ \foreach \x/\hora in {16/16h00,33/16h10,50/16h20,67/16h30}{
+   \node at (\x,7) {\hora};}
+ \ifnum#1=1
+  \draw[MarZ,very thick] (16,33.3)--(33,13)--(50,36.2)--(67,30.4);
+  \fill[MarZ] (33,13) circle (1.4);
+ \else
+  \draw[MarZ,very thick] (50,36.2)--(67,30.4);
+  \draw[GuiaZ,dashed] (33,13)--(33,29);
+  \node[fill=Nevoa,inner sep=1mm] at (33,22) {sem dado};
+ \fi
+ \foreach \x/\y/\v in {16/33.3/14,50/36.2/16,67/30.4/12}{
+  \fill[MarZ] (\x,\y) circle (1.4);
+  \node[fill=Nevoa,inner sep=.25mm] at (\x,\y-4.5) {\v};}}}
+\newcommand{\linhasZ}[1]{\telaZ{Saída às 16h35}{Portão Sul}{%
+ \fill[white,cantoZ] (4,6) rectangle (75,40);
+ \foreach \y in {17,28}{\draw[GuiaZ!40] (6,\y)--(73,\y);}
+ \foreach \x/\a/\b in {15/Rota/Rota,40/Tempo/Minutos,63/Hora/Chegada}{
+   \node[forteZ] at (\x,34) {\ifnum#1=1 \a\else\b\fi};}
+ \foreach \y/\rota/\tempo/\hora in {22.5/Lago/12/16h47,11.5/Ponte/22/16h57}{
+   \node at (15,\y) {\rota};
+   \node at (40,\y) {\tempo};
+   \node at (63,\y) {\hora};}}}
+\newcommand{\painelZ}[1]{\telaZ{Via Lago}{16h30}{%
+ \ifnum#1=1
+  \foreach \x/\v/\a in {15/12/Caminho,39.5/8/Folga,64/5/Antes}{
+   \fill[white,cantoZ] (\x-11,13) rectangle (\x+11,37);
+   \node[font=\bfseries\tipo{17}{20}] at (\x,28) {\v};
+   \node at (\x,19) {\a};}
+  \centroZ{7}{Resumo do dia}
+ \else
+  \faixaForteZ{35}{8 min de folga}
+  \linhaZ{22}{Chegada estimada}{16h47}
+  \linhaZ{9}{Horário limite}{16h55}
+ \fi}}
+\newcommand{\semanaZ}[1]{\telaZ{Maio de 2027}{Terça-feira}{%
+ \foreach \x/\d/\v in {9/D/16,19/S/17,29/T/18,39/Q/19,49/Q/20,59/S/21,69/S/22}{
+  \node at (\x,36) {\d};
+  \ifnum\v=18
+   \fill[MarZ] (\x,26) circle (4.7);
+   \node[text=white,forteZ] at (\x,26) {\v};
+  \else \node at (\x,26) {\v};\fi}
+ \ifnum#1=1
+  \foreach \x in {27,31}{\fill[MarZ] (\x,18) circle (.95);}
+  \centroZ{9}{2 atividades}
+ \else
+  \centroZ{15}{15h00 a 16h35 · Oficina}
+  \centroZ{7}{17h00 a 17h40 · Jardim}
+ \fi}}
+% 2 mm por minuto de 16h35 a 17h05.
+\newcommand{\faixaZ}[1]{\telaZ{Até o portão}{\ifnum#1=1 Lago\else Ponte\fi}{%
+ \foreach \x/\v in {9/16h35,29/16h45,49/16h55,69/17h05}{
+  \draw[GuiaZ!55] (\x,14)--(\x,36);
+  \node at (\x,9) {\v};}
+ \draw[BarroZ,thick,dashed] (49,14)--(49,37);
+ \node[text=BarroZ] at (49,39) {limite};
+ \ifnum#1=1
+  \fill[MarZ] (9,25) rectangle (33,32);
+  \node[text=white] at (21,28.5) {12 min};
+  \draw[MataZ,very thick] (33,23)--(49,23);
+  \node[fill=Nevoa,inner sep=.4mm] at (41,18) {8 min livres};
+ \else
+  \fill[MarZ] (9,25) rectangle (49,32);
+  \fill[BarroZ] (49,25) rectangle (53,32);
+  \node[text=white] at (31,28.5) {22 min};
+  \draw[BarroZ,thick] (53,25)--(53,22);
+  \node[fill=Nevoa,inner sep=.4mm] at (53,18) {2 min depois};
+ \fi}}
+\newcommand{\saldoZ}[1]{\telaZ{Via Lago}{12 minutos}{%
+ \ifnum#1=1
+  \linhaZ{35}{Saída}{16h43}
+  \linhaZ{22}{Chegada}{16h55}
+  \faixaForteZ{9}{No limite · 0 min}
+ \else
+  \linhaZ{35}{Saída}{16h44}
+  \linhaZ{22}{Chegada}{16h56}
+  \faixaForteZ{9}{1 min depois do limite}
+ \fi}}
+\newcommand{\fusoZ}[1]{\telaZ{18 de maio}{\ifnum#1=1 UTC$-$03\else UTC\fi}{%
+ \linhaZ{35}{Saída}{\ifnum#1=1 16h35\else 19h35\fi}
+ \linhaZ{22}{Portão Sul até}{\ifnum#1=1 16h55\else 19h55\fi}
+ \linhaZ{9}{Jardim}{\ifnum#1=1 17h00\else 20h00\fi}}}
+% O esquema mostra conexões, não distâncias ou direções geográficas.
+\newcommand{\mapaZ}[1]{\telaZ{Portão Sul}{Sem escala}{%
+ \fill[white,cantoZ] (4,5) rectangle (75,40);
+ \fill[MarZ!15] (39,22) ellipse (10 and 7);
+ \node at (39,22) {Água};
+ \ifnum#1=1
+  \draw[BarroZ,dashed,thick] (12,18)--(66,18);
+  \node at (39,10) {Linha direta};
+ \else
+  \draw[MarZ,very thick] (12,18)--(23,32)--(55,32)--(66,18);
+  \draw[MataZ,very thick,dashed] (12,18)--(23,13)--(55,13)--(66,18);
+  \node at (39,36) {Ponte · 22 min};
+  \node at (39,9) {Lago · 12 min};
+ \fi
+ \node at (10,26) {Sol};
+ \node at (69,26) {Sul};
+ \fill[Tinta] (12,18) circle (1.5);
+ \fill[Tinta] (64.5,16.5) rectangle (67.5,19.5);}}
+\newcommand{\portaoZ}[1]{\telaZ{Entrada do Jardim}{18 de maio}{%
+ \ifnum#1=1
+  \linhaZ{35}{Mapa salvo}{Norte}
+  \linhaZ{22}{Atualização}{Falhou}
+  \centroZ{9}{Entrada atual por conferir}
+ \else
+  \linhaZ{35}{Mapa salvo}{Norte}
+  \linhaZ{22}{Aviso das 12h}{Sul}
+  \faixaForteZ{9}{Usar Portão Sul}
+ \fi}}
+\newcommand{\sinaisZ}[1]{\telaZ{Limite às 16h55}{Minutos}{%
+ \foreach \y/\r/\c/\v/\d in {31/Lago/MataZ/8/antes,15/Ponte/BarroZ/2/depois}{
+  \fill[white,cantoZ] (5,\y-6) rectangle (74,\y+6);
+  \node[anchor=west,forteZ] at (9,\y) {\r};
+  \fill[\c] (33,\y) circle (2);
+  \node[anchor=east] at (70,\y) {\ifnum#1=1 \v\else \v~min \d\fi};}}}
+\newcommand{\selecaoZ}[1]{\telaZ{Ponte selecionada}{Saída}{%
+ \ifnum#1=1
+  \linhaZ{35}{Nova saída}{16h40}
+  \linhaZ{22}{Chegada pela Ponte}{16h57}
+  \centroZ{9}{2 min depois do limite}
+ \else
+  \linhaZ{35}{Nova saída}{16h40}
+  \linhaZ{22}{Chegada pela Ponte}{17h02}
+  \centroZ{9}{7 min depois do limite}
+ \fi}}
+\newcommand{\vozZ}[1]{\telaZ{Caminho pelo Lago}{Leitura}{%
+ \ifnum#1=1
+  \fill[white,cantoZ] (5,14) rectangle (74,34);
+  \centroZ{24}{Gráfico com duas barras}
+ \else
+  \centroZ{35}{Da sala Sol ao Portão Sul}
+  \linhaZ{22}{Via Lago}{12 min}
+  \linhaZ{9}{Saída às 16h35}{16h47}
+ \fi}}
+\newcommand{\ensaioZ}[1]{\telaZ{Jardim}{Via Lago}{%
+ \ifnum#1=1
+  \draw[MarZ,very thick] (10,27)--(20,34)--(59,34)--(69,27);
+  \node at (39.5,29) {12 min};
+  \node at (13,22) {Sala Sol};
+  \node at (65,22) {Portão Sul};
+  \centroZ{17}{16h35 a 16h47}
+ \else
+  \centroZ{34}{16h35 · Sair da sala Sol}
+  \centroZ{25}{12 min pelo Lago}
+  \centroZ{16}{16h47 · Chegar ao Portão Sul}
+ \fi
+ \centroZ{7}{Prazo · 16h55}}}
+\newcommand{\dadosZ}[1]{\telaZ{Quatro consultas}{\ifnum#1=1 Gráfico\else Lista\fi}{%
+ \linhaZ{35}{Chegada correta}{\ifnum#1=1 4 de 4\else 3 de 4\fi}
+ \linhaZ{22}{Portão correto}{\ifnum#1=1 3 de 4\else 3 de 4\fi}
+ \faixaForteZ{9}{Ambos · \ifnum#1=1 3 de 4\else 2 de 4\fi}}}

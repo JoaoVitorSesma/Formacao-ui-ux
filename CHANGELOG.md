@@ -1,6 +1,55 @@
 # Histórico de alterações
 
-## Em preparação · Capítulo 27 · Estados, feedback e tratamento de erros
+## Em preparação · Capítulo 34 · Visualização de dados e informações
+
+- O [Volume I](publicacao/Formacao_UI_UX_Volume_I.pdf) chega a 551 páginas. O capítulo 34 ocupa as páginas 532 a 551 e mantém a paginação anterior.
+- Dezessete figuras comparam escalas de gráficos, tabelas, indicadores, calendários, linhas do tempo e mapas. O exemplo de Swift Charts atribui um nome e uma duração a cada barra.
+- O [laboratório 34](laboratorio/34-informacao.html) permite variar caminho, saída e fuso, simular a falta de confirmação da entrada e recuperar as mesmas informações em texto.
+- O [Volume III](volume-3/) chega a 136 atividades com gabaritos. As quatro novas tratam de uma escala de tempo, uma leitura ausente, uma visita que muda de dia e uma comparação de respostas por tentativa.
+
+## Em preparação · Capítulo 33 · Acessibilidade e inclusão
+
+- O [Volume I](publicacao/Formacao_UI_UX_Volume_I.pdf) chega a 531 páginas. O capítulo 33 ocupa as páginas 512 a 531 e mantém a paginação anterior.
+- Dezessete figuras mostram como percorrer a agenda, medir contraste e espaçamento e comparar o ingresso com e sem efeitos. O exemplo em SwiftUI separa a descrição da ação e adapta a linha ao tamanho do texto.
+- O [laboratório 33](laboratorio/33-acessibilidade.html) permite abrir e fechar o ingresso, verificar a volta do foco, mudar a ordem sem arrastar e distinguir uma correção autônoma de uma intervenção.
+- O [Volume III](volume-3/) chega a 132 atividades com gabaritos. Os quatro novos exercícios tratam da agenda do museu, de uma placa sobre uma foto, de alças na lista e de seis percursos fictícios.
+
+## Em preparação · Capítulo 32 · UX Writing e comunicação
+
+- O [Volume I](publicacao/Formacao_UI_UX_Volume_I.pdf) chega a 511 páginas. O capítulo 32 abre o módulo 7 nas páginas 492 a 511.
+- Dezessete figuras comparam termos, títulos, comandos, mensagens de incerteza e escolhas de localização. O trecho em SwiftUI inclui contexto para a tradução do botão.
+- O [laboratório 32](laboratorio/32-escrita.html) cruza seis situações de rede e cópia, compara os textos em três idiomas e registra o que a pessoa entendeu antes de liberar os comandos.
+- O [Volume III](volume-3/) chega a 128 atividades com gabaritos. Os quatro exercícios novos tratam de uma agenda compartilhada, um passe no trem, um portão e um teste de compreensão.
+
+## Em preparação · Capítulo 31 · Design de comportamentos dinâmicos
+
+- O capítulo 31 fecha o módulo 6 nas páginas 472 a 491 do [Volume I](publicacao/Formacao_UI_UX_Volume_I.pdf). Os capítulos anteriores conservam a paginação.
+- Dezessete figuras acompanham a sessão das 15h desde a abertura até a volta ao roteiro. O exemplo em SwiftUI mostra quando compactar e expandir a barra do roteiro.
+- O [laboratório 31](laboratorio/31-comportamento.html) permite inverter o movimento, entregar um aviso antigo e mudar o roteiro. O teste compara duas margens de leitura com o foco na mesma visita.
+- O [Volume III](volume-3/) reúne 124 atividades com gabaritos. Os quatro novos exercícios tratam de uma fila de reprodução, uma parada de bonde, uma legenda em movimento e um teste de retomada.
+
+## Em preparação · Capítulo 30 · Física e matemática do Motion Design
+
+- O [Volume I](publicacao/Formacao_UI_UX_Volume_I.pdf) chega a 471 páginas. O capítulo 30 ocupa as páginas 452 a 471 e mantém a paginação dos capítulos anteriores.
+- Dezessete figuras explicam a relação entre posição, velocidade e aceleração, a parametrização de Bézier, a transferência do gesto para a mola e o pedido de volta em movimento. O exemplo em SwiftUI consulta posição e velocidade em quatro instantes.
+- O [laboratório 30](laboratorio/30-fisica.html) sincroniza dois gráficos com o ingresso e a alça. Permite variar a duração, o ritmo, a velocidade inicial e o amortecimento, testar uma inversão e consultar a sala com movimento reduzido.
+- O [Volume III](volume-3/) reúne 120 atividades com gabaritos. Os novos exercícios tratam de um letreiro, uma miniatura, uma gaveta de mapa e uma pesquisa fictícia sobre repetição do gesto.
+
+## Em preparação · Capítulo 29 · Animações e microinterações
+
+- O [Volume I](publicacao/Formacao_UI_UX_Volume_I.pdf) chega a 451 páginas. O capítulo 29 ocupa as páginas 432 a 451 e mantém a paginação dos capítulos anteriores.
+- Dezessete figuras acompanham a abertura do ingresso e a volta ao roteiro. O texto compara corte, zoom e mudança de forma, examina a resposta visual e tátil ao reordenar atalhos e apresenta um exemplo de navegação em SwiftUI.
+- O [laboratório 29](laboratorio/29-movimento.html) permite medir cinco instantes, inverter a abertura, reduzir o movimento e distinguir a primeira escolha da recuperação sem pistas ao voltar à agenda.
+- O [Volume III](volume-3/) reúne 116 atividades com gabaritos. As quatro novas propostas trabalham a trajetória de uma fotografia, a identificação de visitas parecidas, uma confirmação antecipada e a interpretação de um teste fictício.
+
+## Em preparação · Capítulo 28 · Gestos e métodos de interação
+
+- O [Volume I](publicacao/Formacao_UI_UX_Volume_I.pdf) chega a 431 páginas. O capítulo 28 abre o módulo 6 nas páginas 412 a 431 e mantém a paginação dos capítulos anteriores.
+- Dezessete figuras acompanham a consulta da sala e a ordem dos atalhos. O texto aborda toque, deslize, arraste, ponteiro, teclado, foco, Apple Pencil, voz, olhar e controles físicos. O exemplo em SwiftUI compartilha o estado entre a alça e o controle de expansão.
+- O [laboratório 28](laboratorio/28-gestos.html) permite recuar, cancelar e repetir a tarefa sem arrastar. Inclui a abertura em três quadros, movimento reduzido e um teste de rótulos entre Detalhes e Mostrar sala.
+- O [Volume III](volume-3/) chega a 112 atividades com gabaritos. As novas propostas exploram deslocamento, destino de um atalho, ordem de foco e interpretação de respostas em um ensaio fictício.
+
+## Capítulo 27 · Estados, feedback e tratamento de erros · Integrado em 29 de dezembro de 2026
 
 - O [Volume I](publicacao/Formacao_UI_UX_Volume_I.pdf) chega a 411 páginas. O capítulo 27 ocupa as páginas 392 a 411, encerra o módulo 5 e mantém a paginação dos capítulos anteriores.
 - Dezessete figuras distinguem espera, lista vazia, falha, resultado incerto e cópia verificada. Os exemplos incluem cálculo de progresso, recuperação sem rede, resposta tardia, sinais acessíveis e apresentação de estados em SwiftUI.

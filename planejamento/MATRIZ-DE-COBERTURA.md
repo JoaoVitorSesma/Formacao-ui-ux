@@ -385,3 +385,90 @@ Consulta em 29 de dezembro de 2026. As [fontes](../referencias/fontes.csv) disti
 | Escolher como voltar | HIG · Alerts, Undo and redo e Writing. Foundation · UndoManager | Decidir entre tentar de novo, conferir, cancelar e desfazer uma mudança local. Testar a perda do caminho de refazer após nova edição. |
 | Comunicar o resultado | HIG · Accessibility, Playing audio, Playing haptics e Motion. SwiftUI · SensoryFeedback. WCAG · 1.3.3, 1.4.1, 2.3.3, 2.4.3 e 4.1.3. APG · Alert Pattern | Tirar som, vibração, cor e trajetória. Observar o que continua identificável pelo texto e o que tem de ser anunciado sem desviar o foco. |
 | Medir a recuperação | GOV.UK · teste moderado | Variar só o rótulo. Separar conferência inicial, retomada, orientação e encerramento sem prova de leitura. |
+
+## Capítulo 28 · Gestos e métodos de interação
+
+Consulta em 29 de dezembro de 2026. As [fontes](../referencias/fontes.csv) distinguem recomendações da Apple, APIs, acessibilidade web e método de UX. O percurso de 120 px CSS, o limiar de 60 px CSS, os atalhos e os resultados são escolhas didáticas do Dérive.
+
+| Decisão | Referências | Como verificar |
+|---|---|---|
+| Tornar o gesto opcional | HIG · Gestures, Buttons, Feedback e Accessibility. WCAG · 2.5.1, 2.5.2 e 2.5.7 | Revelar e recolher a sala por botão, cruzar o limiar e recuar antes de soltar. |
+| Separar prévia e confirmação | HIG · Motion. SwiftUI · DragGesture, translation, GestureState e DisclosureGroup. MDN · setPointerCapture, pointercancel e touch-action. WCAG · 2.3.3 | Comparar soltura, cancelamento e movimento reduzido. Preservar a rolagem fora da alça. |
+| Mover um item | HIG · Drag and drop. SwiftUI · draggable | Distinguir área de destino e item de origem. Mudar a ordem dos atalhos com e sem arraste. |
+| Preservar o acesso | HIG · Pointing devices, Keyboards, Focus and selection e VoiceOver. WCAG · 2.1.1, 2.4.3 e 2.5.3. APG · Disclosure | Testar sem passagem do cursor, acompanhar o foco e comparar texto visível, nome e estado. |
+| Adaptar a entrada | HIG · Apple Pencil and Scribble, Eyes, Digital Crown e Action button. Suporte Apple · Controle por Voz e Apple Vision Pro. App Store Connect · Voice Control | Separar apontar e ativar. Identificar o que depende do modelo, dos ajustes e de uma prova em aparelho. |
+| Observar a escolha | GOV.UK · teste moderado | Variar só o rótulo do botão. Separar a primeira ação, o uso da alça, a recuperação independente e a orientação. |
+
+## Capítulo 29 · Animações e microinterações
+
+Consulta em 30 de dezembro de 2026. As [fontes do capítulo](../referencias/fontes.csv) orientam a comparação do ingresso das 15h. O percurso de 112 unidades e a curva cúbica retomam o [estudo do ingresso](../laboratorio/estudo-movimento.html). Medidas, tempos e resultados de UX são exemplos didáticos.
+
+| Decisão | Referências | Como verificar |
+|---|---|---|
+| Preservar o lugar da sessão | HIG · Motion e Tab bars. WWDC24 · Enhance your UI animations and transitions. SwiftUI · matchedTransitionSource e zoom | Manter o horário da oficina legível entre o roteiro e o detalhe. Voltar à mesma visita, data e posição. |
+| Comparar contornos | SwiftUI · matchedGeometryEffect, Applying Liquid Glass to custom views e GlassEffectContainer | Isolar corte, zoom e transformação de forma. Conferir os cinco instantes e distinguir uma ilustração de um efeito nativo. |
+| Explicar o ritmo | WWDC23 · Explore SwiftUI animation. MDN · requestAnimationFrame. SwiftUI · withAnimation | Comparar tempo decorrido e distância percorrida. Voltar a partir de uma posição parcial. |
+| Confirmar uma ação | HIG · Gestures, Feedback, SF Symbols e Playing haptics. WWDC23 · Animate symbols in your app. SwiftUI · sensoryFeedback | Retirar uma animação concorrente. Conferir símbolo, estado persistente e alternativa sem resposta tátil. |
+| Manter a tarefa acessível | HIG · Accessibility. Apple · Reduced Motion. SwiftUI · accessibilityReduceMotion. MDN · prefers-reduced-motion. WCAG 2.2 · 2.3.3, 2.4.3 e 4.1.3. APG · Dialog | Reduzir o movimento no meio da transição, confirmar o foco e testar o ingresso indisponível. |
+| Medir a retomada | GOV.UK · teste moderado | Separar a primeira escolha da recuperação, ajuda e interrupção. Registrar qual sessão foi reconhecida. |
+
+## Capítulo 30 · Física e matemática do Motion Design
+
+Consulta em 30 de dezembro de 2026. As [fontes](../referencias/fontes.csv) separam a orientação da Apple das equações do laboratório. O ingresso conserva a escala do capítulo 29. Para a soltura, mede-se outra grandeza, o deslocamento da alça do capítulo 28. Os parâmetros, os limiares e os resultados de UX são didáticos.
+
+| Decisão | Referências | Como verificar |
+|---|---|---|
+| Medir o movimento | OpenStax · University Physics 1, cap. 3. WWDC23 · Explore SwiftUI animation | Comparar posição e velocidade aos 240 ms. Dobrar a duração e medir a aceleração. |
+| Ler a curva de tempo | University of Washington · Parametric Curves. W3C · CSS Easing. MDN · cubic-bezier e requestAnimationFrame. SwiftUI · timingCurve | Resolver a coordenada horizontal antes de calcular o avanço. Repetir a leitura com outra taxa de quadros. |
+| Continuar um gesto | OpenStax · Calculus 3, seção 7.3. WWDC23 · Animate with springs | Variar a velocidade inicial e o amortecimento separadamente. Trocar o destino com a mola ainda em movimento. |
+| Distinguir ritmo e repouso | SwiftUI · Animation.spring, Spring.init, value e velocity | Comparar amostras nativas em segundos com uma previsão matemática independente. Separar a duração perceptiva da condição de parada. |
+| Preservar a tarefa | HIG · Motion. SwiftUI · accessibilityReduceMotion. MDN · prefers-reduced-motion. WCAG 2.2 · 2.3.3. GOV.UK · teste moderado | Reduzir o movimento durante a volta. Conferir o foco, a leitura da sala, a primeira resposta e as interrupções. |
+
+## Capítulo 31 · Design de comportamentos dinâmicos
+
+Consulta em 30 de dezembro de 2026. As [fontes registradas](../referencias/fontes.csv) distinguem os recursos das plataformas das escolhas do Dérive. O modelo da mola retoma a página 463. Os limites de rolagem e os grupos de pesquisa são fictícios.
+
+| Decisão | Referências | Como verificar |
+|---|---|---|
+| Reconhecer a sessão certa | W3C · SCXML. WWDC21 · Demystify SwiftUI. SwiftUI · Managing user interface state e ScenePhase | Mudar a ordem da agenda. Interromper a abertura e cancelar a volta. Entregar uma conclusão antiga e verificar a contagem. |
+| Expandir sem perder comandos | HIG · Scroll views e Toolbars. APG · Disclosure. SwiftUI · onScrollGeometryChange | Acionar com teclado. Deslocar o roteiro nas duas direções e verificar as duas fronteiras da barra. |
+| Recuperar o ponto de leitura | SwiftUI · scrollPosition, FocusState e AccessibilityFocusState. MDN · getBoundingClientRect, scroll anchoring e focus. WCAG 2.2 · 2.4.3 e 2.4.11 | Inserir uma visita antes da seleção. Confirmar a margem da linha, o foco e a alternativa se a sessão sumir. |
+| Mudar o alvo no meio | HIG · Motion. WWDC23 · Animate with springs. SwiftUI · spring e withAnimation. MDN · requestAnimationFrame | Ler posição e velocidade antes e depois das duas mudanças. Separar conclusão visual de decisão da pessoa. |
+| Concluir sem movimento | SwiftUI · accessibilityReduceMotion. MDN · prefers-reduced-motion. WCAG 2.2 · 2.3.3. GOV.UK · teste moderado | Trocar a preferência durante uma transição. Comparar o alinhamento da sessão e a primeira visita escolhida na volta. |
+
+## Capítulo 32 · UX Writing e comunicação
+
+Consulta em 30 de dezembro de 2026. As [fontes](../referencias/fontes.csv) orientam a escrita e a localização. Os nomes, os estados da oficina e os resultados do teste são exemplos didáticos do Dérive.
+
+| Decisão | Referências | Como verificar |
+|---|---|---|
+| Nomear ações do roteiro e do ingresso | HIG · Writing, Buttons e Alerts. WWDC22 · Writing for interfaces. WCAG 2.2 · 3.2.4 | Antecipar o que será removido e verificar o que continua disponível. |
+| Explicar o resultado sem prometer o que falta conferir | HIG · Feedback. WWDC24 · Add personality to your app through UX writing. WCAG 2.2 · 4.1.3 | Variar rede e cópia separadamente. Pedir que a pessoa explique qual documento pode mostrar. |
+| Corrigir uma entrada e nomear o comando | GOV.UK · Error message. WCAG 2.2 · 3.3.3 e 2.5.3 | Preservar o código digitado e comparar rótulo visível e nome acessível. |
+| Traduzir uma frase e formatar o evento | Xcode · String Catalog e testes de localização. SwiftUI · Text e LocalizedStringKey. Foundation · Date.FormatStyle. MDN · Intl.DateTimeFormat e Intl.PluralRules | Variar a quantidade, o espaço e a região. Manter o instante e o fuso do evento. |
+| Mudar a direção da leitura | HIG · Right to left. W3C Internationalization · estrutura e trechos bidirecionais | Conferir a seta e a ordem do identificador K82 em contexto da direita para a esquerda. |
+| Medir compreensão | GOV.UK · Using moderated usability testing | Variar apenas o título do aviso e distinguir a previsão oral da primeira ação e da recuperação. |
+
+## Capítulo 33 · Acessibilidade e inclusão
+
+Consulta em 30 de dezembro de 2026. As [fontes](../referencias/fontes.csv) distinguem a orientação da Apple, os critérios para conteúdo web e os parâmetros didáticos do Dérive. Os percursos e resultados de uso são fictícios.
+
+| Decisão | Referências | Como verificar |
+|---|---|---|
+| Reconhecer a sessão e recuperar o foco | HIG · VoiceOver. Manual do iPhone. SwiftUI · AccessibilityFocusState e accessibilityElement. APG · Dialog. MDN · dialog. WCAG 2.2 · 2.1.1, 2.4.3, 2.4.7, 2.4.11, 2.5.3 e 4.1.2 | Consultar a oficina das 15h, fechar e localizar a próxima visita. Separar foco do teclado e leitura assistiva. |
+| Preservar texto e ações | HIG · Typography. SwiftUI · isAccessibilitySize. WCAG 2.2 · 1.4.4 e 1.4.10 | Em iOS variar Dynamic Type. Na web ampliar texto e reduzir a janela em verificações separadas. |
+| Medir contraste, tamanho e espaçamento | HIG · Accessibility. W3C · luminância relativa. WCAG 2.2 · 1.4.1, 1.4.3, 1.4.11, 2.5.7 e 2.5.8 | Calcular a razão antes de arredondar. Comparar pontos e pixels CSS nos respectivos contextos. Tentar concluir sem arrastar. |
+| Oferecer a mesma tarefa com menos efeitos | HIG · Motion e Materials. Preferências de movimento e transparência em SwiftUI e CSS. WCAG 2.2 · 2.3.3 e 4.1.3 | Variar uma preferência por vez. Conferir a sala, a leitura do código, a mensagem e o retorno. |
+| Avaliar a experiência | Apple · Performing accessibility testing for your app. WAI · Involving Users. WCAG 2.2 | Separar execução automatizada, simulador, aparelho e observação com participantes. Distinguir primeira escolha, correção, ajuda e interrupção. |
+
+## Capítulo 34 · Visualização de dados e informações
+
+Consulta em 1º de janeiro de 2027. As [fontes](../referencias/fontes.csv) fundamentam a escolha de representações e a implementação. Os caminhos, as estimativas, o horário limite e os registros de uso do Dérive são fictícios.
+
+| Decisão | Referências | Como verificar |
+|---|---|---|
+| Escolher a representação pela pergunta | HIG · Charting data e Charts. WWDC22 · Design an effective chart e Design app experiences with charts | Conferir valores, origem das barras, lacunas e continuidade ao alternar resumo, comparação e detalhe. |
+| Consultar um valor exato | HIG · Lists and tables. WAI · Tables with Two Headers | Relacionar o valor a trajeto, cabeçalho, unidade e instante da estimativa. |
+| Localizar uma visita | HIG · Maps e Pickers. Foundation · Date, TimeZone e Date.FormatStyle. MDN · Intl.DateTimeFormat | Reconstituir data, duração, caminho e portão na lista. Conferir se a troca de fuso preserva os intervalos. |
+| Disponibilizar a mesma informação sem o gráfico | HIG · Accessibility. WAI · Complex Images. WCAG 2.2 · 1.4.1, 1.4.10, 1.4.11 e 4.1.3 | Ler o percurso sem cor, verificar a alternativa textual e alterar a saída sem perder a seleção. |
+| Descrever marcas em Swift Charts | WWDC22 · Hello Swift Charts e Swift Charts: Raise the bar. Apple · Chart, BarMark, ChartContent e Chart view modifiers | Conferir os domínios. No aparelho, comparar os nomes e os minutos anunciados com a lista textual. |

@@ -1,6 +1,405 @@
-% Capítulo 32: UX Writing e comunicação
-% Estado: planejado. Consulte planejamento/SUMARIO.md.
-% Produzir a partir do modelo em templates/capitulo.tex.
+% Estado: em revisão. Situações, ingressos e registros de pesquisa fictícios.
 \chapter{UX Writing e comunicação}
 \label{cap:ux-writing-e-comunicacao}
-\emph{Capítulo planejado. Conteúdo e referências ainda serão desenvolvidos e validados.}
+\begingroup
+\input{figuras/cap32.tex}
+\newcommand{\pagTexto}[3]{%
+  \clearpage\pdfbookmark[1]{#3}{escrita-#1}%
+  \rotulo{#2}\par\vspace{2mm}\tituloPagina{#3}\vspace{3mm}}
+\newcommand{\relerX}[2]{\hyperlink{escrita-#1.1}{\textcolor{Azul}{#2}}}
+\newcommand{\sepX}{\quad / \quad}
+\abertura{Você está na entrada da oficina das 15h. O celular perdeu o sinal. Dá para mostrar o ingresso agora? Leia cada tela e diga o que faria.}
+
+\comparacao{fig:32-oficina}
+  {A rede caiu nos dois aparelhos. Apenas o da esquerda tem uma cópia legível de K82.}
+  {\variante{\oficinaX{1}}{Dá para abrir}{A cópia já foi conferida. A pessoa pode apresentar o documento sem esperar a internet voltar.}}
+  {\variante{\oficinaX{2}}{Ainda falta baixar}{O aparelho não tem a cópia. Ver opções explica como obtê-la quando houver conexão.}}
+
+\intertitulo{Comece pela resposta}
+Se a figura~\ref{fig:32-oficina} dissesse apenas “Sem conexão”, você saberia se pode mostrar o ingresso? Os dois avisos seriam verdadeiros. Faltaria dizer o que o sinal muda para quem está na porta.
+
+\intertitulo{Escreva para a decisão}
+UX Writing é a escrita que orienta o uso de um produto. Os textos curtos que aparecem junto às ações, chamados de microcopy, também incluem títulos, dicas e mensagens de estado.
+
+\intertitulo{Recupere uma distinção}
+Retome a oficina fictícia de 18 de maio do capítulo 27. O Dérive consegue conferir a cópia local. Quem decide se o ingresso dá direito à entrada é o organizador.
+
+\vfill\nota{\hyperref[cap:estados-feedback-e-tratamento-de-erros]{\textcolor{Azul}{Capítulo 27}}\sepX \fonteEstudo{https://developer.apple.com/design/human-interface-guidelines/writing}{HIG · Escrita}\sepX \relerX{pratica}{Prática}}
+
+\pagTexto{objeto}{NOMENCLATURA / ESCOPO}{O que vai sair?}
+\abertura{Você mudou os planos da tarde. Quer tirar a oficina das 15h do roteiro e guardar o ingresso. Qual comando escolheria? O que esperaria ver depois?}
+
+\comparacao{fig:32-objeto}
+  {Cada coluna descreve o efeito de um comando sobre dois itens diferentes.}
+  {\variante{\objetoX{1}}{Remover do roteiro}{A oficina sai da programação da tarde. A cópia continua disponível em Ingressos.}}
+  {\variante{\objetoX{2}}{Apagar cópia}{O arquivo sai deste aparelho. O horário continua no roteiro. Uma nova leitura pode exigir rede.}}
+
+\intertitulo{Nomeie o objeto}
+Na figura~\ref{fig:32-objeto}, cubra os complementos dos dois verbos. Qual é a diferença entre Remover e Apagar agora? O complemento identifica a lista ou o arquivo que a ação altera.
+
+\intertitulo{Delimite a autoridade}
+Cancelar a reserva seria uma terceira operação. Neste exemplo, só o emissor pode fazê-la. A mensagem “Sua oficina foi cancelada” atribuiria ao Dérive uma mudança que ele não realizou.
+
+\intertitulo{Escreva o resultado primeiro}
+Complete duas frases antes de criar o botão. “Depois do toque, a oficina vai sair de...” e “A pessoa ainda poderá...”. Peça a um colega que leia só o botão e complete as mesmas frases. Compare as previsões.
+
+\vfill\nota{\fonteEstudo{https://developer.apple.com/design/human-interface-guidelines/buttons}{HIG · Botões}\sepX \fonteEstudo{https://developer.apple.com/videos/play/wwdc2022/10037/}{WWDC22}\sepX \relerX{desfazer}{Desfazer}}
+
+\pagTexto{nomes}{NOMENCLATURA / CONSISTÊNCIA}{Um ingresso, três nomes}
+\abertura{Você lembra que guardou um ingresso. Na ficha aparece Voucher. Na busca aparece Passe. Vale a pena abrir cada item para descobrir se é o mesmo documento?}
+
+\comparacao{fig:32-nomes}
+  {O item K82 cumpre a mesma função nas três telas. Muda a forma de nomeá-lo.}
+  {\variante{\nomesX{1}}{Trocas de nome}{Os três termos podem parecer familiares. Juntos, deixam em aberto se há três documentos.}}
+  {\variante{\nomesX{2}}{Um termo estável}{Ingresso acompanha a pessoa desde a montagem do roteiro até a consulta na entrada.}}
+
+\intertitulo{Monte um vocabulário}
+Para a figura~\ref{fig:32-nomes}, anote o termo preferido, sua definição e um caso em que não se aplica. Ingresso é o documento que a pessoa apresenta. Reserva é o registro da vaga. Cópia é o arquivo em um aparelho.
+
+\intertitulo{Aceite outras palavras na busca}
+Se viajantes procuram “voucher”, use o termo para encontrar o ingresso. Mostre o nome conhecido no resultado. Confira com quem faz a busca se o item encontrado responde ao pedido.
+
+\intertitulo{Procure diferenças reais}
+Na web, o critério 3.2.4 da WCAG pede identificação consistente de componentes com a mesma função em um conjunto de páginas. Antes de uniformizar nomes, confirme se dois itens de fato fazem a mesma coisa.
+
+\vfill\nota{\fonteEstudo{https://www.w3.org/WAI/WCAG22/Understanding/consistent-identification.html}{WCAG · 3.2.4}\sepX \fonteEstudo{https://developer.apple.com/design/human-interface-guidelines/writing}{HIG · Escrita}\sepX \relerX{objeto}{Escopo}}
+
+\pagTexto{titulo}{HIERARQUIA / TÍTULOS}{A visita das 13h ou das 15h?}
+\abertura{A pessoa abre uma ficha a partir de uma busca. A tela anterior já não está visível. O título basta para reconhecer a visita sem voltar à lista?}
+
+\comparacao{fig:32-titulo}
+  {As duas fichas mostram o mesmo ingresso. Leia primeiro a linha em negrito.}
+  {\variante{\tituloX{1}}{Título genérico}{Detalhes descreve o tipo de página. Quem esqueceu a sala precisa voltar para conferir o horário.}}
+  {\variante{\tituloX{2}}{Título específico}{O nome identifica a atividade. A hora distingue as duas sessões do mesmo dia.}}
+
+\intertitulo{Escolha a diferença útil}
+Na figura~\ref{fig:32-titulo}, inclua apenas “Oficina de azulejos” no lugar de Detalhes. Você reconhece a atividade, mas ainda pode confundir as salas. Acrescente 15h e repita o teste.
+
+\intertitulo{Distribua as pistas}
+O cabeçalho já situa a visita em 18 de maio. A ficha conserva a hora e a sala. Na busca que atravessa vários dias, a data precisa acompanhar cada resultado que poderia ser confundido com outro.
+
+\intertitulo{Leia sem o caminho anterior}
+Abra uma ficha por um atalho, afaste o telefone por alguns segundos e volte. Peça que a pessoa diga qual visita está vendo. Se ela ler K82 sem lembrar a hora, ainda falta uma pista de contexto.
+
+\vfill\nota{\fonteEstudo{https://developer.apple.com/design/human-interface-guidelines/writing}{HIG · Escrita}\sepX \fonteEstudo{https://developer.apple.com/videos/play/wwdc2022/10037/}{WWDC22}\sepX \relerX{nomes}{Nomes}}
+
+\pagTexto{acao}{MICROCOPY / BOTÕES}{O que vem depois do toque?}
+\abertura{A conexão voltou. O ingresso ainda está no servidor. Um toque já inicia a transferência. Que verbo permite prever esse efeito?}
+
+\comparacao{fig:32-acao}
+  {Mesma tela, mesma transferência e dois títulos possíveis para o botão.}
+  {\variante{\acaoX{1}}{Continuar}{O comando pode sugerir que haverá uma nova etapa para revisar o pedido.}}
+  {\variante{\acaoX{2}}{Baixar ingresso}{O verbo antecipa que o aparelho vai receber o arquivo. O complemento diz qual é o arquivo.}}
+
+\intertitulo{Percorra o próximo passo}
+Na figura~\ref{fig:32-acao}, troque mentalmente o destino por uma tela de escolha entre arquivos. Nesse outro fluxo, Escolher ingresso descreveria melhor o primeiro toque. Um bom rótulo depende do comportamento.
+
+\intertitulo{Retire o botão da tela}
+Leia o rótulo em uma lista de comandos. A pessoa sabe o que começará? Se houver ingressos das 13h e das 15h na mesma tela, identifique também a sessão onde a distinção for necessária.
+
+\intertitulo{Espere a confirmação}
+Depois do pedido, mostre “Baixando ingresso”. Quando o arquivo chegar, confira se ele abre e corresponde a K82. Só então ofereça Abrir ingresso. A palavra Baixar indica o pedido, sem antecipar seu resultado.
+
+\vfill\nota{\fonteEstudo{https://developer.apple.com/design/human-interface-guidelines/buttons}{HIG · Botões}\sepX \fonteEstudo{https://developer.apple.com/design/human-interface-guidelines/feedback}{HIG · Feedback}\sepX \relerX{duvida}{Dúvida}}
+
+\pagTexto{duvida}{MENSAGENS / INCERTEZA}{A conferência parou}
+\abertura{A leitura do arquivo foi interrompida. O Dérive ainda não sabe se a cópia está presente. Qual das mensagens pode ser sustentada pelos dados?}
+
+\comparacao{fig:32-duvida}
+  {A leitura falhou nos dois casos. O botão repete a consulta local.}
+  {\variante{\duvidaX{1}}{Ausência presumida}{A primeira linha afirma que o arquivo falta. A pessoa pode buscar uma rede sem precisar dela.}}
+  {\variante{\duvidaX{2}}{Limite conhecido}{A primeira linha diz o que falhou. Conferir de novo pode resolver a dúvida no próprio aparelho.}}
+
+\intertitulo{Separe fato e hipótese}
+Na figura~\ref{fig:32-duvida}, o fato é a interrupção da leitura. Pode haver um arquivo íntegro, um incompleto ou nenhum arquivo. Releia a mensagem supondo cada uma das três condições. Em quais ela continua verdadeira?
+
+\intertitulo{Escolha a tentativa certa}
+Conferir de novo procura uma cópia local. Baixar ingresso solicita um arquivo ao servidor. Tentar novamente, sem indicar a operação, deixa a pessoa em dúvida sobre qual dos dois trabalhos será repetido.
+
+\intertitulo{Atualize a resposta}
+Ao fim da conferência, substitua o aviso antigo. Se a cópia abrir, ofereça a leitura. Se a busca confirmar a ausência, explique como baixar. Se a dúvida persistir, preserve o horário e o acesso às orientações.
+
+\vfill\nota{\hyperref[cap:estados-feedback-e-tratamento-de-erros]{\textcolor{Azul}{Capítulo 27}}\sepX \fonteEstudo{https://developer.apple.com/design/human-interface-guidelines/feedback}{HIG · Feedback}\sepX \relerX{matriz}{Estados}}
+
+\pagTexto{desfazer}{MENSAGENS / CONSEQUÊNCIA}{Pedir confirmação?}
+\abertura{A pessoa quer tirar a visita das 15h do roteiro. Neste exemplo, o Dérive consegue repor a visita exatamente no lugar anterior. Quando interromper a tarefa?}
+
+\comparacao{fig:32-desfazer}
+  {À esquerda, um trecho da pergunta antes da ação. À direita, o retorno após a mudança.}
+  {\variante{\desfazerX{1}}{Antes de remover}{A pergunta explica o alcance. Uma confirmação completa também precisa permitir que a pessoa desista.}}
+  {\variante{\desfazerX{2}}{Depois de remover}{O aviso identifica a sessão. Desfazer repõe a visita das 15h sem alterar a cópia de K82.}}
+
+\intertitulo{Avalie o custo do engano}
+A Apple recomenda evitar alertas em ações comuns que a pessoa pode desfazer. Na figura~\ref{fig:32-desfazer}, a segunda proposta depende de uma condição verificável. A visita precisa voltar com os dados que tinha antes.
+
+\intertitulo{Teste a saída}
+Oculte por um instante a mensagem de sucesso. Ainda dá para recuperar a visita? No laboratório, o comando permanece disponível enquanto a remoção estiver em vigor. Confira a volta com teclado e texto ampliado.
+
+\intertitulo{Mude a consequência}
+Agora imagine apagar a única cópia legível antes de entrar em um trecho sem sinal. A recuperação exige rede. Se optar por pedir confirmação, diga qual arquivo será apagado, o que permanece e como sair sem mudar nada.
+
+\vfill\nota{\fonteEstudo{https://developer.apple.com/design/human-interface-guidelines/alerts}{HIG · Alertas}\sepX \relerX{objeto}{Escopo}\sepX \fonteEstudo{https://www.w3.org/WAI/WCAG22/Understanding/status-messages.html}{WCAG · 4.1.3}}
+
+\pagTexto{tom}{VOZ / TOM}{Uma frase na porta}
+\abertura{A fila anda. A pessoa vê o aviso e ergue o telefone para pedir ajuda. O que o Dérive sabe sobre a falta da cópia? O que a frase presume sobre ela?}
+
+\comparacao{fig:32-tom}
+  {O comando e a orientação são iguais. Compare o que cada título atribui à pessoa.}
+  {\variante{\tomX{1}}{Uma suposição}{Talvez a pessoa tenha trocado de aparelho. A pergunta atribui a falta de cópia a um esquecimento.}}
+  {\variante{\tomX{2}}{Uma constatação}{O texto informa onde a cópia falta. A frase seguinte explica o que fazer.}}
+
+\intertitulo{Distinga voz e tom}
+A voz reúne escolhas recorrentes de linguagem. Para o Dérive, decidimos nomear a visita e oferecer um próximo passo. O tom ajusta o modo de falar ao momento. Compare planejar em casa com esperar na porta.
+
+\intertitulo{Experimente a leitura em voz alta}
+Leia a figura~\ref{fig:32-tom} como se estivesse ajudando alguém na fila. A interjeição ocupa a primeira pausa. Que informação você quer que a pessoa escute se o ambiente estiver barulhento?
+
+\intertitulo{Mantenha a mesma voz}
+Na preparação da viagem, experimente “Quer levar o ingresso no celular? Baixe uma cópia”. Na entrada, prefira “Sem cópia neste aparelho”. Pergunte em que momento a pessoa procuraria a conexão.
+
+\vfill\nota{\fonteEstudo{https://developer.apple.com/videos/play/wwdc2024/10140/}{WWDC24}\sepX \fonteEstudo{https://developer.apple.com/design/human-interface-guidelines/writing}{HIG · Escrita}\sepX \relerX{ensaio}{Teste}}
+
+\pagTexto{campo}{MENSAGENS / VALIDAÇÃO}{Falta um caractere}
+\abertura{O campo aceita uma letra seguida de dois algarismos. A pessoa digita K8 e aciona Buscar ingresso. O que falta para buscar o ingresso?}
+
+\comparacao{fig:32-campo}
+  {A entrada permanece no campo. A segunda versão explicita o formato esperado.}
+  {\variante{\campoX{1}}{Erro genérico}{Código inválido pode sugerir que o ingresso perdeu a validade. A busca ainda nem começou.}}
+  {\variante{\campoX{2}}{Dica de correção}{A regra permite comparar o que foi digitado com o que falta. O último número deve vir do ingresso.}}
+
+\intertitulo{Explique o limite}
+O formato fictício da figura~\ref{fig:32-campo} serve para esta oficina. K8 é curto demais. K80 tem o tamanho certo e pode pertencer a outro ingresso. O sistema precisa separar uma falha de preenchimento de uma busca sem resultado.
+
+\intertitulo{Preserve a tentativa}
+Identifique o campo por um rótulo que continue visível. Mantenha K8, apresente a orientação próxima da entrada e associe a mensagem ao controle. Quem usa teclado deve conseguir acrescentar o número sem redigitar tudo.
+
+\intertitulo{Não adivinhe a resposta}
+Na web, o critério 3.3.3 pede sugestões conhecidas para erros detectados, salvo quando isso compromete a segurança ou a finalidade do conteúdo. Aqui, informe o formato. Evite completar a sequência com um código de outra pessoa.
+
+\vfill\nota{\fonteEstudo{https://www.w3.org/WAI/WCAG22/Understanding/error-suggestion.html}{WCAG · 3.3.3}\sepX \fonteEstudo{https://design-system.service.gov.uk/components/error-message/}{GOV.UK · Erro}\sepX \relerX{voz}{Voz}}
+
+\pagTexto{voz}{ACESSO / COMANDOS}{Diga o nome do botão}
+\abertura{A pessoa lê “Abrir ingresso” e tenta acionar o botão por voz. Que nome a interface fornece às tecnologias assistivas para esse comando?}
+
+\comparacao{fig:32-voz}
+  {A seta liga o texto visível ao nome acessível informado pelo aplicativo.}
+  {\variante{\vozX{1}}{Duas frases}{O nome Visualizar documento exige palavras diferentes das que a pessoa vê no botão.}}
+  {\variante{\vozX{2}}{Uma base em comum}{O nome começa com Abrir ingresso e acrescenta a hora para distinguir a sessão na lista.}}
+
+\intertitulo{Examine os dois nomes}
+Na web, a WCAG 2.2 trata dessa relação no critério 2.5.3. Para o botão da figura~\ref{fig:32-voz}, o nome acessível precisa conter o texto visível. Começar pelas palavras exibidas ajuda a preservar a ordem esperada.
+
+\intertitulo{Escolha o contexto necessário}
+Se a ficha só tem um botão, o próprio texto pode bastar. Se uma lista repete o mesmo botão, acrescente um contexto que também faça sentido quando alguém ouvir os comandos fora da lista.
+
+\intertitulo{Ouça a mudança de estado}
+Depois de baixar, informe o resultado sem tirar o foco do comando. Na web, uma região de estado pode anunciar a mudança. Teste separadamente se a pessoa consegue acionar o botão por voz e ouvir o resultado uma vez.
+
+\vfill\nota{\fonteEstudo{https://www.w3.org/WAI/WCAG22/Understanding/label-in-name.html}{WCAG · 2.5.3}\sepX \fonteEstudo{https://www.w3.org/WAI/WCAG22/Understanding/status-messages.html}{WCAG · 4.1.3}\sepX \relerX{campo}{Campo}}
+
+\pagTexto{data}{LOCALIZAÇÃO / DATA}{Maio ou junho?}
+\abertura{Outra oficina está marcada para 5 de junho de 2027, às 15h em São Paulo. Um visitante lê 05/06 e entende 6 de maio. Como evitar a viagem no dia errado?}
+
+\comparacao{fig:32-data}
+  {A data e o local são fixos. À direita, o nome do mês ajuda a desfazer a ambiguidade.}
+  {\variante{\dataX{1}}{Só números}{As duas leituras são datas possíveis. A hora sozinha também deixa em aberto o fuso usado.}}
+  {\variante{\dataX{2}}{Mês pelo nome}{As formas em português do Brasil e em inglês dos Estados Unidos situam a visita em junho.}}
+
+\intertitulo{Separe três escolhas}
+A tradução muda as palavras. A localização também considera as convenções da região. Já o fuso horário determina qual hora civil representa o instante. Na figura~\ref{fig:32-data}, decidimos exibir a hora do local da oficina.
+
+\intertitulo{Conserve o instante}
+Use o instante do evento e o fuso de São Paulo ao formatar. Troque a região do visitante. O mês e a apresentação da hora podem mudar de forma. O encontro continua às três da tarde no local.
+
+\intertitulo{Leve a dúvida para o teste}
+Peça que a pessoa marque a visita em um calendário e diga de qual cidade é o horário. Confira o dia e o mês escolhidos. Uma leitura fluente em voz alta ainda pode levar ao dia errado.
+
+\vfill\nota{\fonteEstudo{https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl/DateTimeFormat}{MDN · Data}\sepX \fonteEstudo{https://developer.apple.com/documentation/foundation/date/formatstyle}{Foundation}\sepX \fonteEstudo{https://developer.apple.com/documentation/xcode/testing-localizations-when-running-your-app}{Xcode}}
+
+\pagTexto{quantidade}{LOCALIZAÇÃO / QUANTIDADES}{Uma frase para cada caso}
+\abertura{Você guardou os ingressos de duas visitas. Depois de apagar uma das cópias, o que deveria aparecer no resumo do aparelho?}
+
+\comparacao{fig:32-quantidade}
+  {O número à esquerda de cada linha é a entrada. À direita, veja a frase produzida.}
+  {\variante{\quantidadeX{1}}{Parênteses}{A mesma terminação aparece em todas as linhas. A pessoa precisa decidir como ler o trecho em voz alta.}}
+  {\variante{\quantidadeX{2}}{Frases completas}{Para zero, escolhemos Nenhuma cópia. Para uma ou duas, o substantivo acompanha o número.}}
+
+\intertitulo{Comece pelo significado}
+Na figura~\ref{fig:32-quantidade}, zero significa que a busca terminou e não encontrou arquivos. Se a busca ainda está em curso, mostre “Procurando cópias”. Se falhou, informe a falha. Evite transformar um valor desconhecido em zero.
+
+\intertitulo{Traduza a frase inteira}
+Passe a quantidade como valor interpolado e permita que a tradução reposicione o número. Os catálogos do Xcode aceitam variações de plural. Duas formas podem ser insuficientes em outro idioma.
+
+\intertitulo{Confira os limites}
+Na web, Intl.PluralRules seleciona uma categoria gramatical para o idioma. A equipe fornece o texto de cada variante. “Nenhuma cópia” é uma escolha editorial específica para zero. Experimente também 1, 2 e 21.
+
+\vfill\nota{\fonteEstudo{https://developer.apple.com/documentation/xcode/localizing-and-varying-text-with-a-string-catalog}{Catálogo}\sepX \fonteEstudo{https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl/PluralRules}{MDN · Plural}\sepX \relerX{codigo}{SwiftUI}}
+
+\pagTexto{espaco}{LOCALIZAÇÃO / ESPAÇO}{Quando o verbo fica só}
+\abertura{Você ampliou a letra. O botão ainda começa com Remover, mas a parte que indica onde a mudança ocorre sumiu. Que decisão ficou mais difícil?}
+
+\comparacao{fig:32-espaco}
+  {A largura e o tamanho da letra são iguais. A segunda versão deixa o botão crescer em altura.}
+  {\variante{\espacoX{1}}{Uma linha rígida}{As reticências escondem o complemento. Reduzir tudo a Remover produziria uma dúvida parecida.}}
+  {\variante{\espacoX{2}}{Espaço para duas}{O controle ganha altura. A pessoa ainda consegue distinguir o roteiro de uma cópia do ingresso.}}
+
+\intertitulo{Meça a perda de sentido}
+Na figura~\ref{fig:32-espaco}, cubra a segunda linha da direita e tente dizer se o ingresso continua no aparelho. Em rótulos com um começo igual, cortar o final tende a eliminar a única pista que distingue os comandos.
+
+\intertitulo{Varie uma condição por vez}
+Na largura mais estreita do laboratório, amplie o texto. Mantenha a largura e troque o idioma. Agora combine as duas condições. Confira se os comandos continuam separados, visíveis e alcançáveis por teclado.
+
+\intertitulo{Revise com quem lê}
+Uma tradução natural pode usar mais linhas. Pergunte a falantes da região se o termo roteiro, por exemplo, se refere à agenda do dia ou às instruções de um percurso. Teste a frase dentro da tarefa.
+
+\vfill\nota{\fonteEstudo{https://developer.apple.com/documentation/xcode/testing-localizations-when-running-your-app}{Xcode}\sepX \fonteEstudo{https://developer.apple.com/design/human-interface-guidelines/writing}{HIG · Escrita}\sepX \relerX{direcao}{Direção}}
+
+\pagTexto{direcao}{LOCALIZAÇÃO / DIREÇÃO}{A seta e o código}
+\abertura{Em uma interface lida da direita para a esquerda, o botão de voltar muda de lado. O identificador K82 deve mudar de ordem também?}
+
+\comparacao{fig:32-direcao}
+  {A faixa representa um título. A seta indica retorno e o contorno delimita o código.}
+  {\variante{\direcaoX{1}}{Da esquerda para a direita}{Em uma navegação LTR, a seta de retorno aponta para a esquerda. O código começa pela letra K.}}
+  {\variante{\direcaoX{2}}{Da direita para a esquerda}{Na versão RTL, a seta aponta para a direita. A sequência interna do código continua K82.}}
+
+\intertitulo{Identifique a função}
+A Apple orienta adaptar ícones ligados ao sentido da navegação. Uma foto da porta, por sua vez, precisa conservar a posição da maçaneta. Na figura~\ref{fig:32-direcao}, virar a imagem inteira também inverteria os caracteres.
+
+\intertitulo{Isole o trecho}
+Na web, indique o idioma com \texttt{lang} e a direção de base com \texttt{dir}. Dentro de uma frase em árabe, um elemento \texttt{bdi} com direção LTR separa o código conhecido do texto ao redor. Inclua pontuação no teste.
+
+\intertitulo{Confira a sequência}
+Peça que alguém copie o código, leia o horário e indique como voltaria. Mudar a direção da tela só testa parte do trabalho. Para avaliar naturalidade, escolha de palavras e pronúncia, conte com leitores do idioma.
+
+\vfill\nota{\fonteEstudo{https://developer.apple.com/design/human-interface-guidelines/right-to-left}{HIG · RTL}\sepX \fonteEstudo{https://www.w3.org/International/questions/qa-html-dir}{W3C · Direção}\sepX \fonteEstudo{https://www.w3.org/International/articles/inline-bidi-markup/}{W3C · Bidi}\sepX \relerX{pratica}{Prática}}
+
+\pagTexto{matriz}{APLICAÇÃO / DÉRIVE}{Seis situações na porta}
+\abertura{A conexão voltou. A última leitura da cópia falhou. O aplicativo já pode anunciar que o ingresso está pronto?}
+
+\comparacao{fig:32-matriz}
+  {Cruze cada condição da cópia com as duas situações de rede. Leia os verbos por linha.}
+  {\variante{\matrizX{1}}{Sem conexão}{Abra o arquivo legível. Se faltar, mostre as opções. Na dúvida, tente de novo a leitura local.}}
+  {\variante{\matrizX{2}}{Com conexão}{Agora é possível solicitar a cópia ausente. O acesso à rede não resolve sozinho uma leitura incerta.}}
+
+\intertitulo{Leia na horizontal}
+Compare os três pares da figura~\ref{fig:32-matriz}. Só a linha Ausente muda de comando quando volta a conexão. Se Abrir ingresso desaparecer ao perder o sinal, uma condição de rede indevida passou a controlar o acesso local.
+
+\intertitulo{Leia na vertical}
+Mantenha a conexão desligada. Troque Incerta por Legível e depois por Ausente. O aplicativo precisa substituir o título e a ação juntos. Um botão de abertura sob o aviso de ausência enviaria sinais incompatíveis.
+
+\intertitulo{Saiba o que ficou de fora}
+O quadro reúne estados depois de uma tentativa. Durante o download, ainda é preciso distinguir a transferência da verificação. O laboratório permite inspecionar as duas etapas manualmente. A passagem do tempo não prova sucesso.
+
+\vfill\nota{\hyperref[cap:estados-feedback-e-tratamento-de-erros]{\textcolor{Azul}{Capítulo 27}}\sepX \relerX{duvida}{Dúvida}\sepX \relerX{pratica}{Prática}}
+
+\pagTexto{ensaio}{PESQUISA / COMPREENSÃO}{Explique com suas palavras}
+\abertura{Sem rede e sem cópia, qual título ajuda a pessoa a explicar se pode mostrar o ingresso e o que precisa fazer para obtê-lo?}
+
+\comparacao{fig:32-ensaio}
+  {Só o título varia. Cada pessoa vê uma versão antes de receber qualquer explicação.}
+  {\variante{\ensaioX{1}}{Versão A}{O título informa a situação da rede. A frase seguinte orienta a conexão e o download.}}
+  {\variante{\ensaioX{2}}{Versão B}{O título informa a ausência da cópia. A orientação e o botão são os mesmos da primeira tela.}}
+
+\intertitulo{Leia o convite}
+“Você chegou à oficina das 15h. Na entrada, pediram o ingresso. O que você consegue mostrar agora? O que faria em seguida?” Deixe a pessoa explicar sem tocar. Evite apontar a palavra que mudou na figura~\ref{fig:32-ensaio}.
+
+\intertitulo{Prepare a correção}
+Registre duas respostas independentes. Para disponibilidade, a pessoa precisa entender que ainda não consegue apresentar a cópia. Para o próximo passo, precisa relacionar a conexão ao download. Aceite palavras diferentes com o mesmo sentido.
+
+\intertitulo{Observe depois da fala}
+Só depois libere a interação. Registre o primeiro comando, a ajuda antes de qualquer pista e o resultado final. Alguém pode explicar o caminho corretamente e ainda ter dificuldade para executá-lo. Sorteie uma versão por participante.
+
+\vfill\nota{\fonteEstudo{https://www.gov.uk/service-manual/user-research/using-moderated-usability-testing}{Teste moderado}\sepX \relerX{dados}{Dados}\sepX \relerX{pratica}{Prática}}
+
+\pagTexto{dados}{PESQUISA / RESULTADOS}{Quem acertou as duas?}
+\abertura{Uma pessoa sabe que não pode mostrar a cópia e decide comprar outro ingresso. Em qual célula ela entra?}
+
+\comparacao{fig:32-dados}
+  {Dados fictícios. As linhas avaliam a disponibilidade da cópia, as colunas avaliam a próxima ação.}
+  {\variante{\dadosX{1}}{Título A}{Oito reconheceram a falta da cópia. Sete explicaram o próximo passo. Cinco acertaram as duas partes.}}
+  {\variante{\dadosX{2}}{Título B}{Dez reconheceram a falta da cópia. Nove explicaram o próximo passo. Oito acertaram as duas partes.}}
+
+\intertitulo{Encontre a pessoa}
+Na figura~\ref{fig:32-dados}, a primeira linha indica acerto sobre a cópia. A coluna Errou indica que faltou explicar como baixar. O exemplo fica no alto à direita, em qualquer versão.
+
+\intertitulo{Conte a interseção}
+Em A, some $5+3$ para a primeira pergunta e $5+2$ para a segunda. As cinco pessoas do canto superior esquerdo entram nas duas somas. Para contar quem acertou ambas, leia a célula diretamente. Em B, faça o mesmo com oito.
+
+\intertitulo{Interprete o alcance}
+O acerto conjunto passa de $5/12$ a $8/12$, diferença de 25 pontos percentuais. A tabela simula respostas sem pista. Falta observar a execução e repetir o teste com uma cópia legível.
+
+\vfill\nota{\relerX{ensaio}{Teste}\sepX \fonteEstudo{https://www.gov.uk/service-manual/user-research/using-moderated-usability-testing}{Teste moderado}\sepX \relerX{pratica}{Prática}}
+
+\pagTexto{codigo}{SWIFTUI / LOCALIZAÇÃO}{Dê contexto a quem traduz}
+\abertura{No catálogo de tradução chegou apenas a palavra “Abrir”. Abrir a oficina para inscrições ou exibir um ingresso já salvo? Como evitar essa dúvida no código?}
+
+\intertitulo{01\quad Mantenha a frase inteira}
+O trecho didático supõe um projeto SwiftUI com português como idioma de desenvolvimento. A ação recebida pela tela deve abrir o arquivo local já conferido. O comentário explica ao tradutor o sentido de Abrir.
+
+{\small
+\begin{verbatim}
+struct Acesso: View {
+    let abrir: () -> Void
+
+    var body: some View {
+        Button(action: abrir) {
+            Text("Abrir ingresso",
+                 comment: "Exibe a cópia local da visita.")
+        }
+    }
+}
+\end{verbatim}
+}
+
+\intertitulo{02\quad Confira a origem do texto}
+O literal em \texttt{Text} permite a busca de uma tradução. Uma variável comum do tipo \texttt{String} pode chegar como texto a exibir diretamente. Use isso a favor do conteúdo. Traduza o rótulo e preserve o identificador fornecido pelo emissor.
+
+\intertitulo{03\quad Abra o catálogo}
+Adicione um catálogo de strings ao projeto e compile. Localize a frase, confira o comentário e inclua uma tradução. Para o total de cópias, experimente \texttt{Text("\textbackslash(total) cópias")} com um inteiro. Crie as variantes de plural no catálogo e trate o texto especial de zero à parte.
+
+\intertitulo{04\quad Varie idioma e região}
+Nas opções de execução do esquema do Xcode, altere primeiro o idioma do app e depois a região. Verifique a ação, o tamanho do texto e a leitura da data. Repita com um idioma de escrita da direita para a esquerda.
+
+\vfill\nota{\fonteEstudo{https://developer.apple.com/documentation/swiftui/text}{SwiftUI · Text}\sepX \fonteEstudo{https://developer.apple.com/documentation/swiftui/localizedstringkey}{Chaves}\sepX \fonteEstudo{https://developer.apple.com/documentation/xcode/localizing-and-varying-text-with-a-string-catalog}{Catálogo}\sepX \fonteEstudo{https://developer.apple.com/documentation/xcode/testing-localizations-when-running-your-app}{Xcode}}
+
+\pagTexto{pratica}{LABORATÓRIO / DÉRIVE}{Leia antes de tocar}
+\abertura{Baixe o laboratório 32 e abra o HTML sem rede. Todos os estados são simulados. Restaurar recupera a oficina das 15h e a cópia legível.}
+
+\intertitulo{01\quad O que funciona sem rede?}
+Em Ingresso, desligue a conexão simulada. Abra K82. Volte e mude a cópia para Incerta. Antes de conferir de novo, explique o que já sabe. Simule o resultado Ausente. Abra as opções e confira o que a pessoa precisa fazer para apresentar o ingresso.
+
+\intertitulo{02\quad Recupere o documento}
+Ative a conexão e inicie o download. Avance até a conferência. Qual frase seria prematura neste instante? Termine a leitura e desligue a conexão. Retire a oficina do roteiro. Confira se o ingresso ainda abre. Desfaça a remoção.
+
+\intertitulo{03\quad Teste outras leituras}
+Em Texto, procure K8 e depois K82. Experimente quantidades diferentes e compare a data da outra oficina em português e inglês. Escolha o exemplo em árabe. Confira a volta e copie o código. Amplie o texto na janela estreita.
+
+\intertitulo{04\quad Observe uma tentativa}
+Em Teste, inicie uma versão. Leia a tarefa da página 507. Ouça a explicação antes de marcar as duas respostas. Libere a interação. Registre qualquer ajuda antes de orientar. Copie o resultado antes de iniciar outra tentativa.
+
+\intertitulo{Sem navegador}
+Cubra uma das versões da página 507. Anote as respostas orais em duas colunas. Em papel, desenhe a lista de opções, a conexão recuperada, a transferência e a cópia pronta. Revele uma folha por ação e marque onde a pessoa pediu ajuda.
+
+\vfill\nota{\fonteEstudo{\urlProjeto/tree/main/laboratorio}{Laboratório 32}\sepX \relerX{matriz}{Estados}\sepX \relerX{direcao}{Direção}\sepX \relerX{ensaio}{Teste}\sepX \relerX{dados}{Respostas}}
+
+\pagTexto{revisao}{REVISÃO / TRANSFERÊNCIA}{O mapa da viagem}
+\abertura{Um grupo baixou o mapa do parque ontem. Hoje, a tentativa de conferir uma mudança de entrada falhou. O mapa de ontem ainda abre. Que mensagem você escreveria?}
+
+\intertitulo{01\quad Diga o que ficou disponível}
+Escreva o título, uma frase de apoio e dois comandos. Qual deles abre o mapa guardado? Qual procura uma versão mais recente? Troque os comandos de lugar e leia apenas os rótulos. Ainda é possível prever os dois resultados?
+\par\nota{\hyperref[cap:ux-writing-e-comunicacao]{\textcolor{Azul}{Início}}\sepX \relerX{objeto}{Escopo}\sepX \relerX{nomes}{Nomes}\sepX \relerX{titulo}{Título}\sepX \relerX{acao}{Ação}\sepX \relerX{duvida}{Dúvida}}
+
+\intertitulo{02\quad Escreva para outra região}
+Um visitante recebe o aviso depois da meia-noite em outro país. O que “ontem” significa para ele? Escolha data, hora e fuso. Confira a leitura do nome do portão e do código P12 com a interface em outra direção. O desenho do mapa deve ser espelhado?
+\par\nota{\relerX{desfazer}{Desfazer}\sepX \relerX{tom}{Tom}\sepX \relerX{campo}{Campo}\sepX \relerX{voz}{Voz}\sepX \relerX{data}{Data}\sepX \relerX{quantidade}{Plural}\sepX \relerX{espaco}{Espaço}}
+
+\intertitulo{03\quad Teste a compreensão}
+Peça que uma pessoa diga o que sabe sobre a entrada atual. Se ela abrir o mapa antigo e concluir que o portão continua o mesmo, o que falhou? Registre a resposta oral e a ação separadamente. Escreva uma segunda versão alterando só o título.
+\par\nota{\relerX{direcao}{Direção}\sepX \relerX{matriz}{Estados}\sepX \relerX{ensaio}{Teste}\sepX \relerX{dados}{Dados}\sepX \relerX{codigo}{SwiftUI}\sepX \relerX{pratica}{Prática}}
+
+\intertitulo{Uma resposta possível}
+“Mapa salvo em 17 de maio. Não conseguimos conferir a entrada de hoje.” Ofereça Abrir mapa salvo e Buscar atualização. Como ouvir essa mudança e alcançar os dois comandos? O capítulo 33 retoma a tarefa com VoiceOver, teclado e texto ampliado.
+
+\vfill\nota{\fonteEstudo{\urlProjeto/tree/main/volume-3}{Volume III · Exercícios}\sepX \fonteEstudo{\urlProjeto/tree/main/laboratorio}{Laboratório 32}\sepX \hyperref[cap:ux-writing-e-comunicacao]{\textcolor{Azul}{Início do capítulo}}}
+\voltarAoPlano
+\endgroup

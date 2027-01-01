@@ -1,0 +1,228 @@
+% Desenhos originais. As dimensões do papel não são tamanhos de toque.
+\definecolor{AzulY}{HTML}{154A86}
+\definecolor{VerdeY}{HTML}{075C53}
+\definecolor{VermelhoY}{HTML}{9C3320}
+\definecolor{CinzaA}{HTML}{777777}
+\definecolor{CinzaB}{HTML}{767676}
+\definecolor{CinzaC}{HTML}{AAAAAA}
+\definecolor{CinzaD}{HTML}{888888}
+\definecolor{CinzaE}{HTML}{666666}
+\definecolor{CinzaF}{HTML}{111111}
+\tikzset{baseY/.style={x=1mm,y=1mm,inner sep=0pt,outer sep=0pt,text=Tinta,
+  line cap=round,line join=round,font=\tipo{10}{12}},forteY/.style={font=\bfseries\tipo{11}{13}},
+  cantoY/.style={rounded corners=2mm}}
+\newcommand{\telaY}[3]{%
+ \begin{tikzpicture}[baseY]
+  \fill[Nevoa,rounded corners=3mm] (0,0) rectangle (79,53);
+  \node[anchor=west,forteY] at (5,46) {#1};
+  \node[anchor=east] at (74,46) {#2};
+  #3
+ \end{tikzpicture}}
+\newcommand{\botaoY}[2]{%
+ \fill[AzulY,rounded corners=4mm] (5,#1-5) rectangle (74,#1+5);
+ \node[text=white,forteY] at (39.5,#1) {#2};}
+\newcommand{\marcaY}[1]{%
+ \draw[AzulY,thick,dashed,cantoY] (3.5,#1-6.4) rectangle (75.5,#1+6.4);}
+\newcommand{\linhaY}[3]{%
+ \fill[white,cantoY] (5,#1-5) rectangle (74,#1+5);
+ \node[anchor=west] at (8,#1) {#2};
+ \node[anchor=east,forteY] at (71,#1) {#3};}
+\newcommand{\centroY}[2]{\node at (39.5,#1) {#2};}
+\newcommand{\entradaY}[1]{\telaY{Oficinas}{18 de maio}{%
+  \ifnum#1=1
+    \centroY{35}{Dois comandos na lista}
+    \botaoY{23}{Abrir ingresso}
+    \botaoY{9}{Abrir ingresso}
+  \else
+    \centroY{35}{Dois comandos na lista}
+    \botaoY{23}{Abrir ingresso das 13h}
+    \botaoY{9}{Abrir ingresso das 15h}
+  \fi}}
+\newcommand{\leituraY}[1]{\telaY{Oficina das 15h}{Leitura}{%
+  \ifnum#1=1
+    \linhaY{35}{1}{15h}
+    \linhaY{22}{2}{Oficina de azulejos}
+    \linhaY{9}{3}{Sala Sol}
+  \else
+    \fill[white,cantoY] (5,18) rectangle (74,40);
+    \node[align=center,forteY] at (39.5,29) {15h · Oficina de azulejos\\Sala Sol};
+    \botaoY{9}{Abrir ingresso das 15h}
+  \fi}}
+\newcommand{\vozY}[1]{\telaY{VoiceOver}{Exemplo}{%
+  \ifnum#1=1
+    \linhaY{35}{Nome}{Abrir ingresso das 15h}
+    \linhaY{22}{Função}{Botão}
+    \centroY{9}{Elemento selecionado}
+  \else
+    \linhaY{35}{Título}{Ingresso das 15h}
+    \linhaY{22}{Sala}{Sol}
+    \linhaY{9}{Código}{K82}
+  \fi}}
+\newcommand{\focoY}[1]{\telaY{Teclado}{Ordem de Tab}{%
+  \ifnum#1=1
+    \linhaY{35}{1}{Abrir ingresso das 13h}
+    \linhaY{22}{3}{Abrir ingresso das 15h}
+    \linhaY{9}{2}{Ver Jardim}
+  \else
+    \linhaY{35}{1}{Abrir ingresso das 13h}
+    \linhaY{22}{2}{Abrir ingresso das 15h}
+    \linhaY{9}{3}{Ver Jardim}
+  \fi}}
+\newcommand{\retornoY}[1]{\telaY{Consulta}{Foco}{%
+  \ifnum#1=1
+    \fill[white,cantoY] (5,5) rectangle (74,40);
+    \centroY{33}{Ingresso das 15h}
+    \centroY{25}{Sala Sol · K82}
+    \botaoY{13}{Fechar ingresso}
+    \marcaY{13}
+  \else
+    \linhaY{35}{13h}{Oficina}
+    \botaoY{22}{Abrir ingresso das 15h}
+    \marcaY{22}
+    \linhaY{9}{17h}{Jardim}
+  \fi}}
+\newcommand{\ampliarY}[1]{\telaY{Oficina · 15h}{Texto maior}{%
+  \ifnum#1=1
+    \fill[white,cantoY] (5,24) rectangle (74,39);
+    \node[font=\bfseries\tipo{15}{17}] at (39.5,31.5) {Oficina de azulej\ldots};
+    \botaoY{12}{Abrir ingresso}
+  \else
+    \fill[white,cantoY] (5,17) rectangle (74,40);
+    \node[align=center,font=\bfseries\tipo{15}{17}] at (39.5,28.5) {Oficina de azulejos\\Sala Sol};
+    \botaoY{9}{Abrir ingresso}
+  \fi}}
+\newcommand{\quebraY}[1]{\telaY{Tela estreita}{320 px CSS}{%
+  \ifnum#1=1
+    \fill[white,cantoY] (6,5) rectangle (73,40);
+    \node[anchor=west,forteY] at (10,31) {15h · Oficina};
+    \draw[->,AzulY,thick] (42,31) -- (65,31);
+    \draw[dashed,AzulY] (58,22) -- (58,38);
+    \centroY{14}{Ação fora da janela}
+  \else
+    \linhaY{34}{15h}{Oficina}
+    \linhaY{22}{Sala}{Sol}
+    \botaoY{9}{Abrir ingresso}
+  \fi}}
+\newcommand{\tintaY}[1]{\telaY{Fundo branco}{\ifnum#1=1 \#777777\else \#767676\fi}{%
+  \ifnum#1=1
+    \fill[white,cantoY] (5,18) rectangle (74,40);
+    \node[text=CinzaA] at (39.5,29) {Oficina das 15h};
+    \centroY{10}{4,478 para 1}
+  \else
+    \fill[white,cantoY] (5,18) rectangle (74,40);
+    \node[text=CinzaB] at (39.5,29) {Oficina das 15h};
+    \centroY{10}{4,542 para 1}
+  \fi}}
+\newcommand{\contornoY}[1]{\telaY{Limite do campo}{\ifnum#1=1 \#AAAAAA\else \#888888\fi}{%
+  \ifnum#1=1
+    \fill[white,cantoY] (5,17) rectangle (74,40);
+    \draw[CinzaC,line width=1.3pt,cantoY] (11,22) rectangle (68,35);
+    \node[anchor=west,forteY] at (16,28.5) {K82};
+    \centroY{9}{2,323 para 1}
+  \else
+    \fill[white,cantoY] (5,17) rectangle (74,40);
+    \draw[CinzaD,line width=1.3pt,cantoY] (11,22) rectangle (68,35);
+    \node[anchor=west,forteY] at (16,28.5) {K82};
+    \centroY{9}{3,545 para 1}
+  \fi}}
+\newcommand{\alvoY}[1]{\telaY{Toque na web}{20 px CSS}{%
+  \ifnum#1=1
+    \foreach \x in {28.5,50.5}{
+     \fill[white,cantoY] (\x-10,16) rectangle (\x+10,36);
+     \draw[VermelhoY,thick,dashed] (\x,26) circle (12mm);
+     \fill[AzulY] (\x,26) circle (1mm);}
+    \centroY{7}{Centros a 22 px CSS}
+  \else
+    \foreach \x in {26.5,52.5}{
+     \fill[white,cantoY] (\x-10,16) rectangle (\x+10,36);
+     \draw[VerdeY,thick,dashed] (\x,26) circle (12mm);
+     \fill[AzulY] (\x,26) circle (1mm);}
+    \centroY{7}{Centros a 26 px CSS}
+  \fi}}
+\newcommand{\arrastarY}[1]{\telaY{Ordem da lista}{Jardim}{%
+  \ifnum#1=1
+    \linhaY{35}{1}{Oficina}
+    \linhaY{22}{2}{Jardim}
+    \draw[->,AzulY,line width=1.3pt] (31,21) -- (31,35);
+    \centroY{9}{Arrastar para cima}
+  \else
+    \linhaY{35}{1}{Oficina}
+    \linhaY{22}{2}{Jardim}
+    \botaoY{9}{Subir Jardim}
+  \fi}}
+\newcommand{\corY}[1]{\telaY{Cópia local}{Sem rede}{%
+  \ifnum#1=1
+    \linhaY{33}{13h · Oficina}{}
+    \linhaY{18}{15h · Oficina}{}
+    \fill[VermelhoY] (40,33) circle (2mm);
+    \fill[VerdeY] (40,18) circle (2mm);
+    \centroY{6}{Apenas cor}
+  \else
+    \linhaY{33}{13h · Oficina}{Ausente}
+    \linhaY{18}{15h · Oficina}{Legível}
+    \fill[VermelhoY] (40,33) circle (2mm);
+    \fill[VerdeY] (40,18) circle (2mm);
+    \centroY{6}{Cor e palavra}
+  \fi}}
+\newcommand{\movimentoY}[1]{\telaY{Abrir ingresso}{\ifnum#1=1 Com movimento\else Troca direta\fi}{%
+  \ifnum#1=1
+    \foreach \x/\y in {15/18,39.5/23,64/28}{
+     \fill[AzulY,cantoY] (\x-10,\y-7) rectangle (\x+10,\y+7);
+     \node[text=white,forteY] at (\x,\y) {15h};}
+    \node at (15,6) {0 ms};
+    \node at (39.5,6) {90 ms};
+    \node at (64,6) {180 ms};
+  \else
+    \foreach \x/\y in {15/28,39.5/28,64/28}{
+     \fill[AzulY,cantoY] (\x-10,\y-7) rectangle (\x+10,\y+7);
+     \node[text=white,forteY] at (\x,\y) {15h};}
+    \node at (15,6) {0 ms};
+    \node at (39.5,6) {90 ms};
+    \node at (64,6) {180 ms};
+  \fi}}
+\newcommand{\opacoY}[1]{\telaY{Sobre preto}{\ifnum#1=1 Branco a 40\%\else Branco opaco\fi}{%
+  \ifnum#1=1
+    \fill[black,cantoY] (5,16) rectangle (74,40);
+    \fill[CinzaE,cantoY] (10,20) rectangle (69,36);
+    \node[text=CinzaF] at (39.5,28) {Oficina das 15h};
+    \centroY{8}{3,289 para 1}
+  \else
+    \fill[black,cantoY] (5,16) rectangle (74,40);
+    \fill[white,cantoY] (10,20) rectangle (69,36);
+    \node[text=CinzaF] at (39.5,28) {Oficina das 15h};
+    \centroY{8}{18,883 para 1}
+  \fi}}
+\newcommand{\roteiroY}[1]{\telaY{Evidência}{Sala Sol}{%
+  \ifnum#1=1
+    \linhaY{35}{Nome}{Abrir ingresso das 15h}
+    \linhaY{22}{Função}{Botão}
+    \linhaY{9}{Foco ao fechar}{15h}
+  \else
+    \linhaY{35}{Comando}{VoiceOver}
+    \linhaY{22}{Aparelho}{iPhone}
+    \linhaY{9}{Resultado}{A observar}
+  \fi}}
+\newcommand{\ensaioY}[1]{\telaY{Mesma tarefa}{\ifnum#1=1 Condição A\else Condição B\fi}{%
+  \ifnum#1=1
+    \linhaY{35}{Abertura}{Deslocamento}
+    \linhaY{22}{Fundo}{Opaco}
+    \linhaY{9}{Entrada}{Teclado}
+  \else
+    \linhaY{35}{Abertura}{Troca direta}
+    \linhaY{22}{Fundo}{Opaco}
+    \linhaY{9}{Entrada}{Teclado}
+  \fi}}
+\newcommand{\numerosY}[1]{\telaY{Retomada}{\ifnum#1=1 Grupo A\else Grupo B\fi}{%
+  \ifnum#1=1
+    \foreach \x in {1,...,10}{
+     \draw[AzulY,thick] (4.3+6.4*\x,35) circle (2.1mm);}
+    \foreach \x in {1,...,6}{\fill[AzulY] (4.3+6.4*\x,35) circle (2.1mm);}
+    \centroY{25}{6 de primeira · 2 após correção}
+    \linhaY{12}{Com ajuda · 1}{Pararam · 1}
+  \else
+    \foreach \x in {1,...,10}{
+     \draw[AzulY,thick] (4.3+6.4*\x,35) circle (2.1mm);}
+    \foreach \x in {1,...,8}{\fill[AzulY] (4.3+6.4*\x,35) circle (2.1mm);}
+    \centroY{25}{8 de primeira · 0 após correção}
+    \linhaY{12}{Com ajuda · 2}{Pararam · 0}
+  \fi}}
