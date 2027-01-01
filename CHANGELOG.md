@@ -1,5 +1,12 @@
 # Histórico de alterações
 
+## Em preparação · Capítulo 34 · Visualização de dados e informações
+
+- O [Volume I](publicacao/Formacao_UI_UX_Volume_I.pdf) chega a 551 páginas. O capítulo 34 ocupa as páginas 532 a 551 e mantém a paginação anterior.
+- Dezessete figuras comparam escalas de gráficos, tabelas, indicadores, calendários, linhas do tempo e mapas. O exemplo de Swift Charts atribui um nome e uma duração a cada barra.
+- O [laboratório 34](laboratorio/34-informacao.html) permite variar caminho, saída e fuso, simular a falta de confirmação da entrada e recuperar as mesmas informações em texto.
+- O [Volume III](volume-3/) chega a 136 atividades com gabaritos. As quatro novas tratam de uma escala de tempo, uma leitura ausente, uma visita que muda de dia e uma comparação de respostas por tentativa.
+
 ## Em preparação · Capítulo 33 · Acessibilidade e inclusão
 
 - O [Volume I](publicacao/Formacao_UI_UX_Volume_I.pdf) chega a 531 páginas. O capítulo 33 ocupa as páginas 512 a 531 e mantém a paginação anterior.

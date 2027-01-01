@@ -6,7 +6,7 @@
 
 <a href="publicacao/Formacao_UI_UX_Volume_I.pdf"><img src="volume-1/editorial/do-esboco-ao-icone.png" width="300" alt="Abrir o Volume I em PDF — Do esboço ao ícone"></a>
 
-**Novidade no Volume I · Acessibilidade e inclusão, páginas 512 a 531.** Ao fechar o ingresso das 15h, para onde vai o foco? [Faça o percurso com o teclado e compare as duas aberturas](laboratorio/33-acessibilidade.html). A edição de 531 páginas reúne os capítulos 1 a 33.
+**Novidade no Volume I · Visualização de dados e informações, páginas 532 a 551.** O Jardim abre às 17h, mas o grupo espera só até as 16h55. [Compare o Lago e a Ponte e descubra a última saída possível](laboratorio/34-informacao.html). A edição de 551 páginas reúne os capítulos 1 a 34.
 
 | Capítulo | Páginas | O que você vai praticar |
 |---|---|---|
@@ -43,8 +43,9 @@
 | 31 · Design de comportamentos dinâmicos | 472 a 491 | Interromper a volta, reorganizar o roteiro e recuperar a sessão, a margem e o foco. |
 | 32 · UX Writing e comunicação | 492 a 511 | Escrever avisos para quem está sem conexão ou sem cópia e testar se a pessoa sabe como abrir o ingresso. |
 | 33 · Acessibilidade e inclusão | 512 a 531 | Encontrar o ingresso das 15h, conferir a sala e voltar ao roteiro com teclado, texto ampliado e redução de efeitos. |
+| 34 · Visualização de dados e informações | 532 a 551 | Comparar dois caminhos até o Jardim e conferir chegada, portão e folga com ou sem o gráfico. |
 
-[Experimentar os 33 laboratórios](laboratorio/) · [Resolver as 132 atividades](volume-3/)
+[Experimentar os 34 laboratórios](laboratorio/) · [Resolver as 136 atividades](volume-3/)
 
 Formação independente em UI/UX, em português, com as *Human Interface Guidelines* da Apple como referência principal. O projeto acompanha a criação do **Dérive**, um aplicativo de viagens, para estudar como decisões de interface afetam tarefas como editar um evento, consultar um roteiro ou navegar por um mapa.
 
